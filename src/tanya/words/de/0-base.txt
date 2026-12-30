@@ -1,0 +1,175 @@
+# «Тания» — немецкий перевод строк 0-base.txt: «слово|Deutsch» (scripts/tanya-words.py)
+אֱלֹהִי|g-ttlich
+אֱלֹקִי|g-ttlich
+אֲמִתִּי|wahr, wahrhaftig
+אֲמָרִים|Aussprüche, Worte
+אֲרִיכוּת|Länge, Ausführlichkeit
+אִמָּא|Mutter
+אָהוּב|geliebt
+בְּחִירָה|Wahl
+בְּרָא|Sohn (aramäisch)
+בִּלְבֵּל|verwirren
+בֵּרֵר|aussondern, läutern
+בֵּרוּר|Aussonderung, Läuterung
+בַּהֲמִי|tierisch
+בַּטָּלָה|Müßiggang
+גְּדֻלָּה|Größe
+גִּלְגּוּל|Seelenwanderung
+גִּלּוּי|Offenbarung
+גַּרְמָא|Knochen; „selbst“ (aramäisch)
+גָּנוּז|verborgen, aufbewahrt
+דְּכוּרָא|männlich (aramäisch)
+דְּפוּס|Druck
+דִּבֵּר|sprechen
+דַּרְגָּא|Stufe (aramäisch)
+הִוָּה|ins Dasein bringen
+הִכְרִיעַ|entscheiden, den Ausschlag geben
+הִלְבִּישׁ|bekleiden, einkleiden
+הִמְשִׁיךְ|herabziehen
+הִסְתַּלְּקוּת|Weggang, Rückzug
+הִסִּיחַ|(die Gedanken) ablenken
+הִרְהֵר|sinnen, nachdenken
+הִשְׁפִּיעַ|spenden, zufließen lassen
+הִתְבַּטֵּל|sich aufheben, zunichte werden
+הִתְגַּבֵּר|überwinden, erstarken
+הִתְגַּלָּה|sich offenbaren
+הִתְחַלֵּק|sich teilen
+הִתְחָרֵט|bereuen
+הִתְלַבֵּשׁ|sich einkleiden
+הִתְנַהֵג|sich verhalten
+הִתְעַבֵּר|(von einer Seele) sich einnisten, hinzutreten
+הִתְפַּשֵּׁט|sich ausbreiten
+הֵפֶךְ|Gegenteil
+הֶאֱצִיל|ausstrahlen (emanieren)
+הֶחֱטִיא|zur Sünde verleiten
+הֶחֱיָה|beleben
+הֶמְשֵׁךְ|Fortsetzung
+הֶעֱמִיק|sich vertiefen
+הַבְדָּלָה|Trennung, Unterscheidung
+הַגָּהָה|Anmerkung
+הַעֲלָאָה|Erhebung, Aufstieg
+הַקְדָּמָה|Vorwort
+הַשְׁרָאָה|Ruhen, Einwohnung (der Schechina)
+הַתְמָדָה|Beständigkeit, Fleiß
+זִוּוּג|Vereinigung
+חִבֵּק|umarmen
+חִבֵּר|verbinden
+חִוְיָא|Schlange (aramäisch)
+חִיּוּנִי|belebend, Lebens-
+חִלּוּק|Unterschied, Teilung
+חַמָּר|Eseltreiber
+טִבְעִי|natürlich
+טִמֵּא|verunreinigen
+יְכֹלֶת|Fähigkeit, Möglichkeit
+יְצִיאָה|Auszug, Hinausgehen
+יִסּוּר|Leid
+יַהֲדוּת|Judentum, Jüdischsein
+יָכוֹל|kann, fähig
+יָשֵׁן|schlafen; schlafend
+יוֹדֵעַ|einer, der weiß
+כֹּשֶׁר|Tauglichkeit, Erlaubtheit
+לִקּוּט|Sammlung
+מְבֹאָר|erklärt
+מְחֻסָּר|ermangelnd, ohne
+מְמֻצָּע|mittlerer, dazwischenliegend
+מְסִירָה|Hingabe, Übergabe
+מְסֻתָּר|verborgen
+מְקֻשָּׁר|verbunden
+מְרִירָה|Bitterkeit
+מִשְׁנָה|Mischna
+מִתְקָא|Süße (aramäisch)
+מַעֲשִׂי|praktisch, zur Tat gehörig
+מָארָא|Herr, Besitzer (aramäisch)
+מָסוּר|hingegeben, anvertraut
+מָשַׁל|herrschen
+מֻעָט|gering, wenig
+מֻרְגָּשׁ|spürbar
+נִגְלָה|offenbar, enthüllt
+נִכְלַל|eingeschlossen werden
+נִצְחִי|ewig
+נִצַּח|besiegen
+נִצַּל|gerettet werden
+נִשְׂכַּר|sich verdingen
+נַרְתֵּק|Hülle, Scheide
+נֻסָּח|Fassung eines Textes
+סְפִירָה|Sefira
+סִיּוּם|Abschluss
+עִיֵּן|hineinschauen, genau lernen
+עַצְבוּת|Traurigkeit, Niedergeschlagenheit
+עָוֹן|Sünde
+עֻמְקָא|Tiefe (aramäisch)
+עוֹרֵר|erwecken
+פְּסָק|Entscheidung (des Gesetzes)
+פּוֹשֵׁעַ|Frevler, Sünder
+צָרוּר|gebunden, eingebunden
+קִשֵּׁר|binden, verbinden
+קֻנְטְרֵס|Heft, Abhandlung
+קוֹנֶה|Schöpfer, Besitzer
+רִוָּה|stillen, tränken
+רֵישָׁא|Kopf (aramäisch)
+רָמַז|andeuten
+שְׁבִירָה|Zerbrechen
+שִׂכְלִי|verstandesmäßig, aus dem Verstand geboren
+שָׁפַע|fließen, strömen
+שָׁקוּל|gleich schwer, gleichwertig
+שָׂנוּא|verhasst
+תְּמִידוּת|Beständigkeit
+תְּרֵי|zwei (aramäisch)
+תִּקּוּן|Berichtigung, Tikkun
+תַּם|zu Ende gehen
+תַּעֲלוּמָה|Verborgenes, Geheimnis
+תּוֹלָדָה|Geburt; Natur
+פֵּרֵשׁ|sich zurückziehen
+הֵבִין|verstehen
+הִקִּיף|umgeben
+הִשִּׂיג|erfassen, begreifen
+הֶאֱמִין|glauben
+מִלֵּא|füllen
+סוֹבֵב|umgeben
+צִמָּאוֹן|Durst
+אֶמְצָעִי|mittlerer
+מֵצַר|Enge, Grenze
+הִתְנַעְנֵעַ|flackern, schwanken
+פְּתִילָה|Docht
+כְּלָלִי|allgemein
+מֻשְׁאָל|übertragen (im Sinn), entlehnt
+מְכֻסֶּה|bedeckt
+עָסוּק|beschäftigt
+נֵעוֹר|erwachen
+מְבֻטָּל|aufgehoben, nichtig
+רוּחָנִי|geistig
+לְמִידָה|Lernen
+עָלוּל|Wirkung, Folge
+שׁוֹנֶה|verschieden, anders
+הֶעֱלִים|verbergen
+הִתְהַוָּה|entstehen, ins Dasein treten
+יְנִיקָה|Nahrung, Empfang von Lebenskraft
+הֶעֱנִישׁ|bestrafen
+גַּסּוּת|Grobheit; Hochmut
+הֶחֱשִׁיב|achten, für wichtig halten
+הִפְרִיד|trennen
+שֶׁפַע|Fülle, Strom (des Lebens)
+צֵרוּף|Verbindung, Zusammensetzung
+פֵּרוּד|Trennung
+טָפֵל|nebensächlich, untergeordnet
+רִבּוֹן|Herr, Gebieter
+שְׁלִיחוּת|Auftrag, Sendung
+נִאֵף|Ehebruch begehen
+נִשְׁפַּע|(Leben, Fülle) empfangen
+מֻשְׁפָּע|empfangend (Leben, Fülle)
+תַּפְקִיד|Aufgabe
+הִסְתַּלֵּק|weggehen, sich zurückziehen
+נִכְרַת|abgeschnitten werden
+דְּבֵקוּת|Anhaften, Verbundenheit
+מֵרוּק|Reinigung, Läuterung
+גֵּיהִנֹּם|Gehinnom
+לִכְלוּךְ|Schmutz
+הִתְקָרֵב|sich nähern
+רָם|hoch, erhaben
+וַדַּאי|gewiss
+זְרִיזוּת|Eifer, Flinkheit
+קֵרֵר|abkühlen
+בְּרִיאוּת|Gesundheit
+שִׁכְחָה|Vergesslichkeit
+חוּמְרָה|Strenge
+נָטַל|nehmen, wegnehmen

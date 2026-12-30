@@ -6,8 +6,8 @@ import { AddCourse } from './AddCourse';
 import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
-import { addDays, heNum, rmLang, slideSrc, type Slide } from '../core/rambam';
-import { loadTanyaSlides, loadTanyaText, loadTanyaWords, portionsOn, tanyaPdf, tanyaWord, tanyaWords, useTanyaDone, type TanyaText, type TanyaWords } from '../core/tanya';
+import { addDays, heNum, slideSrc, type Slide } from '../core/rambam';
+import { loadTanyaSlides, loadTanyaText, loadTanyaWords, portionsOn, tanyaPdf, tanyaWord, tanyaLang, tanyaWords, useTanyaDone, type TanyaText, type TanyaWords } from '../core/tanya';
 import { RambamWord } from './RambamWord';
 import { useFocus, useSlideSync } from './slideSync';
 import { ListenBar } from './ListenBar';
@@ -124,7 +124,7 @@ export function TanyaPage({ date: asked }: { date?: string }) {
   useEffect(() => {
     let live = true;
     setDict(null);
-    loadTanyaWords(rmLang(locale)).then((x) => live && setDict(x));
+    loadTanyaWords(tanyaLang(locale)).then((x) => live && setDict(x));
     return () => {
       live = false;
     };

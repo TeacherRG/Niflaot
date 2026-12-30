@@ -1,0 +1,688 @@
+# «Тания» — немецкий перевод строк 1-common.txt: «слово|Deutsch» (scripts/tanya-words.py)
+ה׳|der Ewige (gelesen „Haschem“)
+לַה׳|dem Ewigen
+בַּה׳|an den Ewigen, im Ewigen
+מֵה׳|vom Ewigen
+וַה׳|und der Ewige
+הַוָיָ׳|der Name Hawaja (der vierbuchstabige Name)
+הֲוָיָ״ה|der Name Hawaja (der vierbuchstabige Name)
+כוּ׳|usw.
+וְכוּ׳|usw.
+גוֹ׳|usw. (der Rest des Verses)
+פרק|Kapitel
+אמרים|Aussprüche, Worte
+לקוטי|Sammlung (von Aussprüchen)
+לִקּוּטֵי|Sammlung (von Aussprüchen)
+אגרת|Brief, Sendschreiben
+הקודש|der Heiligkeit, das Heilige
+סימן|Abschnitt
+שער|Tor
+היחוד|der Einheit
+והאמונה|und des Glaubens
+הגהה|Anmerkung (des Verfassers)
+אחר|eine andere (Fassung)
+נוסח|Fassung des Textes
+התשובה|der Tschuwa, der Umkehr
+קונטרס|Heft, Abhandlung
+אחרון|letzter
+בכתב|in der Handschrift
+ב׳|2 (zwei)
+ג׳|3 (drei)
+ד׳|4 (vier)
+ו׳|6 (sechs); der Buchstabe Waw
+ט׳|9 (neun)
+י׳|10 (zehn); der Buchstabe Jud
+כ׳|20 (zwanzig)
+נ׳|50 (fünfzig)
+בְּה׳|mit fünf; mit dem Buchstaben He
+דְּי׳|von zehn; des Buchstabens Jud
+בְּי׳|mit zehn; mit dem Buchstaben Jud
+יוּ״ד|der Buchstabe Jud
+רַמַ״ח|248 (Gebote; Glieder des Körpers)
+שַׁסַ״ה|365 (Verbote; Sehnen)
+תַּרְיַ״ג|613 (Gebote)
+הָאֲרִיזַ״ל|der Arisal — Rabbi Jizchak Luria
+הָרַמְבַּ״ם|der Rambam (Maimonides)
+ר״י|Rabbi J.
+הוּא|er, es; ist
+הִיא|sie, es; ist
+הַהוּא|jener
+הַהִיא|jene
+וְהִיא|und sie, und es
+שֶׁהִיא|die (sie) ist, dass sie
+שֶׁל|von (Zugehörigkeit — im Deutschen der Genitiv)
+מַמָּשׁ|wirklich, buchstäblich
+יְדֵי|(עַל יְדֵי — „durch“, „mittels“); Hände
+לִידֵי|zu (zu etwas kommen)
+יִתְבָּרֵךְ|gesegnet sei Er
+רַבּוֹתֵינוּ|unsere Meister (die Weisen)
+חֲכָמֵינוּ|unsere Weisen
+זִכְרוֹנָם|ihr Andenken (… zum Segen)
+זִכְרוֹנוֹ|sein Andenken (… zum Segen)
+לִבְרָכָה|zum Segen
+וְשָׁלוֹם|(חַס וְשָׁלוֹם — „G-tt behüte“); und Frieden
+חַס|(חַס וְשָׁלוֹם — „G-tt behüte“)
+עוֹלָם|Welt
+לְעוֹלָם|immer, für ewig
+שֶׁלְּעוֹלָם|dass immer; dass nie (mit „nicht“)
+לְהָעוֹלָם|der Welt, in die Welt
+הָעוֹלָמוֹת|die Welten
+עוֹלָמוֹת|Welten
+עוֹלַם|die Welt (von …)
+לְעוֹלַם|in die Welt (von …)
+בְּעוֹלַם|in der Welt (von …)
+עָלְמִין|Welten (aramäisch)
+שׁוּם|irgendein, (mit „nicht“) kein
+בְּשׁוּם|in irgendeinem, in keinem
+לְגַבֵּי|im Vergleich zu, gegenüber
+פֵּירוּשׁ|Erklärung; das heißt
+עִילָּאָה|oberer, höherer (aramäisch)
+תַּתָּאָה|unterer (aramäisch)
+מֵאַחַר|(מֵאַחַר שֶׁ — „da“, „weil“)
+כְּדֵי|um zu, damit
+כַּנּוֹדָע|wie bekannt
+פֶּרֶק|Kapitel
+שָׁעָה|Stunde; Zeit
+זֹהַר|der Sohar; Glanz
+רַבִּים|viele; viel
+חַיּוּת|Lebenskraft
+חַיּוּתוֹ|seine Lebenskraft
+חַיּוּתָם|ihre Lebenskraft
+אַחַת|eine
+שֵׁם|Name
+בְּשֵׁם|mit dem Namen; im Namen von
+עַצְמוֹ|selbst, sich
+עַצְמָהּ|selbst, sich
+עַצְמָן|selbst
+פִּי|(אַף עַל פִּי — „obwohl“; עַל פִּי — „gemäß“)
+לְפִי|gemäß, nach; weil
+כְּפִי|gemäß, je nach
+מִפְּנֵי|wegen, weil
+בְּרִיאָה|Schöpfung; die Welt Brija
+בְּרִיאַת|die Erschaffung (von …)
+בָּרוּא|erschaffen
+בְּרוּאִים|Geschöpfe
+הֶאָרָה|Leuchten, Abglanz
+הֶאָרַת|der Abglanz (von …)
+אוֹתִיּוֹת|Buchstaben
+פָּסוּק|Vers (der Schrift)
+דְּחִילוּ|Ehrfurcht, G-ttesfurcht (aramäisch)
+רְחִימוּ|Liebe zu G-tt (aramäisch)
+עִיקַּר|die Hauptsache, das Wesentliche
+הַרְבֵּה|viel, sehr
+הֵיטֵב|gut, gründlich
+לִבָּא|Herz (aramäisch)
+נְשָׁמָה|Seele (Neschama)
+נְשָׁמוֹת|Seelen
+נִשְׁמוֹת|die Seelen (von …)
+נִשְׁמַת|die Seele (von …)
+נִשְׁמָתוֹ|seine Seele
+נִשְׁמָתִי|meine Seele
+נִשְׁמָתָם|ihre Seele
+פָּרָשַׁת|der Abschnitt (der Tora)
+כְּלָא|wie nichts; „als wäre es nicht“
+וּכְלָא|und wie nichts
+שָׁנָה|Jahr
+מַאֲמַר|Ausspruch, Wort (von …)
+מַאֲמָרוֹת|Aussprüche
+אִי|nicht (אִי אֶפְשָׁר — „unmöglich“)
+בְּטֵלִים|aufgehoben, nichtig (vor …)
+בָּטֵל|aufgehoben, nichtig (vor …)
+בְּטֵילָה|aufgehoben, nichtig
+כְּלָל|allgemeine Regel; (mit „nicht“) überhaupt
+כְּלַל|die Gesamtheit (von …)
+כְּלָלוּת|Allgemeinheit, die ganze Gesamtheit
+לִשְׁמָהּ|um ihrer selbst willen (der Tora)
+לְהַשִּׂיג|erfassen, begreifen
+לְהַשִּׂיגוֹ|Ihn erfassen
+בָּשָׂר|Fleisch
+בִּפְנֵי|(בִּפְנֵי עַצְמוֹ — „für sich allein“); vor
+לְבַד|nur, allein
+לְבַדָּהּ|nur sie, sie allein
+[לְבַדּוֹ]|nur er, er allein
+לְבַדָּם|nur sie, sie allein
+לְבַדָּן|nur sie, sie allein
+בִּלְבָד|nur, allein
+אָמְרוּ|sie sagten
+שֶׁאָמְרוּ|wie (sie) sagten
+מִצַּד|von Seiten, aufgrund von
+גַבֵּי|(עַל גַּבֵּי — „auf“, „über“)
+מָקוֹר|Quelle
+אֵלּוּ|diese
+מֵאַיִן|aus dem Nichts
+לְאַיִן|zu nichts, ins Nichtsein
+יֵשׁ|es gibt; Etwas, Sein
+לְיֵשׁ|ins Sein, zu einem Etwas
+עֲשִׂיָּה|Tat; die Welt Assija
+יְצִירָה|Formung; die Welt Jezira
+אֲצִילוּת|Azilut, die Welt der Emanation
+חָלָל|Hohlraum, Kammer (חָלָל שְׂמָאלִי — die linke Herzkammer)
+נוֹגַהּ|Glanz; Kelipat Noga
+תַּחְתּוֹן|unterer
+פּוֹעַל|Tat, Wirklichkeit
+מֵחֲמַת|wegen, infolge von
+בְּתוֹכָם|in ihnen, in ihrem Inneren
+בְּתוֹךְ|in, im Inneren von
+מְמַלֵּא|erfüllend (מְמַלֵּא כָּל עָלְמִין — „erfüllt alle Welten“)
+סוֹבֵב|umgebend (סוֹבֵב כָּל עָלְמִין — „umgibt alle Welten“)
+מַקִּיף|umgebend (Licht)
+מַקֶּפֶת|umgebend
+שֶׁהֲרֵי|denn
+הֲרֵי|siehe; denn; so
+אַף|auch; sogar
+בְּחִינָה|Stufe, Aspekt
+בְּחִינַת|die Stufe, der Aspekt (von …)
+בִּבְחִינַת|auf der Stufe von, in der Weise von
+מִבְּחִינַת|von der Stufe, aus dem Aspekt von
+וּבְחִינַת|und die Stufe, und der Aspekt von
+לִבְחִינַת|zur Stufe von, in den Zustand von
+שֶׁבְּחִינַת|dass die Stufe, dass der Aspekt von
+בְּחִינוֹת|Stufen, Aspekte
+בְּחִינוֹתֶיהָ|ihre Stufen, Aspekte
+מַדְרֵגָה|Stufe, Rang
+לְמַדְרֵגָה|auf eine Stufe
+מִמַּדְרֵגָה|von einer Stufe
+מַדְרֵגַת|die Stufe (von …)
+מִמַּדְרֵגַת|von der Stufe (von …)
+בְּמַדְרֵגַת|auf der Stufe (von …)
+מַדְרֵגוֹת|Stufen
+מַדְרֵגָתוֹ|seine Stufe
+לְעֵיל|oben (erwähnt)
+לְקַמָּן|weiter unten, später
+דְּהַיְינוּ|das heißt, nämlich
+הַיְינוּ|das heißt, das ist
+אָחֳרָא|(סִטְרָא אָחֳרָא — die „andere Seite“, das Unreine)
+סִטְרָא|Seite (סִטְרָא אָחֳרָא — die „andere Seite“, das Unreine)
+מִסִּטְרָא|von der Seite (aramäisch)
+לְסִטְרָא|zur Seite (aramäisch)
+מָשָׁל|Gleichnis, Beispiel
+כַּנִּזְכָּר|wie erwähnt
+הַנִּזְכָּר|der erwähnte
+הַנִּזְכֶּרֶת|die erwähnte
+הַנִּזְכָּרוֹת|die erwähnten
+אֱלֹהִית|g-ttliche
+אֱלֹקִית|g-ttliche
+אֱלֹקוּת|G-ttlichkeit
+אֱלֹהוּת|G-ttlichkeit
+אֱלֹהוּתוֹ|Seine G-ttlichkeit
+אֱלֹקִים|G-tt
+גִּילּוּי|Offenbarung
+בְּגִילּוּי|offenbar, in Offenbarung
+מִצְוֹת|Gebote
+וּמִצְוֹתֶיהָ|und ihre Gebote
+לְגַמְרֵי|ganz, völlig
+סְפִירוֹת|Sefirot
+עֶלְיוֹנִים|obere, höhere
+עֶלְיוֹנָה|obere, höhere
+תַּחְתּוֹנִים|die Unteren (Welten, Geschöpfe)
+תַּחְתּוֹנוֹת|untere
+הַחִיּוּנִית|die belebende (Seele)
+הַבַּהֲמִית|die tierische (Seele)
+בִּמְצִיאוּת|in Wirklichkeit, im Dasein
+מְצִיאוּת|Dasein, Existenz
+כְּדִכְתִיב|wie geschrieben steht
+וּכְדִכְתִיב|und wie geschrieben steht
+שְׁכִינָה|die Schechina, die g-ttliche Gegenwart
+שְׁכִינְתָּא|die Schechina (aramäisch)
+רַבָּה|große
+רַב|Rabbi, Meister; viel
+דַּוְקָא|gerade, eben
+דַּיְיקָא|gerade (das Wort ist genau gewählt)
+מְלוּבָּשׁ|eingekleidet
+מְלוּבֶּשֶׁת|eingekleidet
+מְלוּבָּשׁוֹת|eingekleidet
+מְלוּבָּשִׁים|eingekleidet
+מִתְלַבֵּשׁ|kleidet sich ein
+מִתְלַבֶּשֶׁת|kleidet sich ein
+מִתְלַבְּשִׁים|kleiden sich ein
+מִתְלַבְּשׁוֹת|kleiden sich ein
+לְהִתְלַבֵּשׁ|sich einkleiden
+שֶׁנִּתְלַבְּשָׁה|die sich eingekleidet hat
+שֶׁנִּתְלַבֵּשׁ|der sich eingekleidet hat
+הִתְלַבְּשׁוּת|Einkleidung
+לְבוּשׁ|Gewand
+לְבוּשִׁים|Gewänder
+לְבוּשֵׁי|die Gewänder (von …)
+לְבוּשֶׁיהָ|ihre Gewänder
+לְבוּשָׁיו|seine Gewänder
+מַלְבִּישׁ|bekleidet
+אַנְפִּין|„Antlitze“ (זְעֵיר אַנְפִּין — das „kleine Antlitz“, die sechs Sefirot der Gefühle)
+בִּפְרָט|im Einzelnen, besonders
+פְּרָט|Einzelheit
+פְּרָטֵי|die Einzelheiten (von …)
+פְּרָטִי|einzeln, besonderer
+פְּרָטִית|einzelne, besondere
+פְּרָטִיּוּת|Einzelheit, Besonderheit
+אוֹרַיְיתָא|die Tora (aramäisch)
+בִּגְדוּלַּת|in der Größe (von …)
+גְּדוּלַּת|die Größe (von …)
+עֵדֶן|Eden; Wonne
+יִחוּד|Einheit, Vereinigung
+בְּיִחוּד|in Einheit
+יִחוּדוֹ|Seine Einheit
+יִחוּדִים|Vereinigungen (der oberen Welten)
+יוּבַן|wird verständlich
+מוּבָן|verständlich
+דִלְתַתָּא|von unten (aramäisch)
+דִלְעֵילָּא|von oben (aramäisch)
+לְעֵילָא|oben, nach oben (aramäisch)
+לֵיהּ|ihm, Ihm (aramäisch)
+בֵיהּ|in ihm (aramäisch)
+קַמֵּיהּ|vor Ihm (aramäisch)
+קַמָּא|erster (aramäisch)
+נִבְרָאִים|Geschöpfe
+נִבְרָא|Geschöpf
+עַצְמוּת|Wesen, Selbst
+עַצְמוּתוֹ|Sein (sein) Wesen
+עַצְמוּתָהּ|ihr Wesen
+עַצְמוּתָן|ihr Wesen
+מַהוּת|Wesen, Beschaffenheit
+מַהוּתוֹ|sein Wesen
+מַהוּתָהּ|ihr Wesen
+מַהוּתָן|ihr Wesen
+בֵּית|das Haus (von …); die Schule (von …)
+גַּשְׁמִי|körperlich, stofflich
+גַּשְׁמִית|körperliche, stoffliche
+גַּשְׁמִיִּים|körperliche, stoffliche
+גַּשְׁמִיּוּת|Körperlichkeit, das Stoffliche
+חוּמְרִי|stofflich, grob
+שְׂמָאלִי|linker
+כִּדְאִיתָא|wie es heißt (in …)
+פְּנִימִית|innere
+פְּנִימִי|innerer
+פְּנִימִיּוּת|das Innere, der innere Kern
+חִיצוֹנִיּוּת|das Äußere, die äußere Seite
+חִיצוֹנִים|die Äußeren (Kräfte des Unreinen)
+בַּאֲרִיכוּת|ausführlich
+לְהַמְשִׁיךְ|herabziehen
+מַמְשִׁיךְ|zieht herab
+נִמְשָׁךְ|wird herabgezogen, geht hervor
+נִמְשֶׁכֶת|wird herabgezogen, geht hervor
+נִמְשָׁכוֹת|werden herabgezogen, gehen hervor
+נִמְשְׁכָה|wurde herabgezogen, ging hervor
+הַמְשָׁכָה|Herabziehen, Zufluss
+הַמְשָׁכַת|das Herabziehen (von …)
+הַמְשָׁכוֹת|Zuflüsse
+צִמְצוּם|Zusammenziehung, Zimzum
+צִמְצוּמִים|Zusammenziehungen
+מַעֲשִׂיּוֹת|praktische, mit der Tat verbundene
+דַּף|Blatt (eines Buches)
+אֵיזֶה|irgendein, welcher
+אֵיזוֹ|irgendeine, welche
+לֵית|es gibt nicht (aramäisch)
+מוֹחַ|Gehirn, Verstand
+מוֹחוֹ|sein Gehirn, sein Verstand
+שֶׁבְּמוֹחוֹ|das in seinem Gehirn ist
+מוֹחִין|Gehirne; Kräfte des Verstandes
+יֵצֶר|Trieb (יֵצֶר הָרַע — der böse Trieb)
+מְהֵימְנָא|treu (רַעְיָא מְהֵימְנָא — „Der treue Hirte“, ein Teil des Sohar)
+רַעְיָא|Hirte (aramäisch)
+אֲחוֹרַיִים|Rückseite
+תְּפִיסָא|Erfassen, „Ergreifen“ (aramäisch)
+כּוּלָּן|sie alle
+שֶׁכּוּלָּן|die alle
+כּוּלּוֹ|er ganz, das Ganze
+כּוּלָּא|alles (aramäisch)
+כּוּלָּהּ|sie ganz
+כּוּלָּנָה|sie alle
+מֹשֶׁה|Mosche
+הִשְׁתַּלְשְׁלוּת|Kette des Abstiegs (der Welten)
+לְהַשְׁפִּיעַ|spenden, (von oben) zufließen lassen
+מַשְׁפִּיעַ|spendet; der Gebende
+הַשְׁפָּעָה|Spende, Zufluss (von Gutem, von Leben)
+הַשְׁפָּעַת|der Zufluss (von …)
+רִיבּוּי|Menge, Fülle
+חֲסָדִים|Erweise der Güte (Chessed)
+כִּבְיָכוֹל|gleichsam, wenn man so sagen darf
+אִיהוּ|er, Er (aramäisch)
+בְּהִתְגַּלּוּת|offenbar, in Offenbarung
+הִתְגַּלּוּת|Offenbarung
+שְׂאֵת|(בְּיֶתֶר שְׂאֵת — „noch stärker“, „erst recht“)
+טוּמְאָה|Unreinheit
+טוּמְאַת|die Unreinheit (von …)
+טְמֵאוֹת|unreine
+כְּהַאי|wie diese (כְּהַאי גַּוְנָא — „dergleichen“)
+הַאי|dieser, dies (aramäisch)
+גַּוְנָא|(כְּהַאי גַּוְנָא — „dergleichen“)
+גַּוְונָא|(כְּהַאי גַּוְונָא — „dergleichen“)
+קְדוּשָּׁה|Heiligkeit
+קְדוּשַּׁת|die Heiligkeit (von …)
+דִקְדוּשָּׁה|der Heiligkeit
+קְדוּשָּׁתוֹ|Seine Heiligkeit
+קְרִיאַת|Lesen (קְרִיאַת שְׁמַע — das Lesen des „Schma“)
+וּבִינָתוֹ|und sein Verstehen
+מִבִּינָתוֹ|aus seinem Verstehen
+מַיִּין|Wasser (aramäisch; מַיִּין נוּקְבִין — „weibliche Wasser“, Erweckung von unten)
+נוּקְבִין|weibliche (aramäisch)
+נוּקְבָא|das Weibliche, Malchut (aramäisch)
+אִתְעָרוּתָא|Erweckung (aramäisch)
+שִׁינּוּי|Veränderung
+קְלִיפּוֹת|Kelipot, „Schalen“ des Unreinen
+קְלִיפָּה|Kelipa, „Schale“ des Unreinen
+קְלִיפַּת|die Kelipa (von …)
+תִּיקּוּנִים|Berichtigungen; die „Tikkunej Sohar“
+תִּיקּוּן|Berichtigung, Tikkun
+עַיֵּין|siehe (im Buch)
+הִתְפַּשְּׁטוּת|Ausbreitung
+מִתְפַּשֵּׁט|breitet sich aus
+מִתְפַּשֶּׁטֶת|breitet sich aus
+לְהִתְפַּשֵּׁט|sich ausbreiten
+מֵעוּמְקָא|aus der Tiefe (aramäisch)
+עוֹמֶק|Tiefe
+מְסוּתֶּרֶת|verborgene
+חֲשִׁיב|gilt, ist bedeutend
+חֲשִׁיבֵי|gelten
+שִׂכְלִיִּים|verstandesmäßige, aus dem Verstand geborene
+הֶסְתֵּר|Verbergung
+עֲצוּמָה|gewaltige, starke
+אַהֲבָתוֹ|die Liebe zu Ihm; Seine Liebe
+בְּכַוָּונָה|mit Absicht (Kawana)
+כַּוָּונָה|Absicht, Kawana
+נִיצוֹץ|Funke
+הָכֵי|so (aramäisch)
+בֵּיאוּר|Erklärung
+לְבָאֵר|erklären
+אֲמִיתִּית|wahre
+אֲמִיתִּי|wahrer
+שַׁיָּיךְ|trifft zu, ist anwendbar
+כ״ב|22 (zweiundzwanzig — die Buchstaben)
+טִבְעוֹ|seine Natur
+טִבְעָהּ|ihre Natur
+טֶבַע|Natur
+טִבְעִית|natürliche
+טִבְעִיִּים|natürliche, angeborene
+מְיוּחָד|eins, vereint; besonderer
+מְיוּחֶדֶת|vereint; besondere
+מְיוּחָדוֹת|vereint; besondere
+מְיוּחָדִים|vereint; besondere
+אַחְדּוּת|Einheit
+אַחְדּוּתוֹ|Seine Einheit
+קְדוֹשׁוֹת|heilige
+לַעֲסוֹק|sich beschäftigen
+הָעוֹסְקִים|die sich beschäftigen
+כְּלוּלָה|enthalten, besteht aus
+כְּלוּלוֹת|enthalten, bestehen aus
+כָּלוּל|enthalten, besteht aus
+נִכְלָל|wird eingeschlossen
+נִכְלֶלֶת|wird eingeschlossen
+נִכְלָלוֹת|werden eingeschlossen
+לִיכָּלֵל|eingeschlossen werden, aufgehen in
+עַזָּה|starke, heftige
+הֲלָכוֹת|Gesetze (Halachot)
+כַּדּוּר|Kugel
+הַשָּׂגָה|Erfassen, Begreifen
+הַשָּׂגַת|das Erfassen (von …)
+וְהַשָּׂגָתוֹ|und sein Erfassen
+מוּשָּׂג|das Erfasste, Begriff
+מַשִּׂיגִים|erfassen
+קוּדְשָׁא|der Heilige (קוּדְשָׁא בְּרִיךְ הוּא — „der Heilige, gesegnet sei Er“; aramäisch)
+בְּרִיךְ|gesegnet (aramäisch)
+נַחַת|(נַחַת רוּחַ — Wohlgefallen, Freude); Ruhe
+דָּוִד|David
+הַעֲלָאַת|die Erhebung (von …)
+דִילֵיהּ|sein, Sein (aramäisch)
+נְהוֹרָא|Licht (aramäisch)
+נְקוּדַּת|der Punkt (von …)
+נְקוּדָּה|Punkt
+לְעוּמַּת|gegenüber; entsprechend
+מִמֵּילָא|von selbst
+מוֹרֵנוּ|unser Lehrer
+מוֹרֶה|weist hin; Lehrer
+יָאִיר|wird leuchten
+מְאִירָה|leuchtet
+מֵעֵין|eine Art von, ähnlich wie
+לְעֵין|dem Auge
+מְקַבְּלִים|empfangen
+מְקַבֵּל|empfängt
+כֹּחוֹת|Kräfte
+שַׁרְיָא|ruht, weilt (aramäisch)
+שׁוֹרָה|ruht, weilt
+שׁוֹרֶה|ruht, weilt
+לוֹן|sie, ihnen (aramäisch)
+אַדְּרַבָּה|im Gegenteil
+חוֹבָתוֹ|seine Pflicht
+הַקַּו|die Linie, der Strahl (des Unendlichen Lichts)
+הֶיתֵּר|das Erlaubte
+שָׂכָר|Lohn
+מַאן|wer (aramäisch)
+יוֹחָאִי|Jochai (Rabbi Schimon bar Jochai)
+שִׁיעוּר|Maß
+שִׁיעוּרָא|Maß (aramäisch)
+מְהַוֶּה|bringt ins Dasein, erschafft
+סְתִימִין|verborgene (aramäisch)
+גַּרְמוֹהִי|Seine Gefäße, Er selbst (aramäisch)
+מִגַּרְמֵיהּ|von sich aus, aus Eigenem (aramäisch)
+מֶשֶׁךְ|Dauer
+נִקְרְאוּ|wurden genannt
+נִקְרָאוֹת|werden genannt
+אֵבָרִין|Glieder, Organe (aramäisch)
+הֶבֶל|Hauch, Atem; Nichtigkeit
+לַחֲזוֹר|zurückkehren; wieder
+שְׁטוּת|Torheit
+חֲשׁוֹכָא|Finsternis (aramäisch)
+רוּם|Höhe
+אִתְכַּפְיָא|Unterwerfung (des Bösen in sich; aramäisch)
+וְתַעֲלוּמוֹת|und die Geheimnisse
+דּוֹמֵם|das Unbelebte
+הַמַּאֲצִיל|der Schöpfer (der die Welten ausstrahlt)
+רַבָּנָן|die Weisen (aramäisch)
+חֲפִיצָה|Wollen, Verlangen
+חֲשִׁיקָה|heftiges Verlangen
+תְשׁוּקָה|Sehnsucht
+לֵירֵד|herabsteigen
+יְרִידָה|Abstieg
+יְרִידַת|der Abstieg (von …)
+עֲלִיָּה|Aufstieg
+עֲלִיַּית|der Aufstieg (von …)
+הִרְהוּרֵי|Gedanken (an …)
+לְהִתְגַּבֵּר|überwinden, erstarken
+מוּבְדָּל|getrennt, abgesondert
+הֲבָנָה|Verstehen
+לְבָרֵר|läutern, (die Funken) aussondern
+הַשּׁוֹפֵעַ|das Zuströmende
+קַדְמוֹן|uranfänglich
+הַדְּפוּס|der Druck, die Ausgabe
+עֲוֹנוֹת|Sünden
+אוּמּוֹת|Völker
+מַשְׂכֶּלֶת|verstehende, verstandesbegabte
+מַשְׂכִּיל|einer, der begreift
+לְבַטָּלָה|umsonst, unnütz
+לְהַעֲמִיק|sich vertiefen
+בֵּינוֹנִים|Beinonim (Mehrzahl, „Mittlere“)
+בֵּינוֹנִי|Beinoni, der „Mittlere“
+לִיפָּרֵד|sich trennen
+יִסּוּרִים|Leiden
+דִמְיוֹן|Vorstellung; Ähnlichkeit
+הַשּׁוֹכֵן|der wohnt
+מוֹצָאוֹת|Sprechwerkzeuge (Kehle, Gaumen …)
+מַרְאֶה|zeigt; Aussehen
+אֵלִיָּהוּ|Elijahu
+גְמִילוּת|(גְּמִילוּת חֲסָדִים — Liebeswerke, gute Taten)
+יְכוֹלֶת|Fähigkeit, Möglichkeit
+נִפְלָא|wunderbar
+נִפְלָאָה|wunderbare
+עַכְשָׁיו|jetzt
+תוֹרָתוֹ|seine (Seine) Tora
+מ״ב|42 (zweiundvierzig)
+מ״ט|49 (neunundvierzig)
+בְּתַּעֲנוּגִים|in Genüssen
+תַּעֲנוּגֵי|die Genüsse (von …)
+מֶמְשָׁלָה|Herrschaft
+שְׁלִיטָה|Herrschaft, Gewalt
+לִמְסוֹר|hingeben, übergeben
+בִּמְסִירַת|mit Hingabe (מְסִירַת נֶפֶשׁ — Selbstaufopferung)
+לִכְאוֹרָה|auf den ersten Blick, scheinbar
+יִשְׁמְרֵנוּ|(ה׳ יִשְׁמְרֵנוּ — „der Ewige behüte uns“)
+תַחְבּוּלוֹתָיו|seine Listen
+מְזוֹנֵי|Nahrung, Unterhalt (aramäisch)
+הַבְדָּלוֹת|Trennungen, Unterschiede
+בְּחוּשׁ|sinnlich, spürbar
+אֲהוּבַיי|meine Geliebten
+אַחַיי|meine Brüder
+וְרֵעַיי|und meine Freunde
+רַבּוּ|sind zahlreich
+אוֹפֶן|Weise, Art
+הַגָּנוּז|das verborgene (Licht)
+לְפוּם|gemäß, je nach (aramäisch)
+הִתְקַשְּׁרוּת|Bindung, Verbundenheit
+לְקַשֵּׁר|binden, verbinden
+וְעָלוּל|und Wirkung (עִילָּה וְעָלוּל — Ursache und Wirkung)
+כִּמְבוֹאָר|wie erklärt
+בִּשְׁבִירַת|beim Zerbrechen (der Gefäße)
+לְהִתְעַנֵּג|sich ergötzen, genießen
+הַכּוֹשֶׁר|das Taugliche, Erlaubte
+רֵישֵׁיהּ|sein Kopf (aramäisch)
+הָעַצְבוּת|die Traurigkeit, Niedergeschlagenheit
+הִלֵּל|Hillel
+שַׁמַּאי|Schammai
+רַחֲמָנָא|der Barmherzige (über den Ewigen; aramäisch)
+לִצְּלָן|(רַחֲמָנָא לִצְּלָן — „der Barmherzige bewahre uns“)
+רַחֲמָנוּת|Erbarmen, Mitleid
+דְחִוְיָא|der Schlange (aramäisch)
+אֱנוֹשׁ|Mensch
+זִיו|Glanz
+מִזִּיו|vom Glanz
+לְפָרְחָא|auffliegen (aramäisch)
+גַּדְפִין|Flügel (aramäisch)
+יִתְבַּטְּלוּ|werden aufgehoben, zunichte
+לִיבָּטֵל|aufgehoben werden, sich auflösen
+אִתְכַּסְיָא|das Verborgene (aramäisch)
+אִתְגַּלְיָא|das Offenbare (aramäisch)
+סָלִיק|steigt auf (aramäisch)
+שָׁרְשָׁהּ|ihre Wurzel
+שָׁרְשָׁן|ihre Wurzel
+שׁוֹרֶשׁ|Wurzel
+דִּירָה|Wohnung
+נַשׁ|Mensch (בַּר נַשׁ; aramäisch)
+בַּר|Sohn (aramäisch)
+מוּעֶטֶת|geringe, kleine
+תַּעֲנִיּוֹת|Fasttage
+מְעוֹרֵר|erweckt
+הַמְּעוֹרְרִים|die erwecken
+יָבִין|wird verstehen
+תוֹפֵס|erfasst, umfasst
+נִתְפָּס|wird erfasst
+בָּתַר|nach, hinter (aramäisch)
+מְזוּמָּנִים|bereit, bestimmt
+נַמֵי|auch (aramäisch)
+נִסָּיוֹן|Prüfung
+קִיּוּמָם|ihr Bestehen
+וְקַיָּימִים|und bestehen
+וּלְקַיְּימוֹ|und ihn im Dasein zu erhalten
+יְצִיאַת|der Auszug (aus Ägypten)
+יִתְגַּלֶּה|wird offenbar werden
+הַנִּגְלֵית|die offenbare
+עוּזּוֹ|Seine Macht
+לִימּוּד|Lernen
+טוּבָא|viel, sehr (aramäisch)
+יְמִינָא|die Rechte (Hand; aramäisch)
+דְּרוֹעָא|Arm (aramäisch)
+הַשְׁרָאַת|das Ruhen (der Schechina)
+יִתְבּוֹנֵן|wird nachsinnen, betrachten
+הִתְבּוֹנְנוּת|Nachsinnen, Betrachtung
+תֵּיבוֹת|Worte
+בְּסִיּוּם|am Ende, beim Abschluss
+פָסִיק|hört auf (aramäisch)
+פּוּמֵיהּ|sein Mund (aramäisch)
+מִגִּירְסָא|vom Lernen, vom Wiederholen der Tora (aramäisch)
+דְּרוּשׁ|Auslegung, Lehrvortrag
+שֶׁתְּהֵא|damit sie sei
+הַתְּלוּיוֹת|die abhängen von
+בִּידִיעַת|in der Kenntnis (von …)
+וִידִיעָתוֹ|und sein (Sein) Wissen
+בֵּי|Haus, Ort (aramäisch)
+וּבְתוֹכָן|und in ihrem Inneren
+יְכוֹלִים|können
+יְרוּשָּׁה|Erbe
+אֲפִילוּ|sogar
+וּמַסְתִּיר|und verbirgt
+לְהַסְתִּיר|verbergen
+עֲרָיוֹת|verbotene Beziehungen
+הַתַּאֲווֹת|die Begierden
+תַּאֲוָה|Begierde, Lust
+תַּאֲוַת|die Begierde (nach …)
+תַּאֲוָתוֹ|seine Begierde
+הַמִּתְאַוֶּה|der begehrt
+יְקָרָא|Ehre, Herrlichkeit (aramäisch)
+תַּמָּן|dort (aramäisch)
+אִצְטְרִיךְ|braucht, ist nötig (aramäisch)
+עַיִן|Auge
+וּמָסָכִים|und Vorhänge
+שֶׁלּוֹמֵד|der (Tora) lernt
+הַמִּשְׁנָה|die Mischna
+בָּם|in ihnen, von ihnen
+אִיּוֹב|Ijow
+כָּרְחֲךָ|(עַל כָּרְחֲךָ — „notgedrungen muss man sagen“)
+יְסוֹדוֹת|Grundstoffe, Elemente
+נָפַח|hauchte ein, blies
+וְעַנְפֵיהֶן|und ihre Zweige
+בִּכְדֵי|um zu, damit
+נָמוּךְ|niedrig
+בְּעִיּוּן|mit Vertiefung, gründlich
+גּוּפָם|ihr Körper
+מְמוּצַּעַת|mittlere, dazwischenliegende
+לְתַלְמִידָיו|seinen Schülern
+בִּכְלַל|im Allgemeinen; mit eingeschlossen in
+כְּשֶׁהָאָדָם|wenn der Mensch
+קָלָא|Stimme (aramäisch)
+גּוֹבֵר|erstarkt, überwindet
+לִידָּבֵק|anhaften
+צֵירוּף|Verbindung, Zusammensetzung (von Buchstaben)
+לְהַחֲיוֹתָהּ|sie beleben
+לְהַחֲיוֹתָם|sie beleben
+לְהַחֲיוֹת|beleben
+פְּעוּלָּתָהּ|ihre Wirkung
+כְּשֶׁמְּדַבֵּר|wenn er spricht
+נוּקְבִין״|weibliche (aramäisch)
+דְּכוּרִין|männliche (aramäisch)
+דְּבַר|das Wort, die Sache (von …)
+לִבָּם|ihr Herz
+מִידֵי|aus der Hand von; von
+מִלְּבַד|außer, abgesehen von
+מִזְּעֵר|ganz wenig
+אֵבֶר|Glied, Organ
+חוּשׁ|Sinn, Empfindung
+בּוּר|Ungebildeter, Unwissender
+פִּנָּה|wenden, frei machen
+אַיִן|Nichts, Nichtsein; es gibt nicht
+גַּב|Oberseite; Rücken
+כָּבוּשׁ|bezwungen
+תֵּבָה|Wort
+פָּרָשָׁה|Abschnitt (der Tora)
+פַּרְסָה|Parsa (ein Wegmaß)
+מַאֲמָר|Ausspruch, Wort
+קְרִיאָה|Lesen
+קַו|Linie, Strahl
+לִמּוּד|Lernen, Studium
+שׁוּק|Markt; Straße
+קָבַע|festsetzen
+שָׁרָה|ruhen, weilen
+אוֹת|Buchstabe; Zeichen
+אֲוִיר|Luft
+כֶּתֶר|Keter; Krone
+חוֹמֶר|Stoff, Materie
+עִילָּה|Ursache
+עָלְמָא|Welt (aramäisch)
+לְהוֹן|ihnen, ihr (aramäisch)
+בְּהוֹן|in ihnen (aramäisch)
+כַּד|wenn, als (aramäisch)
+הָאֲרִ״י|der Ari — Rabbi Jizchak Luria
+אוֹרוֹת|Lichter
+עֶצֶב|Traurigkeit; Schmerz
+עֲצָבִים|Traurigkeiten
+מַשִּׂיג|erfasst, begreift
+יַשִּׂיג|wird erfassen
+תָּלוּי|hängt ab; hängend
+נִדְמֶה|scheint; gleicht
+אֲתַר|Ort (aramäisch)
+שׁוֹנִים|verschiedene; lernen
+הַנּוֹפֵחַ|der Blasende (der ausatmet)
+צוֹמֵחַ|das Pflanzliche, die Pflanzenwelt
+מֵבִין|versteht; der Verstehende
+נֶעְלָם|verborgen
+אֲחָדִים|vereint, eins; einige
+יִחְיֶה|wird leben
+מְחַיֶּה|belebt
+תַּכְלִית|Ende, Grenze; Zweck
+שֵׁמוֹת|Namen
+בְּשִׁבְתּוֹ|wenn er sitzt

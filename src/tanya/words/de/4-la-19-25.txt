@@ -1,0 +1,278 @@
+# «Тания» — немецкий перевод строк 4-la-19-25.txt: «слово|Deutsch» (scripts/tanya-words.py)
+שֶׁמִּתְנַעְנֵעַ|die flackert, schwankt
+מֵהַפְּתִילָה|vom Docht
+בִּיסוֹד|im Grundstoff, im Element (des Feuers, der Erde)
+הַכְּלָלִי|der allgemeine, umfassende
+יִתְבַּטֵּל|würde aufgehoben, sich auflösen
+וְתִתְבַּטֵּל|und würde aufgehoben, sich auflösen
+וְחֶשְׁקָהּ|und ihr Verlangen
+הַמּוּשְׁאָל|der entlehnte, übertragene (Name)
+לְגַרְמַיְיהוּ|für sich selbst (aramäisch)
+וְהַלְעִיטֵנִי|und „lass mich schlingen“ (Worte Esaws, Bereschit 25,30)
+וּמְכוּסָּה|und bedeckt
+נִכְנָס|tritt ein
+שֵׁינָה|Schlaf
+פּוֹעֶלֶת|wirkt, bewirkt
+וּפוֹעֶלֶת|und wirkt
+פּוֹעֲלִים|bewirken, rufen hervor
+שֶׁעֲסוּקִים|solange sie beschäftigt sind; die beschäftigt sind
+וּבִינָתָם|und ihr Verstehen
+כְּשֶׁבָּאִים|wenn sie kommen
+נֵיעוֹרָה|erwacht
+מִשְּׁנָתָהּ|aus ihrem Schlaf
+וְתַאֲווֹת|und die Begierden (von …)
+וְלִמְאוֹס|und verabscheuen, verwerfen
+וְלִבְחוֹר|und wählen
+שֶׁיְּסוּדָתָהּ|deren Grundlage ist
+וּמְבוּטָּלִים|und aufgehoben, nichtig
+לְהִשְׁתַּחֲוֹת|sich niederwerfen
+לְהִשְׁתַּחֲווֹת|sich niederwerfen
+מַאֲמִין|glaubt
+יְרֵאָה|fürchtet, ist in Ehrfurcht
+וּמְפַחֶדֶת|und fürchtet sich
+מִנְּגוֹעַ|zu berühren (fürchtet zu berühren)
+דִּבּוּר|Rede, Wort
+דִּבּוּרִים|Worte, Aussprüche
+אֲבָל|aber, jedoch
+זָרָה|fremde (עֲבוֹדָה זָרָה — Götzendienst)
+תּוֹעָה|Irrtum, Falsches
+הֲגַם|obwohl
+כָּל|ganz, alle, jeder
+דִבְּרוֹת|Worte (der Zehn Worte)
+הַגְּבוּרָה|der Allmächtige (מִפִּי הַגְּבוּרָה — „aus dem Mund des Allmächtigen“); Stärke
+מִפִּי|aus dem Mund (von …)
+הִתְהַוּוּת|Entstehen, Werden (aus dem Nichts)
+הַמְקַיְּימָם|das sie im Dasein erhält
+רוּחָנִיּוֹת|geistige; Geistigkeit
+הֵן|sie; das sind
+שֶׁהֵן|die sind; denn sie
+שֶׁמֵּהֶן|von denen, aus denen
+בָּהֶן|in ihnen, durch sie
+שֶׁבָּהֶן|in denen, durch die
+כְּשֶׁנּוֹפֶלֶת|wenn (sie) aufkommt (wörtl. „fällt“)
+שֶׁעוֹלָה|die aufsteigt
+לְחַשֵּׁב|denken, nachdenken
+וְחֶמְדָּה|und Begehren
+לְמִידַת|das Lernen (von …)
+בְּכָאן|hier
+נוֹלְדוּ|wurden geboren, sind entstanden
+וְהַמְהַרְהֲרִים|und die nachsinnen
+מוּרְגָּשׁ|spürbar, wird gespürt
+וְנִרְאֶה|und wird gesehen, scheint
+כְּדִבּוּרֵינוּ|wie unsere Rede
+כְּמַחֲשַׁבְתֵּינוּ|wie unser Gedanke
+לַשּׁוֹמְעִים|den Hörenden
+צָפוּן|verborgen, aufbewahrt
+נְבוּאָתָם|ihre Prophetie
+בְּעוֹדָן|während sie noch
+יְצִיאָתוֹ|sein Hervortreten
+בִּבְרִיאוֹת|bei der Erschaffung (von …)
+כְּבָר|schon
+לְעָלוּל|zur Wirkung (von der Ursache zur Wirkung)
+וִירִידַת|und der Abstieg (von …)
+וְהִתְהַוּוּתָם|und ihr Entstehen
+וְשׁוֹנִים|und verschiedene
+לְהַעֲלִים|verbergen
+וּלְהַעֲלִים|und verbergen
+וּמַעֲלִים|und verbirgt
+מַסְתִּיר|verbirgt, verdeckt
+נִפְרָד|getrennt, für sich
+כְּהָדֵין|wie dieser (aramäisch)
+קַמְצָא|Schnecke (aramäisch)
+דִּלְבוּשֵׁיהּ|deren Gewand (aramäisch)
+מִינֵּיהּ|von ihm, aus ihm (aramäisch)
+לְהִבָּרְאוֹת|erschaffen werden
+וּלְהִבָּרְאוֹת|und erschaffen werden
+לְהִתְהַוּוֹת|entstehen, ins Dasein treten
+שֶׁיְּנִיקָתָם|dass ihre Nahrung, das, wovon sie leben
+לְשׂוֹנְאוֹ|seinem Feind
+כְּתֵפוֹ|seine Schulter
+כִּלְאַחַר|wie über (die Schulter), achtlos
+מַחֲזִיר|wendet ab; gibt zurück
+מִשִּׂנְאָתוֹ|aus seinem Hass
+דְּשָׁדֵי|der wirft (aramäisch)
+כַּתְפוֹי|seine Schulter (aramäisch)
+לְהַעֲנִישׁ|bestrafen
+דְּאַכְפָּיָין|die unterwerfen, bezwingen (aramäisch)
+שֶׁיּוֹנֶקֶת|die sie empfängt, „saugt“
+שֶׁיּוֹנְקִים|dass sie ihre Nahrung ziehen
+וּמְקַבֶּלֶת|und empfängt
+אֵינָהּ|ist nicht (sie)
+יְאוֹר|der Fluss, der Nil
+מַגְבִּיהַּ|erhebt, erhöht
+וְאַפְסִי|„und niemand außer mir“
+שֶׁגַּסּוּת|dass der Hochmut (גַּסּוּת הָרוּחַ)
+דְּקָרוּ|die rufen; dass sie rufen (aramäisch)
+קָרוּ|rufen, nennen (aramäisch)
+דֶאֱלָהַיָּא|(אֱלָהָא דֶאֱלָהַיָּא — „der Höchste über allen Mächten“; aramäisch)
+מַחֲשִׁיבִים|halten (sich) für
+עַצְמָם|sich, sich selbst
+מַפְרִידִים|trennen
+טוּרֵי|Berge (טוּרֵי דִפְרוּדָא — „Berge der Trennung“; aramäisch)
+דִפְרוּדָא|der Trennung (aramäisch)
+אֲחֵרִים|andere (אֱלֹהִים אֲחֵרִים — Götzen)
+וִיבוֹאַר|und wird erklärt werden
+פִּיקּוּדִין|Gebote (aramäisch)
+וְשִׁפְעָם|und die Fülle, die sie empfangen
+וְקִיּוּמָן|und ihre Erfüllung
+וְנִמְצָא|und es ergibt sich; und befindet sich
+לִפְשׁוֹט|ausstrecken; ausziehen
+נִשְׁמָעוֹת|gehorchen
+תֵּכֶף|sofort
+צִוּוּי|Befehl, Gebot
+שְׁהִיָּיה|Verzögerung
+כְּשֶׁעָלָה|sobald es (im Willen) aufstieg
+עָלָה|stieg auf; kam auf (im Willen)
+הַמְחַלֶּקֶת|die verteilt
+עוֹשָׂה|tut, erfüllt
+הַמְהַלְּכוֹת|die gehen
+אֵבְרֵיהֶם|ihre Glieder
+וּמוּבְדָּלִים|und getrennt
+מוּתָּר|erlaubt
+כָּשֵׁר|koscher, tauglich
+זַכַּאי|unschuldig, im Recht
+צֵרוּפֵי|Zusammensetzungen (von Buchstaben)
+כְּתוּבִים|die Schriften (Teil des Tanach); geschrieben
+לְחוּד|nur, für sich (aramäisch)
+כְּפִיקּוּדִין|wie die Gebote (aramäisch)
+מַחֲשַׁבְתָּהּ|ihr Gedanke
+וְדִבּוּרָהּ|und ihre Rede
+שֶׁיִּחוּדָם|dass ihre Einheit
+בְּיֶתֶר|mit größerer (Kraft)
+וְיֶתֶר|und mit größerer
+כְּשֶׁעוֹסְקִים|wenn man sich beschäftigt
+חָזֵי|sieht (aramäisch)
+לִסְבּוֹל|ertragen, aushalten
+לָמָּה|warum
+דְּמִי|dass der, der
+אוּמָנוּתוֹ|sein Handwerk, seine Beschäftigung
+לְהַפְסִיק|unterbrechen
+דְּמַפְסִיק|dass er unterbricht
+וּמְבַטֵּל|und unterbricht, versäumt Zeit
+בְּלָאו|ohne (בְּלָאו הָכֵי — „ohnehin“)
+בְּעָסְקוֹ|wenn er sich beschäftigt
+כְּשֶׁיִּתְבּוֹנֵן|wenn er nachsinnt
+הַמִּתְגַּלֶּה|der sich offenbart
+הַחוּקִּים|die Satzungen
+תַּרְעָא|ein Tor (aramäisch)
+לְדַרְתָּא|zum Hof (aramäisch)
+דְּלָאו|dass nicht (aramäisch)
+מוֹחָא|Verstand, Gehirn (aramäisch)
+סָבִיל|erträgt, fasst (aramäisch)
+מִינָּהּ|von ihr, ein Teil von ihr
+פְּחִיתוּת|Niedrigkeit, Geringheit
+עֵרֶךְ|Wert, Rang
+וְהֶפְכָּם|und ihr Gegenteil
+הַפֵּירוּד|die Trennung
+וּטְפֵלִים|und nebensächlich, untergeordnet
+וּגְרוּעִים|und schlechter
+גָּרוּעַ|schlecht, schlechter
+וּפְחוּתִים|und geringer
+וּפָחוּת|und geringer
+רִבּוֹנָהּ|ihr Herr
+מוֹרֶדֶת|lehnt sich auf (gegen)
+בִּשְׁלִיחוּתוֹ|in Seinem Auftrag
+בִּלְעָם|Bilam
+דַּאֲחוֹרַיִים|der Rückseite
+לְהַחֲשִׁיב|achten, halten für
+כּוֹפְרִים|leugnen (G-tt)
+עוֹבְרִין|übertreten; gehen vorüber
+עוֹבֵר|übertritt; geht vorüber
+הָעוֹבְרָהּ|der es (das Verbot) übertritt
+שִׁמְרֵי|der Bodensatz, die Hefe (von …)
+הַגַּסּוֹת|die groben
+דַּאֲפִילוּ|dass sogar
+הַמְנָאֶפֶת|die Ehebrecherin
+תַּאֲוָתָהּ|ihre Begierde
+נוֹטְלִים|nehmen, nehmen weg
+בְּהִשְׁתַּחֲוָאָה|durch Niederwerfen
+הִשְׁתַּחֲוָאָה|Niederwerfen
+נִיאוּף|Ehebruch
+הַנִּיאוּף|der Ehebruch
+הַמַּלְבֶּשֶׁת|die bekleidet, bedeckt
+לַאֲמִיתּוֹ|(בֶּאֱמֶת לַאֲמִיתּוֹ — „in Wahrheit“)
+הַנִּשְׁפָּעִים|die (Leben) empfangen
+הַמּוּשְׁפָּעִים|die (Leben) empfangen
+הַמַּשְׁפַּעַת|die (Leben) spendet
+חַיָּה|Tier, wildes Tier
+חַיּוֹת|Tiere
+חַיַּת|die Tiere (der Erde)
+יַתּוּשׁ|Mücke
+קְדָמָךְ|war vor dir da (aramäisch)
+מוֹצִיא|bringt hervor, scheidet aus
+הַיּוֹתֵר|am meisten, der … -ste
+תַּחְתּוֹנָה|untere, unterste
+מְשַׁנִּים|ändern
+תַּפְקִידָם|ihre Aufgabe
+וּפְקוּדָּתוֹ|und Sein Befehl
+וְחִתְּכֶם|und der Schrecken vor euch
+צֶלֶם|Bild, Ebenbild
+מִסְתַּלֵּק|weicht, verlässt
+אִתְכַּפְיָין|werden unterworfen, beugen sich (aramäisch)
+קַמַּיְיהוּ|vor ihnen (aramäisch)
+דָּנִיֵּאל|Daniel
+בְּגוֹב|in der Grube (der Löwen; aramäisch)
+פִּיקּוּחַ|Rettung (פִּיקּוּחַ נֶפֶשׁ — Lebensrettung)
+דּוֹחֶה|verdrängt, hebt auf
+יֵהָרֵג|lasse sich töten, wird getötet
+חַלֵּל|entweihe (den Schabbat)
+קַלּוּת|Leichtigkeit, Milde
+וְחוּמְרָן|und ihre Strenge
+בְּיוֹרֶה|in „Jore Dea“ (Teil des Schulchan Aruch)
+לְגִילּוּי|(גִּילּוּי עֲרָיוֹת — verbotene Beziehungen) in Bezug auf
+הַכָּתוּב|die Schrift, der Vers
+וְנִכְרֶתֶת|und wird abgeschnitten
+שֶׁנִּפְגַּם|der beschädigt, verletzt ist
+דְּבֵיקוּתָהּ|ihr Anhaften, ihre Verbundenheit
+וַאֲחִיזָתָהּ|und ihr Halt
+הַפְּגַם|der Makel, Schaden
+הַמֵּירוּק|die Reinigung
+לְמָרֵק|reinigen, läutern
+בְּגֵיהִנֹּם|im Gehinnom
+וּלְהַעֲבִיר|und entfernen, beseitigen
+לְהַעֲבִיר|entfernen, beseitigen
+הַלִּכְלוּךְ|der Schmutz
+בְּחַיָּיבֵי|bei denen, die (einer Strafe) schuldig sind
+פּוֹגְמִין|beschädigen, bewirken einen Makel
+בְּשָׁוֶה|gleich, in gleicher Weise
+חוֹזְרִים|kehren zurück
+וּמִתְקָרְבִים|und nähern sich
+הַמַּאֲמִינָה|die glaubt
+בְאָמְנָה|in Treue
+הַמַּחֲטִיאָה|die zur Sünde verleitet
+וּמוֹרִידָתוֹ|und bringt ihn hinab
+וּמוֹרִידוֹ|und bringt ihn hinab
+בְּעִמְקֵי|in den Tiefen (von …)
+שְׁאוֹל|Scheol, die Unterwelt
+מֵאִגְרָא|von einem Dach (aramäisch)
+רָמָה|hohen
+וְטוֹמֵן|und verbirgt, versenkt
+עֶלְבּוֹן|Kränkung, Schmach
+מָלֵא|voll
+וְהַשִּׁכְחָה|und die Vergesslichkeit
+בְּוַדַּאי|gewiss
+מִיִּסּוּרֵי|als die Qualen (von …)
+וְיִסּוּרֵי|und die Qualen (von …)
+סוֹפְרִים|die Weisen (דִּבְרֵי סוֹפְרִים — „Worte der Weisen“)
+מַסְפִּיקִין|geben die Möglichkeit
+מַחֲזִיקִים|stützen (die Hand), helfen
+דָּחַק|drängte, drang durch
+מוּכָן|bereit
+וּמְזוּמָּן|und bereit
+הַמַּכְבִּיד|der schwer macht
+וּמַפִּיל|und wirft, lässt fallen
+בִּזְרִיזוּת|mit Eifer, flink
+מִינֵי|Arten (von …)
+טוֹרַח|Mühe
+וְעָמָל|und Mühsal
+לַעֲמוֹל|sich mühen
+לְמַשְׂאוֹי|zur Last
+לְקָרֵר|abkühlen
+לְהַפְקִיר|preisgeben, hingeben, auf das Seine verzichten
+וּבְרִיאוּת|und die Gesundheit (von …)
+וּלְכָבְשׁוֹ|und ihn bezwingen
+הֶפְכּוֹ|sein Gegenteil
+קַל|leicht; leichter
+וְכַיּוֹצֵא|und dergleichen (וְכַיּוֹצֵא בָּזֶה — „und Ähnliches“)
+וּלְבוּשֵׁיהֶן|und ihre Gewänder
+וָעֶד|und für immer

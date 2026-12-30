@@ -7,6 +7,7 @@ import { HDate } from '@hebcal/core';
 import { SICHOT } from '../src/sichot';
 import { tanyaKey, tanyaWords, type TanyaText, type TanyaWords } from '../src/core/tanya';
 import { BOOKS, addDays, chapterOn, heNum, wordKey, type RambamText, type Slide } from '../src/core/rambam';
+import { styleErrors } from './style-rules';
 
 const PUB = new URL('../public/rambam/', import.meta.url);
 const read = <T>(p: string): T | null => (existsSync(new URL(p, PUB)) ? JSON.parse(readFileSync(new URL(p, PUB), 'utf8')) : null);
@@ -40,8 +41,8 @@ export function tanyaPortions(iso: string): string[] {
 const tyHas = (d: string, what: 'text' | 'slides') =>
   tanyaPortions(d).every((id) => existsSync(new URL(what === 'text' ? `../tanya/text/${id}.json` : `../tanya/slides/${id}/slides.json`, PUB)));
 const TANYA_WORDS = Object.fromEntries(
-  (['ru', 'en'] as const).map((l) => [l, JSON.parse(readFileSync(new URL(`../tanya/words/${l}.json`, PUB), 'utf8'))]),
-) as Record<'ru' | 'en', TanyaWords>;
+  (['ru', 'en', 'de'] as const).map((l) => [l, JSON.parse(readFileSync(new URL(`../tanya/words/${l}.json`, PUB), 'utf8'))]),
+) as Record<'ru' | 'en' | 'de', TanyaWords>;
 const tanyaTokens = (id: string) => {
   const x = JSON.parse(readFileSync(new URL(`../tanya/text/${id}.json`, PUB), 'utf8')) as TanyaText;
   return x.sections.flatMap((s) => [s.title ?? '', ...s.paras]).flatMap((p) => tanyaWords(p.replace(/<[^>]*>/g, '')).filter((w) => w.w).map((w) => w.s));
@@ -158,10 +159,11 @@ for (const { id } of SICHOT) {
 }
 // the window over a word of the Tanya (scripts/tanya-words.py)
 {
-  const { ru, en } = TANYA_WORDS;
+  const { ru, en, de } = TANYA_WORDS;
+  const tanDe = JSON.parse(readFileSync(new URL('../src/tanakh/words/de.json', import.meta.url), 'utf8')) as Record<string, string>;
   const tan = JSON.parse(readFileSync(new URL('../src/tanakh/words/ru.json', import.meta.url), 'utf8')) as Record<string, string>;
   const lex = (read<Record<string, unknown>>('words/lexicon-ru.json') ?? {}) as Record<string, unknown>;
-  if (Object.keys(ru).length !== Object.keys(en).length) errors.push('tanya words: ru and en differ');
+  if (Object.keys(ru).length !== Object.keys(en).length || Object.keys(ru).length !== Object.keys(de).length) errors.push('tanya words: ru, en and de differ');
   for (const [k, e] of Object.entries(ru)) {
     const [tr, base, id, , , own] = e;
     if (id && !(id.startsWith('h:') ? id.slice(2) in lex : id in tan)) errors.push(`tanya words: ${k} — no ${id} in the dictionaries`);
@@ -169,6 +171,13 @@ for (const { id } of SICHOT) {
     if (base && /[а-яa-z]/i.test(base)) errors.push(`tanya words: ${k} — the base form is not Hebrew`);
     if (/(^|[^а-яё-])(Бог|бог[а-я]*|Господ|[Бб]ожеств)/.test(`${tr} ${own ?? ''}`) || /\b(God|Lord|Psalm)\b/.test(en[k].join(' '))) errors.push(`tanya words: ${k} — Divine Names`);
     if (/[а-яё]/i.test(`${en[k]?.[0]} ${en[k]?.[5] ?? ''}`)) errors.push(`tanya words: ${k} — Russian in English`);
+    // German (src/tanya/words/de): the same word, a translation wherever the Russian file has one; a halachah word carries its German meaning
+    const g = de[k];
+    const gt = `${g?.[0] ?? ''} ${g?.[5] ?? ''}`;
+    if (!g || !!g[0] !== !!tr || g[1] !== base || g[2] !== id || (own && !g[5])) errors.push(`tanya words: ${k} — German differs from Russian`);
+    else if (id && (id.startsWith('h:') ? !g[5] : !(id in tanDe))) errors.push(`tanya words: ${k} — no German meaning of ${id}`);
+    if (/[а-яё]/i.test(gt)) errors.push(`tanya words: ${k} — Russian in German`);
+    for (const x of styleErrors('de', gt)) errors.push(`tanya words: ${k} — German style: ${x}`);
   }
   // the page finds the words by the same keys as the script; the words of a homograph — by their vowels
   for (const [w, want] of [['עוֹלָם', 'мир'], ['לִבְרָכָה:', 'благословенна'], ['פרק', 'глава'], ['יד', '14'], ['ה׳', 'Г-сподь']] as const)

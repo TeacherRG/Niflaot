@@ -112,7 +112,8 @@ export function RambamWord({ dict, box, find }: { dict?: RambamDict | null; box:
   const id = entry?.[2];
   // the word is in Tanakh in some form: the Tanakh dictionary, or a halachah word that OSHB finds in Tanakh
   const tanakh = !!id && (!id.startsWith('h:') || !!lex?.[id.slice(2)]?.[2]);
-  const baseTr = !id ? undefined : entry?.[3] ? entry[3] : id.startsWith('h:') ? lex?.[id.slice(2)]?.[1] : tdict?.tr[id];
+  // a word of the Tanya's own lines has its meaning without any dictionary id (הָאֱלֹהִית → אֱלֹהִי «Б-жественный»)
+  const baseTr = entry?.[3] ? entry[3] : !id ? undefined : id.startsWith('h:') ? lex?.[id.slice(2)]?.[1] : tdict?.tr[id];
   // only the dictionary meaning is known, and the word stands in its dictionary form: one row, not the same word twice
   const plain = !!entry && !entry[0] && !!entry[1] && !found?.pre && vocKey(entry[1]) === vocKey(open.word);
   /*
@@ -163,7 +164,7 @@ export function RambamWord({ dict, box, find }: { dict?: RambamDict | null; box:
           </p>
         )}
         {!entry && <p className="wp-meta">{ready ? t('rm.noWord') : t('rm.loading')}</p>}
-        {entry && locale === 'de' && <p className="wp-meta">{t('rm.onlyRu')}</p>}
+        {entry && locale === 'de' && !own && <p className="wp-meta">{t('rm.onlyRu')}</p>}
         {term && (
           <p className="rm-term">
             <b>{term[0]}</b> — {term[1]}
