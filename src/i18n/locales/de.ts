@@ -663,6 +663,8 @@ const de: Messages = {
   'reading.menuItem': "Tehillim",
   'reading.rambanLetter': "Brief des Ramban",
   'reading.rambanLetterLead': "Ein Brief von Rabbi Mosche ben Nachman (Ramban) mit einer Anleitung zu Demut, Sprache und beständigem Dienst an G-tt.",
+  'reading.shmad': "Iggeret ha-Schmad — Brief des Rambam",
+  'reading.shmadLead': "Der Brief des Rambam über die Verfolgung („Maamar Kiddusch Haschem“): seine Antwort an einen, der Juden verurteilte, die unter Todesdrohung ein fremdes Bekenntnis aussprachen. Der Rambam verteidigt sie, erklärt die Gesetze der Heiligung des Namens und rät, an einen Ort zu ziehen, wo man die Tora frei halten kann.",
   'reading.texts': "Grundlagen des Glaubens",
   'reading.aniMaamin': "Die 13 Glaubensgrundsätze des Rambam",
   'reading.aniMaaminLead': "„Ani Maamin“ — die dreizehn Grundlagen des Glaubens, die der Rambam in seinem Kommentar zur Mischna aufzählt (Sanhedrin, Kap. 10); im Siddur stehen sie nach dem Morgengebet.",

@@ -663,6 +663,8 @@ const en: Messages = {
   'reading.menuItem': "Tehillim",
   'reading.rambanLetter': "Ramban’s Letter",
   'reading.rambanLetterLead': "A letter by Rabbi Moshe ben Nachman (Ramban), offering guidance on humility, speech and constant service of the Almighty.",
+  'reading.shmad': "Iggeret HaShmad — the Rambam’s letter",
+  'reading.shmadLead': "The Rambam’s letter on persecution (“Maamar Kiddush HaShem”): his answer to one who condemned Jews who, under threat of death, uttered a foreign creed. The Rambam defends them, sets out the laws of sanctifying the Name, and advises leaving for a place where the Torah can be kept freely.",
   'reading.texts': "Foundations of faith",
   'reading.aniMaamin': "Rambam's 13 Principles of Faith",
   'reading.aniMaaminLead': "“Ani Maamin” — the thirteen foundations of faith listed by the Rambam in his commentary on the Mishnah (Sanhedrin, ch. 10); the siddur prints them after the morning prayer.",
