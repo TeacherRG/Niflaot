@@ -44,7 +44,7 @@ export const STORY_SETS: [string, number[], number?][] = [
   ['scrolls', [13, 14, 15]],
   ['exile', [16, 17, 18]],
   // «Рассказы Торы»: по недельным главам
-  ['shemot', [19, 20]],
+  ['shemot', [19, 20, 21]],
 ];
 const THIRDS = 3;
 /** рассказы набора в порядке чтения */

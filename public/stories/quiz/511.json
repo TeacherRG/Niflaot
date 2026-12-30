@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Почему царь Шломо говорил рядом о кедре и об эзове?",
+   "en": "Why did King Solomon speak of the cedar and the hyssop side by side?",
+   "de": "Warum sprach König Schlomo von der Zeder und vom Ysop in einem Atemzug?",
+   "uk": "Чому цар Шломо говорив поряд про кедр і про езов?"
+  },
+  "o": [
+   {
+    "ru": "Перед Всевышним большой и маленький равны",
+    "en": "Before the Almighty, big and small are equal",
+    "de": "Vor dem Allmächtigen sind Groß und Klein gleich",
+    "uk": "Перед Всевишнім великий і малий рівні"
+   },
+   {
+    "ru": "Они всегда растут рядом на одной горе",
+    "en": "They always grow together on the same mountain",
+    "de": "Beide wachsen immer nebeneinander auf demselben Berg",
+    "uk": "Вони завжди ростуть поряд на одній горі"
+   },
+   {
+    "ru": "Из них вместе строили Храм",
+    "en": "The Temple was built from both of them",
+    "de": "Aus beiden baute man den Tempel",
+    "uk": "З них разом будували Храм"
+   },
+   {
+    "ru": "У них одинаковые листья",
+    "en": "They have the same leaves",
+    "de": "Beide haben die gleichen Blätter",
+    "uk": "У них однакове листя"
+   }
+  ],
+  "e": {
+   "ru": "Кедр виден издалека, а эзов незаметен, но чудеса делаются и самым маленьким.",
+   "en": "You can see a cedar from far away and hardly notice hyssop, but wonders are done with the smallest things too.",
+   "de": "Die Zeder sieht man von Weitem, den Ysop bemerkt keiner. Aber Wunder geschehen auch mit dem Kleinsten.",
+   "uk": "Кедр видно здалеку, а езов непомітний, але дива робляться й найменшим."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Чего боялся Моше, когда узнал, что каждая семья должна взять ягнёнка?",
+   "en": "What was Moshe afraid of when he heard that every family in Egypt was to take a lamb?",
+   "de": "Wovor hatte Mosche Angst, als er hörte, dass jede Familie ein Lamm nehmen soll?",
+   "uk": "Чого боявся Моше, коли дізнався, що кожна родина має взяти ягня?"
+  },
+  "o": [
+   {
+    "ru": "Что египтяне станут бросать в них камни",
+    "en": "That the Egyptians would throw stones at them",
+    "de": "Dass die Ägypter Steine auf sie werfen",
+    "uk": "Що єгиптяни закидають їх камінням"
+   },
+   {
+    "ru": "Что ягнят на всех не хватит",
+    "en": "That there wouldn’t be enough lambs for everyone",
+    "de": "Dass es nicht genug Lämmer für alle Familien gibt",
+    "uk": "Що ягнят на всіх не вистачить"
+   },
+   {
+    "ru": "Что ягнята разбегутся",
+    "en": "That the lambs would run away",
+    "de": "Dass die Lämmer weglaufen",
+    "uk": "Що ягнята розбіжаться"
+   },
+   {
+    "ru": "Что фараон заберёт ягнят себе",
+    "en": "That Pharaoh would take the lambs for himself",
+    "de": "Dass der Pharao die Lämmer für sich behält",
+    "uk": "Що фараон забере ягнят собі"
+   }
+  ],
+  "e": {
+   "ru": "Для египтян ягнёнок был идолом. Но свобода начинается, когда перестаёшь бояться чужих идолов.",
+   "en": "To the Egyptians, the lamb was an idol. But freedom begins when you stop being afraid of other people’s idols.",
+   "de": "Für die Ägypter war das Lamm ein Götze. Aber die Freiheit beginnt, wenn du keine Angst mehr vor fremden Götzen hast.",
+   "uk": "Для єгиптян ягня було ідолом. Але свобода починається, коли перестаєш боятися чужих ідолів."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "За что старейшинам досталась честь передать народу приказ о пасхальной жертве?",
+   "en": "Why were the elders given the honor of telling the people about the Pesach offering?",
+   "de": "Warum durften gerade die Ältesten dem Volk den Auftrag über das Pessachopfer weitergeben?",
+   "uk": "За що старійшинам дісталася честь передати народові наказ про песахову жертву?"
+  },
+  "o": [
+   {
+    "ru": "Они первыми поверили Моше",
+    "en": "They were the first to believe Moshe",
+    "de": "Sie hatten Mosche als Erste geglaubt",
+    "uk": "Вони першими повірили Моше"
+   },
+   {
+    "ru": "Они лучше всех знали дорогу",
+    "en": "They knew the road better than anyone",
+    "de": "Sie kannten den Weg am besten",
+    "uk": "Вони найкраще знали дорогу"
+   },
+   {
+    "ru": "У них было больше всего овец",
+    "en": "They had the most sheep",
+    "de": "Sie hatten die meisten Schafe im ganzen Land",
+    "uk": "У них було найбільше овець"
+   },
+   {
+    "ru": "Они были самыми сильными",
+    "en": "They were the strongest",
+    "de": "Sie waren die Stärksten",
+    "uk": "Вони були найдужчі"
+   }
+  ],
+  "e": {
+   "ru": "За старейшинами поверил весь народ.",
+   "en": "After the elders, the whole people believed.",
+   "de": "Nach den Ältesten glaubte das ganze Volk.",
+   "uk": "За старійшинами повірив увесь народ."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "С какой стороны двери был знак в ту ночь, по словам Раши?",
+   "en": "On the night before Israel left Egypt, which side of the doorway was the sign on, according to Rashi?",
+   "de": "Auf welcher Seite der Tür war in jener Nacht das Zeichen, wie Raschi erklärt?",
+   "uk": "З якого боку дверей був знак у ніч виходу з Єгипту, за словами Раші?"
+  },
+  "o": [
+   {
+    "ru": "С внутренней, для тех, кто дома",
+    "en": "The inside, for the people at home",
+    "de": "Innen, für die Menschen im Haus",
+    "uk": "Із внутрішнього, для тих, хто вдома"
+   },
+   {
+    "ru": "Со стороны улицы, для прохожих",
+    "en": "The street side, for people passing by",
+    "de": "Außen, für die Leute auf der Straße",
+    "uk": "З боку вулиці, для кожного, хто йде повз дім"
+   },
+   {
+    "ru": "На крыше, чтобы было видно с неба",
+    "en": "On the roof, to be seen from the sky",
+    "de": "Auf dem Dach, damit man es vom Himmel aus sieht",
+    "uk": "На даху, щоб було видно з неба"
+   },
+   {
+    "ru": "На пороге, под ногами",
+    "en": "On the doorstep, under their feet",
+    "de": "Auf der Schwelle, unter den Füßen",
+    "uk": "На порозі, під ногами"
+   }
+  ],
+  "e": {
+   "ru": "«Это будет знаком для вас», а не для других: Всевышний и так знает, кто где живёт.",
+   "en": "“It will be a sign for you,” and not for others: the Almighty knows who lives where without it.",
+   "de": "„Es soll euch ein Zeichen sein“, und nicht den anderen: Der Allmächtige weiß auch so, wer wo wohnt.",
+   "uk": "«Це буде знаком для вас», а не для інших: Всевишній і так знає, хто де живе."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Почему в Торе написано не только «сделали», но и «пошли»?",
+   "en": "When Israel prepared the Pesach offering in Egypt, why does the Torah say that they “went and did,” and not only that they “did”?",
+   "de": "Warum steht in der Tora nicht nur „sie taten es“, sondern auch „sie gingen“?",
+   "uk": "Чому в Торі про синів Ізраїлю написано не тільки «зробили», а й «пішли»?"
+  },
+  "o": [
+   {
+    "ru": "За дорогу к доброму делу тоже положена награда",
+    "en": "There is a reward for the walk to a good deed too",
+    "de": "Auch der Weg zu einer guten Tat wird belohnt",
+    "uk": "За дорогу до доброї справи теж є нагорода"
+   },
+   {
+    "ru": "Идти пришлось далеко, через всю пустыню",
+    "en": "They had to go far, all the way across the desert",
+    "de": "Der Weg war weit und führte durch die ganze Wüste",
+    "uk": "Іти довелося далеко, через усю пустелю"
+   },
+   {
+    "ru": "Шли очень долго и устали",
+    "en": "They walked for so long that they were tired",
+    "de": "Sie gingen sehr lange und wurden müde",
+    "uk": "Ішли дуже довго й стомилися"
+   },
+   {
+    "ru": "Некоторые пошли, но ничего не сделали",
+    "en": "Some of them went but didn’t do anything",
+    "de": "Manche gingen los, taten aber nichts",
+    "uk": "Дехто пішов, але нічого не зробив"
+   }
+  ],
+  "e": {
+   "ru": "Засчитывается каждый шаг, говорит Раши.",
+   "en": "Every step counts, says Rashi.",
+   "de": "Jeder Schritt zählt, sagt Raschi.",
+   "uk": "Зараховується кожен крок, каже Раші."
+  }
+ }
+]

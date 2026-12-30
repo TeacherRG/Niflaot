@@ -12,6 +12,8 @@ import { deckOfStory } from '../src/core/storyQuiz';
 import cycleJson from '../src/tanakh/cycle.json';
 import books from '../src/tanakh/books.json';
 import { PARSHIOT } from '../src/lessons/parshiot';
+import { TORAH_BOOKS } from '../src/core/academy';
+import { HDate, getSedra, parshiot as HEBCAL_PARSHIOT } from '@hebcal/core';
 
 const errors: string[] = [];
 const json = <T,>(f: string): T => JSON.parse(readFileSync(new URL(`../public/stories/${f}`, import.meta.url), 'utf8'));
@@ -115,11 +117,18 @@ for (const b of TORAH_CHAPTERS) {
 }
 for (const b of x.books.filter((q) => q.section === 'torah')) {
   const id = PARSHIOT[b.parsha as keyof typeof PARSHIOT];
-  if (!id || id.name.ru !== b.title || !b.sat?.includes(id.shabbat)) errors.push(`${b.title}: the portion or its Shabbat is not as in src/lessons/parshiot.ts`);
-  for (const sat of b.sat ?? []) if (new Date(`${sat}T12:00:00Z`).getUTCDay() !== 6) errors.push(`${b.title}: ${sat} is not a Shabbat`);
+  // главы ещё нет в parshiot.ts, пока у неё нет урока, — рассказы готовятся раньше
+  if (id && (id.name.ru !== b.title || !b.sat?.includes(id.shabbat))) errors.push(`${b.title}: the portion or its Shabbat is not as in src/lessons/parshiot.ts`);
+  const k = TORAH_BOOKS.flatMap((q) => [...q.parshiot] as string[]).indexOf(b.parsha ?? '');
+  if (k < 0 || !b.sat?.length) errors.push(`${b.title}: no such portion or no Shabbat`);
+  for (const sat of b.sat ?? []) {
+    const [y, m, d] = sat.split('-').map(Number);
+    const day = new HDate(new Date(y, m - 1, d));
+    if (day.getDay() !== 6 || !getSedra(day.getFullYear(), false).lookup(day).parsha.includes(HEBCAL_PARSHIOT[k])) errors.push(`${b.title}: is not read on ${sat}`);
+  }
 }
 for (const m of torah) for (const adults of [true, false]) if (!deckOfStory(x, m.n, adults)) errors.push(`story ${m.n}: in no deck (STORY_SETS)`);
-if (torahExact(x, '2027-01-03')?.n !== 502 || torahExact(x, '2027-01-08')?.n !== 507 || torahOn(x, '2027-01-09')?.n !== 507 || torahOn(x, '2026-12-29')?.n !== 501 || torahOn(x, '2026-12-20')) errors.push('the Torah story of the day');
+if (torahExact(x, '2027-01-03')?.n !== 502 || torahExact(x, '2027-01-08')?.n !== 507 || torahOn(x, '2027-01-09')?.n !== 507 || torahExact(x, '2027-01-10')?.n !== 508 || torahExact(x, '2027-01-15')?.n !== 513 || torahOn(x, '2026-12-29')?.n !== 501 || torahOn(x, '2026-12-20')) errors.push('the Torah story of the day');
 
 /** Переводы (public/stories/de, en, uk): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
 type Tr = 'de' | 'en' | 'uk';

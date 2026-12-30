@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Какой толщины была темнота в Египте, по словам мудрецов?",
+   "en": "How thick was the darkness in Egypt, according to our Sages?",
+   "de": "Wie dick war die Dunkelheit in Ägypten, sagen unsere Weisen?",
+   "uk": "Якою завтовшки була темрява в Єгипті, за словами мудреців?"
+  },
+  "o": [
+   {
+    "ru": "Как монета",
+    "en": "As thick as a coin",
+    "de": "Wie eine Münze",
+    "uk": "Як монета"
+   },
+   {
+    "ru": "Как стена дворца",
+    "en": "As thick as a palace wall",
+    "de": "Wie eine Palastmauer",
+    "uk": "Як стіна палацу"
+   },
+   {
+    "ru": "Как волос",
+    "en": "As thick as a hair",
+    "de": "Wie ein Haar",
+    "uk": "Як волосина"
+   },
+   {
+    "ru": "Как ладонь",
+    "en": "As thick as the palm of a hand",
+    "de": "Wie eine Hand breit",
+    "uk": "Як долоня"
+   }
+  ],
+  "e": {
+   "ru": "Её можно было потрогать: толщиной она была с динар.",
+   "en": "You could touch it: it was as thick as a dinar.",
+   "de": "Man konnte sie anfassen: Sie war so dick wie ein Dinar.",
+   "uk": "Її можна було помацати: завтовшки вона була з динар."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что изменилось в темноте после первых трёх дней?",
+   "en": "What changed in the darkness of Egypt after the first three days?",
+   "de": "Was wurde bei der Dunkelheit nach den ersten drei Tagen anders?",
+   "uk": "Що змінилося в темряві після перших трьох днів?"
+  },
+  "o": [
+   {
+    "ru": "Люди не могли даже сдвинуться с места",
+    "en": "People couldn’t even move from their places",
+    "de": "Die Menschen konnten sich nicht mehr rühren",
+    "uk": "Люди не могли навіть зрушити з місця"
+   },
+   {
+    "ru": "Люди снова начали видеть друг друга",
+    "en": "People began to see one another again",
+    "de": "Die Menschen konnten einander wieder sehen",
+    "uk": "Люди знову почали бачити одне одного"
+   },
+   {
+    "ru": "Стало так холодно, что во всём Египте пошёл снег",
+    "en": "It got so cold that snow fell all over Egypt",
+    "de": "Es wurde so kalt, dass in ganz Ägypten Schnee fiel",
+    "uk": "Стало так холодно, що в усьому Єгипті випав сніг"
+   },
+   {
+    "ru": "Погасли звёзды над землёй Гошен",
+    "en": "The stars went out over the land of Goshen",
+    "de": "Über dem Land Goschen erloschen die Sterne",
+    "uk": "Погасли зорі над землею Ґошен"
+   }
+  ],
+  "e": {
+   "ru": "Сначала не видели друг друга, а потом кто сидел, не мог встать, а кто стоял, не мог сесть.",
+   "en": "First they couldn’t see one another. Then those who sat couldn’t stand up, and those who stood couldn’t sit down.",
+   "de": "Zuerst sahen sie einander nicht. Dann konnte, wer saß, nicht aufstehen, und wer stand, sich nicht setzen.",
+   "uk": "Спершу не бачили одне одного, а потім хто сидів, не міг устати, а хто стояв, не міг сісти."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Почему Тора говорит, что свет был «в жилищах» сынов Израиля, а не «в земле Гошен»?",
+   "en": "During the plague of darkness, why does the Torah say that the children of Israel had light “in their dwellings” and not “in the land of Goshen”?",
+   "de": "Warum sagt die Tora, dass die Kinder Israels „in ihren Wohnungen“ Licht hatten, und nicht „im Land Goschen“?",
+   "uk": "Чому Тора каже, що світло було «в оселях» синів Ізраїлю, а не «в землі Ґошен»?"
+  },
+  "o": [
+   {
+    "ru": "Свет входил с ними в любой дом",
+    "en": "The light went with them into any house",
+    "de": "Das Licht kam mit ihnen in jedes Haus",
+    "uk": "Світло входило з ними в будь-який дім"
+   },
+   {
+    "ru": "В Гошене тоже было темно",
+    "en": "It was dark in Goshen too",
+    "de": "Auch in Goschen war es dunkel",
+    "uk": "У Ґошені теж було темно"
+   },
+   {
+    "ru": "У них дома горели свечи",
+    "en": "They had candles burning at home",
+    "de": "Bei ihnen zu Hause brannten Kerzen",
+    "uk": "У них удома горіли свічки"
+   },
+   {
+    "ru": "Они на эти дни уехали из Гошена",
+    "en": "They had left Goshen for those days",
+    "de": "Sie waren in diesen Tagen aus Goschen weggefahren",
+    "uk": "Вони на ці дні поїхали з Ґошена"
+   }
+  ],
+  "e": {
+   "ru": "Свет был не у места, а у людей: куда бы ни зашёл еврей, там становилось светло.",
+   "en": "The light belonged to the people, not to the place: wherever a Jew went, it became bright.",
+   "de": "Das Licht gehörte nicht zu einem Ort, sondern zu den Menschen: Wohin ein Jude auch kam, dort wurde es hell.",
+   "uk": "Світло було не в місця, а в людей: хоч куди заходив єврей, там ставало світло."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Почему египтяне поверили тем, кто просил у них серебряную посуду?",
+   "en": "Why did the Egyptians trust the people who asked them for silver dishes?",
+   "de": "Warum vertrauten die Ägypter den Kindern Israels, als sie um silbernes Geschirr baten?",
+   "uk": "Чому єгиптяни повірили тим, хто просив у них срібний посуд?"
+  },
+  "o": [
+   {
+    "ru": "В темноте те всё видели и ничего не взяли",
+    "en": "In the dark they had seen it all and taken nothing",
+    "de": "Im Dunkeln hatten sie alles gesehen und nichts genommen",
+    "uk": "У темряві ті все бачили й нічого не взяли"
+   },
+   {
+    "ru": "Моше пообещал, что посуду вернут через три дня",
+    "en": "Moshe promised to bring the dishes back in three days",
+    "de": "Mosche hatte versprochen, alles nach drei Tagen zurückzugeben",
+    "uk": "Моше пообіцяв, що посуд повернуть за три дні"
+   },
+   {
+    "ru": "Так велел им фараон",
+    "en": "Pharaoh ordered them to",
+    "de": "Der Pharao hatte es befohlen",
+    "uk": "Так звелів їм фараон"
+   },
+   {
+    "ru": "Те оставили взамен своих овец",
+    "en": "They got sheep in exchange",
+    "de": "Sie ließen dafür ihre Schafe da",
+    "uk": "Ті лишили натомість своїх овець"
+   }
+  ],
+  "e": {
+   "ru": "Если бы хотели обмануть, рассудили египтяне, забрали бы всё ещё в темноте.",
+   "en": "If they had wanted to cheat us, the Egyptians decided, they would have taken everything while it was dark.",
+   "de": "Wenn sie uns betrügen wollten, überlegten die Ägypter, hätten sie im Dunkeln alles mitgenommen.",
+   "uk": "Якби хотіли обдурити, розсудили єгиптяни, забрали б усе ще в темряві."
+  }
+ },
+ {
+  "p": 6,
+  "h": 1,
+  "q": {
+   "ru": "Что Моше ответил, когда фараон потребовал оставить овец и коров?",
+   "en": "What did Moshe answer when Pharaoh told him to leave the sheep and the cattle behind?",
+   "de": "Was antwortete Mosche, als der Pharao die Schafe und Rinder behalten wollte?",
+   "uk": "Що Моше відповів, коли фараон зажадав лишити овець і корів?"
+  },
+  "o": [
+   {
+    "ru": "Ни копыта не останется",
+    "en": "Not one hoof will stay behind",
+    "de": "Kein Huf bleibt zurück",
+    "uk": "Ані копита не лишиться"
+   },
+   {
+    "ru": "Оставим вам половину стада",
+    "en": "We will leave you half of the herd",
+    "de": "Wir lassen euch die halbe Herde da",
+    "uk": "Лишимо вам половину отари"
+   },
+   {
+    "ru": "Возьмём только ягнят",
+    "en": "We will take only the lambs",
+    "de": "Wir nehmen nur die Lämmer mit",
+    "uk": "Візьмемо тільки ягнят"
+   },
+   {
+    "ru": "Мы вернёмся за ними через три дня",
+    "en": "We will come back for them in three days",
+    "de": "Wir holen sie in drei Tagen ab",
+    "uk": "Ми повернемося по них за три дні"
+   }
+  ],
+  "e": {
+   "ru": "И прибавил, что фараон ещё сам даст животных для жертв.",
+   "en": "And he added that Pharaoh himself would give them animals for the offerings.",
+   "de": "Und er sagte noch dazu, dass der Pharao selbst Tiere für die Opfergaben geben wird.",
+   "uk": "І додав, що фараон іще сам дасть тварин для жертв."
+  }
+ }
+]
