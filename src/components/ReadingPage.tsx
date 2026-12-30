@@ -75,6 +75,8 @@ interface TextSection {
   label?: string;
   /** «Семь заповедей потомков Ноаха»: [абзац, первое слово, последнее слово, номер] */
   marks?: [number, number, number, number][];
+  /** длинный текст по частям: с какого абзаца (с 1), главная ли часть (второстепенная на странице свёрнута), заголовок */
+  outline?: { from: number; main: number; t: Record<string, string> }[];
 }
 /** первая буква слова с её огласовками — отдельно, чтобы сделать её крупнее */
 const firstLetter = (s: string): [string, string] => {
@@ -146,6 +148,57 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         : Number.isInteger(c) && c >= 1 && c <= CHAPTERS);
   const [idx, setIdx] = useState<ReadingIndex | null>(null);
   const [sections, setSections] = useState<TextSection[] | null>(null);
+  // длинный текст по частям (owner, 30.12.2026): второстепенные части свёрнуты; раскрытые читателем — здесь
+  const [openParts, setOpenParts] = useState<Set<number>>(new Set());
+  const [allParts, setAllParts] = useState(false);
+  const outline = sections?.[0]?.outline;
+  const partOf = (para: number) => (outline ? outline.reduce((at, p, k) => (p.from - 1 <= para ? k : at), 0) : -1);
+  const openPart = (k: number) => setOpenParts((was) => (k < 0 || was.has(k) ? was : new Set(was).add(k)));
+  useEffect(() => {
+    if (!outline) return;
+    const all = () => setAllParts(true);
+    window.addEventListener('beforeprint', all);
+    return () => window.removeEventListener('beforeprint', all);
+  }, [outline]);
+  const groupParts = (section: TextSection, one: (vi: number) => ReactNode): ReactNode => {
+    const o = section.outline;
+    if (!o) return section.verses.map((_, vi) => one(vi));
+    return o.map((p, k) => {
+      const to = (o[k + 1]?.from ?? section.verses.length + 1) - 1;
+      const body = Array.from({ length: to - p.from + 1 }, (_, j) => one(p.from - 1 + j));
+      const title = p.t[ui] ?? p.t[locale] ?? p.t.ru;
+      const head = <span className="rd-part-t" lang={ui} dir="auto">{title}</span>;
+      if (p.main)
+        return (
+          <div key={`p${k}`} className="rd-part">
+            <h2 className="rd-part-h">{head}</h2>
+            {body}
+          </div>
+        );
+      const open = allParts || openParts.has(k);
+      return (
+        <details
+          key={`p${k}`}
+          className="rd-part rd-part-fold"
+          open={open}
+          onToggle={(e) => {
+            const now = (e.currentTarget as HTMLDetailsElement).open;
+            if (now === open) return;
+            if (!now && allParts) {
+              setAllParts(false);
+              setOpenParts(new Set(o.map((_, i) => i).filter((i) => i !== k)));
+            } else setOpenParts((was) => { const next = new Set(was); if (now) next.add(k); else next.delete(k); return next; });
+          }}
+        >
+          <summary className="rd-part-h">
+            {head}
+            <span className="rd-part-more no-speak" lang={ui} dir="auto">{t(open ? 'reading.partHide' : 'reading.partShow')}</span>
+          </summary>
+          {body}
+        </details>
+      );
+    });
+  };
   const [displayHebrewTitle, setDisplayHebrewTitle] = useState('אִגֶּרֶת הָרַמְבָּ״ן');
   const [source, setSource] = useState<{ title: string; url: string } | null>(null);
   // «Слушать» a text with no reader's recording (owner, 10.12.2026): its Hebrew, and the translation where the text has a full one
@@ -550,6 +603,8 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
     setIdx(null);
     setSections(null);
     setLetterData(null);
+    setOpenParts(new Set());
+    setAllParts(false);
     setActive(-1);
     let live = true;
     if (rambanLetter) {
@@ -558,7 +613,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
         setSource({ title: data.sourceTitle, url: data.source });
         setLetterData({ verses: data.verses, translations: data.translations });
         setDisplayHebrewTitle(data.titleHe ?? 'אִגֶּרֶת הָרַמְבָּ״ן');
-        setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss, marks: data.marks }]);
+        setSections([{ chapter: data.chapter ?? 1, firstVerse: data.first ?? 1, verses: data.verses, gloss: data.gloss, marks: data.marks, outline: data.outline }]);
       }).catch(() => live && setFailed(true));
     } else if (haazinu) {
       loadHaazinu()
@@ -1021,11 +1076,22 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                 title={letterTitle}
                 btn="listen.btnText"
                 follow
+                onRead={(key) => openPart(partOf(Number(key.split('|')[1])))}
                 load={() => (lang === 'he' ? textHebrew(letterTitle, letterData.verses) : textTranslation(letter!.id, letterData.translations?.[lang], lang))}
               />
             </div>
           );
         })()}
+
+        {outline && verses && !failed && (
+          <div className="rd-parts-bar no-print">
+            <p className="rd-parts-p">{t('reading.partsP')}</p>
+            <div className="rd-parts-seg" role="group" aria-label={t('reading.partsLabel')}>
+              <button type="button" className={allParts ? '' : 'on'} aria-pressed={!allParts} onClick={() => { setAllParts(false); setOpenParts(new Set()); }}>{t('reading.partsShort')}</button>
+              <button type="button" className={allParts ? 'on' : ''} aria-pressed={allParts} onClick={() => setAllParts(true)}>{t('reading.partsFull')}</button>
+            </div>
+          </div>
+        )}
 
         {failed ? (
           <p className="rd-note">{t(rambanLetter ? 'reading.failedText' : 'reading.failed')}</p>
@@ -1070,7 +1136,7 @@ export function ReadingPage({ chapter, day }: { chapter?: string; day?: string }
                       </h2>
                     </>
                   )}
-                  {section.verses.map((_, vi) => {
+                  {groupParts(section, (vi) => {
                     const globalVerse = verseOffset + vi;
                     const verseNo = section.firstVerse + vi;
                     const living = haazinu ? undefined : livings.get(section.chapter);

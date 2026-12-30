@@ -102,6 +102,13 @@ for id_ in IDS:
     data['gloss'] = gloss
     if id_ in MARKS:
         data['marks'] = find_marks(id_, data['verses'])
+    # части текста с заголовками: [с какого абзаца, 1 — главная / 0 — второстепенная (на странице свёрнута), заголовок]
+    plan = ROOT / 'scripts' / 'data' / 'reading-texts' / f'{id_}-outline.json'
+    if plan.exists():
+        parts = json.loads(plan.read_text(encoding='utf8'))
+        starts = [p[0] for p in parts]
+        assert starts[0] == 1 and starts == sorted(set(starts)) and starts[-1] <= len(data['verses']), f'{id_}: outline'
+        data['outline'] = [{'from': p[0], 'main': p[1], 't': p[2]} for p in parts]
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
     print(f'{id_}: {len(paras)} абзацев, {sum(len(p) for p in paras)} слов')
 sys.exit(1 if errors else 0)

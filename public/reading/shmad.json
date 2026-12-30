@@ -20829,5 +20829,348 @@
     "амен"
    ]
   ]
- }
+ },
+ "outline": [
+  {
+   "from": 1,
+   "main": 1,
+   "t": {
+    "ru": "Вопрос и ответ, вызвавший это письмо",
+    "en": "The question and the reply that prompted this letter",
+    "de": "Die Frage und die Antwort, die diesen Brief auslöste",
+    "uk": "Запитання і відповідь, що спричинили цей лист",
+    "he": "השאלה והתשובה שגרמו לאיגרת"
+   }
+  },
+  {
+   "from": 2,
+   "main": 0,
+   "t": {
+    "ru": "О многословии отвечавшего",
+    "en": "On the wordiness of the one who replied",
+    "de": "Über die Weitschweifigkeit des Antwortenden",
+    "uk": "Про багатослів’я того, хто відповідав",
+    "he": "על ריבוי דבריו של המשיב"
+   }
+  },
+  {
+   "from": 5,
+   "main": 0,
+   "t": {
+    "ru": "Что он утверждал — и почему это неверно",
+    "en": "What he claimed — and why it is wrong",
+    "de": "Was er behauptete – und warum es falsch ist",
+    "uk": "Що він стверджував — і чому це хибно",
+    "he": "מה טען המשיב – ומדוע טעה"
+   }
+  },
+  {
+   "from": 13,
+   "main": 0,
+   "t": {
+    "ru": "Прежде чем учить народ, проверь свои слова",
+    "en": "Before teaching the people, check your words",
+    "de": "Bevor man das Volk lehrt, prüfe man seine Worte",
+    "uk": "Перш ніж навчати народ, перевір свої слова",
+    "he": "קודם שידרוש ברבים – יבדוק את דבריו"
+   }
+  },
+  {
+   "from": 16,
+   "main": 0,
+   "t": {
+    "ru": "Моше, Элияґу, Йешаяґу и ангел: наказаны за обвинение Израиля",
+    "en": "Moshe, Elijah, Isaiah and the angel: punished for accusing Israel",
+    "de": "Mosche, Elijahu, Jeschajahu und der Engel: bestraft für die Anklage gegen Israel",
+    "uk": "Моше, Еліягу, Єшаягу й ангел: покарані за звинувачення Ізраїлю",
+    "he": "משה, אליהו, ישעיהו והמלאך – נענשו על שקטרגו על ישראל"
+   }
+  },
+  {
+   "from": 23,
+   "main": 1,
+   "t": {
+    "ru": "Тем более — тот, кто обвиняет принуждённых",
+    "en": "All the more so one who accuses the coerced",
+    "de": "Umso mehr, wer die Gezwungenen anklagt",
+    "uk": "Тим паче — той, хто звинувачує примушених",
+    "he": "קל וחומר למי שמקטרג על האנוסים"
+   }
+  },
+  {
+   "from": 25,
+   "main": 0,
+   "t": {
+    "ru": "Рабби Меир и рабби Элиэзер перед гонителями",
+    "en": "Rabbi Meir and Rabbi Eliezer before the persecutors",
+    "de": "Rabbi Meir und Rabbi Elieser vor den Verfolgern",
+    "uk": "Рабі Меїр і рабі Еліезер перед гонителями",
+    "he": "רבי מאיר ורבי אליעזר בשעת השמד"
+   }
+  },
+  {
+   "from": 29,
+   "main": 1,
+   "t": {
+    "ru": "В этом гонении от нас требуют только слов",
+    "en": "In this persecution only words are demanded of us",
+    "de": "In dieser Verfolgung verlangt man von uns nur Worte",
+    "uk": "У цьому гонінні від нас вимагають лише слів",
+    "he": "בשמד הזה אין דורשים ממנו אלא דיבור"
+   }
+  },
+  {
+   "from": 30,
+   "main": 0,
+   "t": {
+    "ru": "Гонения Невухаднецара и греков. Ещё об ошибках отвечавшего",
+    "en": "The persecutions of Nebuchadnezzar and the Greeks. More of his errors",
+    "de": "Die Verfolgungen Nebukadnezars und der Griechen. Weitere Irrtümer des Antwortenden",
+    "uk": "Гоніння Невухаднецара і греків. Ще про помилки того, хто відповідав",
+    "he": "שמד נבוכדנצר ויוון. עוד מטעויות המשיב"
+   }
+  },
+  {
+   "from": 37,
+   "main": 1,
+   "t": {
+    "ru": "Всевышний не лишает награды ни за одну заповедь",
+    "en": "The Almighty withholds the reward of no mitzvah",
+    "de": "Der Ewige enthält den Lohn für kein Gebot vor",
+    "uk": "Всевишній не позбавляє нагороди за жодну заповідь",
+    "he": "אין הקדוש ברוך הוא מקפח שכר כל מצווה"
+   }
+  },
+  {
+   "from": 38,
+   "main": 0,
+   "t": {
+    "ru": "Ахав, Эглон, Невухаднецар, Эсав: награда за одно доброе дело",
+    "en": "Ahab, Eglon, Nebuchadnezzar, Esav: rewarded for a single good deed",
+    "de": "Achaw, Eglon, Nebukadnezar, Esaw: Lohn für eine einzige gute Tat",
+    "uk": "Ахав, Еґлон, Невухаднецар, Есав: нагорода за одну добру справу",
+    "he": "אחאב, עגלון, נבוכדנצר ועשו – שכר על מעשה טוב אחד"
+   }
+  },
+  {
+   "from": 43,
+   "main": 1,
+   "t": {
+    "ru": "Тем более — Израиль, исполняющий заповеди втайне",
+    "en": "All the more so Israel, keeping the mitzvot in secret",
+    "de": "Umso mehr Israel, das die Gebote im Verborgenen hält",
+    "uk": "Тим паче — Ізраїль, що виконує заповіді потай",
+    "he": "קל וחומר לישראל העושים מצוות בסתר"
+   }
+  },
+  {
+   "from": 45,
+   "main": 1,
+   "t": {
+    "ru": "Пять разделов письма",
+    "en": "The five parts of the letter",
+    "de": "Die fünf Teile des Briefes",
+    "uk": "П’ять розділів листа",
+    "he": "חמשת חלקי האיגרת"
+   }
+  },
+  {
+   "from": 47,
+   "main": 1,
+   "t": {
+    "ru": "Раздел первый. Когда «пусть будет убит, но не преступит»",
+    "en": "Part one. When “let him be killed rather than transgress”",
+    "de": "Erster Teil. Wann gilt: „Er lasse sich töten und übertrete nicht“",
+    "uk": "Розділ перший. Коли «нехай буде вбитий, але не переступить»",
+    "he": "החלק הראשון. מתי ייהרג ואל יעבור"
+   }
+  },
+  {
+   "from": 51,
+   "main": 0,
+   "t": {
+    "ru": "Источник в Талмуде",
+    "en": "The source in the Talmud",
+    "de": "Die Quelle im Talmud",
+    "uk": "Джерело в Талмуді",
+    "he": "המקור בתלמוד"
+   }
+  },
+  {
+   "from": 52,
+   "main": 1,
+   "t": {
+    "ru": "Раздел второй. Осквернение Имени",
+    "en": "Part two. Desecration of the Name",
+    "de": "Zweiter Teil. Die Entweihung des Namens",
+    "uk": "Розділ другий. Осквернення Імені",
+    "he": "החלק השני. חילול השם"
+   }
+  },
+  {
+   "from": 53,
+   "main": 0,
+   "t": {
+    "ru": "Виды осквернения Имени",
+    "en": "Kinds of desecration of the Name",
+    "de": "Arten der Entweihung des Namens",
+    "uk": "Види осквернення Імені",
+    "he": "מיני חילול השם"
+   }
+  },
+  {
+   "from": 58,
+   "main": 1,
+   "t": {
+    "ru": "Освящение Имени",
+    "en": "Sanctification of the Name",
+    "de": "Die Heiligung des Namens",
+    "uk": "Освячення Імені",
+    "he": "קידוש השם"
+   }
+  },
+  {
+   "from": 60,
+   "main": 0,
+   "t": {
+    "ru": "Тяжесть осквернения и величие освящения Имени",
+    "en": "The gravity of desecration and the greatness of sanctification",
+    "de": "Die Schwere der Entweihung und die Größe der Heiligung",
+    "uk": "Тяжкість осквернення і велич освячення Імені",
+    "he": "חומר חילול השם וגודל קידוש השם"
+   }
+  },
+  {
+   "from": 64,
+   "main": 1,
+   "t": {
+    "ru": "Раздел третий. Убитые за освящение Имени",
+    "en": "Part three. Those killed for the sanctification of the Name",
+    "de": "Dritter Teil. Die für die Heiligung des Namens Getöteten",
+    "uk": "Розділ третій. Убиті за освячення Імені",
+    "he": "החלק השלישי. הנהרגים על קידוש השם"
+   }
+  },
+  {
+   "from": 65,
+   "main": 0,
+   "t": {
+    "ru": "Их награда",
+    "en": "Their reward",
+    "de": "Ihr Lohn",
+    "uk": "Їхня нагорода",
+    "he": "שכרם"
+   }
+  },
+  {
+   "from": 67,
+   "main": 1,
+   "t": {
+    "ru": "Тот, кто преступил по принуждению",
+    "en": "One who transgressed under coercion",
+    "de": "Wer unter Zwang übertreten hat",
+    "uk": "Той, хто переступив із примусу",
+    "he": "מי שעבר באונס"
+   }
+  },
+  {
+   "from": 69,
+   "main": 0,
+   "t": {
+    "ru": "Принуждённого не наказывают: доказательства",
+    "en": "The coerced is not punished: the proofs",
+    "de": "Der Gezwungene wird nicht bestraft: die Beweise",
+    "uk": "Примушеного не карають: докази",
+    "he": "אנוס פטור – הראיות"
+   }
+  },
+  {
+   "from": 73,
+   "main": 1,
+   "t": {
+    "ru": "Раздел четвёртый. Чем отличается это гонение",
+    "en": "Part four. How this persecution differs",
+    "de": "Vierter Teil. Worin sich diese Verfolgung unterscheidet",
+    "uk": "Розділ четвертий. Чим відрізняється це гоніння",
+    "he": "החלק הרביעי. במה שונה השמד הזה"
+   }
+  },
+  {
+   "from": 77,
+   "main": 0,
+   "t": {
+    "ru": "И за малое наказывают, и за малое награждают",
+    "en": "Punished for the small, rewarded for the small",
+    "de": "Auch für Kleines wird bestraft und belohnt",
+    "uk": "І за мале карають, і за мале нагороджують",
+    "he": "נפרעין על הקלה ונותנין שכר על הקלה"
+   }
+  },
+  {
+   "from": 78,
+   "main": 1,
+   "t": {
+    "ru": "Совет: уйти туда, где можно исполнять Тору",
+    "en": "The advice: leave for a place where the Torah can be kept",
+    "de": "Der Rat: an einen Ort gehen, wo man die Tora halten kann",
+    "uk": "Порада: піти туди, де можна виконувати Тору",
+    "he": "העצה: לצאת למקום שיוכל לקיים בו את התורה"
+   }
+  },
+  {
+   "from": 80,
+   "main": 0,
+   "t": {
+    "ru": "Не оставаться среди отступников. Авраґам. Дом и дети — не оправдание",
+    "en": "Not to stay among the heretics. Avraham. Home and children are no excuse",
+    "de": "Nicht unter Abtrünnigen bleiben. Awraham. Haus und Kinder sind keine Ausrede",
+    "uk": "Не лишатися серед відступників. Авраам. Дім і діти — не виправдання",
+    "he": "שלא לדור בין הכופרים. אברהם אבינו. ביתו ובניו אינם טענה"
+   }
+  },
+  {
+   "from": 83,
+   "main": 1,
+   "t": {
+    "ru": "Не ждать на месте прихода Машиаха",
+    "en": "Not to stay put waiting for Moshiach",
+    "de": "Nicht am Ort bleiben und auf Moschiach warten",
+    "uk": "Не чекати на місці приходу Машіаха",
+    "he": "שלא לשבת ולהמתין לביאת המשיח"
+   }
+  },
+  {
+   "from": 87,
+   "main": 1,
+   "t": {
+    "ru": "Раздел пятый. Как смотреть на себя в дни гонения",
+    "en": "Part five. How to regard oneself in the days of persecution",
+    "de": "Fünfter Teil. Wie man sich in den Tagen der Verfolgung sehen soll",
+    "uk": "Розділ п’ятий. Як дивитися на себе в дні гоніння",
+    "he": "החלק החמישי. איך יראה אדם את עצמו בימי השמד"
+   }
+  },
+  {
+   "from": 89,
+   "main": 0,
+   "t": {
+    "ru": "Не отталкивать нарушающих, а приближать",
+    "en": "Not to push transgressors away but to draw them near",
+    "de": "Übertreter nicht wegstoßen, sondern näherbringen",
+    "uk": "Не відштовхувати порушників, а наближати",
+    "he": "שלא להרחיק את העוברים אלא לקרבם"
+   }
+  },
+  {
+   "from": 91,
+   "main": 1,
+   "t": {
+    "ru": "Заключение",
+    "en": "Conclusion",
+    "de": "Schluss",
+    "uk": "Завершення",
+    "he": "חתימה"
+   }
+  }
+ ]
 }
