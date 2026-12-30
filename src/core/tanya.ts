@@ -63,7 +63,7 @@ export const loadTanyaSlides = (id: string) => get<{ slides: Slide[] }>(`tanya/s
  */
 export type TanyaWords = Record<string, string[]>;
 /** the Tanya's words are translated into German too (the words of «Мишне Тора» — only Russian and English) */
-export type TanyaLang = RambamLang | 'de';
+export type TanyaLang = RambamLang;
 export const tanyaLang = (locale: string): TanyaLang => (locale === 'ru' || locale === 'de' ? locale : 'en');
 const words: Partial<Record<TanyaLang, Promise<TanyaWords | null>>> = {};
 export const loadTanyaWords = (lang: TanyaLang) =>

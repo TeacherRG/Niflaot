@@ -471,10 +471,12 @@ def cmd_words():
     old = {}
     if forms is None:
         print('  no .cache/oshb (python3 scripts/fetch-words.py fetch) — the «in Tanakh» marks are kept as they were', file=sys.stderr)
-        try:
-            old = json.loads((WORDS / f'lexicon-{lang}.json').read_text())
-        except FileNotFoundError:
-            pass
+        for name in (lang, 'ru'):                         # a new language has no file yet: the marks are those of Russian
+            try:
+                old = json.loads((WORDS / f'lexicon-{name}.json').read_text())
+                break
+            except FileNotFoundError:
+                pass
     for k, g in lexicon.items():
         # a verb's dictionary form is its infinitive — «in Tanakh in any form» is asked of the forms the text has too
         if (any(in_tanakh(f, forms) for f in [g[0], *(seen_as.get(k, []) if k in hinf else [])]) if forms is not None else bool(old.get(k, [0, 0, 0])[2:3] and old.get(k, [0, 0, 0])[2])):
