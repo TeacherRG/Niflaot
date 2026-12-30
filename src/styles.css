@@ -6972,3 +6972,22 @@ section.play-now h2{margin:0 0 10px;font-family:var(--f-display);font-size:21px;
 .play-now li small{font-size:14px;line-height:1.35;color:var(--muted)}
 .play-now .play-all{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--tchelet);text-decoration:none}
 @media (min-width:641px){.play-now ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+
+/* Длинный текст «Святого чтения» по частям (owner, 30.12.2026): главное открыто, второстепенное свёрнуто под заголовком */
+.rd-parts-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:8px 0 14px}
+.rd-parts-p{margin:0;font-size:14px;color:var(--ink-2);flex:1 1 220px}
+.rd-parts-seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.rd-parts-seg button{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 14.5px var(--f-body);cursor:pointer;white-space:nowrap}
+.rd-parts-seg button.on{background:var(--night);color:#fff}
+.rd-part{margin:0 0 18px}
+.rd-part-h{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid var(--line);font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;color:var(--tchelet-deep);text-align:start;direction:ltr}
+html[dir=rtl] .rd-part-h{direction:rtl}
+.rd-part-t{flex:1 1 60%;unicode-bidi:plaintext}
+.rd-part-t:lang(he){font-family:var(--f-he)}
+.rd-part-fold{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}
+.rd-part-fold>summary{list-style:none;cursor:pointer;min-height:44px;align-items:center;margin:0;padding:10px 0;border-bottom:0;font-size:17px;color:var(--ink-2)}
+.rd-part-fold>summary::-webkit-details-marker{display:none}
+.rd-part-fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px;color:var(--tchelet-deep)}
+.rd-part-more{font:600 13px var(--f-body);color:var(--gold-deep);white-space:nowrap}
+.rd-part-fold[open]{padding-bottom:8px}
+@media print{.rd-part-more{display:none}.rd-part-fold{border:0;padding:0}}
