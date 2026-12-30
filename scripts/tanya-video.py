@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """«Тания — урок в день»: короткое видео из слайдов урока (владелец, 29.12.2026: «давай короткое видео по Тании попробуем»).
 
-Вертикальное видео 1080×1920: страница-слайд, диктор читает её блок за блоком, камера подходит к блоку, который звучит,
-и он обведён золотой рамкой — как «Слушать слайды» на сайте (те же слова: scripts/slides-say.ts, `say` в slides.json).
+Страница-слайд, диктор читает её блок за блоком, камера подходит к блоку, который звучит, и он обведён золотой рамкой —
+как «Слушать слайды» на сайте (те же слова: scripts/slides-say.ts, `say` в slides.json).
+
+Вид (--format, по умолчанию auto): урок до 3 минут — вертикальный 1080×1920 (Short); длиннее — альбомный 1920×1080
+(Shorts такой урок всё равно не берут): слева страница целиком, справа крупно блок, который звучит.
+Первые секунды — крупный вопрос урока (`hook` в src/tanya/pages/<id>.json, диктор его читает); нет его — название первого слайда.
 
   python3 scripts/tanya-video.py la-25-7 [--tts none] [--slides 1] [--out out/tanya-video]
   python3 scripts/tanya-video.py today [--date 2027-01-24] --max 300 --upload public   # урок дня — на YouTube
@@ -26,9 +30,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEMINI = os.environ.get('GEMINI_BASE', 'https://generativelanguage.googleapis.com')
 MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')  # одна модель, как на сайте: «облегчённые» щёлкают
 VOICE = os.environ.get('TTS_VOICE', 'Charon')
-W, H, FPS = 1080, 1920, 25
+FPS = 25
+W, H = 1080, 1920
 TOP, BOTTOM = 132, 112          # полосы над и под страницей
-VIEW = H - TOP - BOTTOM         # окно, в котором видна страница
+VIEW = H - TOP - BOTTOM         # высота окна, в котором видна страница
+SIDE, VW = 0, W                 # альбомный вид: слева полоса SIDE со страницей целиком, камера — в окне VW × VIEW справа
+SHORT = 175                     # урок до стольких секунд (по оценке) — вертикальный Short
+
+
+def layout(wide):
+    global W, H, TOP, BOTTOM, VIEW, SIDE, VW
+    if wide: W, H, TOP, BOTTOM = 1920, 1080, 78, 58
+    else: W, H, TOP, BOTTOM = 1080, 1920, 132, 112
+    VIEW = H - TOP - BOTTOM
+    SIDE = int(VIEW * 1000 / 1414) if wide else 0
+    VW = W - SIDE - (6 if wide else 0)
 CHUNK = 1100                    # знаков в одном запросе к голосу
 PAPER, INK, GOLD, NIGHT = (250, 245, 232), (20, 26, 51), (201, 154, 46), (20, 26, 51)
 
@@ -118,7 +134,7 @@ def band(draw, text, y, f, fill, anchor='mm'):
     draw.text((W // 2, y), text, font=f, fill=fill, anchor=anchor)
 
 
-def chrome(title, sub):
+def chrome(title, sub, split=True):
     """рамка кадра: шапка и подвал"""
     im = Image.new('RGB', (W, H), PAPER)
     d = ImageDraw.Draw(im)
@@ -126,9 +142,32 @@ def chrome(title, sub):
     d.rectangle([0, H - BOTTOM, W, H], fill=NIGHT)
     d.rectangle([0, TOP - 4, W, TOP], fill=GOLD)
     d.rectangle([0, H - BOTTOM, W, H - BOTTOM + 4], fill=GOLD)
-    band(d, title, 50, ImageFont.truetype(FONT, 46), (255, 255, 255))
-    band(d, sub, 100, ImageFont.truetype(FONT_UI, 28), (226, 200, 130))
-    band(d, 'niflaot.app · Тания — урок в день', H - BOTTOM // 2 + 6, ImageFont.truetype(FONT_UI, 32), (255, 255, 255))
+    if SIDE:
+        band(d, f'{title} · {sub}', TOP // 2 - 2, ImageFont.truetype(FONT, 36), (255, 255, 255))
+        if split: d.rectangle([SIDE, TOP, SIDE + 6, H - BOTTOM], fill=GOLD)
+    else:
+        band(d, title, 50, ImageFont.truetype(FONT, 46), (255, 255, 255))
+        band(d, sub, 100, ImageFont.truetype(FONT_UI, 28), (226, 200, 130))
+    band(d, 'niflaot.app · Тания — урок в день', H - BOTTOM // 2 + (2 if SIDE else 6), ImageFont.truetype(FONT_UI, 26 if SIDE else 32), (255, 255, 255))
+    return im
+
+
+def hook_card(base, text):
+    """первые секунды: вопрос урока крупно — самый крупный шрифт, при котором он встаёт в 4 строки (альбомный — в 3)"""
+    im = base.copy(); d = ImageDraw.Draw(im)
+    wide, rows = W * (0.78 if SIDE else 0.86), 3 if SIDE else 4
+    for size in range(120, 47, -6):
+        f = ImageFont.truetype(FONT, size); lines, cur = [], ''
+        for word in text.split():
+            if cur and d.textlength(f'{cur} {word}', font=f) > wide: lines.append(cur); cur = word
+            else: cur = f'{cur} {word}'.strip()
+        lines.append(cur)
+        if len(lines) <= rows and all(d.textlength(x, font=f) <= wide for x in lines): break
+    step = int(size * 1.22); mid = TOP + VIEW // 2
+    y = mid - step * (len(lines) - 1) // 2
+    band(d, 'Тания — урок в день', y - step - 10, ImageFont.truetype(FONT_UI, 40 if SIDE else 44), GOLD)
+    for x in lines: band(d, x, y, f, INK); y += step
+    d.rectangle([W // 2 - 90, y - step // 2 + 26, W // 2 + 90, y - step // 2 + 32], fill=GOLD)
     return im
 
 
@@ -146,9 +185,12 @@ def lit(page, box):
 
 def camera(box, pw, ph):
     """куда смотрит камера: (центр x, центр y, во сколько раз страница шире кадра) в точках страницы"""
-    if not box: return pw / 2, ph / 2, 1.0
-    zoom = max(1.0, min(1.75, 0.94 / max(box[2], 0.3)))
-    vw, vh = pw / zoom, pw / zoom * VIEW / W
+    if not box: return pw / 2, ph / 2, (pw * VIEW / (VW * ph) if SIDE else 1.0)
+    fit = 0.94 * pw * VIEW / (VW * max(box[3], 0.05) * ph)      # блок целиком по высоте
+    least = pw * VIEW / (VW * ph) if SIDE else 1.0               # альбомный: не дальше, чем страница целиком по высоте
+    zoom = max(least, min(2.2 if SIDE else 1.75, 0.94 / max(box[2], 0.3), fit))
+    vw, vh = pw / zoom, pw / zoom * VIEW / VW
+    if vw >= pw: return pw / 2, (ph / 2 if vh >= ph else min(max((box[1] + box[3] / 2) * ph, vh / 2), ph - vh / 2)), zoom
     cx = min(max((box[0] + box[2] / 2) * pw, vw / 2), pw - vw / 2)
     cy = ph / 2 if vh >= ph else min(max((box[1] + box[3] / 2) * ph, vh / 2), ph - vh / 2)
     return cx, cy, zoom
@@ -157,11 +199,11 @@ def camera(box, pw, ph):
 def shot(page, cam):
     cx, cy, zoom = cam
     pw, ph = page.size
-    vw, vh = pw / zoom, pw / zoom * VIEW / W
+    vw, vh = pw / zoom, pw / zoom * VIEW / VW
     x0, y0 = int(cx - vw / 2), int(cy - vh / 2)
     view = Image.new('RGB', (int(vw), int(vh)), PAPER)          # за краем страницы — бумага
     view.paste(page, (-x0, -y0))
-    return view.resize((W, VIEW), Image.BILINEAR)
+    return view.resize((VW, VIEW), Image.BILINEAR)
 
 
 def ease(a, b, t):
@@ -191,8 +233,11 @@ def estimate(units):
     return sum(len(u['text']) / 13 + 0.35 for u in units) + pages * 1.5 + 3
 
 
-def make(lesson, tts, out_dir, only, units=None):
+def make(lesson, tts, out_dir, only, units=None, fmt='auto'):
     units = units or say(lesson)
+    layout(fmt == 'landscape' or (fmt == 'auto' and estimate(units) > SHORT))
+    hook = units[0] if units and units[0].get('hook') else None
+    if hook: units = units[1:]
     meta_path = os.path.join(ROOT, f'src/tanya/pages/{lesson}.json')
     meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
     title = f"Тания · глава {meta['chapter']}" if meta.get('chapter') else 'Тания — урок в день'
@@ -201,12 +246,19 @@ def make(lesson, tts, out_dir, only, units=None):
     if not pages: sys.exit(f'нет картинок: rambam-slides/tanya-{lesson}/')
     work = os.path.join(out_dir, f'.{lesson}'); os.makedirs(work, exist_ok=True)
     frame0 = chrome(title, sub)
-    timeline, audio, at = [], [], 0.0     # timeline: (с какого времени, страница, блок | None)
+    timeline, audio, at = [], [], 0.0     # timeline: (с какого времени, страница | -1 конец | -2 вопрос, блок | None)
+    first = True
     for k, path in enumerate(pages):
         if only and k + 1 not in only: continue
         mine = [u for u in units if u['slide'] == k]
         if not mine: continue
-        timeline.append((at, k, None)); audio.append(np.zeros(int(24000 * 1.0), dtype=np.int16)); at += 1.0  # страница целиком
+        if first and hook: mine = [hook] + mine                      # вопрос урока — первым, одним запросом с началом страницы
+        elif first:                                                  # нет вопроса — название первого слайда, без голоса
+            hook = {'hook': mine[0]['text'].rstrip('.'), 'silent': True}
+            timeline.append((at, -2, None)); audio.append(np.zeros(int(24000 * 1.8), dtype=np.int16)); at += 1.8
+        if not first or hook.get('silent'):
+            timeline.append((at, k, None)); audio.append(np.zeros(int(24000 * 1.0), dtype=np.int16)); at += 1.0  # страница целиком
+        first = False
         for n, group in enumerate(chunks(mine)):
             texts = [u['text'] for u in group]
             if tts == 'none':
@@ -219,7 +271,7 @@ def make(lesson, tts, out_dir, only, units=None):
                 pcm, rate = read_wav(wav)
                 if rate != 24000: sys.exit(f'частота записи {rate}')
                 starts, total = unit_times(texts, pcm, rate)
-            for u, s in zip(group, starts): timeline.append((at + s, k, u))
+            for u, s in zip(group, starts): timeline.append((at + s, -2 if u.get('hook') else k, None if u.get('hook') else u))
             audio.append(pcm); at += total
             audio.append(np.zeros(int(24000 * 0.45), dtype=np.int16)); at += 0.45
     end = at
@@ -239,27 +291,38 @@ def make(lesson, tts, out_dir, only, units=None):
             if k not in cache: cache.clear(); cache[k] = Image.open(pages[k]).convert('RGB')
             cache[key] = lit(cache[k], u['box'] if u else None)
         return cache[key]
-    card = frame0.copy(); d = ImageDraw.Draw(card)
+    plain = chrome(title, sub, False)       # заставка и последний кадр — без черты между страницей и окном
+    card = plain.copy(); d = ImageDraw.Draw(card)
     band(d, 'Весь урок — с текстом', H // 2 - 120, ImageFont.truetype(FONT, 64), INK)
     band(d, 'и переводом слов', H // 2 - 40, ImageFont.truetype(FONT, 64), INK)
     band(d, 'niflaot.app', H // 2 + 90, ImageFont.truetype(FONT, 84), GOLD)
     band(d, 'Тания — урок в день · бесплатно', H // 2 + 190, ImageFont.truetype(FONT_UI, 38), INK)
+    opening = hook_card(plain, hook['hook']) if hook else card
     cams = []
     for t, k, u in timeline:
         if k < 0: cams.append(None); continue
         pw, ph = Image.open(pages[k]).size
         cams.append(camera(u['box'] if u else None, pw, ph))
-    i, MOVE = 0, 0.6
+    i, MOVE, still = 0, 0.6, [None, None]
     for f in range(int(at * FPS)):
         t = f / FPS
         while i + 1 < len(timeline) and timeline[i + 1][0] <= t: i += 1
         t0, k, u = timeline[i]
-        if k < 0: ff.stdin.write(card.tobytes()); continue
+        if k < 0: ff.stdin.write((card if k == -1 else opening).tobytes()); continue
         cam = cams[i]
         prev = cams[i - 1] if i and timeline[i - 1][1] == k else None
-        if prev and t - t0 < MOVE: cam = ease(prev, cam, (t - t0) / MOVE)
-        fr = frame0.copy(); fr.paste(shot(page_of(k, u), cam), (0, TOP))
-        d = ImageDraw.Draw(fr); d.rectangle([0, H - 8, int(W * t / end), H], fill=GOLD)   # сколько прошло
+        moving = bool(prev and t - t0 < MOVE)
+        if moving: cam = ease(prev, cam, (t - t0) / MOVE)
+        if moving or still[0] != i:                                  # камера стоит — кадр тот же, меняется только полоса времени
+            base = frame0.copy(); lit_page = page_of(k, u)
+            if SIDE:
+                key = ('side', k, u['block'] if u else None)
+                if key not in cache: cache[key] = lit_page.resize((SIDE, VIEW), Image.LANCZOS)
+                base.paste(cache[key], (0, TOP))
+            base.paste(shot(lit_page, cam), (W - VW, TOP))
+            still[:] = [None if moving else i, base]
+        fr = still[1].copy()
+        ImageDraw.Draw(fr).rectangle([0, H - 8, int(W * t / end), H], fill=GOLD)   # сколько прошло
         ff.stdin.write(fr.tobytes())
     ff.stdin.close()
     if ff.wait(): sys.exit('ffmpeg не собрал видео')
@@ -281,7 +344,7 @@ def yt_upload(path, lesson, seconds, title, sub, privacy, playlist=None):
     slides = json.load(open(os.path.join(ROOT, f'public/tanya/slides/{lesson}/slides.json'), encoding='utf-8'))['slides']
     names = [x['title'] for x in slides if x.get('title')]
     head = f'{title}: {names[0]}' if names else title
-    short = seconds <= 180
+    short = seconds <= 180 and H > W
     body = '\n'.join([f'{title} · {sub}', *(f'— {n}' for n in names), '', 'Тания — урок в день: текст, перевод слов и слайды — бесплатно',
                       'https://niflaot.app/tanya/', '', 'Слайды — общественное достояние (CC0 1.0).', f'©niflaot.app {m.hebrew_year()}'])
     meta = {'snippet': {'title': (head[:90] + ' #Shorts') if short else head[:100], 'description': body[:4900],
@@ -339,6 +402,7 @@ def main():
     ap.add_argument('--telegram', action='store_true', help='отправить видео в русский канал Telegram')
     ap.add_argument('--yt-check', action='store_true', help='только проверить вход в YouTube и показать канал')
     ap.add_argument('--tts', default='gemini', choices=['gemini', 'none'])
+    ap.add_argument('--format', default='auto', choices=['auto', 'portrait', 'landscape'], help='auto: до 3 минут — вертикальный, длиннее — альбомный')
     ap.add_argument('--slides', help='только эти страницы: 1 · 1,2')
     ap.add_argument('--out', default=os.path.join(ROOT, 'out/tanya-video'))
     a = ap.parse_args()
@@ -358,7 +422,7 @@ def main():
     if a.max and estimate(units) > a.max:
         print(f'{lesson}: ≈ {estimate(units):.0f} с — длиннее {a.max} с, пропущен (--max)'); return
     os.makedirs(a.out, exist_ok=True)
-    out, seconds, title, sub = make(lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None, units)
+    out, seconds, title, sub = make(lesson, a.tts, a.out, {int(x) for x in a.slides.split(',')} if a.slides else None, units, a.format)
     vid = yt_upload(out, lesson, seconds, title, sub, a.upload, a.playlist) if a.upload else None
     if a.telegram: tg_send(out, lesson, seconds, title, sub, day, vid if a.upload == 'public' else None)
 
