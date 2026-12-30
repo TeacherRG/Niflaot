@@ -4475,7 +4475,7 @@
 # 79
 וְכָל | и всё | and all | und all | і все
 זֶה | это | this | dies | це
-כְּשֶׁיִּהְיוּ | когда будут | when there are | wenn es sind | коли будуть
+כְּשֶׁיִּהְיוּ | когда | when | wenn | коли
 שְׁנֵי | оба | both | beide | обидва
 מְדִינוֹת | места | places | Orte | місця
 יִשְׂרָאֵל. | с еврейскими общинами | have Jewish communities | jüdische Gemeinden haben | з єврейськими громадами
