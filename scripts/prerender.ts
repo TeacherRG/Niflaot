@@ -60,7 +60,7 @@ import { markHebrewHtml } from '../src/core/langMarkup';
 import { stripFootnotes } from '../src/sources/footnotes';
 import { quoteView, sectionQuotes } from '../src/core/quotes';
 import { narration } from '../src/core/narration';
-import { PODCAST_FEEDS, PODCAST_RELEASE, episodeTitle, type PodcastEpisodes } from '../src/core/podcast';
+import { PODCAST_FEEDS, PODCAST_RELEASE, STORY_FEEDS, episodeTitle, type PodcastEpisodes } from '../src/core/podcast';
 import { BOOKS, track, type Section } from '../src/core/tanakhCycle';
 import { readingMinutes, type DayVerse } from '../src/core/tanakh';
 import { civilDate, hebrewNumber } from '../src/core/hebrewDate';
@@ -1737,6 +1737,64 @@ for (const f of FEEDS) {
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <lastBuildDate>${rfc822(published(list[0]))}</lastBuildDate>
+${items.join('\n')}
+  </channel>
+</rss>
+`,
+  );
+  podcastFeeds++;
+}
+
+/* the second podcast — «Рассказы Танаха»: an episode per story that is recorded whole (scripts/podcast.ts) */
+for (const f of FEEDS) {
+  const lang = f.locale;
+  const all = allStories(storyFile<StoriesIndex>(lang, 'index'));
+  const list = all.map((m, i) => ({ m, i, e: episodes[lang]?.[storySlug(m.n)] })).filter((x) => x.e);
+  if (!list.length) continue;
+  const u = f.ui as Record<string, string>;
+  const self = `${SITE_URL}/${STORY_FEEDS[lang]}`;
+  // in reading order: the first story came out on 29.12.2026, each next one — a minute later (the apps sort by date)
+  const at = (i: number) => rfc822(new Date(Date.UTC(2026, 11, 29, 6, i)).toISOString());
+  const cover = `${SITE_URL}/podcast/cover-${lang}.jpg`;
+  const items = list.reverse().map(({ m, i, e }) => {
+    const x = storyFile<Story>(lang, String(m.n));
+    const link = `${SITE_URL}${storyPath(m.n, lang)}?ref=podcast`;
+    return `    <item>
+      <title>${esc(m.t)}</title>
+      <description>${esc(`${x.intro}\n\n${u['podcast.storiesMore']} ${link}`)}</description>
+      <link>${esc(link)}</link>
+      <guid isPermaLink="false">niflaot-${lang}-${storySlug(m.n)}</guid>
+      <pubDate>${at(i)}</pubDate>
+      <enclosure url="${PODCAST_RELEASE.base}/${e!.file}" length="${e!.bytes}" type="audio/mpeg" />
+      <itunes:duration>${hms(e!.seconds)}</itunes:duration>
+      <itunes:episode>${i + 1}</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="${cover}" />
+    </item>`;
+  });
+  writeFileSync(
+    `${DIST}/${STORY_FEEDS[lang]}`,
+    `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>${esc(u['podcast.storiesTitle'])}</title>
+    <link>${SITE_URL}/?lang=${lang}&amp;ref=podcast#/stories</link>
+    <atom:link href="${self}" rel="self" type="application/rss+xml" />
+    <language>${lang}</language>
+    <description>${esc(u['podcast.storiesDesc'])}</description>
+    <copyright>© niflaot.app</copyright>
+    <podcast:locked>no</podcast:locked>
+    <podcast:guid>${createHash('sha256').update(self).digest('hex').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/, '$1-$2-$3-$4-$5')}</podcast:guid>
+    <itunes:author>Niflaot</itunes:author>
+    <itunes:owner><itunes:name>Niflaot</itunes:name><itunes:email>office@niflaot.app</itunes:email></itunes:owner>
+    <itunes:image href="${cover}" />
+    <image><url>${cover}</url><title>${esc(u['podcast.storiesTitle'])}</title><link>${SITE_URL}/</link></image>
+    <itunes:category text="Kids &amp; Family"><itunes:category text="Stories for Kids" /></itunes:category>
+    <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Judaism" /></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>serial</itunes:type>
+    <lastBuildDate>${at(list[0].i)}</lastBuildDate>
 ${items.join('\n')}
   </channel>
 </rss>

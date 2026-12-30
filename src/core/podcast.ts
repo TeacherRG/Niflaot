@@ -13,6 +13,9 @@ export const PODCAST_VERSION = 3;
 /** the feed of each language */
 export const PODCAST_FEEDS = { ru: 'podcast.xml', en: 'podcast-en.xml', de: 'podcast-de.xml' } as const;
 
+/** the second podcast — «Рассказы Танаха»: its episodes are in the same list under `story-<n>` */
+export const STORY_FEEDS = { ru: 'podcast-stories.xml', en: 'podcast-stories-en.xml', de: 'podcast-stories-de.xml' } as const;
+
 export interface PodcastEpisode {
   /** the asset's name: `<lang>-<slug>-<id>.mp3` */
   file: string;

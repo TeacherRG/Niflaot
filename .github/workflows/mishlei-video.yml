@@ -1,7 +1,10 @@
 # «Мишлей» — Short до 3 минут: отрывок из 5–9 стихов, каждый — иврит два раза (второй — медленно, со светящимся словом), перевод.
 # scripts/mishlei-video.py; голос — Gemini TTS (секрет GEMINI_API_KEY, как «Слушать»).
-# Каждый день, кроме Шабата, — отрывок дня по порядку с 1:1 (128 отрывков) на YouTube, если есть секреты YOUTUBE_CLIENT_ID,
-# YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (scripts/youtube-token.py); иначе — только файл во вкладке Actions.
+# Каждый день, кроме Шабата, — пять отрывков дня по порядку с 1:1 (128 отрывков — вся книга за месяц) на YouTube, если есть секреты
+# YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN; иначе — только файлы во вкладке Actions. Один запуск делает все пять:
+# первое видео выходит сразу, остальные YouTube открывает сам через каждые 3 часа (в пятницу — все до 13:00 по Вене).
+# GitHub запускает расписание с опозданием и пропускает попытки, поэтому попыток несколько; первая, что загрузила, оставляет
+# метку в кэше Actions (mishlei-posted-<дата>), остальные ничего не делают. Голос: 2 запроса Gemini на видео.
 name: Mishlei video
 
 on:
@@ -16,8 +19,16 @@ on:
       upload:
         description: 'YouTube: no, public, unlisted, private или check (только проверить вход и показать канал)'
         default: 'no'
+      daily:
+        description: 'Сколько отрывков дня (когда стихи не названы)'
+        default: '1'
+  push:                      # проба с ветки: стихи из файла, без загрузки на YouTube — видно в логе, как запись делится на стихи
+    branches: ['claude/**']
+    paths: ['scripts/data/mishlei-video.txt']
   schedule:
     - cron: '37 4 * * 0-5'   # 05:37 / 06:37 по Вене, воскресенье–пятница (в Шабат не выходит)
+    - cron: '17 6 * * 0-5'   # запасные попытки: работают, только если первая не загрузила
+    - cron: '47 8 * * 0-5'
 
 concurrency:
   group: mishlei-video
@@ -32,8 +43,19 @@ jobs:
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
       YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI }}
+      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_MISHLEI || secrets.YOUTUBE_PLAYLIST_MISHLEI }}
     steps:
+      - name: Сегодня
+        id: day
+        run: echo "date=$(TZ=Europe/Vienna date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Уже загружено сегодня?
+        id: posted
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .mishlei-posted
+          key: mishlei-posted-${{ steps.day.outputs.date }}
+          lookup-only: true
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: ffmpeg, шрифты Noto (иврит с огласовками), Pillow с libraqm
         run: |
@@ -41,15 +63,25 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0
           pip install --quiet pillow numpy
       - name: Видео
+        env:
+          DONE: ${{ steps.posted.outputs.cache-hit }}
         run: |
+          if [ "$DONE" = true ]; then echo "Сегодня уже загружено — эта попытка ничего не делает."; exit; fi
           if [ "${{ inputs.upload }}" = check ]; then python3 scripts/mishlei-video.py --yt-check; exit; fi
           args=(--lang "${{ inputs.lang || 'ru' }}")
-          if [ -n "${{ inputs.refs }}" ]; then args+=(--refs "${{ inputs.refs }}"); else args+=(--daily 1); fi
+          if [ "${{ github.event_name }}" = push ]; then args+=(--refs "$(head -1 scripts/data/mishlei-video.txt | tr -cd '0-9:,-')")
+          elif [ -n "${{ inputs.refs }}" ]; then args+=(--refs "${{ inputs.refs }}"); elif [ "${{ github.event_name }}" = schedule ]; then args+=(--daily 5 --spread 3); else args+=(--daily "${{ inputs.daily || '1' }}"); fi
           up="${{ inputs.upload }}"
           if [ "${{ github.event_name }}" = schedule ]; then up=public; fi
           if [ -n "$YOUTUBE_REFRESH_TOKEN" ] && [ -n "$up" ] && [ "$up" != no ]; then args+=(--upload "$up"); fi
           if [ -n "$YOUTUBE_PLAYLIST" ]; then args+=(--playlist "$YOUTUBE_PLAYLIST"); fi
           python3 scripts/mishlei-video.py "${args[@]}"
+      - name: Запомнить день
+        if: always() && github.event_name == 'schedule' && hashFiles('.mishlei-posted') != '' && steps.posted.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .mishlei-posted
+          key: mishlei-posted-${{ steps.day.outputs.date }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mishlei-video

@@ -1,14 +1,25 @@
 # «Тания — урок в день»: короткое видео из слайдов урока (слайд, голос, рамка звучащего блока) — scripts/tanya-video.py.
 # Голос — Gemini TTS (секрет GEMINI_API_KEY; урок — 2–5 запросов из дневного лимита «Слушать»). Видео — файлом во вкладке Actions.
-# Вручную (урок — папка public/tanya/slides/) или пушем scripts/data/tanya-video.txt с id урока. Никуда не публикует.
+# Вручную (урок — папка public/tanya/slides/ или today; YouTube — no / public / unlisted / private / check) или пушем
+# scripts/data/tanya-video.txt в ветку claude/** (id урока — только файл; check — проверить вход в YouTube и показать канал).
+# Каждый день, кроме Шабата, — урок дня в русский канал Telegram (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_RU) и на YouTube (тот же канал и секреты YOUTUBE_*, что у «Мишлей»; плейлист — variable
+# YOUTUBE_PLAYLIST_TANYA): только если урок по оценке до 5 минут (до 3 — Short); длинные уроки-«энциклопедии» пропускаются.
 name: Tanya video
 
 on:
   workflow_dispatch:
     inputs:
       lesson:
-        description: 'Урок: la-23-4'
-        required: true
+        description: 'Урок: la-23-4 или today (урок дня)'
+        default: 'today'
+      upload:
+        description: 'YouTube: no, public, unlisted, private или check (только проверить вход и показать канал)'
+        default: 'no'
+      telegram:
+        description: 'Telegram (русский канал): no или yes'
+        default: 'no'
+  schedule:
+    - cron: '53 4 * * 0-5'   # 05:53 / 06:53 по Вене, воскресенье–пятница (в Шабат не выходит)
   push:
     branches: ['claude/**']
     paths: ['scripts/data/tanya-video.txt']
@@ -23,6 +34,12 @@ jobs:
     timeout-minutes: 40
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_PLAYLIST: ${{ vars.YOUTUBE_PLAYLIST_TANYA || secrets.YOUTUBE_PLAYLIST_TANYA }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_RU: ${{ vars.TELEGRAM_CHAT_RU || secrets.TELEGRAM_CHAT_RU }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -33,14 +50,26 @@ jobs:
       - name: ffmpeg, шрифты Noto, Pillow
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core libraqm0
           pip install --quiet pillow numpy
       - name: Видео
         env:
           LESSON: ${{ inputs.lesson }}
-        run: python3 scripts/tanya-video.py "${LESSON:-$(head -1 scripts/data/tanya-video.txt | tr -cd 'a-z0-9-')}"
+          UPLOAD: ${{ inputs.upload }}
+          TELEGRAM: ${{ inputs.telegram }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          lesson="$LESSON"; up="$UPLOAD"; tg="$TELEGRAM"; args=()
+          if [ "$EVENT" = push ]; then lesson="$(head -1 scripts/data/tanya-video.txt | tr -cd 'a-z0-9-')"; up=no; tg=no; fi
+          if [ "$EVENT" = schedule ]; then lesson=today; up=public; tg=yes; args+=(--max 300); fi
+          if [ "$up" = check ] || [ "$lesson" = check ]; then python3 scripts/tanya-video.py --yt-check; exit; fi
+          if [ -n "$YOUTUBE_REFRESH_TOKEN" ] && [ -n "$up" ] && [ "$up" != no ]; then args+=(--upload "$up"); fi
+          if [ "$tg" = yes ] && [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_RU" ]; then args+=(--telegram); fi
+          if [ -n "$YOUTUBE_PLAYLIST" ]; then args+=(--playlist "$YOUTUBE_PLAYLIST"); fi
+          python3 scripts/tanya-video.py "${lesson:-today}" "${args[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tanya-video
           path: out/tanya-video/*.mp4
+          if-no-files-found: ignore
           retention-days: 14
