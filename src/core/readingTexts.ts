@@ -21,6 +21,7 @@ export const READING_TEXTS: ReadingText[] = [
   { id: 'dibrot', file: 'dibrot', title: 'reading.dibrot', mark: 'י' },
   { id: 'noach', file: 'noach', title: 'reading.noach', lead: 'reading.noachLead', mark: 'נ' },
   { id: 'ramban', file: 'ramban-letter', title: 'reading.rambanLetter', lead: 'reading.rambanLetterLead', mark: 'ר' },
+  { id: 'shmad', file: 'shmad', title: 'reading.shmad', lead: 'reading.shmadLead', mark: 'ש' },
 ];
 
 export const readingText = (id: string | undefined) => READING_TEXTS.find((x) => x.id === id);

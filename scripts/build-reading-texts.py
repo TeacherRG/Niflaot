@@ -11,7 +11,10 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IDS = ['ani-maamin', 'bitachon', 'dibrot', 'noach', 'haazinu']
+IDS = ['ani-maamin', 'bitachon', 'dibrot', 'noach', 'haazinu', 'shmad']
+# «Игерет ґа-шмад»: текст издания без огласовок и знаков — огласовки, знаки и абзацы проекта стоят в самом файле перевода
+# (первое поле — слово с огласовками и знаком «,» «.» «:» «?»), абзацы текста (`verses`) пишутся из него
+VOCAL = {'shmad'}
 # у «Аазину» текст — public/reading/torah/haazinu.json (`v`), перевод пишется туда же, в `gloss`
 PATHS = {'haazinu': 'torah/haazinu.json'}
 LANGS = ['ru', 'en', 'de', 'uk']
@@ -77,8 +80,10 @@ errors = 0
 for id_ in IDS:
     out = ROOT / 'public' / 'reading' / PATHS.get(id_, f'{id_}.json')
     data = json.loads(out.read_text(encoding='utf8'))
-    data_verses = data['verses'] if 'verses' in data else data['v']
     paras = parse(ROOT / 'scripts' / 'data' / 'reading-texts' / f'{id_}.txt')
+    if id_ in VOCAL:
+        data['verses'] = [' '.join(r[0] for r in rows) for rows in paras]
+    data_verses = data['verses'] if 'verses' in data else data['v']
     if len(paras) != len(data_verses):
         sys.exit(f'{id_}: абзацев в переводе {len(paras)}, в тексте {len(data_verses)}')
     gloss = {l: [] for l in LANGS}
