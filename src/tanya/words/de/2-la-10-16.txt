@@ -1,0 +1,363 @@
+# «Тания» — немецкий перевод строк 2-la-10-16.txt: «слово|Deutsch» (scripts/tanya-words.py)
+מַעֲלַת|der Vorzug, die Höhe (von …)
+רַבִּי|Rabbi
+בְּנֵי|Söhne; Menschen (בְּנֵי עֲלִיָּה — „Menschen des Aufstiegs“)
+הֵיכַל|die Halle (von …)
+דִּי|der, dass (aramäisch)
+תֵּצֵא|„Teze“ (Abschnitt des Sohar, der „Tikkunim“); wird hinausgehen
+כִּבְרָא|wie ein Sohn (aramäisch)
+יַתִּיר|mehr (aramäisch)
+בְּקָנֶה|(עוֹלִים בְּקָנֶה אֶחָד — „sind gleich, von einem Maß“)
+מִתְחַלֵּק|teilt sich
+לִפְרָקִים|bisweilen, in Abständen
+לְעִתִּים|zuweilen
+לְמִשְׁמַעְתּוֹ|unter seinen Gehorsam
+בְּאָבוֹת|in den „Sprüchen der Väter“ (Traktat Awot)
+שָׁב|kehrt zurück; hat bereut
+בִּתְשׁוּבָה|in Tschuwa, in Umkehr
+תְּשׁוּבָה|Tschuwa, Umkehr; Antwort
+כַפָּרָה|Sühne
+דּוֹרֵשׁ|legte aus, lehrte
+לִפְרוֹשׁ|sich fernhalten, sich zurückziehen
+לְנַצֵּחַ|besiegen
+קְצָת|ein wenig, zum Teil
+רוֹב|die Mehrheit
+לָהֶן|ihnen, bei ihnen; ihre
+אִישׁ|Mensch, Mann
+מִיָּד|sofort
+וּמִיָּד|und sofort
+מִיּוֹסֵף|von Jossef, bei Jossef
+יַעֲמוֹד|wird stehen
+קַלָּה|leichte, geringe
+הַחוֹלֵק|der anderer Meinung ist
+חוֹלֵק|ist anderer Meinung, widerspricht
+לְמַעֲשֶׂה|in der Tat, praktisch
+לְהַאֲמִין|glauben
+חָלַף|ist vorübergegangen
+בְּרָצוֹן|willig, gern
+רָצוּף|(תּוֹכוֹ רָצוּף — „innen ausgelegt“, erfüllt)
+דַּעְתּוֹ|sein Sinn, sein Verstand
+בְּדַעְתּוֹ|in seinem Sinn
+חָלַל|ist leer; erschlagen („mein Herz ist leer in mir“)
+הָאֲמוּרָה|die genannte
+תַמָּה|geht zu Ende, hört auf
+מִדֵּי|(מִדֵּי יוֹם — „jeden Tag“)
+מִדָּתוֹ|seine Eigenschaft
+מִדַּת|die Eigenschaft, das Maß (von …)
+מִדּוֹת|Eigenschaften, Gefühle (Sefirot)
+מִדּוֹתָיו|seine Eigenschaften, Gefühle
+מִדָּה|Eigenschaft; Maß
+הַמַּבְרִיחַ|der hindurchreicht
+מַבְרִיחַ|reicht hindurch
+בְּרִיחַ|Riegel, Querbalken (des Mischkan)
+שֶׁלָּהֶם|ihr, der ihnen gehört
+שֶׁלּוֹ|sein
+אַרְגִּיעָה|für einen Augenblick („die Zunge der Lüge — nur einen Augenblick“)
+מֵרַע|vom Bösen
+לִכְפּוֹר|leugnen
+בְּגוּפוֹ|in seinem Körper
+גּוּפוֹ|sein Körper
+גּוּף|Körper
+הוֹי|Ho! (ein Ruf)
+עִנְיַן|die Sache, das Wesen (von …)
+עִנְיָן|Sache, Begriff, Thema
+בְּעִנְיַן|in Bezug auf, in der Frage von
+וּבְעִנְיַן|und in Bezug auf
+וְהַבִּיטּוּל|und die Aufhebung, das Nichtigsein
+מֶרְכָּבָה|Wagen (völlig dem Willen des Ewigen untergeordnet)
+אֶבְיוֹן|der Arme, Bedürftige
+בְּמִיעוּטוֹ|in seiner Geringheit
+מִיעוּט|Geringheit, kleiner Teil
+קְרוֹבִים|nahe (לְעִתִּים קְרוֹבִים — „oft“)
+רְחוֹקִים|ferne (לְעִתִּים רְחוֹקִים — „selten“)
+הַשּׁוֹפֵט|der Richter
+שׁוֹפֵט|Richter
+שֶׁנִּסְתַּלֵּק|der weggegangen ist
+הַמּוֹחַ|das Gehirn, der Verstand
+בְּאוֹתָהּ|in derselben (Stunde)
+תּוֹכוֹ|sein Inneres, in ihm
+טִינָא|Groll, Kränkung
+רִשְׁפֵּי|Feuerflammen (von …)
+כְּרִשְׁפֵּי|wie Feuerflammen
+שֶׁנִּשְׁתַּמֵּשׁ|das er gebraucht hat
+מְצָרֵף|fügt hinzu, verbindet
+אָמַר|sagte
+הוֹאִיל|(הוֹאִיל וְ — „da“, „weil“)
+בִּתְרֵי|für zwei (aramäisch)
+מִּיאוּס|Abscheu
+שֶׁמֶץ|eine Spur, ein Rest
+הוּסְרוּ|wurden abgelegt, entfernt
+אֲחִיזָה|Halt, Anhaften
+כָּפוּף|untergeordnet
+מִתְחַלֶּקֶת|teilt sich, gliedert sich
+בִּיטּוּלוֹ|seine Aufhebung, sein Aufgehen
+דִּתַמְנֵיסַר|dass achtzehn (tausend; aramäisch)
+צַדִּיקֵי|Gerechte (aramäisch)
+קָיְימֵי|stehen (aramäisch)
+מוּעָטִים|wenige
+שֶׁמְּהַפְּכִין|dass sie verwandeln
+בַּהַקְדָּמָה|im Vorwort
+חִיָּיא|(Rabbi) Chija
+נָפִיק|ging hervor (aramäisch)
+מְהַפְּכָן|die verwandeln (aramäisch)
+וְטָעֲמִין|und kosten (aramäisch)
+מְרִירוּ|Bitterkeit (aramäisch)
+לְמִיתְקָא|als Süße (aramäisch)
+יֵיתוּן|sie kommen (aramäisch)
+הָכָא|hier, hierher (aramäisch)
+לְרַוּוֹת|stillen, tränken
+צִמְאוֹן|der Durst (von …)
+כִּדְפֵירְשׁוּ|wie sie erklärten
+אֵיזֶהוּ|wer ist, welcher
+הַמִּתְחַסֵּד|der Güte erweist, der Fromme
+קוֹנוֹ|sein Schöpfer
+לְיַיחֲדָא|vereinen (aramäisch)
+וּשְׁכִינְתֵּיהּ|und Seine Schechina (aramäisch)
+אִשְׁתַּדֵּל|bemüht sich (aramäisch)
+אֲבוֹי|sein Vater (aramäisch)
+וְאִימֵּיהּ|und seine Mutter (aramäisch)
+דְּרָחִים|die er liebt (aramäisch)
+וְנַפְשֵׁיהּ|und seine Seele (Nefesch; aramäisch)
+וְרוּחֵיהּ|und seinen Geist (aramäisch)
+וְנִשְׁמְתֵיהּ|und seine Neschama (aramäisch)
+גַּרְמֵיהּ|sich selbst (aramäisch)
+עֲלַיְיהוּ|für sie (aramäisch)
+לְמִיפְרַק|erlösen (aramäisch)
+הַבֵּירוּרִים|die Läuterungen, das Aussondern (der Funken)
+שֶׁמְּבָרְרִים|mit denen man läutert, aussondert
+מֵרַמַ״ח|von den 248 (Geboten)
+חֲלוּקוֹת|verschieden, geteilt
+כַּמּוּת|Menge, Quantität
+אֵיכוּת|Beschaffenheit, Qualität
+כְּפִיפַת|die Unterordnung (von …)
+כְּפִיפָה|Unterordnung
+בִּתְמִידוּת|ständig
+תָּדִיר|oft, ständig
+מִתְגַּבֵּר|erstarkt, überwindet
+שֶׁמִּתְגַּבֵּר|der erstarkt
+כוֹבֵשׁ|bezwingt, erobert
+קַלּוֹת|leichte (Vergehen)
+חֲמוּרוֹת|schwere (Vergehen)
+אֲבַק|„Staub“, ein Anflug (von übler Nachrede)
+לֵיצָנוּת|Spott
+מְהַרְהֵר|sinnt, denkt
+זִיוּוּג|Vereinigung
+אַזְהָרַת|das Verbot, die Warnung
+יְהַרְהֵר|soll sinnen, denken
+מְפַנֶּה|wendet, macht frei (sein Herz)
+כְּדִתְנַן|wie wir in der Mischna gelernt haben (aramäisch)
+מַחֲטִיאוֹ|verleitet ihn zur Sünde
+מְטַמְּאוֹ|macht ihn unrein
+מִתְחָרֵט|bereut
+סְלִיחָה|Vergebung
+חִלּוּקֵי|Arten, Unterschiede (von …)
+הִתְגַּבְּרוּת|Erstarken, Übergewicht
+מוֹדֶה|gesteht, bekennt
+חֲרָטוֹת|Reue (Mehrzahl)
+לְהַחֲטִיאוֹ|ihn zur Sünde verleiten
+גּוֹבְרִים|überwinden, haben die Oberhand
+לְהַחֲטִיאָם|sie zur Sünde verleiten
+וּלְטַמְּאָם|und sie verunreinigen
+גַדְלוּת|(מוֹחִין דְּגַדְלוּת — der „große“, erhabene Zustand des Verstandes)
+מְקַשֵּׁר|bindet, verbindet
+הַמְבוֹאָר|der erklärte
+וּבִרְכוֹתֶיהָ|und seine Segenssprüche (des „Schma“)
+מִדְּרַבָּנָן|nach Anordnung der Weisen
+הֲכָנָה|Vorbereitung
+הַקְּרִיאַת|das Lesen (des „Schma“)
+הַמְקוּשָּׁרִים|die verbundenen
+בְּהִסְתַּלְּקוּת|beim Weggang, beim Rückzug
+מִתְאַוֶּה|begehrt
+תַּאֲוֹת|Begierden
+מִתַּאֲוֹת|von den Begierden
+תַעֲנוּגָיו|seine Genüsse
+בְּתַעֲנוּגֵי|in den Genüssen (von …)
+פִּינְחָס|Pinchas
+בְּתוֹלַדְתּוֹ|von Geburt, seiner Natur nach
+כְּתוֹלַדְתּוֹ|wie bei seiner Geburt
+מִתּוֹלַדְתּוֹ|von Geburt an
+יְצִירָתוֹ|seine Erschaffung
+וּלְהַסִּיחַ|und (die Gedanken) ablenken
+וּמַסִּיחַ|und lenkt (die Gedanken) ab
+הַחשֶׁךְ|die Finsternis
+שֶׁנִּדְחֶה|die weicht, verdrängt wird
+נִדְחֶה|weicht, wird verdrängt
+רְצוֹנָהּ|ihr Wille
+לְהִתְאַוֹּת|begehren
+עִנְיְינֵי|Dinge, Angelegenheiten (von …)
+לִפְעוֹל|wirken, bewirken
+לְמוֹחוֹ|zu seinem Gehirn
+וּלְבַלְבְּלוֹ|und ihn verwirren
+נִיצּוֹל|wird gerettet
+הִרְהוּר|Gedanke
+עִיּוּן|(עִיּוּן תְּפִלָּה — Andacht im Gebet, hier: ihr Mangel)
+הָרְשִׁימוּ|der Abdruck, die Spur (aramäisch)
+לְהַרְהֵר|sinnen, nachdenken
+שֶׁיְּקַבֵּל|dass er annehme
+בַּעֲלִיָּיתוֹ|bei seinem Aufsteigen
+דּוֹחֵהוּ|er stößt ihn weg
+שֶׁנִּזְכָּר|sobald er sich erinnert
+מְקַבְּלוֹ|nimmt ihn an
+מְקַבְּלָן|nimmt sie an
+קְפֵידָא|Ärger, Unmut
+דוֹמֵיהֶן|ihresgleichen
+לְהִתְנַהֵג|sich verhalten
+חִיבָּה|Zuneigung, Liebe
+קָצֶה|Rand, Äußerstes
+חַיָּיבִים|die Schuldigen
+וְיֵצֶר|und der Trieb
+שׁוֹפְטָן|richtet sie
+שׁוֹפְטֵי|die (seine Seele) richten
+מוֹשְׁלִים|herrschen
+כְּשֶׁיֵּשׁ|wenn es gibt
+לַיֵּצֶר|dem Trieb
+לְהַיֵּצֶר|dem Trieb
+דַיָּין|Richter
+פְּסַק|die Entscheidung (des Gesetzes)
+לְהַכְרִיעַ|entscheiden, den Ausschlag geben
+הַמַּכְרִיעַ|der entscheidet
+הָעוֹזְרוֹ|der ihm hilft
+עוֹזְרוֹ|hilft ihm
+אִלְמָלֵא|wenn nicht, wäre nicht
+וְהָעֵזֶר|und die Hilfe
+נִתְחַזֵּק|wurde gestärkt
+בְּהֶמְשֵׁךְ|im Lauf, im Fortgang
+הוֹכָחָה|Beweis
+שֶׁמַּהוּתוֹ|dass sein Wesen
+מוֹשֶׁלֶת|herrscht
+שֶׁיִּתְלַבְּשׁוּ|damit sie sich einkleiden
+יִתְלַבֵּשׁ|wird sich einkleiden
+מִתְגַּבֶּרֶת|erstarkt, überwindet
+וְשׂוֹנְאוֹ|und hasst ihn
+שֶׁיָּשֵׁן|der schläft
+לֵיעוֹר|erwachen
+לַא|nicht (aramäisch)
+דְּלַא|dass nicht (aramäisch)
+הַלְוַאי|o wäre es doch!
+שֶׁחוֹלֶפֶת|die vorübergeht
+וְעוֹבֶרֶת|und vergeht
+בְּהִתְגַּבְּרוּתָהּ|in ihrem Erstarken, Überwiegen
+עֶרְכָּהּ|ihr Wert, ihr Rang
+וּמַדְרֵגָתָהּ|und ihre Stufe
+מֵרוּם|von der Höhe (von …)
+דַּרְגִּין|Stufen (aramäisch)
+הָאֶמְצָעִית|die mittlere
+מְצָרִים|Grenzen, Engen
+עֲקֵבַיִים|Fersen
+עֶלְיוֹנוֹת|obere, höhere
+הַמָּסוּר|der anvertraute, übergebene
+הַבְּחִירָה|die freie Wahl
+וְלַחֲשׁוֹב|und denken
+וְהֶפְכָּהּ|und ihr Gegenteil
+חוֹמֵד|begehrt, gelüstet
+בְּאָמְרוֹ|indem er sagte
+עֲוֹנוֹתֵיכֶם|eure Sünden
+בְּהִתְלַבְּשָׁן|wenn sie sich einkleiden
+וּמִצְוֹתָיו|und Seine Gebote
+שֶׁנִּקְרְאוּ|die genannt wurden
+בְּיַהֲדוּתוֹ|in seinem Jüdischsein
+מוּבְדֶּלֶת|getrennt, abgesondert
+שׁוֹכֵחַ|vergisst
+מָאוּס|verabscheut, widerwärtig
+וְשָׂנאוּי|und verhasst
+עוֹלָמְךָ|deine (kommende) Welt
+קִבּוּל|Empfangen
+כְּהוּנַּתְכֶם|euer Priestertum
+בְּנִשְׁמוֹת|in den Seelen (von …)
+הַמִּתְגַּבְּרִים|die überwinden
+יִצְרָם|ihr Trieb
+מָארֵי|Herren, Kenner (aramäisch)
+תָמוּהַּ|verwunderlich, unverständlich
+לְהַשְׁבִּיעוֹ|ihn schwören lassen
+לִקְבּוֹעַ|festsetzen, bestimmen
+חֵמֶת|Schlauch
+מְלֵאָה|volle
+שֶׁסּוֹפָן|deren Ende ist
+לִרְקוֹב|verfaulen
+רִמָּה|Gewürm
+אַשְׁפָּה|Abfallhaufen
+יְכוֹלְתּוֹ|seine Fähigkeit
+בְּדִמְיוֹנוֹת|in Vorstellungen
+הֶרְגֵּל|Gewohnheit
+שֵׁנִי|zweiter (טֶבַע שֵׁנִי — „zweite Natur“)
+וּכְשֶׁיַּרְגִּיל|und wenn er sich gewöhnt
+לְמָאֵס|verabscheuen, verwerfen
+נַפְשוֹ|seine Seele
+כוּלֵּי|alles, ganz (aramäisch)
+שֶׁתִּתְעַבֵּר|dass (die Seele) sich in ihm einniste
+וּלְגָרְשׁוֹ|und ihn vertreiben
+וַיְגָרְשֵׁהוּ|und er vertrieb ihn
+לְקַיְּימָן|sie erfüllen
+לְנַצְּחוֹ|ihn besiegen
+לְבַטְּלוֹ|ihn abhalten, stören
+מִתּוֹרָתוֹ|von seiner Tora
+מַתְמִיד|fleißig, beständig (im Lernen)
+בְּלִמּוּדוֹ|in seinem Lernen
+תִּגְבּוֹרֶת|Übergewicht, Erstarken
+הַמָּרָה|(מָרָה שְׁחוֹרָה — „schwarze Galle“, Schwermut)
+מִתַּאֲוַת|mit der Begierde (nach …)
+מְצוּנָּן|kalt
+מְחוּסַּר|ohne, ermangelnd
+הֶרְגֵּשׁ|Gefühl, Empfinden
+פְּעוּלָּתוֹ|sein Tun
+יְרוּשָּׁתֵנוּ|unser Erbe
+לִכְלַל|der Gesamtheit (von …)
+בְּהַתְמָדָה|mit Fleiß, beständig
+מֵרְגִילוּתוֹ|als seine Gewohnheit
+פִּרְקוֹ|seinen Abschnitt (des Lernens)
+רְגִילוּת|Gewohnheit
+הָתָם|dort (aramäisch)
+מִשּׁוּק|vom Markt
+חַמָּרִים|Eseltreiber
+שֶׁנִּשְׂכָּרִים|die sich verdingen
+פַּרְסֵי|Parsot (Wegmaß; aramäisch)
+בְּזוּזָא|für einen Sus (Münze; aramäisch)
+זוּזֵי|Susim (Münzen; aramäisch)
+מֵרְגִילוּתָם|als ihre Gewohnheit
+שֶׁהוּרְגַּל|an die er gewöhnt war
+שְׁקוּלָה|wiegt gleich viel
+גַּבֵּיהֶן|(עַל גַּבֵּיהֶן — „über ihnen“)
+שֶׁמְּעוֹרֵר|dass er erweckt
+כְּשֶׁאֵין|wenn es nicht gibt
+כְּשֶׁמִּתְבּוֹנֵן|wenn er nachsinnt
+בִּינָתוֹ|sein Verstehen
+מוּרְגֶּשֶׁת|spürbare
+עִיבּוּר|Schwangerschaft, Keimzustand
+הֶעְלֵם|Verborgenheit
+כַּיָּדוּעַ|wie bekannt
+לְיוֹדְעֵי|den Kennern (von …)
+חֵן|die „verborgene Weisheit“ (Abkürzung: Chochma nistara); Gunst
+יָאֲתָה|es gebührt, ziemt sich
+שֶׁתִּכְלֶה|dass sie sich verzehre, sehne
+כָּלוֹת|verzehren sich, sehnen sich
+וּלְהִכָּלֵל|und aufgehen in
+מִנַרְתֵּקָן|aus ihrer Hülle
+כָּרְחָן|(בְּעַל כָּרְחָן — „gegen ihren Willen“)
+חָיוֹת|leben
+הֵנָּה|sie
+וּצְרוּרוֹת|und gebunden, eingeschlossen
+דִילְהוֹן|ihr (aramäisch)
+וּבְמִצְוֹתֶיהָ|und in ihren Geboten
+כִּמְשַׁל|wie im Gleichnis von
+הַמְחַבֵּק|der umarmt
+לְחַבְּקוֹ|Ihn umarmen
+וִידִיעַת|und die Kenntnis (von …)
+כְּשֶׁמַּעֲמִיק|wenn er sich vertieft
+בְּתַעֲלוּמוֹת|in den Verborgenheiten (von …)
+בִּתְבוּנַת|in der Einsicht (des Herzens)
+מְקַיְּימִים|erfüllen
+הַמְּבִיאָתוֹ|die ihn bringt
+בְּצָרְכֵי|mit den Bedürfnissen (von …)
+רָמְזוּ|sie deuteten an
+מְצָרְפָהּ|fügt sie hinzu
+מְצָרְפָן|fügt sie hinzu
+וּמְחַבְּרָן|und verbindet sie
+עֲשָׂאָהּ|hat sie getan (erfüllt)
+שֶׁבְּהִתְגַּלּוּת|die in Offenbarung sind
+לְהַעֲלוֹתָן|sie erheben
+יוֹרֶדֶת|steigt herab
+דִזְעֵיר|des Kleinen (זְעֵיר אַנְפִּין — das „kleine Antlitz“; aramäisch)
+זְעֵיר|klein (זְעֵיר אַנְפִּין — das „kleine Antlitz“; aramäisch)
+בְּנוּקְבָא|im Weiblichen, Malchut (aramäisch)
+הַמְסוּתָּרִים|die verborgenen
+עֵץ|Baum („Ez Chajim“ — das Buch von Rabbi Chajim Vital)

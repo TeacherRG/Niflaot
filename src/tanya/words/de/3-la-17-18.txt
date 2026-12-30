@@ -1,0 +1,44 @@
+# «Тания» — немецкий перевод строк 3-la-17-18.txt: «слово|Deutsch» (scripts/tanya-words.py)
+גַשְׁמִיִּית|körperliche, stoffliche
+הַחוּשׁ|der Sinn, die Erfahrung
+נִצְחִית|ewige
+לְהַפֵּךְ|umkehren, verwandeln
+מִתַּאֲווֹת|von den Begierden
+אָטוּ|ist denn …? (aramäisch)
+זוּטַרְתִּי|eine Kleinigkeit (aramäisch)
+בִּרְשׁוּתָם|in ihrer Gewalt
+עֲשִׂיַּית|das Tun, Erfüllen (von …)
+רְעוּתָא|Wille (רְעוּתָא דְלִבָּא — „Verlangen des Herzens“; aramäisch)
+וּכְשֶׁיִּתְבּוֹנֵן|und wenn er nachsinnt
+מִצְוֹתָיו|Seine Gebote
+וְתוֹלַדְתּוֹ|und seine angeborene Natur
+עֲוֹנָם|ihre Sünde
+קְרוּיִם|werden genannt
+לְהַתְחִיל|anfangen
+הַמַּפְסֶקֶת|die trennt, dazwischensteht
+שְׁבִירַת|das Zerbrechen (von …)
+וּמְרִירַת|und die Bitterkeit (von …)
+זַכּוּת|Reinheit, Lauterkeit; Verdienst
+לַהֲקִימָהּ|sie aufrichten
+מִנְּפִילָתָהּ|von ihrem Fall
+בְּעוֹדוֹ|während er noch
+כְּבוּשִׁים|bezwungen, gefangen
+וּכְשֶׁנִּשְׁבָּר|und wenn es zerbrochen ist
+קָמָה|steht auf, erhebt sich
+וּתְבוּנָתוֹ|und seine Einsicht
+וְעִנְיָינָהּ|und ihr Wesen
+פוֹשְׁעֵי|die Frevler (von …)
+בְּזִיוּוּגָם|bei ihrer Vereinigung
+דַּעֲשִׂיָּה|von Assija (der Welt der Tat)
+דַּאֲצִילוּת|von Azilut (der Welt der Emanation)
+מַמְשִׁיכִים|ziehen herab
+גִּלְגּוּלִים|Seelenwanderungen (Name eines Buches)
+הֲבָנַת|das Verstehen (von …)
+מוֹסְרִים|geben (ihr Leben) hin
+וְסוֹבְלִים|und ertragen
+עִינּוּיִם|Qualen
+בּוּרִים|Ungebildete, Unwissende
+מִתְבּוֹנְנִים|sinnen nach
+וּמַעֲנֶה|und eine Antwort
+שֶׁה׳|dass der Ewige
+הִתְלַבְּשׁוּתוֹ|Seine (seine) Einkleidung

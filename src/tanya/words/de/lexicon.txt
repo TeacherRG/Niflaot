@@ -1,0 +1,445 @@
+# «Тания» — немецкое значение «Слов ґалахи», на которые ссылается словарь Тании: «ключ lexicon-ru.json|Deutsch» (scripts/tanya-words.py)
+אִסור|Verbot
+אֵבָר|Organ, Glied
+אֹנֶס|Zwang, höhere Gewalt
+אבא|Vater
+אבוקה|Fackel
+אברהם|Awraham
+אדום|Edom
+אהרן|Aharon (der Hohepriester)
+אור|Licht
+אזהרה|Warnung, Verbot
+איבר|Organ, Glied
+אילן|Baum
+אימתי|wann
+אין|es gibt nicht, nicht
+אינו|nicht (er)
+אינן|nicht (sie)
+אלא|sondern, nur
+אמור|gesagt
+אמירה|Aussage, Worte
+אמנות|Handwerk
+אמצע|Mitte
+אנו|wir
+אסור|verboten
+אפשר|möglich
+אתרוג|Etrog
+בִטֵל|aufheben; (ein Verbot durch Vermischung) auflösen
+בא|kommen
+בה|in ihr
+בהם|in ihnen
+בו|über ihn; in ihm
+בטוי|Aussprechen (Schwuat bitui — Eid über eine Aussage)
+בטול|Aufhebung (Bittul)
+בי|in mir, bei mir (חָזַרְתִּי בִּי — ich habe es mir anders überlegt)
+ביאה|Eintritt, Kommen
+ביניהן|zwischen ihnen
+בינתים|inzwischen, in der Zwischenzeit
+בכך|damit, darin
+בכמה|in mehreren
+בפנים|innen (im Tempel)
+בקי|kundig, Kenner
+ברוך|gesegnet
+בריה|ganzes Geschöpf (löst sich in einer Mischung nicht auf)
+ברך|segnen, einen Segen sprechen
+בשביל|wegen, für
+גדול|Gewachsenes (aus dem Gesäten); Wachstum
+גזרה|Verordnung (der Weisen); Verbot
+גט|Get (Scheidebrief)
+גימטריא|Geometrie; Gematria
+גמור|vollständig, völlig
+גמר|Abschluss, Ende
+גמרא|Gemara
+גס|grob
+גרעין|Kern, Körnchen
+גרש|sich scheiden (von der Frau), den Scheidebrief geben
+דבוק|anhaftend, angewachsen
+דבור|Rede, Wort
+דין|Gesetz, Regel; Gericht
+דמה|vergleichen; meinen
+דן|richten, urteilen
+דקדוק|Einzelheit, Feinheit (des Gesetzes)
+דרסה|Derassa (Drücken des Messers ohne Bewegung)
+הַתָרָה|Lösung, Aufhebung (eines Eides, eines Gelübdes)
+האיר|leuchten; (die Augen) erhellen
+האריך|verlängern, ausdehnen
+הביא|bringen
+הגביה|hochheben, herausnehmen
+הגון|geeignet, würdig
+הדיוט|einfacher Mensch, Laie
+הודאה|Eingeständnis
+הוה|sein (aramäisch)
+הולכה|Vorwärtsbewegung (des Messers); Führen
+הוסיף|hinzufügen
+הוצאה|Herausbringen, Hinaustragen
+הוציא|herausbringen, hinaustragen; aussprechen
+הוריד|hinablassen, senken
+החזיק|als feststehend ansehen, vermuten; halten
+החזיר|zurückgeben
+היכן|wo (עַד הֵיכָן — bis wohin)
+הכביד|schwer werden, schwer machen
+הכחיש|bestreiten, widerlegen
+הכניס|hineinbringen, hineinlegen
+הלוך|Gehen, Lauf, Bewegung
+הלך|gehen
+הלכה|Gesetz (הֲלָכָה לְמֹשֶׁה מִסִּינַי — ein Gesetz, das Mosche am Sinai gegeben wurde)
+הללו|diese
+המערב|das Vermischte
+הנאה|Nutzen, Genuss
+הנהיג|führen, einen Brauch einführen
+הסיר|entfernen, abnehmen
+הסכים|zustimmen
+הספיק|rechtzeitig schaffen; ausreichen
+הסתכל|schauen, beachten
+העביר|hinüberbringen, überführen
+העלה|heben; (in einer Mischung) auflösen
+הפיל|fallen lassen, zu Fall bringen; fehlgebären
+הפליג|sich weit entfernen
+הפסיד|verderben; verlieren
+הפסיק|unterbrechen
+הפקיר|für herrenlos erklären
+הפקר|herrenloses Gut (Hefker)
+הפריש|absondern
+הפרש|Unterschied
+הצטרף|sich anschließen, (zur Zahl) hinzukommen
+הקדים|im Voraus tun, zuvorkommen
+הקים|(ein Gelübde) bestätigen; aufstellen, aufrichten
+הקריב|(ein Opfer) darbringen, näher bringen
+הרגיל|gewöhnen
+הרי|siehe, also
+הריני|siehe, ich (werde)
+הרכבה|Pfropfen (von Bäumen)
+השביע|schwören lassen, beschwören
+השג|Vermögen; הֶשֵּׂג יָד — so viel einer geben kann
+השתמש|gebrauchen, benutzen
+התבונן|nachsinnen, genau hinschauen
+התחזק|stark werden, sich halten
+התחיל|anfangen
+התיר|erlauben; losbinden
+התנה|eine Bedingung stellen
+התערב|sich vermischen
+התפרנס|sich ernähren, seinen Unterhalt haben
+התר|Erlaubnis (Heter)
+התרחק|sich fernhalten
+ולד|Junges, Frucht (eines Tieres)
+זהו|das ist
+זהיר|vorsichtig, achtsam
+זוז|Sus (Münze)
+זכות|Verdienst
+זמן|Zeit
+זן|ernähren, versorgen
+זק|Blitz, Funke
+זר|Nicht-Kohen (Sar), Fremder
+זרוע|besät
+זרז|antreiben, anspornen
+זריעה|Aussaat
+זרעון|Gartensamen, Saatpflanze
+חֲלָדָה|Chalada (das Messer ist unter den Organen oder der Haut verborgen)
+חָשַׁשׁ|befürchten, Bedenken haben
+חבור|Verbindung; Werk, Buch
+חובה|Pflicht
+חזוק|Stärkung, Bekräftigung
+חזר|zurückkehren
+חיב|verpflichtet; schuldig
+חיוב|Strafe, Schuld
+חל|wirksam werden, (von einem Verbot) gelten
+חלול|Entweihung, Verletzung
+חלוף|Vertauschung
+חלוק|geteilt
+חלק|verteilen; teilen
+חמור|streng, schwer
+חמש|ein Fünftel (Chomesch)
+חס|schonen, Mitleid haben
+חסידות|Frömmigkeit
+חקירה|Prüfung, Untersuchung
+חרטה|Reue (über einen Eid)
+חש|befürchten, sich sorgen
+חשב|berechnen, abrechnen
+חשיבות|Bedeutung, Wichtigkeit
+חתיכה|Stück
+טִמֵא|unrein machen
+טהרה|rituelle Reinheit; rituell reine Speisen
+טלית|Mantel, Umhang; Tallit
+טמא|rituell unrein
+טעה|sich irren
+טעות|Irrtum
+טענה|Forderung, Klage; Einwand
+טפה|Tropfen
+ידוע|bekannt
+ידיעה|Wissen, Kenntnis
+יעקב|Jaakow
+יצחק|Jizchak
+ירושלים|Jeruschalajim
+ישמעאל|Jischmael
+ישראל|Jude (wörtl. „Israel“)
+יתר|überschüssig; größer
+כאלו|als ob
+כאן|hier
+כגון|zum Beispiel
+כולל|umfassend
+כונה|Absicht
+כוסף|Trester (von Datteln)
+כועס|zornig
+כזו|eine solche
+כיון|da, sobald
+כך|so (אַחַר כָּךְ — danach)
+כלאים|Mischung (verbotene Mischungen: Saaten, Tiere, Stoffe)
+כלום|irgendetwas (אֵינוֹ כְּלוּם — nichts)
+כלומר|das heißt
+כלל|Ganzes, allgemeine Regel; (אֵין … כְּלָל — überhaupt nicht)
+כלפי|in Richtung auf, gegenüber
+כמותן|ihresgleichen
+כנוי|Beiname, Ersatzname (für den Namen des Ewigen)
+כנסת|Versammlung (בֵּית הַכְּנֶסֶת — Synagoge)
+כפול|gefaltet, doppelt
+כפורים|Sühne (יוֹם הַכִּפּוּרִים — Jom Kippur)
+כפירה|Leugnen (einer Schuld), Ketzerei
+כפר|leugnen
+כרת|Karet („Abschneiden“ der Seele)
+כשהוא|wenn er
+כתוב|geschrieben; die Schrift
+לָךְ|Dir
+לֹבֶן|Weiße
+לבישה|Tragen (von Kleidung)
+לה|ihr
+להגן|schützen
+להו|(aramäische Partikel)
+להם|ihnen
+להרבות|vermehren, hinzufügen
+לו|ihm
+לולב|Lulaw (Palmzweig)
+לזו|zur anderen
+לחשש|befürchten
+לי|für mich, mir
+לישן|schlafen
+לישראל|für einen Juden
+לך|dir
+לכאן|hierher
+לכם|euch, euer
+למד|lehren
+לנו|uns
+לסורו|zu seinem früheren (schlechten) Weg
+לפחות|in weniger
+לפיכך|deshalb
+לקים|erfüllen, erhalten
+לתוכה|in sie hinein
+מְעֹרָב|vermischt
+מִנַיִן|woher (aus welchem Vers weiß man das)
+מֶחֱצָה|Hälfte
+מבדל|getrennt, abgesondert
+מבטא|Ausspruch (Ersatz für das Wort „Eid“)
+מהם|von ihnen, durch sie
+מהן|von ihnen
+מוטב|besser, gut
+מומר|Abtrünniger (Mumar)
+מוסיף|hinzufügend
+מועט|gering, wenig
+מזו|von der anderen
+מזיד|vorsätzlich
+מזל|Sternbild, Masal (Geschick)
+מחה|Einspruch erheben
+מחילה|Vergebung (Befreiung von einem Eid)
+מחל|vergeben, erlassen
+מחצה|Trennwand; Zwerchfell
+מיחד|besonderer, eigener (vom Namen des Ewigen)
+מיתה|Tod
+מכאן|von hier; von dieser Seite (פָּחוֹת מִכָּאן — weniger als das)
+ממון|Vermögen, Geld
+ממנו|von ihm
+ממש|Substanz, Greifbares
+מנהג|Brauch
+מנין|Zählung, Zahl
+מניעה|Verhinderung, Zurückhaltung
+מסה|Maß, Mittel (nach Vermögen)
+מסיני|vom Sinai
+מסר|übergeben
+מעוט|Geringes, kleine Menge
+מעות|Geld
+מעט|verringern
+מערב|Westen
+מצוי|häufig, üblich
+מצרים|Ägypten
+מקצת|ein Teil
+מרק|reinigen, polieren
+משה|Mosche
+משהו|eine Winzigkeit
+משום|wegen, aufgrund von
+משמע|Bedeutung, Sinn
+מתעסק|der ohne Absicht handelt
+מתר|erlaubt
+נֶחְלַק|sich teilen
+נאה|schön, geziemend
+נאמר|gesagt werden
+נגמר|beendet werden, entschieden werden
+נדבק|anhaften, anwachsen
+נדוי|Niddui (Ausschluss, Bann)
+נדחה|zurückgestellt werden, (dem Wichtigeren) weichen
+נהג|sich verhalten, gehen; einen Brauch halten
+נהנה|genießen, Nutzen haben
+נהרג|getötet werden
+נודע|bekannt werden
+נולד|geboren werden, entstehen
+נזכר|sich erinnern
+נזרע|gesät werden
+נחלק|geteilt werden; verschiedener Meinung sein
+נחשב|gelten, angesehen werden
+נטיעה|Setzling
+נטל|genommen, entfernt werden
+נכנס|eintreten
+נמלך|sich beraten, nachfragen
+נמצא|sich befinden, sich erweisen
+נמשך|sich hinziehen, andauern
+נסתלק|weggehen, entfernt werden; (auf einen Anteil) verzichten
+נעוץ|eingesteckt
+נעלם|verborgen sein, verschwinden
+נעשה|werden; getan werden
+נפגם|beschädigt werden, schartig werden
+נפטר|frei werden (von einer Pflicht)
+נפיחה|Aufblasen, Blähung
+נפילה|Fall, Sturz
+נפרע|eingefordert werden (von einer Strafe)
+נקרא|genannt werden
+נר|Leuchte, Kerze
+נראה|scheinen; sichtbar sein
+נשבר|zerbrechen
+נשמע|gehört werden
+נשרף|verbrennen, verbrannt werden
+נשתנה|sich verändern
+נשתעבד|verpflichtet werden
+נתבאר|erklärt werden
+נתבטל|aufgehoben werden, die Geltung verlieren
+נתגלה|sich zeigen, offenbar werden
+נתהפך|sich umdrehen
+נתון|gegeben
+נתחיב|verpflichtet werden, (einer Strafe) verfallen
+נתינה|Geben, Übergabe
+נתכון|beabsichtigen, meinen
+נתמעט|sich verringern
+נתקים|sich erfüllen, in Erfüllung gehen
+סדר|Ordnung, Reihe
+סופר|Schriftgelehrter (סוֹפְרִים — die Weisen)
+סים|(Grenzen) bezeichnen; abschließen
+סימן|Zeichen, Merkmal
+סיני|Sinai
+סכין|Messer
+סלסל|(das Haar) pflegen, kräuseln
+סלק|wegräumen, entfernen
+סנהדרין|Sanhedrin (das oberste Gericht)
+סעודה|Mahl
+ספק|Zweifel
+סקילה|Steinigung (Skila)
+סרוח|übelriechend, verdorben
+סתום|verschlossen, verstopft
+סתירה|Alleinsein (einer Frau mit dem Mann, vor dem ihr Mann sie gewarnt hat)
+סתם|einfach, ohne nähere Angabe (סְתַם יֵינָם — ihr Wein überhaupt)
+סתר|niederreißen; (gezählte Tage) ungültig machen
+עֲבֵרָה|Übertretung, Vergehen
+עֵסֶק|Sache, Beschäftigung; Mühe
+עבי|Dicke
+עגול|Kreis, Ring
+עדין|noch
+עובד|Diener, Anbeter (von Götzen)
+עובדכוכביםומזלות|Götzendiener (wörtl. „Diener der Sterne und Sternbilder“)
+עזרא|Esra
+עכב|aufhalten, hindern
+עכוב|Aufhalten, Verzögerung
+עלוי|Aufschlag, höheres Gebot
+עמהן|mit ihnen
+ענוי|Kasteiung, Entbehrung (עִנּוּי נֶפֶשׁ — Selbstbeschränkung)
+עסק|sich beschäftigen
+עקר|Hauptsache, Wesen; Grundlage
+עשרון|Issaron, ein Zehntel Efa (Mehlmaß)
+פְגָם|Makel, Beeinträchtigung (des Geschmacks)
+פָחות|geringer, vermindert
+פגימה|Makel, Scharte
+פגם|(den Geschmack) beeinträchtigen
+פחות|weniger
+פחת|weniger werden; weniger geben
+פטור|frei (von Strafe)
+פנאי|freie Zeit, Gelegenheit
+פנוי|frei, unbesetzt
+פסול|untauglich, ungültig (passul)
+פסוק|durchtrennt (Pessuka)
+פסק|entscheiden; (einen Preis) festsetzen
+פרוטה|Pruta (kleine Münze)
+פרישות|Enthaltsamkeit, Zurückhaltung
+פרנסה|Unterhalt, Lebensunterhalt
+פרע|bezahlen, (eine Schuld) begleichen; aufdecken, entblößen
+פרק|Frist, Zeit; Gelenk
+פרש|erklären, auslegen
+פרשה|Verzweigung (Knochen des Kreuzbeins)
+פשוט|einfach; verbreitet
+צבור|Gemeinde, Allgemeinheit
+צור|Feuerstein, Fels
+צער|Leid, Kummer
+צריך|bedürfend; nötig
+צרף|hinzufügen, verbinden
+קִיֵם|erfüllen, erhalten
+קָדַם|vorangehen, zuvorkommen
+קבוע|festgesetzt, fest
+קבלה|Überlieferung (Kabbala); Empfangen
+קדוש|Heiligung
+קדם|bevor, vorher
+קדשה|Heiligkeit
+קדשים|Heiliges, Opfer
+קיום|Erhaltung, Bestehen
+קים|bestehend, unversehrt
+קיתון|Krug
+קלפה|Schale, Hülle
+קם|stehen, aufstehen; an die Stelle treten
+קצוב|festgesetzt, bestimmt
+קר|Kälte
+קרבן|Opfer (Sühnopfer)
+קרוב|Annäherung; בְּקֵרוּב — ungefähr
+קרוי|genannt
+רְאָיָה|Beweis
+ראובן|Reuwen
+ראוי|geeignet, gebührend
+ראיה|Sehen; Beweis
+רגיל|gewohnt, geübt
+רחוק|Entfernung, Ferne
+רמז|Andeutung
+רפואה|Heilung, Heilkunst
+רצועה|Streifen, Riemen
+רצוף|ununterbrochen, hintereinander
+רשאי|berechtigt, befugt
+רשות|Bereich; (öffentlicher oder privater) Bereich; Erlaubnis
+שִׁתֵף|verbinden, beigesellen
+שבו|der in ihm ist
+שבח|Wertzuwachs, Gewinn
+שבר|zerbrechen
+שהיה|Verzögerung (Schehija beim Schächten)
+שוה|gleich
+שוטה|Geistesgestörter (Schote)
+שום|Knoblauch
+שונא|Hasser, Feind
+שורה|Reihe
+שלה|ihr, das Ihre
+שליח|Bote, Beauftragter (Schaliach)
+שלנו|unser
+שם|legen, stellen
+שמא|vielleicht, dass nicht etwa
+שמואל|Schmuel, der Prophet
+שמירה|Bewachung, Aufsicht
+שמעון|Schimon
+שמתא|Schamta (Bann; aramäisch)
+שנה|ändern, ungewöhnlich tun
+שני|zwei
+שעבוד|(Schuld-)Verpflichtung
+שעה|Stunde; Zeit
+שעור|Maß
+שער|schätzen, messen
+שרוי|erlaubt (wörtl. „gelöst“)
+תוך|Inneres, Mitte
+תוספת|Hinzufügung, Zusatz
+תינוק|Kind
+תלוי|aufgehängt, hängend
+תלמוד|Lernen, Lehre; Talmud
+תערבת|Mischung
+תפיסה|Festhalten, Ergreifen (תְּפִיסַת יָד — Nutzungsrecht)
+תפלין|Tefillin
+תפס|ergreifen, halten
+תקוע|eingesteckt, eingefügt
+תקנה|Verordnung, Abhilfe (Takkana)
+תשלום|Ergänzung zur vollen Zahl
+תשמיש|Gebrauch, Benutzung

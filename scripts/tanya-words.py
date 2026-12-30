@@ -2,7 +2,7 @@
 """
 «Тания — урок в день»: the window over a tapped word (owner, 26.12.2026: «чтобы в Тании при нажатии на слова тоже появлялся перевод»).
 
-    python3 scripts/tanya-words.py build                 # src/tanya/words/*.txt + the Tanakh dictionary → public/tanya/words/<ru|en>.json
+    python3 scripts/tanya-words.py build                 # src/tanya/words/*.txt + the Tanakh dictionary → public/tanya/words/<ru|en|de>.json
     python3 scripts/tanya-words.py build --check         # the files of the site are fresh (npm run check)
     python3 scripts/tanya-words.py todo <from> <to> [out]  # the words of these portions (ids or dates) without a translation, in context
 
@@ -11,6 +11,10 @@ Two layers, both keyed by the word WITH its vowels (vkey of fetch-rambam.py — 
 2. what is left — automatically, the DICTIONARY meaning only: the same vocalized form in Tanakh (Open Scriptures parsing of the
    Prophets, Writings and Torah) → the headword and its translation in the project's dictionary; also with the prefixes
    ו ה ב ל מ כ ש ד cut off. The page shows it as the base form, not as a translation of the word in place.
+
+German (owner, 30.12.2026: «почему Тании нет перевода слов на немецком» — «да»): src/tanya/words/de/<the same file>.txt — «слово|Deutsch»
+for every line of layer 1, and de/lexicon.txt — «key of lexicon-ru.json|Deutsch» for the halachah words the Tanya's dictionary points at
+(«Слова ґалахи» have no German of their own). A new line of layer 1 needs its German line: the build stops and names it.
 
 The site's file: {vkey: [translation in place, base form, dictionary id (Strong's number or h:<halachah word>), prefixes, suffix, meaning of the
 base form in the Tanya]} — empty ones are "", trailing ones are cut.
@@ -73,6 +77,31 @@ def hand():
                 base.add(k)
             out[k] = (p[1], p[2], nfc(p[3]))
     return out
+
+def german(h):
+    """the German of the hand-made lines (by the same key) and of the halachah words the dictionary points at"""
+    de, lex = {}, {}
+    for f in sorted(SRC.glob('*.txt')):
+        g = SRC / 'de' / f.name
+        for n, line in enumerate(g.read_text().splitlines() if g.exists() else [], 1):
+            if not line.strip() or line.startswith('#'):
+                continue
+            p = [x.strip() for x in line.split('|')]
+            if len(p) != 2 or not all(p):
+                sys.exit(f'de/{f.name}:{n}: «слово|Deutsch»: {line}')
+            if tkey(p[0]) not in h:
+                sys.exit(f'de/{f.name}:{n}: {p[0]} is not a word of {f.name}')
+            de[tkey(p[0])] = p[1]
+    miss = [k for k in h if k not in de]
+    if miss:
+        sys.exit('src/tanya/words/de: no German line for ' + ', '.join(miss[:20]) + (f' … ({len(miss)})' if len(miss) > 20 else ''))
+    for n, line in enumerate((SRC / 'de' / 'lexicon.txt').read_text().splitlines(), 1):
+        if line.strip() and not line.startswith('#'):
+            p = [x.strip() for x in line.split('|')]
+            if len(p) != 2 or not all(p):
+                sys.exit(f'de/lexicon.txt:{n}: «ключ|Deutsch»: {line}')
+            lex[p[0]] = p[1]
+    return de, lex
 
 def tanakh():
     """vocalized form → (prefixes, id, suffix), when the form is always the same word"""
@@ -181,9 +210,14 @@ def build():
         return ''
     # a word of the hand-made lines with other prefixes: its base form, and as the meaning — the line of that form
     hfind = finder({k: ('', k, '') for k in h})
-    ru, en, stat = {}, {}, {}
-    def put(k, r, e, base, link, pre='', suf='', br='', be=''):
-        for d, t, b in ((ru, r, br), (en, e, be)):
+    hde, lexde = german(h)
+    ru, en, de, stat, nolex = {}, {}, {}, {}, set()
+    def put(k, r, e, base, link, pre='', suf='', br='', be='', g='', bg=''):
+        if link.startswith('h:') and not bg:
+            # «Слова ґалахи» are Russian and English only: the German meaning of the word goes into the Tanya's own file
+            bg = lexde.get(link[2:], '')
+            bg or nolex.add(link[2:])
+        for d, t, b in ((ru, r, br), (en, e, be), (de, g, bg)):
             x = [t, base, link, pre, suf, b]
             while len(x) > 1 and not x[-1]:
                 x.pop()
@@ -199,19 +233,19 @@ def build():
                 n[0] += 1
                 base, link = linked(k)
                 own = h.get(tkey(h[k][2])) if h[k][2] and tkey(h[k][2]) != k else None
-                put(k, h[k][0], h[k][1], base, link, br=own[0] if own else '', be=own[1] if own else '')
+                put(k, h[k][0], h[k][1], base, link, br=own[0] if own else '', be=own[1] if own else '', g=hde[k], bg=hde[tkey(h[k][2])] if own else '')
                 continue
             x = number(k)
             if x:
                 n[0] += 1
-                put(k, str(x), str(x), '', '')
+                put(k, str(x), str(x), '', '', g=str(x))
                 continue
             a = hfind(k)
             if a:
                 n[1] += 1
                 r, e, _ = h[a[1]]
                 # the line of the word without the prefix gives both the meaning in the Tanya and the base form
-                put(k, '', '', linked(a[1])[0] or nfc(re.sub('[.,:;״]', '', a[1])), linked(a[1])[1], a[0], '', r, e)
+                put(k, '', '', linked(a[1])[0] or nfc(re.sub('[.,:;״]', '', a[1])), linked(a[1])[1], a[0], '', r, e, bg=hde[a[1]])
                 continue
             a = find(k)
             if a:
@@ -220,7 +254,9 @@ def build():
             else:
                 n[2] += 1
         stat[id] = n
-    return {'ru': ru, 'en': en}, stat
+    if nolex:
+        sys.exit('src/tanya/words/de/lexicon.txt: no German for ' + ', '.join(f'{k} ({lexs["ru"][k][1]})' for k in sorted(nolex)))
+    return {'ru': ru, 'en': en, 'de': de}, stat
 # the Tanakh namesake of the base form is another word: the window shows the line's own form and meaning
 NO_LINK = {tkey(w) for w in ('שִׁכְחָה', 'נֵעוֹר', 'יְנִיקָה', 'אֵבֶר', 'חוּשׁ', 'בּוּר', 'פִּנָּה', 'כָּבוּשׁ', 'תֵּבָה', 'פֶּרֶק', 'פַּרְסָה', 'קָבַע', 'שָׁרָה', 'רוּם', 'מַאֲמָר', 'מֵצַר',
                                'חֶבֶל', 'צִמָּאוֹן', 'פֵּרֵשׁ', 'אֶמְצָעִי', 'עֲלִיָּה', 'חוֹמֶר', 'כַּד', 'עִילָּה', 'שׁוֹנִים', 'חִיּוּנִי', 'דְּפוּס', 'חֵמֶת')}
