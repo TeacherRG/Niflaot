@@ -21,6 +21,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LESSONS, PARSHIOT } from '../src/lessons';
 import { displayNames } from '../src/core/names';
+import { allStories, type StoriesIndex } from '../src/core/stories';
+import { storySlug } from '../src/core/storyNarration';
 import { PODCAST_RELEASE, PODCAST_VERSION, episodeTitle, type PodcastEpisodes } from '../src/core/podcast';
 
 const arg = (name: string) => {
@@ -59,9 +61,19 @@ function pcmOf(wav: Uint8Array) {
   return { rate: v.getUint32(24, true), pcm: wav.slice(44, 44 + v.getUint32(40, true)) };
 }
 
+/** what becomes an episode: the lessons, and the «Рассказы Танаха» (their own feed — podcast-stories*.xml) */
+interface Show { slug: string; title: string; album: string }
+const storyIndex = (lang: string) => JSON.parse(readFileSync(`public/stories/${lang === 'ru' ? '' : `${lang}/`}index.json`, 'utf8')) as StoriesIndex;
+const shows = (lang: 'ru' | 'en' | 'de'): Show[] => [
+  ...LESSONS.filter((l) => l.texts[lang]).map((l) => {
+    const parsha = PARSHIOT[l.parsha].name[lang] ?? PARSHIOT[l.parsha].name.ru;
+    return { slug: l.slug, title: displayNames(episodeTitle(l.texts[lang]!.title.replace(/<[^>]+>/g, ''), parsha)), album: { ru: 'Нифлаот', en: 'Niflaot', de: 'Niflaot' }[lang] };
+  }),
+  ...allStories(storyIndex(lang)).map((m) => ({ slug: storySlug(m.n), title: displayNames(m.t), album: { ru: 'Рассказы Танаха', en: 'Stories of the Tanakh', de: 'Geschichten des Tanach' }[lang] })),
+];
+
 for (const lang of LANGS)
-  for (const l of LESSONS) {
-    if (!l.texts[lang]) continue;
+  for (const l of shows(lang)) {
     const r = await fetch(`${SITE}/tts/${lang}/${l.slug}.json`);
     if (!r.ok) continue;
     const { parts } = (await r.json()) as { parts: { h: string }[] };
@@ -76,7 +88,7 @@ for (const lang of LANGS)
       audio.push(pcmOf(new Uint8Array(await a.arrayBuffer())));
     }
     if (audio.length < parts.length) {
-      console.log(`${lang} ${l.slug}: ${audio.length} of ${parts.length} parts recorded — later`);
+      if (audio.length || !l.slug.startsWith('story-')) console.log(`${lang} ${l.slug}: ${audio.length} of ${parts.length} parts recorded — later`);
       continue;
     }
     const rate = audio[0].rate;
@@ -91,18 +103,16 @@ for (const lang of LANGS)
     });
     const seconds = Math.round(audio.reduce((s, a) => s + a.pcm.length, gap.length * (audio.length - 1)) / 2 / rate);
 
-    const tx = l.texts[lang]!;
     const file = `${lang}-${l.slug}-${id}.mp3`;
     const out = join(tmp, file);
-    const parsha = PARSHIOT[l.parsha].name[lang] ?? PARSHIOT[l.parsha].name.ru;
-    const title = displayNames(episodeTitle(tx.title.replace(/<[^>]+>/g, ''), parsha));
+    const title = l.title;
     execFileSync('ffmpeg', [
       '-hide_banner', '-loglevel', 'error', '-y',
       '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw,
       // 44.1 kHz — what every podcast app plays without a hitch
       '-ar', '44100', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k',
       '-id3v2_version', '3', '-metadata', `title=${title}`, '-metadata', 'artist=Niflaot',
-      '-metadata', `album=${{ ru: 'Нифлаот', en: 'Niflaot', de: 'Niflaot' }[lang]}`, '-metadata', 'genre=Podcast',
+      '-metadata', `album=${l.album}`, '-metadata', 'genre=Podcast',
       out,
     ]);
     const bytes = readFileSync(out).length;
