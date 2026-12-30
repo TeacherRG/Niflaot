@@ -5,8 +5,15 @@
 name: Pre-record narration
 
 on:
+  schedule:
+    # «Рассказы Танаха» для подкаста: каждый день, кроме Шабата, до 40 новых записей из того, что осталось от дневного лимита
+    # Gemini (день лимита кончается в 09:00 по Вене; видео «Мишлей» и Тании к этому часу уже записаны)
+    - cron: '23 6 * * 0-5'
   workflow_dispatch:
     inputs:
+      stories:
+        description: 'Stories of the Tanakh for the podcast: how many new recordings at most (empty — lessons and days, as before)'
+        default: ''
       lang:
         description: 'Language: ru, en or de'
         default: 'ru'
@@ -29,6 +36,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx scripts/tts-prerecord.ts --lang "${{ inputs.lang || 'ru' }}" --days "${{ inputs.days || '14' }}"
+      - run: |
+          if [ "${{ github.event_name }}" = schedule ]; then npx tsx scripts/tts-prerecord.ts --lang ru --stories --budget 40
+          elif [ -n "${{ inputs.stories }}" ]; then npx tsx scripts/tts-prerecord.ts --lang "${{ inputs.lang || 'ru' }}" --stories --budget "${{ inputs.stories }}"
+          else npx tsx scripts/tts-prerecord.ts --lang "${{ inputs.lang || 'ru' }}" --days "${{ inputs.days || '14' }}"; fi
         env:
           ASSISTANT_URL: ${{ vars.ASSISTANT_URL }}
