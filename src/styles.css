@@ -6991,3 +6991,10 @@ html[dir=rtl] .rd-part-h{direction:rtl}
 .rd-part-more{font:600 13px var(--f-body);color:var(--gold-deep);white-space:nowrap}
 .rd-part-fold[open]{padding-bottom:8px}
 @media print{.rd-part-more{display:none}.rd-part-fold{border:0;padding:0}}
+
+/* «Только перевод» (owner, 30.12.2026): пословный перевод обычным текстом, без иврита и транслита */
+.rd-text.rd-only-gl{font-family:var(--f-body);text-align:start}
+.shacharit-page .sd-only-gl{font-family:var(--f-body);font-size:1.12em;line-height:1.6;text-align:start;color:var(--ink);margin:0 0 .5em}
+.shacharit-page .sd-only-gl .rd-w{padding-inline:0}
+.rd-text.rd-only-gl .rd-w{display:inline;white-space:normal;padding-inline:0;margin-inline:0}
+.rd-text.rd-only-gl .rd-bw{white-space:normal}

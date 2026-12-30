@@ -64,6 +64,7 @@ export function ReadingSettings({
   const gloss = layout && view.glossLang !== 'none';
   const paired = view.tr !== 'he' || gloss;
   const withHebrew = view.tr === 'duo' || (gloss && view.tr === 'he');
+  const only = gloss && view.glOnly;
   const root = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, root, close);
@@ -136,15 +137,17 @@ export function ReadingSettings({
                     : [])]}
             </>
           )}
-          {layout && paired && withHebrew && (
+          {layout && paired && (withHebrew || gloss) && (
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{t('reading.cols')}</div>
-              {item(!view.cols, 'אב/ab', t('reading.cols.no'), t('reading.cols.no.d'), () => setV({ ...view, cols: false }))}
-              {item(view.cols, 'ab|אב', t('reading.cols.yes'), t('reading.cols.yes.d'), () => setV({ ...view, cols: true }))}
+              {item(!only && !(withHebrew && view.cols), 'אב/ab', t('reading.cols.no'), t('reading.cols.no.d'), () => setV({ ...view, cols: false, glOnly: false }))}
+              {withHebrew && item(!only && view.cols, 'ab|אב', t('reading.cols.yes'), t('reading.cols.yes.d'), () => setV({ ...view, cols: true, glOnly: false }))}
+              {/* только перевод — обычным текстом, без иврита и транслита (владелец, 30.12.2026) */}
+              {gloss && item(only, 'ab', t('reading.cols.only'), t('reading.cols.only.d'), () => setV({ ...view, glOnly: true }))}
             </>
           )}
-          {layout && paired && !(withHebrew && view.cols) && (
+          {layout && paired && !only && !(withHebrew && view.cols) && (
             <>
               <div className="tk-view-sep" />
               <div className="tk-view-head">{t('reading.trDir')}</div>

@@ -275,6 +275,8 @@ interface LineProps {
   glossLang?: string;
   /** два столбца: слева транслит / перевод, справа иврит (владелец, 16.12.2026) */
   cols?: boolean;
+  /** только перевод — обычным текстом, без иврита и транслита (владелец, 30.12.2026) */
+  only?: boolean;
 }
 
 /**
@@ -330,7 +332,7 @@ function Notes({ keys }: { keys: string[] }) {
 /** длина пословного перевода → размер: перевод всегда одной строкой, длинный — чуть мельче (строки ровные; владелец, 10.12.2026) */
 const glSize = (g: string) => (g.length > 24 ? ' sd-gl-xl' : g.length > 17 ? ' sd-gl-l' : g.length > 12 ? ' sd-gl-m' : '');
 
-const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, dim, onTap, translate = false, glossary = {}, glossLang = 'de', cols = false }: LineProps) {
+const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir, active, past, dim, onTap, translate = false, glossary = {}, glossLang = 'de', cols = false, only = false }: LineProps) {
   const he = (x: string) => (taamim ? x : stripTaamim(x));
   const trs = useMemo(
     () => (tr === 'he' ? [] : line.words.map((w) => (w.start ? cap : (x: string) => x)(translitSiddurToken(stripTaamim(w.he), lang, pron)))),
@@ -362,6 +364,30 @@ const PrayerLine = memo(function PrayerLine({ line, tr, lang, pron, taamim, dir,
   );
   // два столбца (владелец, 16.12.2026): слева — транслит и / или перевод строкой, справа — иврит; подсветка идёт по обоим
   // (слово слева — та же подсветка, но без `data-i`: место чтения и прокрутку ищут по ивриту)
+  if (only && translate) {
+    const groups = glossGroups(glossary, line.words);
+    return (
+      <p className="shacharit-line sd-only-gl" dir="ltr" lang={glossLang}>
+        {groups.map((g, n) => {
+          const head = g.find((k) => glossOf(glossary, line.words, k) !== '') ?? g[0];
+          const first = line.words[g[0]];
+          const last = line.words[g[g.length - 1]];
+          const text = (line.words[head].big || first.big || first.start ? capFirst : (x: string) => x)(glossOf(glossary, line.words, head));
+          const on = g.some((k) => line.words[k].i === active);
+          const done = dim && (past || (active >= 0 && last.i < active));
+          return (
+            <Fragment key={first.i}>
+              {g.map((k) => line.words[k].notes && <Notes key={k} keys={line.words[k].notes!} />)}
+              <span data-i={first.i} className={`rd-w${first.big ? ' sd-big' : ''}${on ? ' rd-on' : done ? ' rd-past' : ''}`} onClick={() => onTap(first.i)}>
+                {text && (first.pre ?? '') + text + gap(g[g.length - 1])}
+              </span>{' '}
+              {n === groups.length - 1 && line.tail && <Notes keys={line.tail} />}
+            </Fragment>
+          );
+        })}
+      </p>
+    );
+  }
   if (cols && (tr === 'duo' || (translate && tr === 'he'))) {
     const groups = translate ? glossGroups(glossary, line.words) : [];
     return (
@@ -859,7 +885,7 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
   const [hl, setHl] = useState<'stopped' | 'playing' | 'paused'>('stopped');
   useKeepAwake(hl === 'playing');
   useHideChromeOnScroll();
-  useFitColumns(readerRef, view.cols, [view.size, view.tr, view.glossLang, view.pron, view.taamim, prayer]);
+  useFitColumns(readerRef, view.cols && !view.glOnly, [view.size, view.tr, view.glossLang, view.pron, view.taamim, prayer]);
   const [rate, setRate] = useState(1);
   const remainingMs = useRef<number | null>(null);
   const deadline = useRef(0);
@@ -1112,7 +1138,8 @@ export function ShacharitPage({ prayer = 'shacharit' }: { prayer?: Prayer }) {
                           translate={section.torah ? !!torahGl[si] : !!glossFor(view.glossLang, prayer, section.key)}
                           glossary={section.torah ? (torahGl[si] ?? EMPTY) : (glossaries[glossFor(view.glossLang, prayer, section.key)?.url ?? ''] ?? EMPTY)}
                           glossLang={view.glossLang}
-                          cols={view.cols}
+                          cols={view.cols && !view.glOnly}
+                          only={view.glOnly}
                         />
                       </div>
                       </Fragment>
