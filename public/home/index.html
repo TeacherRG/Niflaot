@@ -167,7 +167,7 @@
   const TR = {
     "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
     "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
-    "Главная": ["ראשי", "Home"], "Мои святыни": ["הפריטים שלי", "My items"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
+    "Главная": ["ראשי", "Home"], "Мои мезузы и тфилин": ["המזוזות והתפילין שלי", "My mezuzot and tefillin"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
     "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
     "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
     "Сегодня": ["היום", "Today"],
@@ -186,7 +186,7 @@
     "Поиск по названию или помещению": ["חיפוש לפי שם או חדר", "Search by name or room"],
     "Записей пока нет": ["אין עדיין רשומות", "No records yet"], "Ничего не найдено": ["לא נמצא דבר", "Nothing found"], "В архиве пусто": ["הארכיון ריק", "The archive is empty"],
     "Личная запись": ["רשומה אישית", "Personal record"], "Есть паспорт на портале": ["יש דרכון בפורטל", "Has a portal passport"],
-    "← Мои святыни": ["→ הפריטים שלי", "← My items"],
+    "← Мои мезузы и тфилин": ["→ המזוזות והתפילין שלי", "← My mezuzot and tefillin"],
     "Изменить": ["עריכה", "Edit"], "В архив": ["לארכיון", "Archive"], "Вернуть из архива": ["להחזיר מהארכיון", "Restore"], "Удалить навсегда": ["למחוק לצמיתות", "Delete forever"],
     "Событие": ["אירוע", "Event"], "Добавить событие": ["הוספת אירוע", "Add an event"], "Напомнить": ["להזכיר", "Remind me"],
     "Где висит мезуза": ["היכן קבועה המזוזה", "Where the mezuzah hangs"], "Фото двери или косяка — чтобы не путать мезузы между комнатами.": ["תמונת הדלת או המשקוף — כדי לא לבלבל בין מזוזות.", "A photo of the door or doorpost, so the mezuzot are not mixed up."],
@@ -251,7 +251,7 @@
     "Копия записей в файле": ["עותק הרשומות בקובץ", "A copy of your records in a file"],
     "Копия в файле — с фотографиями. Загрузка копии заменяет нынешние записи.": ["העותק בקובץ כולל תמונות. טעינת עותק מחליפה את הרשומות הנוכחיות.", "The file copy includes photos. Loading a copy replaces the current records."],
     "Удалить все записи, историю, фото и напоминания? Они удалятся и из аккаунта, на всех устройствах. Это нельзя отменить.": ["למחוק את כל הרשומות, ההיסטוריה, התמונות והתזכורות? הן יימחקו גם מהחשבון, בכל המכשירים. אי אפשר לבטל.", "Delete all records, history, photos and reminders? They are deleted from the account too, on all devices. This cannot be undone."],
-    "Справочник": ["מדריך", "Reference"], "Источник": ["מקור", "Source"], "Проверка раввином: ожидается": ["בדיקת רב: ממתין", "Rabbinic review: pending"],
+    "Справочник": ["מדריך", "Reference"], "Коротко о главном": ["העיקר בקצרה", "The essentials in brief"], "Источник": ["מקור", "Source"], "Проверка раввином: ожидается": ["בדיקת רב: ממתין", "Rabbinic review: pending"],
     "Где и как крепят мезузу": ["היכן וכיצד קובעים מזוזה", "Where and how a mezuzah is affixed"],
     "Мезузу крепят на правый косяк по ходу входа в помещение, в начале верхней трети высоты проёма. О наклоне, о комнатах, где мезуза не нужна, и о благословении спросите раввина.": ["קובעים את המזוזה במזוזת הפתח הימנית לנכנס, בתחילת השליש העליון של גובה הפתח. על ההטיה, על חדרים הפטורים ועל הברכה — שאלו רב.", "A mezuzah is affixed to the right doorpost as one enters, at the start of the upper third of the doorway's height. Ask a rabbi about the slant, rooms that are exempt, and the blessing."],
     "Шулхан Арух, Йоре Деа 289": ["שולחן ערוך, יורה דעה רפט", "Shulchan Aruch, Yoreh De'ah 289"],
@@ -476,7 +476,7 @@
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
   // ---------- адрес: #/раздел/номер ----------
-  const TABS = [["", "Главная"], ["items", "Мои святыни"], ["study", "Учёба"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
+  const TABS = [["", "Главная"], ["items", "Мои мезузы и тфилин"], ["study", "Справочник"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
   const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
   let filter = "all", query = "", evFilter = "";
@@ -538,7 +538,7 @@
   function viewItems() {
     const seg = [["all", "Все"], ["mezuzah", "Мезуза"], ["tefillin", "Тфилин"], ["other", "Другое"], ["archive", "Архив"]];
     return `<div class="stack">
-      <div class="row between"><h1>${T("Мои святыни")}</h1><button class="primary" data-add="${filter === "tefillin" || filter === "other" ? filter : "mezuzah"}">+ ${T("Добавить запись")}</button></div>
+      <div class="row between"><h1>${T("Мои мезузы и тфилин")}</h1><button class="primary" data-add="${filter === "tefillin" || filter === "other" ? filter : "mezuzah"}">+ ${T("Добавить запись")}</button></div>
       <div class="row"><input id="search" type="search" style="flex:1 1 220px" value="${esc(query)}" placeholder="${T("Поиск по названию или помещению")}" aria-label="${T("Поиск по названию или помещению")}" />
         <div class="seg">${seg.map(([k, l]) => `<button data-filter="${k}" class="${filter === k ? "on" : ""}" aria-pressed="${filter === k}">${T(l)}</button>`).join("")}</div></div>
       <div id="itemsList">${itemsList()}</div></div>`;
@@ -566,7 +566,7 @@
     if (!types.includes(evFilter)) evFilter = "";
     const events = sortedEvents(it).filter(e => !evFilter || e.type === evFilter);
     return `<div class="stack">
-      <p><a href="#/items" style="font-weight:600;text-decoration:none">${T("← Мои святыни")}</a></p>
+      <p><a href="#/items" style="font-weight:600;text-decoration:none">${T("← Мои мезузы и тфилин")}</a></p>
       <div class="card stack">
         <div class="row between" style="align-items:flex-start">
           <div class="line" style="flex:1 1 240px">${glyph(it)}<div><h1 style="overflow-wrap:anywhere">${esc(it.title)}</h1>
@@ -613,7 +613,7 @@
     const art = (cat, title, text, src) => `<div class="card"><span class="badge">${T(cat)}</span><h3 style="margin:8px 0">${T(title)}</h3><p class="small">${T(text)}</p>
       <p class="small muted" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>${T("Источник")}:</b> ${T(src)}<br>${T("Проверка раввином: ожидается")}</p></div>`;
     return `<div class="stack study">
-      <div class="row between"><h1>${T("Учёба")}</h1><button data-mirror>${T("Зеркало для тфилин")}</button></div>
+      <div class="row between"><h1>${T("Справочник")}</h1><button data-mirror>${T("Зеркало для тфилин")}</button></div>
       <p class="note" style="margin:0"><b aria-hidden="true">ⓘ</b><span>${T("Тексты и справки ещё не проверены раввином-редактором. Обычаи общин различаются — следуйте обычаю своей общины и спрашивайте своего раввина.")}</span></p>
       <h2>${T("Тфилин: благословения и чтение")}</h2>
       <details class="card" open><summary>${T("Благословения и Шма")}</summary><div class="stack" style="gap:10px">
@@ -629,7 +629,7 @@
       <h2>${T("Установка мезузы")}</h2>
       <div class="card row between"><p class="small" style="flex:1 1 260px">${T("Подробно и по порядку — на сайте «Нифлаот»: где нужна мезуза, сторона, высота, благословение, проверка.")}</p>
         <a class="btn primary" href="${mezuzahGuide()}" target="_top">${T("Открыть «Установку мезузы»")}</a></div>
-      <h2>${T("Справочник")}</h2>
+      <h2>${T("Коротко о главном")}</h2>
       <div class="grid2">
         ${art("Мезуза", "Где и как крепят мезузу", "Мезузу крепят на правый косяк по ходу входа в помещение, в начале верхней трети высоты проёма. О наклоне, о комнатах, где мезуза не нужна, и о благословении спросите раввина.", "Шулхан Арух, Йоре Деа 289")}
         ${art("Тфилин", "Как беречь тфилин", "Держите тфилин в футляре и мешочке, берегите от влаги, жары и прямого солнца, не оставляйте в машине. Если краска на ремешках или коробочках стёрлась либо изменились углы коробочек — покажите соферу.", "Шулхан Арух, Орах Хаим 32–33")}
