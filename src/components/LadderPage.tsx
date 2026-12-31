@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
+import { RaceLink } from './RaceLink';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -237,6 +238,7 @@ export function LadderPage() {
             <small> / {left}</small>
           </span>
           <span className="wd-tools">
+            <RaceLink game="ladder" icon />
             {!done && (
               <button type="button" className="wd-help wl-hint-btn" onClick={hint} aria-label={t('wl.hint')} title={t('wl.hint')}>
                 💡
@@ -362,6 +364,7 @@ export function LadderPage() {
               </a>
             </div>
             <p className="zip-how">{t('grp.tomorrow')}</p>
+            <RaceLink game="ladder" />
           </section>
         )}
 
@@ -375,6 +378,7 @@ export function LadderPage() {
             ))}
             <li>{t('wd.rule.finals')}</li>
           </ul>
+          <RaceLink game="ladder" />
         </div>
       </Sheet>
       <Sheet open={quit} onClose={() => setQuit(false)} title={t('wl.giveUp')} closeLabel={t('menu.close')}>

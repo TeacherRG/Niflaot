@@ -394,12 +394,13 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
+          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/race', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
               {link('#/chain', <Icon name="link" />, t('cd.title'), t('cd.menuSub'))}
               {link('#/count', <Icon name="calc" />, t('ct.title'), t('ct.menuSub'))}
+              {link('#/race', num('1:2'), t('race.title'), t('race.menuSub'))}
               {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
               {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
               {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}

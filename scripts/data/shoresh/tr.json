@@ -879,6 +879,10 @@
   "de": "Hoch",
   "en": "Up"
  },
+ "Вдвоём на одном экране →": {
+  "en": "Two players on one screen →",
+  "de": "Zu zweit an einem Bildschirm →"
+ },
  "Великолепно! Ты собрал **מְכוֹנִית** (*мехони́т* — «автомобиль»)!": {
   "de": "Großartig! Du hast **מְכוֹנִית** (*mechonít* — „Auto“) gebaut!",
   "en": "Magnificent! You built **מְכוֹנִית** (*mechonít* — “car”)!"
@@ -1206,6 +1210,14 @@
  "Вы подтвердили владение уровнем «": {
   "de": "Bestätigt: Du beherrschst die Stufe „",
   "en": "You have confirmed your command of level “"
+ },
+ "Вы — зелёная змейка": {
+  "en": "You are the green snake",
+  "de": "Du bist die grüne Schlange"
+ },
+ "Вы — фиолетовая змейка": {
+  "en": "You are the purple snake",
+  "de": "Du bist die lila Schlange"
  },
  "Выберите один из вариантов ответа!": {
   "de": "Wähle eine der Antworten!",
@@ -1539,6 +1551,10 @@
   "de": "Fahren, Reise",
   "en": "Traveling, journey"
  },
+ "Ещё раз": {
+  "en": "Once more",
+  "de": "Noch einmal"
+ },
  "Жаждать, жажда": {
   "de": "Dürsten, Durst",
   "en": "Thirsting, thirst"
@@ -1558,6 +1574,10 @@
  "Ждать, ожидание": {
   "de": "Warten, Erwartung",
   "en": "Waiting, expectation"
+ },
+ "Ждём второго игрока…": {
+  "en": "Waiting for the other player…",
+  "de": "Wir warten auf den anderen Spieler…"
  },
  "Желтеть, жёлтый": {
   "de": "Gelb werden, gelb",
@@ -1727,6 +1747,18 @@
   "de": "Grün werden, grün, Gemüse",
   "en": "To turn green, green, vegetables"
  },
+ "Зелёная змейка": {
+  "en": "Green snake",
+  "de": "Grüne Schlange"
+ },
+ "Зелёная змейка победила!": {
+  "en": "The green snake wins!",
+  "de": "Die grüne Schlange gewinnt!"
+ },
+ "Зелёная — стрелки слева или W A S D": {
+  "en": "Green — the arrows on the left or W A S D",
+  "de": "Grün — die Pfeile links oder W A S D"
+ },
  "Злиться, гнев": {
   "de": "Sich ärgern, Zorn",
   "en": "Being angry, anger"
@@ -1750,6 +1782,10 @@
  "Игра": {
   "de": "Spiel",
   "en": "Game"
+ },
+ "Играть вдвоём": {
+  "en": "Play with two",
+  "de": "Zu zweit spielen"
  },
  "Играть на инструменте, мелодия, музыкант": {
   "de": "Ein Instrument spielen, Melodie, Musiker",
@@ -2154,6 +2190,10 @@
  "Лгать, ложь, лжец": {
   "de": "Lügen, Lüge, Lügner",
   "en": "Lying, lie, liar"
+ },
+ "Левый игрок": {
+  "en": "Left player",
+  "de": "Linker Spieler"
  },
  "Лежать, ложиться, слой": {
   "de": "Liegen, sich hinlegen, Schicht",
@@ -2686,6 +2726,10 @@
  "Ничего не найдено по запросу «": {
   "de": "Nichts gefunden für „",
   "en": "Nothing found for “"
+ },
+ "Ничья!": {
+  "en": "A draw!",
+  "de": "Unentschieden!"
  },
  "Но задание —": {
   "de": "Aber die Aufgabe ist",
@@ -3367,6 +3411,10 @@
   "de": "Unterstützen, Unterstützung",
   "en": "To support, support"
  },
+ "Поделиться": {
+  "en": "Share",
+  "de": "Teilen"
+ },
  "Подметать, метла, веник (4 буквы)": {
   "de": "Fegen, Besen, Handfeger (4 Buchstaben)",
   "en": "To sweep, broom, brush (4 letters)"
@@ -3594,6 +3642,10 @@
  "Право, направо": {
   "de": "Recht, nach rechts",
   "en": "Right, to the right"
+ },
+ "Правый игрок": {
+  "en": "Right player",
+  "de": "Rechter Spieler"
  },
  "Праздновать, праздник, торжество": {
   "de": "Feiern, Feiertag, Feier",
@@ -4683,6 +4735,10 @@
   "de": "Baue:",
   "en": "Build:"
  },
+ "Соберите больше частей слова, чем соперник. Чужая часть и столкновение — минус очко.": {
+  "en": "Collect more parts of the word than your rival. A wrong part or a crash costs a point.",
+  "de": "Sammelt mehr Wortteile als der andere. Ein falscher Teil oder ein Zusammenstoß kostet einen Punkt."
+ },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
   "en": "Build a word with the meaning:"
@@ -5470,6 +5526,18 @@
  "Фильтр по 1-й букве корня (א–ת):": {
   "de": "Filter nach dem 1. Wurzelbuchstaben (א–ת):",
   "en": "Filter by the 1st root letter (א–ת):"
+ },
+ "Фиолетовая змейка": {
+  "en": "Purple snake",
+  "de": "Lila Schlange"
+ },
+ "Фиолетовая змейка победила!": {
+  "en": "The purple snake wins!",
+  "de": "Die lila Schlange gewinnt!"
+ },
+ "Фиолетовая — стрелки справа или ← ↑ ↓ →": {
+  "en": "Purple — the arrows on the right or ← ↑ ↓ →",
+  "de": "Lila — die Pfeile rechts oder ← ↑ ↓ →"
  },
  "Формулировать, формулировка, текст": {
   "de": "Formulieren, Formulierung, Text",
@@ -8382,9 +8450,5 @@
  "🔒 Ещё не собрано": {
   "de": "🔒 Noch nicht gebaut",
   "en": "🔒 Not built yet"
- },
- "Поделиться": {
-  "en": "Share",
-  "de": "Teilen"
  }
 }

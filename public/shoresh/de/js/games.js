@@ -51,6 +51,7 @@ function stopMiniGameTimer() {
         clearInterval(gameState.timerId);
         gameState.timerId = null;
     }
+    if (typeof stopSnake2 === 'function') stopSnake2();
     if (gameState.snakeLoopId) {
         clearTimeout(gameState.snakeLoopId);
         gameState.snakeLoopId = null;
@@ -92,6 +93,7 @@ function buyGameExtraTime() {
 
 function startMiniGame(gameType) {
     stopMiniGameTimer();
+    if (gameType === 'snake2') { startSnake2(); return; }
     gameState.currentGame = gameType;
     gameState.score = 0;
     gameState.streak = 0;
@@ -641,6 +643,8 @@ function snakeDelay() {
 }
 
 function snakeFull(on) {
+    // клавиши — этому окну: змейка могла открыться со страницы сайта, без нажатия внутри приложения
+    if (on) window.focus();
     try { if (window.parent !== window) window.parent.postMessage({ shoresh: 'full', on }, location.origin); } catch (e) {}
 }
 
@@ -1234,6 +1238,8 @@ function renderSnakeUI() {
         } else {
             wait.className = 'snk-wait';
             wait.textContent = 'Drück einen Pfeil oder wisch — die Schlange kriecht los';
+            // в начале игры — дорога к игре вдвоём (js/snake2.js)
+            if (!last) wait.insertAdjacentHTML('beforeend', `<button onclick="startMiniGame('snake2')" class="snk-two">Zu zweit spielen</button>`);
         }
         gameState.snakeWaitText = '';
     }
@@ -1263,19 +1269,33 @@ function renderSnakeChecklist() {
 function drawSnakeCanvas() {
     const canvas = document.getElementById('snake-canvas');
     if (!canvas || !gameState.snakeCell) return;
+    paintSnakeBoard(canvas, {
+        cell: gameState.snakeCell, cols: gameState.snakeCols, rows: gameState.snakeRows, food: gameState.snakeFoodItems,
+        snakes: [{ body: gameState.snakeBody, dir: gameState.snakeDir }]
+    });
+}
+
+/** Цвет змейки: голова и тело [светлый край, тёмный край]; вторая — для игры вдвоём (js/snake2.js) */
+const SNAKE_SKINS = [
+    { head: ['#26B982', '#08714C'], body: ['#24A979', '#08734E'], shade: '#0B674B38' },
+    { head: ['#A779E8', '#5A2FA8'], body: ['#9A6BDD', '#5F36AB'], shade: '#4A258038' }
+];
+
+/** Поле, фишки и змейки: { cell, cols, rows, food, snakes: [{ body, dir, skin, faded }] } */
+function paintSnakeBoard(canvas, G) {
     const ctx = canvas.getContext('2d');
-    const dpr = canvas.width / (gameState.snakeCell * gameState.snakeCols);
+    const dpr = canvas.width / (G.cell * G.cols);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const c = gameState.snakeCell;
-    const W = c * gameState.snakeCols, H = c * gameState.snakeRows;
+    const c = G.cell;
+    const W = c * G.cols, H = c * G.rows;
 
     // Мятное поле: клетки — светлые скруглённые плитки
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#D9EADC';
     ctx.beginPath(); ctx.roundRect(0, 0, W, H, Math.min(16, c * 0.4)); ctx.fill();
     const gap = Math.max(2, Math.round(c * 0.07)), cr = Math.max(3, c * 0.14);
-    for (let y = 0; y < gameState.snakeRows; y++)
-        for (let x = 0; x < gameState.snakeCols; x++) {
+    for (let y = 0; y < G.rows; y++)
+        for (let x = 0; x < G.cols; x++) {
             ctx.fillStyle = (x + y) % 2 ? 'rgba(255,255,255,.24)' : 'rgba(255,255,255,.42)';
             ctx.beginPath(); ctx.roundRect(x * c + gap / 2, y * c + gap / 2, c - gap, c - gap, cr); ctx.fill();
         }
@@ -1314,7 +1334,7 @@ function drawSnakeCanvas() {
     };
 
     // Еда: фишки на всю клетку
-    gameState.snakeFoodItems.forEach(item => {
+    G.food.forEach(item => {
         const p = pal[item.type] || pal.prefix;
         const i = Math.max(2, c * 0.06);
         tile(item.x * c + i, item.y * c + i, c - 2 * i, c * 0.28, p);
@@ -1322,34 +1342,39 @@ function drawSnakeCanvas() {
     });
 
     // Змейка: зелёные звенья с бликом (съеденные части — фишками на спине), голова — с глазами
-    for (let idx = gameState.snakeBody.length - 1; idx >= 0; idx--) {
-        const seg = gameState.snakeBody[idx];
-        const i = idx === 0 ? Math.max(1, c * 0.03) : Math.max(2, c * 0.06);
-        const x = seg.x * c + i, y = seg.y * c + i, s = c - 2 * i;
-        ctx.fillStyle = '#0B674B38';
-        ctx.beginPath(); ctx.roundRect(x, y + 3, s, s, s * 0.3); ctx.fill();
-        ctx.fillStyle = idx === 0 ? grad(x, y, s, '#26B982', '#08714C') : grad(x, y, s, '#24A979', '#08734E');
-        ctx.beginPath(); ctx.roundRect(x, y, s, s, s * 0.3); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.3)';
-        ctx.beginPath(); ctx.roundRect(x + 3, y + 2, s - 6, Math.max(2, s * 0.12), s * 0.06); ctx.fill();
-        if (idx === 0) {
-            const d = gameState.snakeDir;
-            const ex = seg.x * c + c / 2 + d.x * c * 0.16, ey = seg.y * c + c / 2 + d.y * c * 0.16;
-            const ox = d.y !== 0 ? c * 0.17 : 0, oy = d.x !== 0 ? c * 0.17 : 0;
-            for (const k of [-1, 1]) {
-                ctx.fillStyle = '#fff';
-                ctx.beginPath(); ctx.ellipse(ex + ox * k, ey + oy * k, c * 0.11, c * 0.13, 0, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#263A37';
-                ctx.beginPath(); ctx.arc(ex + ox * k + d.x * c * 0.04, ey + oy * k + d.y * c * 0.04, c * 0.055, 0, Math.PI * 2); ctx.fill();
-            }
-        } else {
-            const p = seg.type !== 'tail' ? pal[seg.type] : null;
-            if (p && seg.label && seg.label !== '·') {
-                const j = Math.max(3, s * 0.12);
-                tile(x + j, y + j, s - 2 * j, s * 0.2, p);
-                label(seg.label, seg.x, seg.y, p.text, i + j);
+    G.snakes.forEach(snake => {
+        const skin = SNAKE_SKINS[snake.skin || 0];
+        ctx.globalAlpha = snake.faded ? 0.4 : 1;
+        for (let idx = snake.body.length - 1; idx >= 0; idx--) {
+            const seg = snake.body[idx];
+            const i = idx === 0 ? Math.max(1, c * 0.03) : Math.max(2, c * 0.06);
+            const x = seg.x * c + i, y = seg.y * c + i, s = c - 2 * i;
+            ctx.fillStyle = skin.shade;
+            ctx.beginPath(); ctx.roundRect(x, y + 3, s, s, s * 0.3); ctx.fill();
+            ctx.fillStyle = idx === 0 ? grad(x, y, s, ...skin.head) : grad(x, y, s, ...skin.body);
+            ctx.beginPath(); ctx.roundRect(x, y, s, s, s * 0.3); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,.3)';
+            ctx.beginPath(); ctx.roundRect(x + 3, y + 2, s - 6, Math.max(2, s * 0.12), s * 0.06); ctx.fill();
+            if (idx === 0) {
+                const d = snake.dir;
+                const ex = seg.x * c + c / 2 + d.x * c * 0.16, ey = seg.y * c + c / 2 + d.y * c * 0.16;
+                const ox = d.y !== 0 ? c * 0.17 : 0, oy = d.x !== 0 ? c * 0.17 : 0;
+                for (const k of [-1, 1]) {
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.ellipse(ex + ox * k, ey + oy * k, c * 0.11, c * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#263A37';
+                    ctx.beginPath(); ctx.arc(ex + ox * k + d.x * c * 0.04, ey + oy * k + d.y * c * 0.04, c * 0.055, 0, Math.PI * 2); ctx.fill();
+                }
+            } else {
+                const p = seg.type !== 'tail' ? pal[seg.type] : null;
+                if (p && seg.label && seg.label !== '·') {
+                    const j = Math.max(3, s * 0.12);
+                    tile(x + j, y + j, s - 2 * j, s * 0.2, p);
+                    label(seg.label, seg.x, seg.y, p.text, i + j);
+                }
             }
         }
-    }
+    });
+    ctx.globalAlpha = 1;
 }
 
