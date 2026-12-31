@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -425,6 +425,12 @@ function Half({ v, offset, act, local, flip, sound = true, keys }: HalfProps) {
           {v.phase === 'show' && !before && <b> · {t('cd.look')}</b>}
         </p>
       )}
+      {/* «сила цепочки» — как в «Учить одному»: растёт с каждым звеном */}
+      {v.phase === 'recall' && (
+        <span className="cd-power" aria-hidden="true">
+          <i style={{ width: `${(100 * me.n) / v.size}%` }} />
+        </span>
+      )}
       {before && (
         <div className="duel-countdown dg-countdown" aria-live="polite">
           <span>{t('cd.getReady', { n: v.size })}</span>
@@ -593,7 +599,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
             {v.links.map((x, k) => {
               const st = k < me.n ? 'ok' : k === me.n && !whole ? 'bad' : 'late';
               return (
-                <li key={k} className={st}>
+                <li key={k} className={st} style={{ '--i': Math.min(k, 14) } as CSSProperties}>
                   <span className="dg-log-n num">{k + 1}</span>
                   <div className="dg-log-b">
                     <b>
