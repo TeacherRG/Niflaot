@@ -17,7 +17,8 @@ import { ALEPH_BET, letterName } from './letterNames';
 import { gematria } from './gematria';
 import { headOf, type Word } from './words';
 import { PEOPLES } from './groups';
-import { collectFacts } from './facts';
+import { collectFacts, NUMS } from './facts';
+import { shortGloss } from './glossShort';
 import { displayNames } from './names';
 import { MAX_QUESTIONS, type QuizQuestion } from './quizGame';
 import { inLang, uk } from './deckUk';
@@ -111,6 +112,47 @@ export function letterQuestions(lang: Lang, ui: Record<string, unknown>): QuizQu
     out.push(q(fill(String(ui['duel.q.letterName']), { c }), [c, ...others].map((x) => (lang === 'uk' ? uk(letterName(x, 'ru')) : letterName(x, lang))), `ln:${c}`, undefined, 'letters'));
     out.push(q(fill(String(ui['duel.q.letterValue']), { c }), [c, ...others].map((x) => String(gematria(x))), `lv:${c}`, undefined, 'letters'));
   });
+  return out;
+}
+
+/* ───── the comments of one lesson of the Baal HaTurim ───── */
+
+/**
+ * Вопросы по комментариям урока (владелец, 31.12.2026: «почему только 4–9 вопросов? у нас как минимум 12 комментариев»):
+ * каждое равенство и каждый буквенный намёк урока — те же, что в ленте «Знаете ли вы?» (проверены кодом) — вопросом
+ * «гематрия слов X — такая же, как у слов…» / «первые буквы слов X — это слово…»; неверные — слова других комментариев урока.
+ */
+export function commentQuestions(lesson: Lesson, lang: Lang, ui: Record<string, unknown>): QuizQuestion[] {
+  const tx = (l: L3) => lesson.texts[l] ?? lesson.texts.ru!;
+  const title = lang === 'uk' ? uk(String(tx('ru').title).replace(/<[^>]+>/g, '')) : String(tx(lang).title).replace(/<[^>]+>/g, '');
+  /** «слово» (перевод) — перевод из словаря урока, если он короткий */
+  const show = (he: string) => {
+    const g = he.split(' + ').map((w) => (lang === 'uk' ? tx('ru') : tx(lang)).glossary[w]).map((x) => (x ? shortGloss(x) : ''));
+    const t = g.every(Boolean) ? g.join(' + ') : '';
+    const tr = t && t.length <= 60 ? (lang === 'uk' ? uk(t) : t) : '';
+    return `«${displayNames(he)}»${tr ? ` (${tr})` : ''}`;
+  };
+  const clean = (he: string) => displayNames(he) === he;
+  const facts = collectFacts([lesson]);
+  const eqs = facts.flatMap((f) => {
+    if (f.kind !== 'eq' || f.kolel || !clean(f.q)) return [];
+    const side = f.rest.find((p) => !NUMS.test(p) && clean(p));
+    return side ? [{ f, side }] : [];
+  });
+  const lts = facts.flatMap((f) => (f.kind === 'lt' && clean(f.word) && clean(f.from) ? [f] : []));
+  const out: QuizQuestion[] = [];
+  for (const { f, side } of eqs) {
+    const wrong = mixed(eqs.filter((x) => x.f.v !== f.v && gematria(x.side.replace(/ \+ /g, '')) !== f.v && x.side !== side).map((x) => x.side), `c:${f.id}`)
+      .filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+    if (wrong.length < 2) continue;
+    out.push(q(fill(String(ui['lq.q.gemSame']), { w: show(f.q) }), [side, ...wrong].map(show), `c:${f.id}`, title, `facts/${f.id}`));
+  }
+  for (const f of lts) {
+    const wrong = mixed([...lts.filter((x) => x.word !== f.word).map((x) => x.word), ...eqs.map((x) => x.side).filter((x) => !x.includes(' '))], `c:${f.id}`)
+      .filter((x, i, a) => x !== f.word && a.indexOf(x) === i).slice(0, 3);
+    if (wrong.length < 2) continue;
+    out.push(q(fill(String(ui[`lq.q.hidden.${f.take}`]), { w: show(f.from) }), [f.word, ...wrong].map(show), `c:${f.id}`, title, `facts/${f.id}`));
+  }
   return out;
 }
 

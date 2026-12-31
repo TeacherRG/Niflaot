@@ -26,7 +26,7 @@ import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
 import type { StoriesIndex } from './stories';
 import { inLang, uk } from './deckUk';
 import aloneJson from '../quiz/alone.json';
-import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
+import { commentQuestions, gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de' | 'uk';
 export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de', 'uk'];
@@ -155,9 +155,11 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         'torah',
         (lang) => `${s(lang, key)} ${inLang(name, lang)}`,
         (lang) =>
-          lessons.flatMap((l) =>
-            lessonQuestions(l, lang, (lesson, riddle) => (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson)),
-          ),
+          lessons.flatMap((l) => [
+            ...lessonQuestions(l, lang, (lesson, riddle) => (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson)),
+            // и по вопросу на каждый комментарий урока Бааль ґа-Турима — его равенства и буквенные намёки
+            ...(l.kind === 'sicha' ? [] : commentQuestions(l, lang, ui[lang])),
+          ]),
       );
   }
 
