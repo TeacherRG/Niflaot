@@ -7,6 +7,9 @@ import { QrCode } from './QrCode';
 import { track } from '../core/analytics';
 import { setSound, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
+import type { DeckInfo, DeckKind } from '../core/quizDecks';
+import { Sheet } from './ui';
+import { HebrewRuns } from './Hebrew';
 import { REACTIONS } from '../core/duel';
 
 /** Общее для игр вдвоём — «Правда или ложь» (DuelPage.tsx) и «Цепочка вдвоём» (ChainDuelPage.tsx). */
@@ -15,6 +18,66 @@ import { REACTIONS } from '../core/duel';
 export const deckLang = (ui: string) => (['ru', 'en', 'de', 'uk'].includes(ui) ? ui : 'en');
 // the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
 export const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
+/* ───────── the themes of the questions («Правда или ложь», «Викторина») ───────── */
+
+/** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
+export const DECK_KINDS: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+export const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+/** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
+export const shortTitle = (title: string) => {
+  const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
+  const s = m ? m[1] : title;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+/** decks of a theme: the list comes newest first; the stories go in the order of the Tanakh, the words — by level */
+export function sortDecks(decks: DeckInfo[], k: DeckKind): DeckInfo[] {
+  const of = decks.filter((d) => d.kind === k);
+  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of;
+}
+export const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
+export const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
+
+/**
+ * «ⓘ» — откуда вопрос: урок и загадка (стих, книга, отрывок) и ссылка на это место (владелец, 27.12.2026: «эти слова — в
+ * кнопку i, и там ссылка»). Ссылка — в новой вкладке: игра одному живёт в памяти страницы и иначе началась бы заново.
+ */
+export function Source({ q, right, ex, at, hold }: { q: string; right: string; ex?: string; at?: string; hold?: (on: boolean) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    hold?.(true);
+    history.pushState({ duelSrc: 1 }, '');
+    const back = () => setOpen(false);
+    addEventListener('popstate', back);
+    return () => {
+      hold?.(false);
+      removeEventListener('popstate', back);
+      if (history.state?.duelSrc) history.back();
+    };
+  }, [open, hold]);
+  if (!ex && !at) return null;
+  return (
+    <>
+      <button type="button" className="dg-info" aria-label={t('duel.source')} title={t('duel.source')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <span aria-hidden="true">i</span>
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('duel.source')} closeLabel={t('ct.whyClose')}>
+        <div className="dg-src">
+          <p className="dg-src-q"><Text s={q} /></p>
+          <p className="dg-src-a"><Text s={right} /></p>
+          {ex && <p className="dg-src-ex"><Text s={ex} /></p>}
+          {at && (
+            <a className="btn" href={`#/${at}`} target="_blank" rel="noopener">
+              {t('duel.sourceOpen')} ↗
+            </a>
+          )}
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
 /* ───────── the clock ───────── */
 
 export function useNow(on: boolean) {

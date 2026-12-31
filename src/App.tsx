@@ -402,7 +402,7 @@ function Site() {
           ) : slug === 'chain-duel' ? (
             <ChainDuelPage key={route} view={view || undefined} a={variant || undefined} b={route.split('/')[3] || undefined} />
           ) : slug === 'quiz' ? (
-            <QuizPage code={view === 'host' ? variant : view} host={view === 'host'} />
+            <QuizPage key={route} view={view || undefined} a={variant || undefined} b={route.split('/')[3] || undefined} />
           ) : slug === 'nigun' && (NIGUN_PUBLIC || isAdmin()) ? (
             <NigunPage key={route} id={view || undefined} />
           ) : slug === 'zip' && !view ? (
@@ -502,8 +502,8 @@ function Site() {
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
       {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
-      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'race' && slug !== 'cheder'} />}
-      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'race' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
+      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'quiz' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'race' && slug !== 'cheder'} />}
+      {slug !== 'koelet' && slug !== 'quiz' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'race' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
       {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}

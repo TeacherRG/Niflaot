@@ -8,7 +8,7 @@ import './gamesPage.css';
 /**
  * `#/games` — «Игры»: every game of the site as a big tile with its name, Hebrew and today's line (владелец, 09.12.2026:
  * «у нас же столько игр — отдельное окно с плитками большими и там название игры»). The «Игры» button beside the dreidel and
- * «Все игры» in the menu lead here. Below — the other daily things to play (gematria of the day, word — picture, the quiz…).
+ * «Все игры» in the menu lead here. Below — the other daily things to play (gematria of the day, the calculator…).
  * No lead line and no site footer here (owner, 15.12.2026: «Все игры Нифлаот…», «niflaot.app», «©» — «лишние»).
  */
 export function GamesPage() {
@@ -20,7 +20,6 @@ export function GamesPage() {
   const more = [
     { href: '#/daily', name: t('daily.title'), sub: t('daily.menuSub'), icon: '🔢' },
     { href: '#/facts', name: t('facts.title'), sub: t('facts.menuSub'), icon: '💡' },
-    { href: '#/quiz', name: t('lq.title'), sub: t('lq.menuSub'), icon: '📱' },
     { href: '#/calc', name: t('calc.title'), sub: t('calc.menuSub'), icon: '🧮' },
   ];
   return (

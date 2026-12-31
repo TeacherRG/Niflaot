@@ -1336,9 +1336,7 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 .page-loading{min-height:50vh;display:grid;place-items:center}
 .page-state{padding:48px 16px;text-align:center;display:grid;gap:16px;justify-items:center}
 /* an empty state fills the screen, so the footer stays at the bottom instead of hanging in the middle (QA, 10.11.2026) */
-.page-state,.quiz-off{min-height:calc(100svh - 230px);align-content:center}
-.quiz-off{display:grid;gap:14px;justify-items:center;text-align:center;padding:48px 16px}
-.quiz-off h1{margin:0;font-family:var(--f-display);font-size:30px}
+.page-state{min-height:calc(100svh - 230px);align-content:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the home pages (kids — .k-*, adults — .a-*, below): the wide top bar, «Гематрия дня», a teacher's badge (also the facts) */
@@ -2391,123 +2389,6 @@ h2.mode-q{margin-top:22px}
 .habit-line{font-size:15px}
 .habit-repair{font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .habit-repair .btn{padding:6px 12px;font-size:14px}
-
-/* «Викторина вместе» (QuizPage.tsx): выбор вопросов, большой экран ведущего, кнопки игрока */
-.quiz-page{max-width:760px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
-.quiz-page.quiz-host{max-width:1100px}
-.quiz-page h1{margin:0;font-family:var(--f-display);font-size:30px}
-.quiz-lead{margin:0;color:var(--muted)}
-.quiz-card{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:12px}
-.quiz-card h2{margin:0;font-family:var(--f-display);font-size:22px}
-.quiz-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.quiz-row select,.quiz-code-in,.quiz-name input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
-.quiz-code-in{width:9ch;font-family:var(--f-num);font-size:20px;letter-spacing:.15em;text-transform:uppercase}
-.quiz-decks{border:0;margin:0;padding:0;display:grid;gap:6px}
-.quiz-decks legend{font-weight:700;margin-bottom:6px}
-.quiz-deck{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.quiz-deck.on{border-color:var(--gold);background:var(--gold-soft)}
-.quiz-deck span{flex:1}
-.quiz-deck small{color:var(--muted);white-space:nowrap}
-.quiz-note{margin:0;font-size:14px;color:var(--muted)}
-.quiz-status{margin:0;padding:8px 12px;border-radius:8px;background:var(--fire-soft);color:var(--fire);font-size:14px}
-.quiz-screen{display:grid;gap:14px}
-.quiz-eyebrow{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.quiz-lobby{display:grid;gap:14px}
-.quiz-join{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
-.quiz-join p{margin:0 0 6px}
-.quiz-join .qr{background:#fff;padding:8px;border-radius:8px}
-.quiz-big-code{font-family:var(--f-num);font-size:clamp(40px,9vw,72px);font-weight:700;letter-spacing:.12em;color:var(--ink)}
-.quiz-names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.quiz-names li{padding:6px 12px;border-radius:99px;background:var(--tchelet-soft);color:var(--tchelet);font-weight:600}
-.quiz-names li.quiz-note{background:none;color:var(--muted);font-weight:400}
-.quiz-go{font-size:17px;padding:12px 24px;justify-self:start}
-.quiz-qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-weight:600}
-.quiz-timer{font-family:var(--f-num);font-size:34px;color:var(--fire);min-width:2ch;text-align:center}
-.quiz-q{margin:0;font-family:var(--f-display);font-size:clamp(22px,3.4vw,38px);line-height:1.25}
-.quiz-q.small{font-size:20px}
-.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.quiz-opts.big{gap:14px}
-@media (max-width:560px){.quiz-opts{grid-template-columns:1fr}}
-.quiz-opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:10px;border:0;color:#fff;font:inherit;font-size:17px;font-weight:600;text-align:start;transition:opacity .2s,transform .1s}
-.quiz-opts.big .quiz-opt{min-height:90px;font-size:clamp(18px,2.2vw,26px)}
-.quiz-opt.c0{background:#B4461B}.quiz-opt.c1{background:#2B4F95}.quiz-opt.c2{background:#A47C2F}.quiz-opt.c3{background:#2A7448}
-button.quiz-opt:active:not(:disabled){transform:scale(.98)}
-button.quiz-opt:disabled{cursor:default}
-.quiz-opt.off{opacity:.35}
-.quiz-opt.ok{outline:4px solid var(--ink);outline-offset:2px}
-.quiz-opt.picked{outline:4px solid var(--gold-2);outline-offset:2px}
-.quiz-opt.ok.picked{outline-color:var(--ink)}
-.quiz-letter{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:var(--f-num)}
-.quiz-opt-text{flex:1}
-.quiz-count{font-family:var(--f-num);font-size:22px}
-.quiz-ex{margin:0;color:var(--muted)}
-.quiz-board{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:520px}
-.quiz-board li{display:flex;gap:12px;align-items:baseline;padding:8px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
-.quiz-board li.me{border-color:var(--gold);background:var(--gold-soft)}
-.quiz-board-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.quiz-me{margin:0;color:var(--muted)}
-.quiz-wait{margin:0;font-size:18px}
-.quiz-result{margin:0;padding:12px 14px;border-radius:10px;font-size:20px;font-weight:700}
-.quiz-result.ok{background:var(--ok-soft);color:var(--ok)}
-.quiz-result.bad{background:var(--bad-soft);color:var(--bad)}
-.quiz-name{display:grid;gap:6px;font-weight:600}
-
-/* «Викторина вместе» — стартовая страница: как это работает, две роли, настройка по шагам */
-.quiz-hero{display:grid;gap:6px}
-.quiz-how{padding:16px;border-radius:12px;background:var(--tchelet-soft)}
-.quiz-how h2,.quiz-choose,.quiz-setup h2{margin:0 0 12px;font-family:var(--f-display);font-size:22px}
-.quiz-choose{margin:4px 0 -4px}
-.quiz-how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.quiz-how li{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:12px 10px;border-radius:10px;background:var(--surface)}
-.quiz-how li b{font-size:15px}
-.quiz-how li span:last-child{font-size:13px;color:var(--muted)}
-.quiz-how .quiz-step{position:absolute;top:8px;inset-inline-start:8px}
-.quiz-art{width:100%;max-width:150px;height:auto}
-.quiz-step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--night);color:#fff;font-size:14px;font-weight:700;flex:none}
-.quiz-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.quiz-role{display:grid;gap:8px;align-content:start;justify-items:start;padding:18px;border-radius:14px;background:var(--surface);border:2px solid var(--line);border-top-width:8px}
-.quiz-role.play{border-top-color:var(--tchelet)}
-.quiz-role.host{border-top-color:var(--gold)}
-.quiz-role.host.on{border-color:var(--gold);background:var(--gold-soft)}
-.quiz-role .quiz-art{max-width:130px;justify-self:center}
-.quiz-role h3{margin:0;font-family:var(--f-display);font-size:24px}
-.quiz-role p{margin:0}
-.quiz-join-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
-.quiz-code-lbl{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
-.quiz-role.play .quiz-go{background:var(--tchelet-deep);border-color:var(--tchelet)}
-.quiz-role.host .quiz-go{background:var(--gold-deep);border-color:var(--gold-deep)}
-.quiz-setup{display:grid;gap:14px;padding:18px;border-radius:14px;background:var(--surface);border:2px solid var(--gold);scroll-margin-top:70px}
-.quiz-setup h2{margin:0}
-.quiz-setup-step{display:grid;gap:10px}
-.quiz-setup-step h3{margin:0;display:flex;align-items:center;gap:10px;font-size:18px}
-.quiz-decks legend{display:flex;align-items:center;gap:8px}
-.quiz-deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.quiz-deck{flex-direction:column;align-items:flex-start;gap:2px;border-width:2px;border-left-width:6px}
-.quiz-deck input{position:absolute;opacity:0;pointer-events:none}
-.quiz-deck{position:relative}
-.quiz-deck:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.quiz-deck.k-torah{border-left-color:#B4461B}.quiz-deck.k-tanakh{border-left-color:#2B4F95}.quiz-deck.k-hs{border-left-color:#A47C2F}.quiz-deck.k-books{border-left-color:#5B3A7A}.quiz-deck.k-stories{border-left-color:#2F7D57}
-.quiz-deck.on::after{content:'✓';position:absolute;top:6px;inset-inline-end:10px;font-weight:700;color:var(--gold)}
-.quiz-kind{width:26px;height:26px;flex:none}
-.quiz-kind.k-torah{color:#B4461B}.quiz-kind.k-tanakh{color:#2B4F95}.quiz-kind.k-hs{color:#A47C2F}.quiz-kind.k-books{color:#5B3A7A}.quiz-kind.k-stories{color:#2F7D57}
-.quiz-sizes{display:flex;flex-wrap:wrap;gap:10px}
-.quiz-size{display:grid;justify-items:center;gap:2px;min-width:92px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
-.quiz-size b{font-size:26px}
-.quiz-size small{color:var(--muted)}
-.quiz-size.on{border-color:var(--gold);background:var(--gold-soft)}
-.quiz-create{font-size:19px;padding:14px 28px}
-@media (max-width:640px){
-  .quiz-roles{grid-template-columns:1fr}
-  .quiz-how ol{grid-template-columns:1fr}
-  .quiz-how li{grid-template-columns:90px 1fr;justify-items:start;text-align:start;align-items:center;column-gap:12px}
-  .quiz-how li .quiz-art{grid-row:span 2}
-  .quiz-how .quiz-step{left:4px;top:4px}
-}
-.quiz-setup .quiz-create{background:var(--gold-deep);border-color:var(--gold-deep)}
-.quiz-deck{padding-inline-end:28px}
-.quiz-size{flex:1 1 0;min-width:72px}
-@media (max-width:640px){.quiz-setup,.quiz-role{padding:14px}.quiz-how{padding:12px}}
-.quiz-size{padding:10px 6px}.quiz-size small{white-space:nowrap}
 
 /* the children's home (Catalog.tsx, KidsHome; the design «Нифлаот — новая главная»): warm, with pictures — one big card
    with the lesson and the path of its riddles, the small daily things beside it, tiles of the week and earlier portions */
