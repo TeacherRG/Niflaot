@@ -9,6 +9,7 @@ import { shownCourses, PACES, PLAN_YEARS, defaultCourses, savedCourses, setCours
 import { Colophon } from './Colophon';
 import { TopBar } from './TopBar';
 import { useAccount } from '../core/account';
+import { PromoVideo } from './PromoVideo';
 
 /**
  * The onboarding — one window on the first visit instead of the home page (and at `#/mode`): short questions,
@@ -85,6 +86,7 @@ export function ModePicker() {
         <p className="mode-brand">
           {t('mode.brand')} · <span className="mode-promise">{t('home.promise')}</span>
         </p>
+        <PromoVideo />
         {/* a returning reader on a new device (or after the app was reinstalled — its storage is gone with it): the streak
             and progress come back only after signing in (owner, 21.12.2026: «удалились дни, когда я удалил приложение») */}
         {!acc.token && acc.mail !== false && (
