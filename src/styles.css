@@ -7018,3 +7018,10 @@ a.wd-help.race-i{text-decoration:none}
 .promo-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.6}
 .promo-pic i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
 .promo-video{display:block;width:auto;max-width:100%;height:min(72svh,720px,calc(100svh - 150px));aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#141A33}
+
+/* Phone, no bottom bar (a game is on): ☰ stands in the top bar and leaves no room for the seal — it was squeezed into a strip
+   (the owner, 01.01.2027). «Главная» is in the menu, so the seal goes. */
+@media (max-width:640px){
+  html:not(.tabbed) .top-in:has(>.menu-btn)>.brand{display:none}
+  html:not(.tabbed) .top-in>.menu-btn{margin-inline-end:auto}
+}
