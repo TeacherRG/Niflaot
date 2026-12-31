@@ -16,6 +16,7 @@
 
 export type Lang = 'ru' | 'en' | 'de' | 'uk';
 export type L3 = Record<Lang, string>;
+export const LANGS: Lang[] = ['ru', 'en', 'de', 'uk'];
 /** язык текстов курса: украинский интерфейс — украинский (переведён весь курс, 15.12.2026), иначе — язык содержимого */
 export const libLang = (ui: string, locale: string): Lang => (ui === 'uk' ? 'uk' : (locale as Lang));
 
@@ -23,7 +24,7 @@ export const libLang = (ui: string, locale: string): Lang => (ui === 'uk' ? 'uk'
 export type DateKind = 'exact' | 'approx' | 'range' | 'trad' | 'disputed';
 /** автор, составитель, традиция, коллектив, школа, неизвестный, учение, записанное учениками */
 export type AuthorType = 'author' | 'compiler' | 'tradition' | 'collective' | 'school' | 'anon' | 'teaching';
-export type Era = 'tanakh' | 'tannaim' | 'amoraim' | 'geonim' | 'rishonim' | 'acharonim';
+export type Era = 'tanakh' | 'zugot' | 'tannaim' | 'amoraim' | 'geonim' | 'rishonim' | 'acharonim';
 
 export interface LibBook {
   id: string;
@@ -58,6 +59,15 @@ export interface LibBook {
   f: L3;
   /** где на сайте */
   href?: string;
+  // ── курс о мудрецах (`Library.people`, src/library/moshe): «книга» — человек, «автор» — его учитель ──
+  /** место в цепочке, с 1: «кто раньше?» и «расставьте» — по нему, а не по годам */
+  seq?: number;
+  /** краткая биография */
+  bio?: L3;
+  /** «Кто учитель?» не спрашивается, и подпись учителя не бывает вариантом (ответ в имени или учителя-человека нет) */
+  noA?: boolean;
+  /** ключи других учителей: верны и они, поэтому неверным вариантом не бывают */
+  also?: string[];
 }
 export interface Shelf {
   he: string;
@@ -72,6 +82,8 @@ export interface Library {
   title: L3;
   shelves: Shelf[];
   books: LibBook[];
+  /** курс о людях: свои слова на странице (ключи `lm.*` вместо `lib.*`) */
+  people?: boolean;
 }
 
 /** проходной балл экзамена */
@@ -124,8 +136,8 @@ export function whenLabel(b: LibBook, lang: Lang, kids = false): string {
   if (kids || k === 'disputed') return centuryLabel(from, to, lang);
   if (k === 'exact') return yr(from, lang);
   if (k === 'approx') return `≈ ${yr(from, lang)}`;
-  if (to - from <= 60 && (from > 0 || to < 0)) return from < 0 ? `${-from}–${-to}${BCE[lang]}` : `${from}–${to}`;
   if (k === 'trad' && from === to) return `≈ ${yr(from, lang)}`;
+  if (to - from <= 60 && (from > 0 || to < 0)) return from < 0 ? `${-from}–${-to}${BCE[lang]}` : `${from}–${to}`;
   return centuryLabel(from, to, lang);
 }
 
@@ -141,13 +153,21 @@ export function comparable(a: LibBook, b: LibBook): boolean {
 /** у детей годы — веками: сравнимы, если и века разные */
 const comparableKids = (a: LibBook, b: LibBook) => comparable(a, b) && (centuryOf(a.d.to) < centuryOf(b.d.from) || centuryOf(b.d.to) < centuryOf(a.d.from));
 
+/** кто / что раньше: у мудрецов — место в цепочке, у книг — непересекающиеся годы */
+const orderable = (a: LibBook, b: LibBook, kids: boolean) => (a.seq && b.seq ? a.seq !== b.seq : kids ? comparableKids(a, b) : comparable(a, b));
+const placeOf = (b: LibBook) => b.seq ?? b.d.from;
+/** x годится неверным вариантом к b в вопросе об авторе / учителе: не он сам и не другой верный ответ */
+const otherA = (x: LibBook, b: LibBook) => x.ak !== b.ak && !x.noA && x.ak !== b.id && x.id !== b.ak && !b.also?.includes(x.ak) && !x.also?.includes(b.ak);
+/** ученики мудреца — те, у кого он учитель, первый или один из других */
+export const studentsOf = (lib: Library, b: LibBook) => lib.books.filter((x) => x.ak === b.id || x.also?.includes(b.id));
+
 // ── вопросы ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export type Fact = 'a' | 'd' | 's';
 const BIT: Record<Fact, number> = { a: 1, d: 2, s: 4 };
 /** название называет автора («Комментарий Раши на Тору»): вопрос «кто написал?» отвечен в самом названии */
 /** the title names the author — «Шу"т Цемах Цедек», or a series every Rebbe has, with the author in brackets: «Сефер ґа-маамарим (Раяц)» (owner, 13.12.2026: «неоднозначный вопрос, у всех Ребе есть маамары») — no «кто написал?» about it */
-export const namesAuthor = (b: LibBook) => b.t.ru.toLowerCase().includes(b.a.ru.toLowerCase());
+export const namesAuthor = (b: LibBook) => b.noA || b.t.ru.toLowerCase().includes(b.a.ru.toLowerCase());
 /** что нужно знать о книге: у спорной даты — без времени; у книги, названной по автору, — без автора */
 export const needOf = (b: LibBook) => (b.d.k === 'disputed' ? BIT.a | BIT.s : BIT.a | BIT.d | BIT.s) & (namesAuthor(b) ? ~BIT.a : ~0);
 
@@ -204,7 +224,7 @@ export function answerOf(q: Question, lib: Library): string {
   switch (q.t) {
     case 'earlier': {
       const [a, b] = q.pair.map((id) => book(lib, id));
-      return a.d.to < b.d.from ? a.id : b.id;
+      return a.seq && b.seq ? (a.seq < b.seq ? a.id : b.id) : a.d.to < b.d.from ? a.id : b.id;
     }
     case 'order':
       return byTime(lib, q.ids).join(',');
@@ -219,7 +239,7 @@ export function answerOf(q: Question, lib: Library): string {
 }
 
 export const book = (lib: Library, id: string) => lib.books.find((b) => b.id === id)!;
-export const byTime = (lib: Library, ids: string[]) => [...ids].sort((x, y) => book(lib, x).d.from - book(lib, y).d.from);
+export const byTime = (lib: Library, ids: string[]) => [...ids].sort((x, y) => placeOf(book(lib, x)) - placeOf(book(lib, y)));
 export const shelfBooks = (lib: Library, shelf: number, kids = false) => lib.books.filter((b) => b.shelf === shelf && (!kids || b.kid));
 export const programme = (lib: Library, kids = false) => lib.books.filter((b) => !kids || b.kid);
 
@@ -276,13 +296,13 @@ const pool = (c: Ctx) => programme(c.lib, c.kids);
 
 export function askAuthor(c: Ctx, r: () => number, b: LibBook): Question {
   if (namesAuthor(b)) return askAbout(c, r, b);
-  return { t: 'author', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.ak, lv(c)) };
+  return { t: 'author', b: b.id, opts: options(r, b, pool(c).filter((x) => x.id === b.id || otherA(x, b)), nOpts(c), (x) => x.ak, lv(c)) };
 }
 /** автор → книга: только если у автора одна книга среди вариантов */
 export function askWork(c: Ctx, r: () => number, b: LibBook): Question {
   if (namesAuthor(b)) return askAbout(c, r, b);
   // книга, названная по автору, — не вариант: её легко отбросить по названию
-  const others = pool(c).filter((x) => x.ak !== b.ak && !namesAuthor(x));
+  const others = pool(c).filter((x) => otherA(x, b) && !namesAuthor(x));
   return { t: 'work', b: b.id, opts: options(r, b, [b, ...others], nOpts(c), (x) => x.ak, lv(c)) };
 }
 export function askWhen(c: Ctx, r: () => number, b: LibBook): Question | null {
@@ -303,7 +323,7 @@ export function askAbout(c: Ctx, r: () => number, b: LibBook): Question {
   return { t: 'about', b: b.id, opts: options(r, b, pool(c), nOpts(c), (x) => x.id, lv(c)) };
 }
 export function askEarlier(c: Ctx, r: () => number, within: LibBook[]): Question | null {
-  const ok = c.kids ? comparableKids : comparable;
+  const ok = (a: LibBook, b: LibBook) => orderable(a, b, c.kids);
   const pairs: [LibBook, LibBook][] = [];
   for (const a of within) for (const b of pool(c)) if (a.id !== b.id && ok(a, b)) pairs.push([a, b]);
   if (!pairs.length) return null;
@@ -312,7 +332,7 @@ export function askEarlier(c: Ctx, r: () => number, within: LibBook[]): Question
 }
 /** четыре книги, попарно сравнимые (хоть одна — из `within`) */
 export function askOrder(c: Ctx, r: () => number, within: LibBook[], n = 2 + lv(c)): Question | null {
-  const ok = c.kids ? comparableKids : comparable;
+  const ok = (a: LibBook, b: LibBook) => orderable(a, b, c.kids);
   if (!within.length) return null;
   for (let tries = 0; tries < 60; tries++) {
     const start = within[Math.floor(r() * within.length)];
@@ -334,13 +354,15 @@ const typeable = (b: LibBook) => !namesAuthor(b) && (b.at === 'author' || b.at =
 /** слово имени для сравнения: строчные, ґ → г, ё → е, без знаков */
 const norm = (w: string) => w.toLowerCase().replace(/ґ/g, 'г').replace(/ё/g, 'е').replace(/[іїы]/g, 'и').replace(/є/g, 'е').replace(/э/g, 'е').replace(/[ʼ'’"«»().,;:—–-]/g, ' ');
 const STOP = new Set(
-  ['рабі', 'раббі', 'рабейну', 'з', 'із', 'та', 'рабби', 'рав', 'рабейну', 'раббейну', 'ребе', 'rabbi', 'rav', 'rabbeinu', 'rebbe', 'rabbejnu', 'из', 'бен', 'бар', 'ben', 'bar', 'of', 'from', 'aus', 'von', 'the', 'der', 'die', 'и', 'and', 'und', 'га', 'ha', 'hа'].map((w) => norm(w).trim()),
+  ['рабі', 'раббі', 'рабейну', 'з', 'із', 'та', 'рабби', 'рав', 'рабейну', 'раббейну', 'ребе', 'rabbi', 'rav', 'rabbeinu', 'rebbe', 'rabbejnu', 'из', 'цар', 'царь', 'пророк', 'prophet', 'king', 'konig', 'könig', 'сын', 'син', 'son', 'sohn', 'бен', 'бар', 'ben', 'bar', 'of', 'from', 'aus', 'von', 'the', 'der', 'die', 'и', 'and', 'und', 'га', 'ha', 'hа'].map((w) => norm(w).trim()),
 );
 export const nameWords = (x: string) => norm(x).split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
 /** вписанный автор засчитан: каждое значимое слово — из имени автора (на любом языке), и хоть одно слово есть */
 export function typedRight(input: string, b: LibBook): boolean {
   const said = nameWords(input);
   if (!said.length) return false;
+  // у мудреца — только слова имени учителя: полная подпись — целое предложение
+  if (b.seq) return said.every((w) => LANGS.some((l) => nameWords(b.a[l]).includes(w)));
   const known = new Set([...nameWords(b.a.ru), ...nameWords(b.a.en), ...nameWords(b.a.de), ...nameWords(b.a.uk), ...nameWords(b.af.ru), ...nameWords(b.af.en), ...nameWords(b.af.de), ...nameWords(b.af.uk)]);
   return said.every((w) => known.has(w));
 }
@@ -348,15 +370,15 @@ export function typedRight(input: string, b: LibBook): boolean {
 /** соединить 4 названия с авторами (авторы разные) */
 export function askPairs(c: Ctx, r: () => number, within: LibBook[]): Question | null {
   const pick: LibBook[] = [];
-  for (const b of shuffle(r, within)) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => x.ak !== b.ak)) pick.push(b);
-  for (const b of shuffle(r, pool(c))) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => x.ak !== b.ak && x.id !== b.id)) pick.push(b);
+  for (const b of shuffle(r, within)) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => otherA(x, b))) pick.push(b);
+  for (const b of shuffle(r, pool(c))) if (pick.length < 4 && !namesAuthor(b) && pick.every((x) => otherA(x, b) && x.id !== b.id)) pick.push(b);
   return pick.length >= 3 ? { t: 'pairs', ids: pick.map((b) => b.id) } : null;
 }
 /** «Найди ошибку»: одна строка карточки — от другой книги (с другим автором / временем / содержанием) */
 export function askFix(c: Ctx, r: () => number, b: LibBook): Question {
   const kinds: Fact[] = b.d.k === 'disputed' ? ['a', 's'] : ['a', 'd', 's'];
   const wrong = kinds.filter((k) => k !== 'a' || !namesAuthor(b))[Math.floor(r() * (kinds.length - (namesAuthor(b) ? 1 : 0)))];
-  const others = pool(c).filter((x) => x.id !== b.id && (wrong === 'a' ? x.ak !== b.ak : wrong === 'd' ? x.d.k !== 'disputed' && whenLabel(x, c.lang, c.kids) !== whenLabel(b, c.lang, c.kids) && comparable(x, b) : true));
+  const others = pool(c).filter((x) => x.id !== b.id && (wrong === 'a' ? otherA(x, b) : wrong === 'd' ? x.d.k !== 'disputed' && whenLabel(x, c.lang, c.kids) !== whenLabel(b, c.lang, c.kids) && comparable(x, b) : true));
   if (!others.length) return { t: 'fix', b: b.id, wrong: 'a', from: pool(c).find((x) => x.ak !== b.ak)!.id };
   const from = others[Math.floor(r() * others.length)];
   return { t: 'fix', b: b.id, wrong, from: from.id };
@@ -498,8 +520,12 @@ export function blitzBooks(lib: Library, store: LibStore, kids: boolean): LibBoo
 
 /** «Расставь всю полку»: самый длинный набор книг полки, которые честно сравнимы попарно (до 7) */
 export function askShelfOrder(c: Ctx, shelf: number): Question | null {
+  const r = rng(hashStr(`${c.lib.id}:shelforder:${shelf}:${Date.now() % 997}`));
+  const all = shelfBooks(c.lib, shelf, c.kids);
+  // мудрецы сравнимы все: семь случайных, каждый раз другие
+  if (c.lib.people) return { t: 'order', ids: shuffle(r, all).slice(0, 7).map((b) => b.id) };
   const ok = c.kids ? comparableKids : comparable;
-  const books = [...shelfBooks(c.lib, shelf, c.kids)].sort((a, b) => a.d.from - b.d.from);
+  const books = [...all].sort((a, b) => a.d.from - b.d.from);
   let best: LibBook[] = [];
   for (let i = 0; i < books.length; i++) {
     const pick = [books[i]];
@@ -507,7 +533,6 @@ export function askShelfOrder(c: Ctx, shelf: number): Question | null {
     if (pick.length > best.length) best = pick;
   }
   if (best.length < 3) return null;
-  const r = rng(hashStr(`${c.lib.id}:shelforder:${shelf}:${Date.now() % 997}`));
   return { t: 'order', ids: shuffle(r, best.map((b) => b.id)) };
 }
 
@@ -554,8 +579,10 @@ export interface LibStore {
   p?: Record<string, number>;
   /** «Книга дня»: день → сколько подсказок понадобилось (6 — не угадана) */
   bd?: Record<string, number>;
-  /** блиц: лучший счёт */
+  /** блиц «Еврейской библиотеки»: лучший счёт */
   bz?: number;
+  /** блиц других курсов-библиотек: id → лучший счёт */
+  bzl?: Record<string, number>;
 }
 export const emptyStore = (): LibStore => ({ b: {}, l: {}, x: {}, r: {} });
 export const unitKey = (lib: Library, shelf: number, kids: boolean) => `${lib.id}:${shelf}${kids ? ':k' : ''}`;
@@ -569,6 +596,7 @@ export function normStore(v: unknown): LibStore {
   if (o.p) out.p = rec(o.p);
   if (o.bd) out.bd = rec(o.bd);
   if (typeof o.bz === 'number') out.bz = o.bz;
+  if (o.bzl) out.bzl = rec(o.bzl);
   return out;
 }
 
@@ -642,6 +670,8 @@ export function nextLevel(store: LibStore, asked: number, right: number, at = no
   const to = (pct >= LEVEL_UP ? Math.min(3, cur + 1) : pct < LEVEL_DOWN ? Math.max(1, cur - 1) : cur) as Level;
   return to === cur ? store : { ...store, lv: [to, at] };
 }
+export const blitzBest = (store: LibStore, lib: Library) => (lib.people ? store.bzl?.[lib.id] : store.bz) ?? 0;
+export const setBlitz = (store: LibStore, lib: Library, n: number): LibStore => (lib.people ? { ...store, bzl: { ...(store.bzl ?? {}), [lib.id]: n } } : { ...store, bz: n });
 export const levelOf = (store: LibStore): Level => store.lv?.[0] ?? 2;
 export const setLevel = (store: LibStore, level: Level, at = nowSec()): LibStore => ({ ...store, lv: [level, at] });
 
@@ -736,5 +766,9 @@ export function mergeLibrary(a: LibStore, b: LibStore): LibStore {
     for (const k of D) out.bd[k] = Math.min(a.bd?.[k] ?? 9, b.bd?.[k] ?? 9);
   }
   if (a.bz || b.bz) out.bz = Math.max(a.bz ?? 0, b.bz ?? 0);
+  if (a.bzl || b.bzl) {
+    out.bzl = {};
+    for (const k of new Set([...Object.keys(a.bzl ?? {}), ...Object.keys(b.bzl ?? {})])) out.bzl[k] = Math.max(a.bzl?.[k] ?? 0, b.bzl?.[k] ?? 0);
+  }
   return out;
 }

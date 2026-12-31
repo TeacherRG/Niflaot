@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
@@ -24,6 +24,14 @@ import { SITE_URL, type Ref } from '../core/site';
 import { track } from '../core/analytics';
 import { speakHe, useHeVoice } from '../core/heSpeech';
 import './chainPage.css';
+
+/** «От Моше до Моше»: the life of the sage of a link — from the course (src/library/moshe), loaded only when a link is opened */
+const Bio = lazy(() => import('./ChainBio'));
+const ChainBio = ({ seq }: { seq: number }) => (
+  <Suspense fallback={null}>
+    <Bio seq={seq} />
+  </Suspense>
+);
 
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
@@ -456,6 +464,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                 <span className="ch-d-l">↓ {t('ch.d.after')}</span> <bdi {...word}>{show(part.items[i + 1][0])}</bdi>
               </p>
             )}
+            {list.id === 'moshe' && <ChainBio seq={list.parts.slice(0, p).reduce((a, q) => a + q.items.length, 0) + i + 1} />}
             {canSay && (
               <button type="button" className="btn ghost ch-say" onClick={() => speakHe(x[0])}>
                 🔊 {t('ch.d.say')}
@@ -538,6 +547,11 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                 III · {t('ch.trialGo')}
               </button>
             </>
+          )}
+          {list.id === 'moshe' && (
+            <a className="btn ghost" href={`#/moshe/${p + 1}`}>
+              {t('lm.learn1')}
+            </a>
           )}
           {!family && nextPart >= 0 && (
             <a className={`btn ${canTrial ? 'ghost' : 'primary'}`} href={`#/chain/${list.id}/${nextPart + 1}`}>

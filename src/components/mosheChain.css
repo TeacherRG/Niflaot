@@ -1,0 +1,22 @@
+/* «От Моше до Моше» (MosheChain.tsx): карточка мудреца и цепочка учителей; остальное — libraryPage.css */
+.mc-spine{align-content:start;padding-top:14px}
+.lib-card .mc-spine span{writing-mode:initial;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.22);font-size:15px;font-weight:700}
+.mc-who{margin:0 0 4px;font-size:16px;line-height:1.45;font-weight:500}
+.mc-bio{margin:0 0 6px;font-size:15px;line-height:1.55}
+.mc-names{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--lib-deep)}
+.mc-to{min-height:44px;padding:0;border:0;background:none;color:var(--lib-deep);font:inherit;text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mc-part{margin-top:14px}
+.mc-part h3{margin:0 0 4px;font-size:17px}
+.mc-part h3 .he{color:var(--lib-deep);font-weight:500}
+.mc-part ol{list-style:none;margin:0;padding:0}
+.mc-link{position:relative;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.mc-link:hover{background:var(--lib-soft)}
+/* звено к звену: линия между номерами */
+.mc-link::before{content:"";position:absolute;inset-inline-start:20px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--gold) 65%,transparent)}
+.mc-n{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--lib);background:var(--surface);font-size:14px;font-weight:700}
+.mc-link.on .mc-n{background:var(--lib);color:#fff}
+.mc-t{display:grid;min-width:0}
+.mc-t b{font-size:15px;line-height:1.3}
+.mc-t small{font-size:13px;color:var(--muted);line-height:1.3}
+.mc-link .he{max-width:34vw;font-size:16px;line-height:1.3;color:var(--lib-deep);text-align:end}
+.lib-ways a.btn{text-decoration:none}
