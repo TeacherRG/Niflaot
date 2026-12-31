@@ -76,6 +76,7 @@ const ROUTES = [
   ['#/zip', 'adults', {}],
   ['#/patches', 'adults', {}],
   ['#/chain/tribes', 'adults', {}],
+  ['#/chain/moshe/3', 'adults', {}],
   ['#/chain/tribes', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/melt/shema', 'adults', {}],
   ['#/melt/pr3/5', 'kids', { 'niflaot:hebrew': 'none' }],

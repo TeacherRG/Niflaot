@@ -62,6 +62,27 @@ if (JSON.stringify(mergeSnapshots(m, m)) !== JSON.stringify(m)) err('sync: mergi
   );
   if (pm.l !== 6 || pm.g !== 9 || pm.b[1] !== 40 || pm.b[2] !== 70 || pm.b[5] !== 200 || pm.w !== '2026-11-09') err(`sync: patches merge ${JSON.stringify(pm)}`);
 }
+// «Мой еврейский дом»: правка позже — побеждает, события — из обеих копий, удалённое не возвращается, порядок копий не важен
+{
+  const H = 'niflaot:home';
+  const home = (o: object) => JSON.stringify({ v: 1, name: '', nu: 0, items: [], reminders: [], del: {}, favSofers: [], fu: 0, ...o });
+  const it = (o: object) => ({ id: 'it-1', u: 1, type: 'mezuzah', title: 'Дверь', events: [{ id: 'ev-1', type: 'Установка', date: '2026-01-01', note: '' }], xe: [], ...o });
+  const A = home({ items: [it({ u: 5, title: 'Входная дверь', events: [{ id: 'ev-1', type: 'Установка', date: '2026-01-01', note: '' }, { id: 'ev-2', type: 'Проверка завершена', date: '2026-06-01', note: 'a' }] })], reminders: [{ id: 'rem-1', u: 2, title: 'Старое', date: '2027-01-01', done: false }] });
+  const B = home({ items: [it({ u: 3, events: [{ id: 'ev-1', type: 'Установка', date: '2026-01-01', note: '' }, { id: 'ev-3', type: 'Снятие', date: '2026-07-01', note: 'b' }], xe: ['ev-9'] }), it({ id: 'it-2', title: 'Кухня' })], reminders: [{ id: 'rem-1', u: 4, title: 'Новое', date: '2027-02-01', done: true }], del: { 'it-0': 7 } });
+  const ab = mergeSnapshots({ [H]: A }, { [H]: B })[H];
+  const ba = mergeSnapshots({ [H]: B }, { [H]: A })[H];
+  const r = JSON.parse(ab);
+  if (ab !== ba) err('sync: home — the order of the copies changes the result');
+  if (mergeSnapshots({ [H]: ab }, { [H]: ab })[H] !== ab) err('sync: home — merging a copy with itself changes it');
+  if (r.items.length !== 2 || r.items.find((i: any) => i.id === 'it-1').title !== 'Входная дверь') err('sync: home — the later edit of a record lost');
+  if (r.items.find((i: any) => i.id === 'it-1').events.map((e: any) => e.id).sort().join() !== 'ev-1,ev-2,ev-3') err('sync: home — an event of one device lost');
+  if (r.reminders[0].title !== 'Новое' || !r.reminders[0].done) err('sync: home — the later edit of a reminder lost');
+  const gone = JSON.parse(mergeSnapshots({ [H]: home({ del: { 'it-1': 9, 'rem-1': 9 } }) }, { [H]: ab })[H]);
+  if (gone.items.some((i: any) => i.id === 'it-1') || gone.reminders.length) err('sync: home — a deleted record came back');
+  const cut = JSON.parse(mergeSnapshots({ [H]: home({ items: [it({ u: 1, events: [], xe: ['ev-2'] })] }) }, { [H]: ab })[H]);
+  if (cut.items.find((i: any) => i.id === 'it-1').events.some((e: any) => e.id === 'ev-2')) err('sync: home — a deleted event came back');
+  if (mergeSnapshots({ [H]: 'not json' }, { [H]: ab })[H] !== ab) err('sync: home — a broken copy won');
+}
 const qz = mergeSnapshots(
   { 'niflaot:tanakh-quiz': JSON.stringify({ 'd1:neviim': { p: [0, 1, 0], best: 2, n: 3 }, 'd2:neviim': { p: [0, -1, -1], best: -1, n: 3 } }) },
   { 'niflaot:tanakh-quiz': JSON.stringify({ 'd1:neviim': { p: [0, 0, 0], best: 3, n: 3 }, 'd3:ketuvim': { p: [1, 1, 1], best: 0, n: 3 } }) },
@@ -137,7 +158,7 @@ if (errors.length) {
 const routes: [string, string, boolean][] = [
   ['/config', 'GET', true], ['/config', 'POST', false],
   ['/profile', 'POST', true], ['/profile', 'GET', false],
-  ['/games/score', 'GET', true], ['/games/score', 'POST', true], ['/games/score', 'PUT', false],
+  ['/games/score', 'GET', true], ['/games/score', 'POST', true], ['/games/score', 'PUT', false], ['/games/convert', 'POST', true], ['/games/convert', 'GET', false],
   ['/logout', 'POST', true], ['/logout', 'GET', false],
   ['/delete', 'POST', true], ['/delete', 'GET', false], ['/delete', 'DELETE', false],
   ['/consent', 'POST', true], ['/consent', 'GET', false],
