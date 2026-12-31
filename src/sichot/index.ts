@@ -48,6 +48,14 @@ export const SICHOT: SichaMeta[] = [
     src: { he: 'לקוטי שיחות, כרך כו, שמות (ג)', ru: '«Ликутей сихот», т. 26, Шмот, беседа 3 (Шабат Шмот 5743)' },
     lesson: 'rebbe-shemot',
   },
+  {
+    id: 'ls-26-vaera-2',
+    parsha: 'vaera',
+    date: '2027-01-03',
+    title: { he: 'ויבלע מטה אהרן — יכולת וממשלה', ru: 'Посох, а не змей' },
+    src: { he: 'לקוטי שיחות, כרך כו, וארא (ב)', ru: '«Ликутей сихот», т. 26, Ваэра, беседа 2 (Шабаты Ваэра 5742 и 5745)' },
+    lesson: 'rebbe-vaera',
+  },
 ];
 export const sichaById = (id?: string) => SICHOT.find((s) => s.id === id);
 /** the talk of this week: the last whose day has come (none yet — the first) */

@@ -476,6 +476,7 @@
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
   // ---------- адрес: #/раздел/номер ----------
+  const HIDDEN = ["sofrim"];   // «Соферы» пока скрыты с полосы разделов (владелец, 31.12.2026); вернуть — убрать отсюда
   const TABS = [["", "Главная"], ["items", "Мои мезузы и тфилин"], ["study", "Справочник"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
   const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
@@ -789,7 +790,7 @@
     document.title = T("Мой еврейский дом");
     const r = route(), cur = r.tab === "item" ? "items" : r.tab;
     $("tabs").setAttribute("aria-label", T("Мой еврейский дом"));
-    $("tabs").innerHTML = TABS.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${T(l)}</a>`).join("");
+    $("tabs").innerHTML = TABS.filter(([k]) => !HIDDEN.includes(k)).map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${T(l)}</a>`).join("");
     const on = $("tabs").querySelector(".on"), nav = $("tabs"); if (on) { const n = nav.getBoundingClientRect(), o = on.getBoundingClientRect(); nav.scrollLeft += o.left + o.width / 2 - n.left - n.width / 2; }
   }
   function render() {
