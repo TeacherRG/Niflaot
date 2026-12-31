@@ -87,6 +87,7 @@ const ROUTES: Record<string, string[]> = {
   '/wallet/earn': ['POST'],
   '/wallet/buy': ['POST'],
   '/dreidel-ticket': ['POST'],
+  '/games/score': ['GET', 'POST'],
   '/internal/dreidel/consume': ['POST'],
   '/internal/dreidel/reserve': ['POST'],
   '/internal/dreidel/settle': ['POST'],

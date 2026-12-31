@@ -15,7 +15,7 @@ import { chainDueParts, chainLearned, loadChain, partId } from '../core/chain';
 import { todayIso } from '../core/habit';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
-import { Bubble, Clock, contentLang, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './chainDuelPage.css';
 
@@ -565,6 +565,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
         )}
       </ul>
       {game && !v.fam && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>{coin === 'won' ? t('cd.coinWon') : coin === 'had' ? t('cd.coinHad') : t('cd.coinHint')}</p>}
+      {!local && <GameBalanceLine game="chain" room={online ? v.code : undefined} n={v.game} points={me.score} />}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}

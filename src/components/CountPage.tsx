@@ -15,7 +15,7 @@ import { useHebrewLevel } from '../core/hebrewLevel';
 import { COUNT_WORDS, LEVELS, REACTIONS, ROUNDS, TRIES, levelWords, roundMs, validCode, validLevel, type CountLang, type CountView, type Level, type SeatView } from '../core/countDuel';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { countBest, countOnline, countSet, createCount, LOCAL_PIDS, saveBest, saveCountSet, useCountRoom, useLocalCount, type CountMsg } from '../core/liveCount';
-import { Bubble, Clock, contentLang, GoOnNote, Invite, Lobby, RoomScore, SoundToggle, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, SoundToggle, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './countPage.css';
 
@@ -599,6 +599,7 @@ function Final({ v, act, local, sound, best }: { v: CountView; act: HalfProps['a
         )}
       </ul>
       {game && !local && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>{coin === 'won' ? t('ct.coinWon') : coin === 'had' ? t('ct.coinHad') : t('ct.coinHint')}</p>}
+      {!local && <GameBalanceLine game="count" room={online ? v.code : undefined} n={v.game} points={me.score} />}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}

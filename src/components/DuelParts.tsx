@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { creditGame, gameBalanceOnline, useGameBalance } from '../core/gameBalance';
+import type { ScoreGame } from '../core/gameScore';
 import { useI18n } from '../i18n';
 import type { MessageKey } from '../i18n/locales/ru';
 import { QrCode } from './QrCode';
@@ -220,4 +222,32 @@ export function RoomScore({ game, room }: { game: number; room: number }) {
 export function GoOnNote({ host }: { host: string }) {
   const { t } = useI18n();
   return <p className="duel-note duel-goon-note">{t('duel.goOnHost', { name: host })}</p>;
+}
+
+/**
+ * «Игровой баланс» под итогом игры (owner, 31.12.2026: «сохранять и плюсовать игровой баланс для каждого
+ * зарегистрированного пользователя»): the points of this game go to the account once (`room` — the code of an online
+ * room, without it — a game on this device) and the sum is shown; a guest sees where to sign in.
+ */
+export function GameBalanceLine({ game, room, n, points }: { game: ScoreGame; room?: string; n: number; points: number }) {
+  const { t } = useI18n();
+  const b = useGameBalance();
+  const [mount] = useState(() => Math.random().toString(36).slice(2, 10));
+  const ref = room ? `${room}-${n}-${new Date().toISOString().slice(0, 10)}` : `solo-${mount}-${n}`;
+  useEffect(() => {
+    if (b.signed && points > 0) void creditGame(game, ref, points);
+  }, [b.signed, game, ref, points]);
+  if (!b.signed)
+    return gameBalanceOnline ? (
+      <p className="duel-balance guest">
+        <a href="#/account">{t('duel.balanceGuest')}</a>
+      </p>
+    ) : null;
+  if (b.total === null) return null;
+  return (
+    <p className="duel-balance">
+      🎮 {t('duel.balance')}: <b className="num">{b.total}</b>
+      {b.last?.ref === ref && <span className="duel-balance-plus num"> +{b.last.gained}</span>}
+    </p>
+  );
 }

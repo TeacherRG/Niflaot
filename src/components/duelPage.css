@@ -574,3 +574,9 @@ html:has(.duel.tf .duel-board.two) .duel.tf { flex: 1 1 0; width: 100%; height: 
 .duel-goon .btn { justify-self: center; min-height: 50px; }
 .duel-goon-note { margin-top: 12px; }
 .duel-next-up { text-align: center; font-weight: 600; margin: 0 0 8px; }
+
+/* «Игровой баланс»: the points of the games add up in the account (owner, 31.12.2026) */
+.duel-balance { margin: 4px 0 12px; text-align: center; font-weight: 600; }
+.duel-balance b { font-size: 1.15em; }
+.duel-balance-plus { color: var(--ok, #2e7d32); font-weight: 700; }
+.duel-balance.guest { font-weight: 400; font-size: 14px; }
