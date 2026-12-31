@@ -4,8 +4,6 @@ import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { READING_TEXTS } from '../core/readingTexts';
 import { Html, useI18n } from '../i18n';
-import { uiLang } from '../i18n/uiLang';
-import { jewishHomeUrl } from '../core/site';
 import { LESSON_GROUPS, findLesson, weekParsha, type Lesson } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
 import { useMode } from '../core/mode';
@@ -472,14 +470,9 @@ export function Panels() {
               </>
             ))}
           {link('#/academy', <Icon name="award" />, t('academy.title'), t('academy.menuSub'))}
-          {/* «Мой еврейский дом» — инструмент: учёт своих мезуз и тфилин, своя страница `/home/`. Пункт главного меню, не «Ґалаха»
+          {/* «Мой еврейский дом» — инструмент: учёт своих мезуз и тфилин, `#/my-home`. Пункт главного меню, не «Ґалаха»
               (владелец, 31.12.2026: «это не просто ґалаха, это инструмент») */}
-          <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} onClick={close}>
-            <Icon name="pin" />
-            <span>
-              {t('mjh.title')}<small>{t('mjh.menuSub')}</small>
-            </span>
-          </a>
+          {link('#/my-home', <Icon name="pin" />, t('mjh.title'), t('mjh.menuSub'))}
           <div className="menu-sep" />
           {installable && (
             <button
