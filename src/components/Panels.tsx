@@ -335,13 +335,6 @@ export function Panels() {
               {heOk && link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
               {heOk && soferShown() && link('#/sofer', num('ס', true), t('sofer.menu'), t('sofer.menuSub'))}
               {link('#/mezuzah', num('ש', true), t('mz.title'), t('mz.menuSub'))}
-              {/* «Мой еврейский дом» — отдельный сайт владельца мезуз и тфилин (владелец, 31.12.2026); открывается в новой вкладке */}
-              <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} target="_blank" rel="noopener" onClick={close}>
-                {num('ב', true)}
-                <span>
-                  {t('mjh.title')} ↗<small>{t('mjh.menuSub')}</small>
-                </span>
-              </a>
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
               {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
             </>
@@ -478,6 +471,14 @@ export function Panels() {
               </>
             ))}
           {link('#/academy', <Icon name="award" />, t('academy.title'), t('academy.menuSub'))}
+          {/* «Мой еврейский дом» — отдельный сайт-инструмент: учёт своих мезуз и тфилин. Пункт главного меню, не «Ґалаха»
+              (владелец, 31.12.2026: «это не просто ґалаха, это инструмент»); открывается в новой вкладке */}
+          <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} target="_blank" rel="noopener" onClick={close}>
+            <Icon name="pin" />
+            <span>
+              {t('mjh.title')} ↗<small>{t('mjh.menuSub')}</small>
+            </span>
+          </a>
           <div className="menu-sep" />
           {installable && (
             <button
