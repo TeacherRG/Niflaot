@@ -13,7 +13,7 @@ import { isRaceGame } from '../core/race';
 import { MAX_SEATS, REACTIONS, ROOM_GAMES, SNAKE_POINTS, seatsMax, type RaceView } from '../core/raceRoom';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { raceOnline, useRaceRoom } from '../core/liveRace';
-import { Board, Countdown, GAMES, Half, Learn, WordLine, makeTask, useRaceBase, warmPics } from './RaceBoards';
+import { Board, Countdown, GAMES, Half, Learn, ReadyGate, WordLine, makeTask, useRaceBase, warmPics } from './RaceBoards';
 
 /**
  * «Кто быстрее» — каждый на своём экране (`#/race/<код>`; владелец, 31.12.2026): комната до 8 игроков (змейка — двое). Правила —
@@ -38,7 +38,7 @@ function Room({ code }: { code: string }) {
   const hello = (n: string) => {
     if (!n.trim()) return;
     rememberDuelName(code, pid, n.trim());
-    send({ t: 'hello', name: n.trim() });
+    send({ t: 'hello', name: n.trim(), r: 1 });
   };
   useEffect(() => {
     if (status === 'open' && view && view.me < 0 && (was || account?.user.nick) && view.phase === 'lobby') hello(was || account?.user.nick || '');
@@ -112,11 +112,11 @@ function Play({ v, send, offset }: { v: RaceView; send: Send; offset: number }) 
   const base = useRaceBase(game);
   // everybody builds all the tasks from the seed of the room and takes the one of their seat; always for a full table —
   // so the tasks don't depend on how many have come
-  const task = useMemo(() => (base ? makeTask(base, rng(v.seed), MAX_SEATS) : null), [base, v.seed]);
+  const task = useMemo(() => (base ? makeTask(base, rng(v.seed), MAX_SEATS, [], undefined, v.mix ? { mix: v.mix, k: v.k ?? 0 } : undefined) : null), [base, v.seed, v.mix, v.k]);
   useEffect(() => {
     if (task) warmPics(task, v.me);
   }, [task, v.me]);
-  const now = useNow(v.phase === 'play') + offset;
+  const now = useNow(v.phase === 'play' || v.phase === 'ready') + offset;
   const left = v.at - now;
   const count = Math.ceil(left / 1000);
   const me = v.seats[v.me];
@@ -129,6 +129,30 @@ function Play({ v, send, offset }: { v: RaceView; send: Send; offset: number }) 
 
   if (v.phase === 'final')
     return <Final v={v} send={send} learn={task && base ? <Learn task={task} k={v.me} dict={base.dict} /> : null} />;
+  if (v.phase === 'ready') {
+    const wait = v.seats.filter((s) => !s.ready).map((s) => s.name);
+    return (
+      <div className="duel-home">
+        <h1>{t(GAMES[v.game].name)}</h1>
+        {/* the button — when the task is loaded: nobody starts with an empty board */}
+        <ReadyGate game={v.game} on={!!me.ready} wait={wait} keys={game ? 'race.keysOne' : undefined} onReady={!game || task ? () => send({ t: 'ready' }) : undefined}>
+          <ul className="duel-lobby-list">
+            {v.seats.map((s, k) => (
+              <li key={k} className={k === v.me ? 'mine' : ''}>
+                {s.ready ? '✓' : '…'} {s.name}
+              </li>
+            ))}
+          </ul>
+          {v.me === 0 && v.seats.length - wait.length > 1 && now >= (v.waitTill ?? 0) && (
+            <button type="button" className="btn ghost" onClick={() => send({ t: 'without' })}>
+              {t('race.without')}
+            </button>
+          )}
+        </ReadyGate>
+        <AllGamesLink />
+      </div>
+    );
+  }
   if (!base || !task || !game) return <p className="duel-note">{t('grp.loading')}</p>;
   const live = left <= 0 && !me.out && !sent;
   return (
@@ -163,8 +187,8 @@ function Play({ v, send, offset }: { v: RaceView; send: Send; offset: number }) 
         {left > 0 && <Countdown n={count} game={game} keys="race.keysOne" />}
         {me.out && (
           <div className="rc-count out">
-            <span>{t('race.waitOthers')}</span>
-            {task.game === 'word' && <WordLine dict={base.dict} w={task.w[v.me]} />}
+            <span>{t(me.away ? 'race.away' : 'race.waitOthers')}</span>
+            {!me.away && task.game === 'word' && <WordLine dict={base.dict} w={task.w[v.me]} />}
           </div>
         )}
       </Half>
