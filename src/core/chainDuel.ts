@@ -42,8 +42,10 @@ export type Phase = 'lobby' | 'show' | 'recall' | 'final';
 export interface Seat {
   pid: string;
   name: string;
-  /** очки прошлых игр в комнате не копятся — только этой */
+  /** очки этой игры */
   score: number;
+  /** очки прошлых игр в этой комнате (владелец, 31.12.2026: «очки сбросились с предыдущей игры») — копятся, пока жива комната */
+  room?: number;
   /** поставленные звенья: номера плиток по порядку */
   got: number[];
   /** ошибки: [номер плитки, когда] */
@@ -220,22 +222,45 @@ export function pick(d: ChainDuel, pid: string, k: unknown, now: number): 'ok' |
   return right ? 'ok' : 'miss';
 }
 
-/** «Ещё раз»: нажали все — та же цепочка, плитки заново. */
+/** Новая игра в той же комнате: очки сыгранной уходят в счёт комнаты (`room`), места и ссылка — те же. */
+function fresh(d: ChainDuel) {
+  d.game++;
+  for (const x of d.seats) {
+    x.room = (x.room ?? 0) + x.score;
+    x.score = 0;
+    x.got = [];
+    x.miss = [];
+    delete x.end;
+    delete x.again;
+    delete x.ready;
+  }
+}
+
+/** «Продолжить» (владелец, 31.12.2026: «остаёмся в этой комнате, просто выбираем другие игры, и очки сохраняются»):
+ * первый за столом в конце игры выбирает другую цепочку — та же комната и ссылка, счёт комнаты копится; комната
+ * возвращается к столу (можно впустить ещё друзей), начинает снова первый. */
+export function next(d: ChainDuel, pid: string, list: unknown, part: unknown, fam?: unknown, rnd = Math.random): boolean {
+  if (d.solo || d.phase !== 'final' || d.seats[0]?.pid !== pid || !validList(list, part, fam)) return false;
+  d.list = list as string;
+  d.part = part as number;
+  if (list === FAMILY) d.fam = fam as string;
+  else delete d.fam;
+  Object.assign(d, dealTiles(d.list, d.part, d.lang, rnd, d.fam));
+  fresh(d);
+  d.phase = 'lobby';
+  d.at = 0;
+  d.deadline = 0;
+  return true;
+}
+
+/** «Ещё раз»: нажали все — та же цепочка, плитки заново; счёт комнаты копится. */
 export function again(d: ChainDuel, pid: string, now: number, rnd = Math.random): boolean {
   const s = seatOf(d, pid);
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
   if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
     Object.assign(d, dealTiles(d.list, d.part, d.lang, rnd, d.fam));
-    d.game++;
-    for (const x of d.seats) {
-      x.score = 0;
-      x.got = [];
-      x.miss = [];
-      delete x.end;
-      delete x.again;
-      delete x.ready;
-    }
+    fresh(d);
     show(d, now + START_MS);
   }
   return true;
@@ -265,6 +290,8 @@ export const nextAt = (d: ChainDuel) => (d.phase === 'show' || d.phase === 'reca
 export interface SeatView {
   name: string;
   score: number;
+  /** счёт в комнате: прошлые игры и эта */
+  room: number;
   /** сколько звеньев поставлено и ошибок */
   n: number;
   misses: number;
@@ -309,7 +336,7 @@ export interface ChainDuelView {
 }
 
 function seatView(d: ChainDuel, s: Seat): SeatView {
-  const v: SeatView = { name: s.name, score: s.score, n: s.got.length, misses: s.miss.length, done: doneOf(d, s), ready: !!s.ready, again: !!s.again };
+  const v: SeatView = { name: s.name, score: s.score, room: (s.room ?? 0) + s.score, n: s.got.length, misses: s.miss.length, done: doneOf(d, s), ready: !!s.ready, again: !!s.again };
   if (s.end !== undefined && d.at) v.ms = Math.max(0, s.end - d.at);
   if (s.react) v.react = s.react;
   return v;

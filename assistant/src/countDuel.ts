@@ -16,6 +16,7 @@ import {
   newCountDuel,
   next,
   nextAt,
+  nextLevel,
   react,
   start,
   tick,
@@ -109,7 +110,7 @@ export class CountRoom extends DurableObject<CountEnv> {
     if (tooFast(ws, now)) return;
     const pid = ws.deserializeAttachment() as string | null;
     if (!pid) return;
-    let m: { t?: string; name?: unknown; v?: unknown; r?: unknown; e?: unknown };
+    let m: { t?: string; name?: unknown; v?: unknown; r?: unknown; e?: unknown; l?: unknown };
     try { m = JSON.parse(msg); } catch { return; }
     let changed = false;
     if (m.t === 'hello') {
@@ -124,6 +125,8 @@ export class CountRoom extends DurableObject<CountEnv> {
       changed = !!res;
     } else if (m.t === 'next') changed = next(d, pid, m.r, now);
     else if (m.t === 'again') changed = again(d, pid, now);
+    // «Продолжить»: the host picks the level of the next game — the same room, the room score is kept
+    else if (m.t === 'level') changed = nextLevel(d, pid, m.l);
     else if (m.t === 'react') {
       // a reaction lives only on the screens: no write to storage
       if (react(d, pid, m.e, now)) this.broadcast();

@@ -18,7 +18,8 @@ import { Sheet } from './ui';
 import { FocusGame } from '../core/gameFocus';
 import { Coach, DailyAdapt, DifficultySeg, HebrewBadge, clockText, useCoach, useDifficulty, useGameClock, type CoachStep, type Difficulty } from './GameKit';
 import {
-  MISTAKES,
+  LEVEL_KINDS,
+  LEVEL_MISTAKES,
   dayNumber,
   loadGroups,
   makePuzzle,
@@ -79,7 +80,14 @@ export function GroupsPage() {
   const [settings, setSettings] = useState(false);
   const [coach, openCoach, closeCoach] = useCoach('niflaot:groups-coach');
   const [diff, setDiff] = useDifficulty('groups');
-  const [clockStart] = useState(() => (store.cur?.d === today ? (store.cur.ms ?? 0) : 0));
+  // the puzzle of the day is its own on each level (owner, 31.12.2026: «сделай легче и 3 уровня»)
+  const mine = (s: GroupsStore) => s.cur?.d === today && (s.cur.l ?? 'hard') === diff;
+  const [clockStart] = useState(() => (mine(store) ? (store.cur!.ms ?? 0) : 0));
+  const max = LEVEL_MISTAKES[diff];
+  useEffect(() => {
+    setSel([]);
+    setMsg('');
+  }, [diff]);
 
   useEffect(() => {
     document.title = `${t('grp.title')} · ${t('app.title')}`;
@@ -89,13 +97,13 @@ export function GroupsPage() {
   }, [locale]);
 
   const n = dayNumber(today);
-  const puzzle = useMemo<Puzzle | null>(() => (dict ? makePuzzle(pools(dict.words, dict.tr), n) : null), [dict, n]);
-  const guesses: Guess[] = store.cur?.d === today ? store.cur.g : [];
-  const played = puzzle ? replay(puzzle, guesses) : null;
+  const puzzle = useMemo<Puzzle | null>(() => (dict ? makePuzzle(pools(dict.words, dict.tr), n, diff) : null), [dict, n, diff]);
+  const guesses: Guess[] = mine(store) ? store.cur!.g : [];
+  const played = puzzle ? replay(puzzle, guesses, max) : null;
   const word = (id: string) => dict!.words[dict!.rank.get(id)! - 1];
   const ms = useGameClock(!!played && !played.done && !coach, clockStart, (v) =>
     setStore((s) => {
-      const c = s.cur?.d === today ? s.cur : { d: today, g: [] as Guess[] };
+      const c = mine(s) ? s.cur! : { d: today, g: [] as Guess[], l: diff };
       if (c.ms === Math.round(v)) return s;
       const r: GroupsStore = { ...s, cur: { ...c, ms: Math.round(v) } };
       saveGroups(r);
@@ -135,8 +143,8 @@ export function GroupsPage() {
       return;
     }
     const next = [...guesses, g];
-    const after = replay(puzzle, next);
-    const rec: GroupsStore = { ...store, cur: { d: today, g: next, ms: Math.round(ms) } };
+    const after = replay(puzzle, next, max);
+    const rec: GroupsStore = { ...store, cur: { d: today, g: next, ms: Math.round(ms), l: diff } };
     if (after.done) rec.d = { ...store.d, [today]: [after.mistakes, after.won ? 1 : 0] };
     saveGroups(rec);
     setStore(rec);
@@ -219,13 +227,14 @@ export function GroupsPage() {
   const what = { easy: t('grp.d.easy', { m: LIMIT.easy }), normal: t('grp.d.normal', { m: LIMIT.normal }), hard: t('grp.d.hard', { m: LIMIT.hard }) };
   const limit = LIMIT[diff] * 60000;
   const over = ms >= limit;
-  const lives = MISTAKES - played.mistakes;
+  const lives = max - played.mistakes;
+  const count = (k: 'topic' | 'root' | 'gem') => LEVEL_KINDS[diff].filter((x) => x === k).length;
   const kinds = (
     <p className="grp-kinds-top">
       <span>{t('grp.kindsShort')}</span>
-      <span className="c1">{t('grp.ks.topic')}</span>
-      <span className="c3">{t('grp.ks.root')}</span>
-      <span className="c4">{t('grp.ks.gem')}</span>
+      <span className="c1">{t('grp.ks.topicN', { n: count('topic') })}</span>
+      {count('root') > 0 && <span className="c3">{t('grp.ks.root')}</span>}
+      {count('gem') > 0 && <span className="c4">{t('grp.ks.gem')}</span>}
     </p>
   );
 
@@ -241,7 +250,7 @@ export function GroupsPage() {
             {t('grp.title')} <span className="wd-no">{t('grp.no', { n })}</span>
           </h1>
           <span className="grp-lives" role="img" aria-label={t('grp.mistakesLeft', { k: lives })} title={t('grp.mistakesLeft', { k: lives })}>
-            {Array.from({ length: MISTAKES }, (_, i) => (
+            {Array.from({ length: max }, (_, i) => (
               <span key={i} className={i < lives ? 'on' : ''} aria-hidden="true">
                 ●
               </span>

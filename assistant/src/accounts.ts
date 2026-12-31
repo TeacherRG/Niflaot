@@ -16,6 +16,7 @@ import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
+import { SCORE_DAY, SCORE_GAMES, validScore, validScoreGame, validScoreRef } from '../../src/core/gameScore';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
@@ -157,6 +158,8 @@ export class Accounts extends DurableObject<MailEnv> {
       CREATE TABLE IF NOT EXISTS wallets (user TEXT PRIMARY KEY, balance INTEGER NOT NULL CHECK(balance >= 0), initialized INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS wallet_ledger (id TEXT PRIMARY KEY, user TEXT NOT NULL, kind TEXT NOT NULL, amount INTEGER NOT NULL, balance_after INTEGER NOT NULL, ref TEXT, at INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS wallet_reservations (user TEXT NOT NULL, ref TEXT NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(user, ref));
+      CREATE TABLE IF NOT EXISTS game_scores (id TEXT PRIMARY KEY, user TEXT NOT NULL, game TEXT NOT NULL, points INTEGER NOT NULL, at INTEGER NOT NULL);
+      CREATE INDEX IF NOT EXISTS game_scores_user ON game_scores (user, at);
       CREATE TABLE IF NOT EXISTS dreidel_tickets (hash TEXT PRIMARY KEY, user TEXT NOT NULL, room TEXT NOT NULL, expires INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, nick TEXT, nick_lc TEXT UNIQUE,
         age TEXT, parent_email TEXT, parent_ok INTEGER NOT NULL DEFAULT 0, consent TEXT, board INTEGER NOT NULL DEFAULT 1,
@@ -519,7 +522,7 @@ export class Accounts extends DurableObject<MailEnv> {
       this.sql.exec('DELETE FROM classes WHERE id = ?', c.id);
     }
     this.sql.exec('DELETE FROM review_bot WHERE id IN (SELECT id FROM reviews WHERE user = ?)', id);
-    for (const t of ['members', 'progress', 'sessions', 'ai', 'consent_mail', 'wallets', 'wallet_ledger', 'wallet_reservations', 'dreidel_tickets', 'reviews']) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, id);
+    for (const t of ['members', 'progress', 'sessions', 'ai', 'consent_mail', 'wallets', 'wallet_ledger', 'wallet_reservations', 'dreidel_tickets', 'game_scores', 'reviews']) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, id);
     // the coins given stay in the common box, without the account
     this.sql.exec("UPDATE pushka_gifts SET user = '' WHERE user = ?", id);
     this.sql.exec('DELETE FROM users WHERE id = ?', id);
@@ -881,6 +884,26 @@ export class Accounts extends DurableObject<MailEnv> {
           ledgerId, u.id, `earn:${kind}`, amount, next, id, Date.now());
       });
       return json({ ok: true, gained: amount, balance: next });
+    }
+
+    // «Игровой баланс» (src/core/gameScore.ts): the points of the games add up in the account; a game (`ref`) counts once
+    if (path === '/games/score') {
+      if (!active(u)) return fail('pending', 403);
+      const sum = () => {
+        const rows = this.sql.exec<{ game: string; n: number }>('SELECT game, COALESCE(SUM(points), 0) AS n FROM game_scores WHERE user = ? GROUP BY game', u.id).toArray();
+        const games = Object.fromEntries(SCORE_GAMES.map((g) => [g, rows.find((r) => r.game === g)?.n ?? 0]));
+        return { total: rows.reduce((a, r) => a + r.n, 0), games };
+      };
+      if (req.method === 'GET') return json(sum());
+      const { game, ref, points } = body!;
+      if (!validScoreGame(game) || !validScoreRef(ref) || !validScore(game, points)) return fail('score');
+      const id = `${u.id}:${game}:${ref}`;
+      if (this.one('SELECT id FROM game_scores WHERE id = ?', id)) return json({ ok: true, gained: 0, duplicate: true, ...sum() });
+      const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+      const today = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM game_scores WHERE user = ? AND at >= ?', u.id, dayStart)?.n ?? 0;
+      if (today >= SCORE_DAY) return fail('cap', 429);
+      this.sql.exec('INSERT INTO game_scores (id, user, game, points, at) VALUES (?, ?, ?, ?, ?)', id, u.id, game, points, Date.now());
+      return json({ ok: true, gained: points, ...sum() });
     }
 
     if (path === '/wallet/buy') {

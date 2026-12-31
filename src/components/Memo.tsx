@@ -1,4 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createMemoDuel, memoOnline } from '../core/liveMemo';
+import { SIZES } from '../core/memoDuel';
 import { useI18n } from '../i18n';
 import type { Lesson, MemoData, MemoItem, MemoItemText, MemoText } from '../lessons/types';
 import { gematriaLines, lettersLine, memoImages } from '../core/memo';
@@ -110,9 +112,13 @@ export function MemoInfo({ item, text, n, img, here, lesson }: { item: MemoItem;
   );
 }
 
-/** The face of a card: the picture alone, or the Torah words with a translation. */
-function Face({ card, item, text, img, slug }: { card: Card; item: MemoItem; text: MemoItemText; img?: string; slug: string }) {
-  return card.a ? (
+/**
+ * The face of a card: the picture alone — on both cards of a pair (owner, 31.12.2026: «в мемо ставить только картинки,
+ * тексты не ставить — их даже не успеваешь прочитать»). The Torah words stay in the explanation of a found pair and in
+ * «Что на картинках»; a card shows them only where a pair has no picture.
+ */
+export function Face({ item, text, img, slug }: { card?: Card; item: MemoItem; text: MemoItemText; img?: string; slug: string }) {
+  return img ? (
     <span className="mc-pic">{img && <img src={img} alt="" draggable={false} />}</span>
   ) : (
     <span className="mc-words">
@@ -149,7 +155,7 @@ function MemoCard({
       disabled={open}
       aria-label={
         open
-          ? card.a
+          ? img
             ? t('memo.cardPic', { caption: text.caption })
             : t('memo.cardWords', { words: `${cardHe(slug, item.verse)} — ${text.verse}` })
           : t('memo.closed')
@@ -164,6 +170,53 @@ function MemoCard({
         </span>
       </span>
     </button>
+  );
+}
+
+/**
+ * «Играть вместе» (owner, 31.12.2026: «мемо сделать многопользовательское, как все остальные»): two on this device or
+ * a room for up to 8 friends — `#/memo-duel` (MemoDuelPage.tsx); how many pairs — here.
+ */
+function Together({ slug, total }: { slug: string; total: number }) {
+  const { t } = useI18n();
+  const sizes = [...new Set([...SIZES.filter((s) => s < total), total])];
+  const [size, setSize] = useState(sizes[0]);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const online = async () => {
+    setBusy(true);
+    setNote('');
+    try {
+      location.hash = `#/memo-duel/${await createMemoDuel(slug, total, size)}`;
+    } catch {
+      setNote(t('duel.offline'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="memo-together">
+      <h3>{t('memo.together')}</h3>
+      <p>{t('memo.togetherP')}</p>
+      <div className="seg memo-sizes" role="group" aria-label={t('memo.sizeL')}>
+        {sizes.map((s) => (
+          <button key={s} type="button" className={s === size ? 'on' : ''} aria-pressed={s === size} onClick={() => setSize(s)}>
+            {t('memo.sizeN', { n: s })}
+          </button>
+        ))}
+      </div>
+      <div className="memo-links">
+        <a className="btn ghost" href={`#/memo-duel/local/${slug}/${size}`}>
+          👥 {t('duel.local')}
+        </a>
+        {memoOnline() && (
+          <button type="button" className="btn" onClick={online} disabled={busy}>
+            🌐 {t('duel.online')}
+          </button>
+        )}
+      </div>
+      {note && <p className="duel-note">{note}</p>}
+    </section>
   );
 }
 
@@ -237,6 +290,7 @@ export function Memo({ lesson, memo, text, at }: { lesson: Lesson; memo: MemoDat
               </li>
             ))}
           </ol>
+          <Together slug={lesson.slug} total={total} />
           <div className="memo-links">
             <button className="btn ghost" onClick={() => go('rules')}>
               <Icon name="help" size={18} />
