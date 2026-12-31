@@ -31,6 +31,8 @@
 .ch.chg .ch-link { --pad: 8px; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; padding: var(--pad) 12px; min-height: 0; border: 0; border-radius: 16px; background: var(--cg-card); box-shadow: var(--cg-shadow); }
 .ch.chg .ch-num { width: 34px; height: 34px; font-size: 14px; font-weight: 700; border: 2px solid color-mix(in srgb, var(--cg-gold) 70%, #5a430c); background: radial-gradient(circle at 32% 28%, var(--cg-gold2), var(--cg-gold) 72%); color: var(--on-gold, #1b1b1b); box-shadow: 0 1px 3px rgb(0 0 0 / .22); }
 .ch.chg .ch-body { min-height: 34px; justify-content: center; }
+/* a placed link: the Hebrew stands at its number, the translation under it (the shared compact row centred both) */
+.ch.chg .ch-link.put:not(.cur) .ch-body { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 0; }
 .ch.chg .ch-he { color: var(--cg-navy); font-weight: 500; }
 .ch.chg .ch-link::before, .ch.chg .ch-link::after { inset-inline-start: 27.5px; width: 3px; border-radius: 2px; background: var(--cg-gold); opacity: 1; }
 .ch.chg .ch-link::before { top: -10px; height: calc(12px + var(--pad)); }
@@ -102,4 +104,16 @@
 @media (prefers-reduced-motion: reduce) {
   .ch.chg .ch-recall .ch-link.put, .ch.chg .ch-gold .ch-link { animation: none; }
   .ch.chg .ch-power i, .ch.chg .ch-more { transition: none; }
+}
+/* the part name in the HUD does not shrink: on a phone it pushed the page 4 px wide (412 px) — it is in the «?» window */
+@media (max-width: 480px) { .ch.chg .ch-hd .ch-h1 .wd-no { display: none; } }
+/* the translation stands at its Hebrew — on the right, long or short */
+.ch.chg .ch-body small { text-align: right; }
+/* dark theme: the navy is for backgrounds, the words are light */
+@media screen {
+  html[data-theme="dark"] .ch.chg { --dg-ink: color-mix(in srgb, var(--tchelet, #5b84d6) 45%, #fff); }
+  html[data-theme="dark"] .ch.chg :is(.ch-he, .ch-stages .now span, .ch-more) { color: var(--dg-ink); }
+  html[data-theme="dark"] .ch.chg .ch-new-he { color: #fff; }
+  html[data-theme="dark"] .ch.chg .ch-hint { color: var(--cg-gold2); }
+  html[data-theme="dark"] .ch.chg .ml-tile { background: color-mix(in srgb, #fff 9%, var(--cg-card)); }
 }
