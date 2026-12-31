@@ -689,7 +689,8 @@ export class Accounts extends DurableObject<MailEnv> {
       return fail('not found', 404);
     }
 
-    if (path === '/config') return json({ mail: !!this.env.RESEND_API_KEY || this.env.DEV_CODES === '1', google: this.env.GOOGLE_CLIENT_ID || null });
+    // `home` — сервер хранит записи «Моего еврейского дома» и сам бережёт серию, когда страница шлёт только их (public/home/index.html)
+    if (path === '/config') return json({ mail: !!this.env.RESEND_API_KEY || this.env.DEV_CODES === '1', google: this.env.GOOGLE_CLIENT_ID || null, home: true });
     if (path === '/chat-quota') return this.chatQuota(req);
     if (path === '/newsletter/code') return this.newsletterCode(body!, req);
     if (path === '/newsletter/confirm') return this.confirmNewsletter(body!);
@@ -1008,15 +1009,22 @@ export class Accounts extends DurableObject<MailEnv> {
       if (!data || typeof data !== 'object' || Array.isArray(data)) return fail('data');
       const clean: Record<string, string> = {};
       for (const [k, v] of Object.entries(data))
-        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|mashal-done|sofer-done|psukim-done|stories-done|stories-quiz|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
+        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|mashal-done|sofer-done|psukim-done|stories-done|stories-quiz|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|home|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
       // merged with what the account already has: a second device that hasn't seen the first one's progress
       // must not overwrite it (each device sends its whole copy)
-      const stored = this.one<{ data: string }>('SELECT data FROM progress WHERE user = ?', u.id);
+      const stored = this.one<{ data: string; summary: string }>('SELECT data, summary FROM progress WHERE user = ?', u.id);
       const merged = mergeSnapshots(clean, stored ? (JSON.parse(stored.data) as Snapshot) : {});
       const raw = JSON.stringify(merged);
       if (raw.length > MAX_PROGRESS) return fail('too large', 413);
       // the summary is counted here from the merged copy; only the streak comes from the device
-      const s = summarize(merged, clamp(body!.summary?.streak, 1e4));
+      // «Мой еврейский дом» шлёт только свои записи, без серии: серия остаётся прежней
+      let streak = body!.summary?.streak;
+      if (streak === undefined && stored) {
+        try {
+          streak = JSON.parse(stored.summary).streak;
+        } catch {}
+      }
+      const s = summarize(merged, clamp(streak, 1e4));
       const lessons: Record<string, number> = {};
       for (const [k, v] of Object.entries(s.lessons)) lessons[k] = clamp(v, 100);
       const summary = { points: clamp(s.points, 1e6), solved: clamp(s.solved, 1e4), days: clamp(s.days, 1e4), streak: s.streak, lessons };

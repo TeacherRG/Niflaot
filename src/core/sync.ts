@@ -6,7 +6,7 @@
  */
 
 /** the synced localStorage keys: exact names, and `niflaot:lesson:<slug>` */
-export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:maamar-done', 'niflaot:mashal-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:stories-done', 'niflaot:stories-quiz', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
+export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:maamar-done', 'niflaot:mashal-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:stories-done', 'niflaot:stories-quiz', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:home', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
 export const LESSON_PREFIX = 'niflaot:lesson:';
 export const isSynced = (k: string) => SYNC_KEYS.includes(k) || k.startsWith(LESSON_PREFIX);
 
@@ -183,6 +183,57 @@ function mergePushWant(a: string, b: string): string {
 }
 
 /**
+ * «Мой еврейский дом» (public/home/index.html): записи владельца о мезузах и тфилин, история, напоминания.
+ * Запись и напоминание — у кого позже правка (`u`, мс); события записи — из обеих копий, кроме удалённых (`xe`);
+ * удалённое (`del`: номер → время) не возвращается с другого устройства. Фото сюда не входят — они только на устройстве.
+ * Порядок полей и строк всегда один, поэтому слияние копии с собой её не меняет, а порядок копий не важен.
+ */
+export function mergeHome(a: string, b: string): string {
+  const x = parse(a);
+  const y = parse(b);
+  if (!x || typeof x !== 'object' || !Array.isArray(x.items)) return y && typeof y === 'object' && Array.isArray(y.items) ? b : a;
+  if (!y || typeof y !== 'object' || !Array.isArray(y.items)) return a;
+  const num = (v: unknown) => (Number.isFinite(v) ? (v as number) : 0);
+  const rows = (v: unknown): any[] => (Array.isArray(v) ? v.filter((r) => r && typeof r === 'object' && typeof r.id === 'string') : []);
+  const later = (p: any, q: any, key: string) => (num(p[key]) !== num(q[key]) ? num(p[key]) > num(q[key]) : JSON.stringify(p) >= JSON.stringify(q));
+  const byId = (s: any[]) => s.sort((p, q) => (p.id < q.id ? 1 : p.id > q.id ? -1 : 0));
+  const del: Record<string, number> = {};
+  for (const d of [x.del, y.del]) if (d && typeof d === 'object') for (const [id, t] of Object.entries(d)) del[id] = Math.max(del[id] ?? 0, num(t));
+  const lww = (p: any[], q: any[]) => {
+    const m = new Map<string, any>();
+    for (const r of [...p, ...q]) {
+      const o = m.get(r.id);
+      if (!o || later(r, o, 'u')) m.set(r.id, r);
+    }
+    return m;
+  };
+  const xi = new Map(rows(x.items).map((r) => [r.id, r]));
+  const yi = new Map(rows(y.items).map((r) => [r.id, r]));
+  const items = byId(
+    [...lww(rows(x.items), rows(y.items)).values()]
+      .filter((it) => !(it.id in del))
+      .map((it) => {
+        const [p, q] = [xi.get(it.id), yi.get(it.id)];
+        const xe = [...new Set([...(Array.isArray(p?.xe) ? p.xe : []), ...(Array.isArray(q?.xe) ? q.xe : [])].filter((e) => typeof e === 'string'))].sort().slice(-500);
+        // событие с одним номером — из той копии записи, что победила; остальные — из обеих
+        const ev = new Map<string, any>();
+        for (const e of [...rows((it === p ? q : p)?.events), ...rows(it.events)]) ev.set(e.id, e);
+        const events = byId([...ev.values()].filter((e) => !xe.includes(e.id)));
+        const { events: _e, xe: _x, ...rest } = it;
+        return { ...Object.fromEntries(Object.entries(rest).sort(([k1], [k2]) => (k1 < k2 ? -1 : 1))), events, xe };
+      }),
+  );
+  const reminders = byId([...lww(rows(x.reminders), rows(y.reminders)).values()].filter((r) => !(r.id in del))).map((r) =>
+    Object.fromEntries(Object.entries(r).sort(([k1], [k2]) => (k1 < k2 ? -1 : 1))),
+  );
+  const w = later({ u: x.nu, v: x.name }, { u: y.nu, v: y.name }, 'u') ? x : y;
+  const f = later({ u: x.fu, v: x.favSofers }, { u: y.fu, v: y.favSofers }, 'u') ? x : y;
+  const fav = (Array.isArray(f.favSofers) ? f.favSofers : []).filter((s: unknown) => typeof s === 'string');
+  const delOut = Object.fromEntries(Object.entries(del).sort(([k1], [k2]) => (k1 < k2 ? -1 : 1)).slice(-2000));
+  return JSON.stringify({ v: 1, name: typeof w.name === 'string' ? w.name : '', nu: num(w.nu), items, reminders, del: delOut, favSofers: fav, fu: num(f.fu) });
+}
+
+/**
  * Merge this device (`local`) with the account (`remote`). Progress is never lost: lessons, «Гематрия дня» and
  * «Вопросы к отрывку» keep the best of both; settings (mode, courses, Hebrew level, language, math level) — this device's choice when it has one.
  */
@@ -209,6 +260,7 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
     else if (k === 'niflaot:chochma') out[k] = JSON.stringify(mergeChochma(normChochma(parse(a)), normChochma(parse(b))));
     else if (k === 'niflaot:chochma-games') out[k] = JSON.stringify(mergePractice(normPractice(parse(a)), normPractice(parse(b))));
     else if (k === 'niflaot:push-want') out[k] = mergePushWant(a, b);
+    else if (k === 'niflaot:home') out[k] = mergeHome(a, b);
     else if (k === 'niflaot:tanakh-done' || k === 'niflaot:hemshech-done' || k === 'niflaot:turim-done' || k === 'niflaot:rambam-done' || k === 'niflaot:tanya-done' || k === 'niflaot:maamar-done' || k === 'niflaot:mashal-done' || k === 'niflaot:sofer-done' || k === 'niflaot:psukim-done' || k === 'niflaot:stories-done') out[k] = mergeDone(a, b);
     else out[k] = a;
   }

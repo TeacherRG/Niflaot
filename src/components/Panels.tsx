@@ -471,12 +471,12 @@ export function Panels() {
               </>
             ))}
           {link('#/academy', <Icon name="award" />, t('academy.title'), t('academy.menuSub'))}
-          {/* «Мой еврейский дом» — отдельный сайт-инструмент: учёт своих мезуз и тфилин. Пункт главного меню, не «Ґалаха»
-              (владелец, 31.12.2026: «это не просто ґалаха, это инструмент»); открывается в новой вкладке */}
-          <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} target="_blank" rel="noopener" onClick={close}>
+          {/* «Мой еврейский дом» — инструмент: учёт своих мезуз и тфилин, своя страница `/home/`. Пункт главного меню, не «Ґалаха»
+              (владелец, 31.12.2026: «это не просто ґалаха, это инструмент») */}
+          <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} onClick={close}>
             <Icon name="pin" />
             <span>
-              {t('mjh.title')} ↗<small>{t('mjh.menuSub')}</small>
+              {t('mjh.title')}<small>{t('mjh.menuSub')}</small>
             </span>
           </a>
           <div className="menu-sep" />
