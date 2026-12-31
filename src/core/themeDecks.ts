@@ -23,6 +23,7 @@ import { displayNames } from './names';
 import { MAX_QUESTIONS, type QuizQuestion } from './quizGame';
 import { inLang, uk } from './deckUk';
 import type { Lesson } from '../lessons';
+import HAND from '../quiz/comments.json';
 
 type Lang = 'ru' | 'en' | 'de' | 'uk';
 type L3 = 'ru' | 'en' | 'de';
@@ -153,6 +154,9 @@ export function commentQuestions(lesson: Lesson, lang: Lang, ui: Record<string, 
     if (wrong.length < 2) continue;
     out.push(q(fill(String(ui[`lq.q.hidden.${f.take}`]), { w: show(f.from) }), [f.word, ...wrong].map(show), `c:${f.id}`, title, `facts/${f.id}`));
   }
+  // комментарии без гематрии (счёт слов, нотарикон, буква) — вопросы написаны руками: src/quiz/comments.json, верный вариант — первый
+  for (const h of (HAND as Record<string, { n: number; q: Record<Lang, string>; o: Record<Lang, string>[] }[]>)[lesson.slug] ?? [])
+    out.push(q(h.q[lang], h.o.map((o) => o[lang]), `h:${lesson.slug}:${h.n}`, title, `${lesson.slug}/memo/${h.n}`));
   return out;
 }
 

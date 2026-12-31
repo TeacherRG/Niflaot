@@ -1,0 +1,533 @@
+{
+ "baal-haturim-miketz": [
+  {
+   "n": 1,
+   "q": {
+    "ru": "Сон фараона приснился «по прошествии двух лет». Сколько лет, по Бааль ґа-Туриму, Йосеф провёл в тюрьме?",
+    "en": "Pharaoh’s dream came “at the end of two years.” According to the Baal HaTurim, how many years did Yosef spend in prison?",
+    "de": "Pharaos Traum kam „am Ende von zwei Jahren“. Wie viele Jahre war Josef nach dem Baal HaTurim im Gefängnis?",
+    "uk": "Сон фараона наснився «по закінченні двох років». Скільки років, за Бааль га-Турімом, Йосеф провів у в’язниці?"
+   },
+   "o": [
+    {
+     "ru": "Двенадцать — десять и ещё два",
+     "en": "Twelve — ten and two more",
+     "de": "Zwölf — zehn und noch zwei",
+     "uk": "Дванадцять — десять і ще два"
+    },
+    {
+     "ru": "Два",
+     "en": "Two",
+     "de": "Zwei",
+     "uk": "Два"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Двадцать два",
+     "en": "Twenty-two",
+     "de": "Zweiundzwanzig",
+     "uk": "Двадцять два"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "q": {
+    "ru": "Фараону приснились семь коров. Почему семь? Бааль ґа-Турим находит семёрку в родословии Египта. Чего там семь?",
+    "en": "Pharaoh dreamed of seven cows. Why seven? The Baal HaTurim finds a seven in the family line of Egypt. Seven of what?",
+    "de": "Pharao träumte von sieben Kühen. Warum sieben? Der Baal HaTurim findet die Sieben im Stammbaum Ägyptens. Sieben wovon?",
+    "uk": "Фараонові наснилися сім корів. Чому сім? Бааль га-Турім знаходить сімку в родоводі Єгипту. Чого там сім?"
+   },
+   "o": [
+    {
+     "ru": "Семь народов — потомков Мицраима",
+     "en": "Seven nations descended from Mitzrayim",
+     "de": "Sieben Völker — Nachkommen von Mizrajim",
+     "uk": "Сім народів — нащадків Міцраїма"
+    },
+    {
+     "ru": "Семь царей Египта",
+     "en": "Seven kings of Egypt",
+     "de": "Sieben Könige Ägyptens",
+     "uk": "Сім царів Єгипту"
+    },
+    {
+     "ru": "Семь городов на реке",
+     "en": "Seven cities on the river",
+     "de": "Sieben Städte am Fluss",
+     "uk": "Сім міст на річці"
+    },
+    {
+     "ru": "Семь дочерей фараона",
+     "en": "Seven daughters of Pharaoh",
+     "de": "Sieben Töchter Pharaos",
+     "uk": "Сім дочок фараона"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "q": {
+    "ru": "Хорошие колосья во сне фараона росли «на одном стебле». Бааль ґа-Турим: такие же слова Тора говорит ещё об одной вещи — она даёт свет. О какой?",
+    "en": "The good ears of grain in Pharaoh’s dream grew “on one stalk.” The Baal HaTurim: the Torah uses the same words about one more thing — one that gives light. Which?",
+    "de": "Die guten Ähren in Pharaos Traum wuchsen „an einem Halm“. Der Baal HaTurim: Dieselben Worte sagt die Tora noch über etwas anderes — es gibt Licht. Worüber?",
+    "uk": "Добрі колоски у сні фараона росли «на одному стеблі». Бааль га-Турім: такі самі слова Тора каже ще про одну річ — вона дає світло. Про яку?"
+   },
+   "o": [
+    {
+     "ru": "О меноре",
+     "en": "The Menorah",
+     "de": "Über die Menora",
+     "uk": "Про менору"
+    },
+    {
+     "ru": "О ханукальной свече",
+     "en": "A Chanukah candle",
+     "de": "Über die Chanukkakerze",
+     "uk": "Про ханукальну свічку"
+    },
+    {
+     "ru": "О солнце",
+     "en": "The sun",
+     "de": "Über die Sonne",
+     "uk": "Про сонце"
+    },
+    {
+     "ru": "Об огненном столпе",
+     "en": "The pillar of fire",
+     "de": "Über die Feuersäule",
+     "uk": "Про вогняний стовп"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "q": {
+    "ru": "Йосеф советует фараону: «и пусть назначит уполномоченных». Бааль ґа-Турим: это слово есть ещё в одной книге — там царь тоже назначает людей, но богаче не становится. В какой книге?",
+    "en": "Yosef advises Pharaoh: “and let him appoint officers.” The Baal HaTurim: this word appears in one more book — there too a king appoints people, yet grows no richer. In which book?",
+    "de": "Josef rät Pharao: „und er setze Beamte ein“. Der Baal HaTurim: Dieses Wort steht noch in einem anderen Buch — auch dort setzt ein König Leute ein, wird aber nicht reicher. In welchem Buch?",
+    "uk": "Йосеф радить фараонові: «і нехай призначить уповноважених». Бааль га-Турім: це слово є ще в одній книзі — там цар теж призначає людей, але багатшим не стає. У якій книзі?"
+   },
+   "o": [
+    {
+     "ru": "Эстер",
+     "en": "Esther",
+     "de": "Esther",
+     "uk": "Естер"
+    },
+    {
+     "ru": "Рут",
+     "en": "Ruth",
+     "de": "Ruth",
+     "uk": "Рут"
+    },
+    {
+     "ru": "Даниэль",
+     "en": "Daniel",
+     "de": "Daniel",
+     "uk": "Даніель"
+    },
+    {
+     "ru": "Йона",
+     "en": "Yonah",
+     "de": "Jona",
+     "uk": "Йона"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "q": {
+    "ru": "Йосеф говорит братьям: вы не выйдете, «разве что с приходом» младшего брата. Гематрия слова בבוא («с приходом») — 11. На что это намекает?",
+    "en": "Yosef tells his brothers: you will not leave “unless your youngest brother comes.” The gematria of בבוא (“when he comes”) is 11. What does this hint at?",
+    "de": "Josef sagt zu den Brüdern: Ihr kommt nicht fort, „es sei denn, euer jüngster Bruder kommt“. Die Gematria von בבוא („wenn er kommt“) ist 11. Worauf deutet das?",
+    "uk": "Йосеф каже братам: ви не вийдете, «хіба що з приходом» молодшого брата. Гематрія слова בבוא («з приходом») — 11. На що це натякає?"
+   },
+   "o": [
+    {
+     "ru": "Должны прийти все одиннадцать братьев — и Биньямин",
+     "en": "All eleven brothers must come — Binyamin too",
+     "de": "Alle elf Brüder müssen kommen — auch Binjamin",
+     "uk": "Мають прийти всі одинадцять братів — і Біньямін"
+    },
+    {
+     "ru": "Голод продлится одиннадцать лет",
+     "en": "The famine will last eleven years",
+     "de": "Die Hungersnot dauert elf Jahre",
+     "uk": "Голод триватиме одинадцять років"
+    },
+    {
+     "ru": "До дома отца — одиннадцать дней пути",
+     "en": "Their father’s home is eleven days away",
+     "de": "Bis zum Haus des Vaters sind es elf Tagereisen",
+     "uk": "До батькового дому — одинадцять днів дороги"
+    },
+    {
+     "ru": "Братья просидят под стражей одиннадцать дней",
+     "en": "The brothers will be held for eleven days",
+     "de": "Die Brüder bleiben elf Tage in Haft",
+     "uk": "Брати просидять під вартою одинадцять днів"
+    }
+   ]
+  }
+ ],
+ "baal-haturim-vayigash": [
+  {
+   "n": 3,
+   "q": {
+    "ru": "Яаков не хотел спускаться в Египет — а услышав, что там Йосеф, пошёл сразу. С кем сравнивает это Бааль ґа-Турим?",
+    "en": "Yaakov did not want to go down to Egypt — but on hearing that Yosef was there, he went at once. To what does the Baal HaTurim compare this?",
+    "de": "Jaakow wollte nicht nach Ägypten hinabziehen — doch als er hörte, dass Josef dort ist, ging er sofort. Womit vergleicht das der Baal HaTurim?",
+    "uk": "Яаков не хотів спускатися до Єгипту — а почувши, що там Йосеф, пішов одразу. З ким порівнює це Бааль га-Турім?"
+   },
+   "o": [
+    {
+     "ru": "С коровой: за своим телёнком она идёт сама",
+     "en": "A cow: she follows her calf on her own",
+     "de": "Mit einer Kuh: Ihrem Kalb folgt sie von selbst",
+     "uk": "З коровою: за своїм телям вона йде сама"
+    },
+    {
+     "ru": "С птицей, которая летит к гнезду",
+     "en": "A bird flying to its nest",
+     "de": "Mit einem Vogel, der zu seinem Nest fliegt",
+     "uk": "З птахом, що летить до гнізда"
+    },
+    {
+     "ru": "С оленем, который бежит к воде",
+     "en": "A deer running to water",
+     "de": "Mit einem Hirsch, der zum Wasser läuft",
+     "uk": "З оленем, що біжить до води"
+    },
+    {
+     "ru": "С овцой, которая идёт за пастухом",
+     "en": "A sheep following the shepherd",
+     "de": "Mit einem Schaf, das dem Hirten folgt",
+     "uk": "З вівцею, що йде за пастухом"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "q": {
+    "ru": "Братья рассказали отцу, что Йосеф жив. В слове ויגדו («и рассказали») нет буквы י — а י = 10. На что это намекает, по Бааль ґа-Туриму?",
+    "en": "The brothers told their father that Yosef was alive. The word ויגדו (“and they told”) is written without the letter י — and י = 10. What does this hint at, according to the Baal HaTurim?",
+    "de": "Die Brüder erzählten dem Vater, dass Josef lebt. Im Wort ויגדו („und sie erzählten“) fehlt der Buchstabe י — und י = 10. Worauf deutet das nach dem Baal HaTurim?",
+    "uk": "Брати розповіли батькові, що Йосеф живий. У слові ויגדו («і розповіли») немає літери י — а י = 10. На що це натякає, за Бааль га-Турімом?"
+   },
+   "o": [
+    {
+     "ru": "Десять братьев вместе сняли запрет рассказывать о продаже Йосефа",
+     "en": "The ten brothers together lifted their ban on telling about the sale of Yosef",
+     "de": "Die zehn Brüder hoben gemeinsam ihren Bann auf, vom Verkauf Josefs zu erzählen",
+     "uk": "Десять братів разом зняли заборону розповідати про продаж Йосефа"
+    },
+    {
+     "ru": "Братья были в пути десять дней",
+     "en": "The brothers travelled for ten days",
+     "de": "Die Brüder waren zehn Tage unterwegs",
+     "uk": "Брати були в дорозі десять днів"
+    },
+    {
+     "ru": "Яаков переспросил их десять раз",
+     "en": "Yaakov asked them ten times",
+     "de": "Jaakow fragte sie zehnmal",
+     "uk": "Яаков перепитав їх десять разів"
+    },
+    {
+     "ru": "Они рассказывали десять часов подряд",
+     "en": "They spoke for ten hours on end",
+     "de": "Sie erzählten zehn Stunden lang",
+     "uk": "Вони розповідали десять годин поспіль"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "q": {
+    "ru": "В свитке Торы на букве ש в слове לישראל («Исраэлю») — семь коронок. Что это за семь, по Бааль ґа-Туриму?",
+    "en": "In a Torah scroll the letter ש of the word לישראל (“to Yisrael”) carries seven crowns. What are these seven, according to the Baal HaTurim?",
+    "de": "In der Torarolle trägt der Buchstabe ש im Wort לישראל („zu Israel“) sieben Krönchen. Was sind diese sieben nach dem Baal HaTurim?",
+    "uk": "У сувої Тори на літері ש у слові לישראל («Ісраелю») — сім коронок. Що це за сім, за Бааль га-Турімом?"
+   },
+   "o": [
+    {
+     "ru": "Семь бед Яакова — из всех он спасся",
+     "en": "Yaakov’s seven troubles — he was saved from them all",
+     "de": "Jaakows sieben Nöte — aus allen wurde er gerettet",
+     "uk": "Сім бід Яакова — з усіх він урятувався"
+    },
+    {
+     "ru": "Семь лет голода в Египте",
+     "en": "The seven years of famine in Egypt",
+     "de": "Die sieben Hungerjahre in Ägypten",
+     "uk": "Сім років голоду в Єгипті"
+    },
+    {
+     "ru": "Семь лет работы за Рахель",
+     "en": "The seven years of work for Rachel",
+     "de": "Die sieben Jahre Arbeit für Rachel",
+     "uk": "Сім років праці за Рахель"
+    },
+    {
+     "ru": "Семь дней пути до Египта",
+     "en": "The seven days’ journey to Egypt",
+     "de": "Die sieben Tagereisen nach Ägypten",
+     "uk": "Сім днів дороги до Єгипту"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "q": {
+    "ru": "Всевышний обещает Яакову: «и Я подниму тебя». Слово עלה («подниму») написано с ה, а ה = 5: пять поколений, начиная с Яакова. Кто пятый — тот, кто выведет народ из Египта?",
+    "en": "Hashem promises Yaakov: “and I will bring you up.” The word עלה (“bring up”) is written with ה, and ה = 5: five generations, beginning with Yaakov. Who is the fifth — the one who will lead the people out of Egypt?",
+    "de": "Haschem verspricht Jaakow: „und Ich bringe dich hinauf“. Das Wort עלה („hinauf“) ist mit ה geschrieben, und ה = 5: fünf Generationen, von Jaakow an. Wer ist der fünfte — der das Volk aus Ägypten führen wird?",
+    "uk": "Всевишній обіцяє Яакову: «і Я підніму тебе». Слово עלה («підніму») написано з ה, а ה = 5: п’ять поколінь, починаючи з Яакова. Хто п’ятий — той, хто виведе народ з Єгипту?"
+   },
+   "o": [
+    {
+     "ru": "Моше",
+     "en": "Moshe",
+     "de": "Mosche",
+     "uk": "Моше"
+    },
+    {
+     "ru": "Йеґошуа",
+     "en": "Joshua",
+     "de": "Jehoschua",
+     "uk": "Єгошуа"
+    },
+    {
+     "ru": "Амрам",
+     "en": "Amram",
+     "de": "Amram",
+     "uk": "Амрам"
+    },
+    {
+     "ru": "Леви",
+     "en": "Levi",
+     "de": "Levi",
+     "uk": "Леві"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "q": {
+    "ru": "У Дана был один сын — Хушим, а вышло от него целое колено. С чем сравнивает это Бааль ґа-Турим?",
+    "en": "Dan had one son — Chushim — yet a whole tribe came from him. To what does the Baal HaTurim compare this?",
+    "de": "Dan hatte nur einen Sohn — Chuschim —, und doch ging ein ganzer Stamm aus ihm hervor. Womit vergleicht das der Baal HaTurim?",
+    "uk": "У Дана був один син — Хушім, а вийшло від нього ціле коліно. З чим порівнює це Бааль га-Турім?"
+   },
+   "o": [
+    {
+     "ru": "С тростником: внизу один стебель, а наверху много",
+     "en": "A reed: one stem below, many above",
+     "de": "Mit dem Schilfrohr: unten ein Halm, oben viele",
+     "uk": "З очеретом: унизу одне стебло, а вгорі багато"
+    },
+    {
+     "ru": "С рекой: один исток, а рукавов много",
+     "en": "A river: one source, many branches",
+     "de": "Mit einem Fluss: eine Quelle, viele Arme",
+     "uk": "З річкою: один витік, а рукавів багато"
+    },
+    {
+     "ru": "С зерном: из одного вырастает колос",
+     "en": "A grain: from one grows an ear",
+     "de": "Mit einem Korn: Aus einem wächst eine Ähre",
+     "uk": "Із зерном: з одного виростає колос"
+    },
+    {
+     "ru": "С искрой: от одной загорается костёр",
+     "en": "A spark: one lights a whole fire",
+     "de": "Mit einem Funken: Einer entzündet ein ganzes Feuer",
+     "uk": "З іскрою: від однієї займається багаття"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "q": {
+    "ru": "Йосеф привёл отца к фараону «и поставил его». Слово ויעמדהו («и поставил его») написано неполно. Что это значит, по Бааль ґа-Туриму?",
+    "en": "Yosef brought his father to Pharaoh “and stood him” there. The word ויעמדהו (“and he stood him”) is written with a letter missing. What does this mean, according to the Baal HaTurim?",
+    "de": "Josef brachte seinen Vater zu Pharao „und stellte ihn“ hin. Das Wort ויעמדהו („und er stellte ihn“) ist unvollständig geschrieben. Was bedeutet das nach dem Baal HaTurim?",
+    "uk": "Йосеф привів батька до фараона «і поставив його». Слово ויעמדהו («і поставив його») написано неповно. Що це означає, за Бааль га-Турімом?"
+   },
+   "o": [
+    {
+     "ru": "Яаков был стар — его поддерживали, чтобы он стоял",
+     "en": "Yaakov was old — he was held up so that he could stand",
+     "de": "Jaakow war alt — man stützte ihn, damit er stehen konnte",
+     "uk": "Яаков був старий — його підтримували, щоб він стояв"
+    },
+    {
+     "ru": "Яаков стоял перед фараоном совсем недолго",
+     "en": "Yaakov stood before Pharaoh only briefly",
+     "de": "Jaakow stand nur kurz vor Pharao",
+     "uk": "Яаков стояв перед фараоном зовсім недовго"
+    },
+    {
+     "ru": "Яаков не захотел поклониться фараону",
+     "en": "Yaakov would not bow to Pharaoh",
+     "de": "Jaakow wollte sich nicht vor Pharao verneigen",
+     "uk": "Яаков не захотів уклонитися фараонові"
+    },
+    {
+     "ru": "Фараон сам встал навстречу Яакову",
+     "en": "Pharaoh himself rose to meet Yaakov",
+     "de": "Pharao selbst stand auf, Jaakow entgegen",
+     "uk": "Фараон сам підвівся назустріч Яакову"
+    }
+   ]
+  }
+ ],
+ "baal-haturim-shemot": [
+  {
+   "n": 3,
+   "q": {
+    "ru": "О росте народа в Египте Тора говорит шестью словами подряд: «расплодились, и воскишели, и умножились, и усилились — очень, очень». На что намекают шесть слов, по Бааль ґа-Туриму?",
+    "en": "The Torah describes the people’s growth in Egypt with six expressions in a row: “were fruitful, and swarmed, and multiplied, and grew mighty — very, very much.” What do the six hint at, according to the Baal HaTurim?",
+    "de": "Vom Wachsen des Volkes in Ägypten spricht die Tora mit sechs Ausdrücken hintereinander: „waren fruchtbar und wimmelten und mehrten sich und wurden stark — sehr, sehr“. Worauf deuten die sechs nach dem Baal HaTurim?",
+    "uk": "Про зростання народу в Єгипті Тора каже шістьма словами поспіль: «розплодилися, і закишіли, і розмножилися, і зміцніли — дуже, дуже». На що натякають шість слів, за Бааль га-Турімом?"
+   },
+   "o": [
+    {
+     "ru": "Матери рожали по шестеро детей за один раз",
+     "en": "Mothers bore six children at one birth",
+     "de": "Die Mütter gebaren sechs Kinder auf einmal",
+     "uk": "Матері народжували по шестеро дітей за один раз"
+    },
+    {
+     "ru": "Народ рос шесть лет подряд",
+     "en": "The people grew for six years in a row",
+     "de": "Das Volk wuchs sechs Jahre hintereinander",
+     "uk": "Народ зростав шість років поспіль"
+    },
+    {
+     "ru": "В Египет пришли шесть семей",
+     "en": "Six families came to Egypt",
+     "de": "Sechs Familien kamen nach Ägypten",
+     "uk": "До Єгипту прийшли шість родин"
+    },
+    {
+     "ru": "Народ расселился по шести городам",
+     "en": "The people settled in six cities",
+     "de": "Das Volk wohnte in sechs Städten",
+     "uk": "Народ розселився по шести містах"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "q": {
+    "ru": "Фараон говорит: «давайте перехитрим его». Гематрия слова הבה («давайте») — 12. Против кого, по Бааль ґа-Туриму, его хитрость?",
+    "en": "Pharaoh says: “come, let us outsmart them.” The gematria of הבה (“come”) is 12. Against whom is his scheme, according to the Baal HaTurim?",
+    "de": "Pharao sagt: „Wohlan, wir wollen es überlisten.“ Die Gematria von הבה („wohlan“) ist 12. Gegen wen richtet sich seine List nach dem Baal HaTurim?",
+    "uk": "Фараон каже: «нумо перехитримо його». Гематрія слова הבה («нумо») — 12. Проти кого, за Бааль га-Турімом, його хитрість?"
+   },
+   "o": [
+    {
+     "ru": "Против двенадцати колен Израиля",
+     "en": "Against the twelve tribes of Israel",
+     "de": "Gegen die zwölf Stämme Israels",
+     "uk": "Проти дванадцяти колін Ізраїлю"
+    },
+    {
+     "ru": "Против двенадцати старейшин",
+     "en": "Against twelve elders",
+     "de": "Gegen zwölf Älteste",
+     "uk": "Проти дванадцяти старійшин"
+    },
+    {
+     "ru": "Против двенадцати городов Гошена",
+     "en": "Against the twelve cities of Goshen",
+     "de": "Gegen die zwölf Städte Goschens",
+     "uk": "Проти дванадцяти міст Ґошена"
+    },
+    {
+     "ru": "Против двенадцати повитух",
+     "en": "Against twelve midwives",
+     "de": "Gegen zwölf Hebammen",
+     "uk": "Проти дванадцяти повитух"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "q": {
+    "ru": "В рассказе о горящем кусте слово «куст» стоит пять раз. Чему, по Бааль ґа-Туриму, отвечают эти пять раз?",
+    "en": "In the story of the burning bush the word “bush” appears five times. What do these five answer to, according to the Baal HaTurim?",
+    "de": "In der Erzählung vom brennenden Dornbusch steht das Wort „Dornbusch“ fünfmal. Wofür stehen diese fünf Male nach dem Baal HaTurim?",
+    "uk": "В оповіді про палаючий кущ слово «кущ» стоїть п’ять разів. Чому, за Бааль га-Турімом, відповідають ці п’ять разів?"
+   },
+   "o": [
+    {
+     "ru": "Пяти видам тяжёлой работы в Египте",
+     "en": "The five kinds of hard labour in Egypt",
+     "de": "Für fünf Arten harter Arbeit in Ägypten",
+     "uk": "П’ятьом видам тяжкої праці в Єгипті"
+    },
+    {
+     "ru": "Пяти городам, которые строили рабы",
+     "en": "The five cities the slaves built",
+     "de": "Für fünf Städte, die die Sklaven bauten",
+     "uk": "П’ятьом містам, які будували раби"
+    },
+    {
+     "ru": "Пяти дням пути до горы",
+     "en": "The five days’ journey to the mountain",
+     "de": "Für fünf Tagereisen bis zum Berg",
+     "uk": "П’ятьом дням дороги до гори"
+    },
+    {
+     "ru": "Пяти вопросам Моше",
+     "en": "Moshe’s five questions",
+     "de": "Für fünf Fragen Mosches",
+     "uk": "П’ятьом запитанням Моше"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "q": {
+    "ru": "Бааль ґа-Турим: посох, который Моше взял в руку, до него держали праведники — от Адама до Йосефа. Каким по счёту стал Моше?",
+    "en": "The Baal HaTurim: the staff that Moshe took in his hand had been held before him by tzaddikim — from Adam to Yosef. Which in number was Moshe?",
+    "de": "Der Baal HaTurim: Den Stab, den Mosche in die Hand nahm, hielten vor ihm Zaddikim — von Adam bis Josef. Der wievielte war Mosche?",
+    "uk": "Бааль га-Турім: палицю, яку Моше взяв у руку, до нього тримали праведники — від Адама до Йосефа. Яким за ліком став Моше?"
+   },
+   "o": [
+    {
+     "ru": "Девятым",
+     "en": "The ninth",
+     "de": "Der neunte",
+     "uk": "Дев’ятим"
+    },
+    {
+     "ru": "Седьмым",
+     "en": "The seventh",
+     "de": "Der siebte",
+     "uk": "Сьомим"
+    },
+    {
+     "ru": "Десятым",
+     "en": "The tenth",
+     "de": "Der zehnte",
+     "uk": "Десятим"
+    },
+    {
+     "ru": "Третьим",
+     "en": "The third",
+     "de": "Der dritte",
+     "uk": "Третім"
+    }
+   ]
+  }
+ ]
+}
