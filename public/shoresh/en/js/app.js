@@ -19,9 +19,9 @@ window.onload = function() {
     updateSaveStatsBadge();
     setGlobalLevel(state.level);
     startTutorialStep(state.tutorialStepIdx);
-    // ?game=snake — сразу игра (плитка «Морфемная змейка» на странице «Игры» сайта)
+    // ?game=snake (snake2 — вдвоём) — сразу игра (плитка «Морфемная змейка» на странице «Игры» сайта)
     const startGame = new URLSearchParams(location.search).get('game');
-    if (['sniper', 'odd', 'alchemist', 'snake'].includes(startGame)) {
+    if (['sniper', 'odd', 'alchemist', 'snake', 'snake2'].includes(startGame)) {
         switchMode('games');
         startMiniGame(startGame);
     }

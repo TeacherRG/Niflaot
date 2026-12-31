@@ -70,7 +70,9 @@ export type Status = 'connecting' | 'open' | 'lost' | 'closed';
 export const useDuelRoom = (code: string, pid: string) => useRoom<DuelView>('duel', code, pid);
 
 /** Связь с комнатой (`/<path>/ws/<код>`): вид, отправка, состояние; обрыв — переподключение, возвращение на вкладку — сразу. */
-export function useRoom<V extends { now: number }>(path: string, code: string, pid: string) {
+export function useRoom<V extends { now: number }>(path: string, code: string, pid: string, onRelay?: (m: unknown) => void) {
+  const relay = useRef(onRelay);
+  relay.current = onRelay;
   const [view, setView] = useState<V | null>(null);
   const [status, setStatus] = useState<Status>('connecting');
   const [error, setError] = useState('');
@@ -91,6 +93,8 @@ export function useRoom<V extends { now: number }>(path: string, code: string, p
       };
       s.onmessage = (e) => {
         const m = JSON.parse(String(e.data));
+        // a message of another player that the room only passes on (the snakes of «Кто быстрее»)
+        if ('relay' in m) return relay.current?.(m.relay);
         if (m.error) return setError(String(m.error));
         offset.current = m.now - Date.now();
         setError('');

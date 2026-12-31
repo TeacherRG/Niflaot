@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
+import { RaceLink } from './RaceLink';
 import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
@@ -257,6 +258,7 @@ function Home({ store, setStore }: { store: MeltStore; setStore: (s: MeltStore) 
               בְּעַל פֶּה
             </span>
           </h1>
+          <RaceLink game="melt" />
         </header>
 
         <BookBox book="pr" store={store} setStore={setStore} />

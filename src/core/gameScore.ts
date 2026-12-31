@@ -1,13 +1,13 @@
 /**
  * «Игровой баланс» (владелец, 31.12.2026: «сохранять и плюсовать игровой баланс для каждого зарегистрированного
- * пользователя»): очки игр с друзьями и одному на время («Цепочка», «Правда или ложь», «Посчитай, кто быстрей», «Memo с друзьями»)
+ * пользователя»): очки игр с друзьями и одному на время («Цепочка», «Правда или ложь», «Посчитай, кто быстрей», «Memo с друзьями», «Кто быстрее»)
  * складываются в аккаунте — навсегда, на всех устройствах. Это не Pelecoin: монеты — за учёбу, баланс — очки игр.
  * Правила — здесь (ими живёт и сервер, assistant/src/accounts.ts: `/account/games/score`), сеть — gameBalance.ts.
  */
-export const SCORE_GAMES = ['chain', 'duel', 'count', 'memo'] as const;
+export const SCORE_GAMES = ['chain', 'duel', 'count', 'memo', 'race'] as const;
 export type ScoreGame = (typeof SCORE_GAMES)[number];
 /** больше за одну игру не набрать: цепочка — 12 звеньев × 100 и до 100 за скорость; утверждение и слово — до 200 */
-export const SCORE_MAX: Record<ScoreGame, number> = { chain: 1500, duel: 2000, count: 1600, memo: 2400 };
+export const SCORE_MAX: Record<ScoreGame, number> = { chain: 1500, duel: 2000, count: 1600, memo: 2400, race: 250 };
 /** игр в день (UTC) с одного аккаунта, которые идут в баланс */
 export const SCORE_DAY = 100;
 export const validScoreGame = (x: unknown): x is ScoreGame => SCORE_GAMES.includes(x as ScoreGame);
