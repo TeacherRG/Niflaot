@@ -782,6 +782,32 @@ SOURCES.update({
     'pesachim-50a-19': ('Pesachim', '50a', 18, 18),
     'pesachim-50a-21': ('Pesachim', '50a', 20, 20),
 })
+# «Нифлаот Ребе» · Ваэра (src/lessons/29-rebbe-vaera, «Ликутей сихот», т. 26, Ваэра 2)
+SOURCES.update({
+    'ex-4-3': ('Exodus', 4, 3, 4),
+    'ex-4-6': ('Exodus', 4, 6, 7),
+    'ex-7-10': ('Exodus', 7, 10, 12),
+    'ex-7-12': ('Exodus', 7, 12, 12),
+    'ex-7-15': ('Exodus', 7, 15, 15),
+    'ex-7-17': ('Exodus', 7, 17, 17),
+    'ex-9-24': ('Exodus', 9, 24, 24),
+    'rashi-ex-7-9': rashi_in('Exodus', 7, 9, 0),
+    'rashi-ex-7-12': rashi_in('Exodus', 7, 12, 0),
+    'rashi-ex-9-8-4': rashi_in('Exodus', 9, 8, 3),
+    'rashi-ex-9-24': rashi_in('Exodus', 9, 24, 0),
+    'shabbat-97a-7': ('Shabbat', '97a', 6, 6),
+    'shemot-rabbah-9-7': rabbah('Shemot Rabbah', 'Шмот Раба', 'Shemot Rabbah', 'Schemot Rabba', 9, 7, SR_DE)[:8] + (None, [8, 6]),
+    'pesachim-116b-3': ('Pesachim', '116b', 2, 2),
+    'yoma-9b-8': ('Yoma', '9b', 7, 7),
+    'tanya-32-5': ('custom', 'Тания, гл. 32', 'Tanya, ch. 32', 'Tanja, Kap. 32', 'Tanya, Part I; Likkutei Amarim 32:5', 'Chasidut',
+                   'Chasidut/Chabad/Tanya/Hebrew/Kehot Publication Society.json',
+                   'Chasidut/Chabad/Tanya/English/Kehot Publication Society English Translation.json', None,
+                   ['Part I; Likkutei Amarim', '', 31, 4]),
+    'tanya-32-6': ('custom', 'Тания, гл. 32', 'Tanya, ch. 32', 'Tanja, Kap. 32', 'Tanya, Part I; Likkutei Amarim 32:6', 'Chasidut',
+                   'Chasidut/Chabad/Tanya/Hebrew/Kehot Publication Society.json',
+                   'Chasidut/Chabad/Tanya/English/Kehot Publication Society English Translation.json', None,
+                   ['Part I; Likkutei Amarim', '', 31, 5]),
+})
 # «Беседы Ребе по дням» · Ваеце (src/lessons/16-rebbe-vayetze, `daily`): стихи бесед и слова Раши, о которых говорит Ребе
 SOURCES['torah-28-20-22'] = ('Genesis', 28, 20, 22)
 for _c, _v in [(28, 13), (29, 28), (29, 32), (30, 43), (31, 6), (31, 17), (32, 2)]:
@@ -834,6 +860,11 @@ CUTS = {
     'bht-47-28-1': [('וירבו מאד ויחי יעקב. בגימטריא ראה ס\' רבוא וזהו שנאמר בראותו ילדיו בראותו אותיות רבואות, ילדיו. עולה ס\', לומר שראה ס\' רבוא מילדיו ד"א וירבו מאד ויחי יעקב מלמד שראה ל\' רבוא דלקמן קאמר במאד מאד והוא ס\' רבוא והכא לא כתיב אלא חד מאד דהיינו החצי וכן כתיכ לקמן ו\' לשונות והם פרו וישרצו וירבו ויעצמו במאד מאד והכא לא כתיבי אלא תלתא ויפרו וירבו מאד ולהאי לישנא דרוש הכי כי בראותו ילדיו כ"י עולה ל\' שראה ל\' רבואות מילדיו. ד"א ', '… ')],
     'bht-ex-6-6-2': [(' והוצאתי והצלתי וגאלתי ולקחתי בגימ\' זה עני בישראל לא יפחתו לו מארבע כוסות:', ' …')],
     'bht-49-27': [('<b>ולערב יחלק שלל</b> בגימטריא והם הקרבנות. ', '… ')],
+}
+
+# A long paragraph of a midrash quoted only from these words on (the project's translations — the same part)
+HE_FROM = {
+    'shemot-rabbah-9-7': 'בְּאוֹתָהּ שָׁעָה אָמַר הַקָּדוֹשׁ',
 }
 
 # Chapter headings of an English edition that sit inside the quoted paragraph (Friedlander's PdRE 33) are cut
@@ -1135,6 +1166,10 @@ if __name__ == '__main__':
         for wrong, right in EN_FIXES.get(sid, []):
             assert sum(wrong in e for e in out[sid]['en']) == 1, f'{sid}: English misprint {wrong} not found'
             out[sid]['en'] = [e.replace(wrong, right) for e in out[sid]['en']]
+        if sid in HE_FROM:
+            h = out[sid]['he'][0]
+            assert h.count(HE_FROM[sid]) == 1, f'{sid}: the first words not found'
+            out[sid]['he'] = ['… ' + h[h.index(HE_FROM[sid]):]]
         for cut, rest in CUTS.get(sid, []):
             assert sum(cut in h for h in out[sid]['he']) == 1, f'{sid}: cut {cut} not found'
             out[sid]['he'] = [h.replace(cut, rest) for h in out[sid]['he']]
