@@ -77,7 +77,7 @@ dict.words.forEach((w, i) => {
     if (w.inf && !/[\u05B0-\u05BB]/.test(w.inf)) err(`words.json: ${w.id} — инфинитив «${w.inf}» без огласовок`);
     if (w.infTanakh !== undefined && (w.infTanakh !== 0 || !w.inf)) err(`words.json: ${w.id} — infTanakh только 0 и только с инфинитивом`);
   }
-  for (const [id, f] of [['559', 'לֵאמֹר'], ['5414', 'לָתֵת'], ['1980', 'לָלֶכֶת'], ['1696', 'לְדַבֵּר'], ['6680', 'לְצַוֹּת'], ['539', 'לְהַאֲמִין']] as const) {
+  for (const [id, f] of [['559', 'לֵאמֹר'], ['5414', 'לָתֵת'], ['1980', 'לָלֶכֶת'], ['1696', 'לְדַבֵּר'], ['6680', 'לְצַוֹּת'], ['539', 'לְהַאֲמִין'], ['1933', 'לִהְיוֹת']] as const) {
     const w = dict.words.find((x) => x.id === id);
     if (w?.inf?.normalize('NFC') !== f.normalize('NFC')) err(`words.json: инфинитив ${id} — «${w?.inf}», ожидалось «${f}»`);
   }
