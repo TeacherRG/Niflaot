@@ -7008,4 +7008,4 @@ html[dir=rtl] .rd-part-h{direction:rtl}
 /* «Вдвоём» — the way to «Кто быстрее» (#/race) from the pages of the games (owner, 31.12.2026) */
 .race-link{display:inline-flex;gap:6px;align-items:center;text-decoration:none;margin-top:8px}
 a.wd-help.race-i{text-decoration:none}
-@media (max-width:389px){.wd-help.race-i{display:none}}
+@media (max-width:389px){.wd-hd .wd-tools a.wd-help.race-i{display:none}}
