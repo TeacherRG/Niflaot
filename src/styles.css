@@ -6998,3 +6998,9 @@ html[dir=rtl] .rd-part-h{direction:rtl}
 .shacharit-page .sd-only-gl .rd-w{padding-inline:0}
 .rd-text.rd-only-gl .rd-w{display:inline;white-space:normal;padding-inline:0;margin-inline:0}
 .rd-text.rd-only-gl .rd-bw{white-space:normal}
+
+/* Memo: «Играть вместе» — two on one device or a room for friends (owner, 31.12.2026) */
+.memo-together{max-width:760px;margin:18px auto 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);text-align:center}
+.memo-together h3{margin:0 0 4px;font-family:var(--f-display);font-size:22px}
+.memo-together p{margin:0 0 10px;color:var(--muted)}
+.memo-together .seg{display:inline-flex;margin-bottom:10px}

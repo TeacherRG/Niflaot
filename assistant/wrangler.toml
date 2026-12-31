@@ -127,5 +127,14 @@ class_name = "CountRoom"
 tag = "v9"
 new_sqlite_classes = ["CountRoom"]
 
+# «Memo с друзьями» (src/memoDuel.ts): one Durable Object per room code; WebSockets of up to 8 players.
+[[durable_objects.bindings]]
+name = "MEMO"
+class_name = "MemoRoom"
+
+[[migrations]]
+tag = "v10"
+new_sqlite_classes = ["MemoRoom"]
+
 [triggers]
 crons = ["1 * * * *"]
