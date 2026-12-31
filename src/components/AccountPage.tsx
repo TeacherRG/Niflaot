@@ -1,4 +1,5 @@
 import { setGame, useGame } from '../core/coins';
+import { useGameBalance } from '../core/gameBalance';
 import { startTour } from '../core/tour';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Html, useI18n, uiLang } from '../i18n';
@@ -504,6 +505,7 @@ function LearnLangPicker() {
 function GameSwitch() {
   const { t } = useI18n();
   const on = useGame();
+  const balance = useGameBalance();
   return (
     <div className="acc-game">
       <label>
@@ -514,6 +516,11 @@ function GameSwitch() {
         </span>
       </label>
       {on && <a href="#/coins">{t('coins.gameOpen')}</a>}
+      {balance.signed && balance.total !== null && (
+        <p className="acc-note">
+          🎮 {t('duel.balance')}: <b className="num">{balance.total}</b> — {t('duel.balanceSub')}
+        </p>
+      )}
     </div>
   );
 }

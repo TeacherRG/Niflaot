@@ -15,6 +15,20 @@ import { TOPIC_ONLY_LESSON, WORD_GROUPS } from './wordGroups';
 export const GROUPS_KEY = 'niflaot:groups';
 export const GROUPS_START = '2026-12-08';
 export const MISTAKES = 4;
+/**
+ * Три уровня (владелец, 31.12.2026: «Четвёрки довольно сложно сейчас — сделай легче и 3 уровня»): уровень меняет саму
+ * головоломку, а не только время. Лёгкий — все четыре группы по теме, из частых слов, 6 ошибок; средний — три темы и
+ * корень, 5 ошибок; трудный — как было: две темы, корень и гематрия, 4 ошибки. У каждого уровня — своя головоломка дня.
+ */
+export type GroupsLevel = 'easy' | 'normal' | 'hard';
+export const LEVEL_MISTAKES: Record<GroupsLevel, number> = { easy: 6, normal: 5, hard: MISTAKES };
+export const LEVEL_KINDS: Record<GroupsLevel, GroupKind[]> = {
+  easy: ['topic', 'topic', 'topic', 'topic'],
+  normal: ['topic', 'topic', 'topic', 'root'],
+  hard: ['topic', 'topic', 'root', 'gem'],
+};
+/** the easy level takes the words of a topic up to this place by frequency — the ones met most often */
+const EASY_RANK = 1000;
 /** the root and gematria groups take words up to this place by frequency — words a learner may meet */
 const RANK = 2500;
 
@@ -89,6 +103,8 @@ function fourOf(r: () => number, ws: Word[]): Word[] | null {
 export interface Pools {
   byId: Map<string, Word>;
   topics: { id: string; words: Word[] }[];
+  /** the same topics with their frequent words only — the easy level */
+  easy: { id: string; words: Word[] }[];
   roots: [string, Word[]][];
   gems: [number, Word[]][];
 }
@@ -106,9 +122,11 @@ export function pools(words: Word[], tr: Record<string, string>): Pools {
     if (plain(w) && valueOf(w) >= 20) gem.set(valueOf(w), [...(gem.get(valueOf(w)) ?? []), w]);
   });
   const distinct = (ws: Word[]) => new Set(ws.map((w) => skeleton(shown(w)))).size >= 4;
+  const rank = new Map(words.map((w, k) => [w.id, k]));
   return {
     byId,
     topics,
+    easy: topics.map((g) => ({ id: g.id, words: g.words.filter((w) => (rank.get(w.id) ?? RANK) < EASY_RANK) })).filter((g) => g.words.length >= 6),
     roots: [...root].filter(([, ws]) => distinct(ws)).sort(([a], [b]) => a.localeCompare(b)),
     gems: [...gem].filter(([, ws]) => distinct(ws)).sort(([a], [b]) => a - b),
   };
@@ -125,7 +143,8 @@ export function fits(g: Group, w: Word): boolean {
 export const dayNumber = (date: string, start = GROUPS_START) => Math.round((Date.parse(date) - Date.parse(start)) / 864e5) + 1;
 
 /** The puzzle of day `n` (1, 2, …): the same for everybody; every word fits exactly one of its four groups. */
-export function makePuzzle(p: Pools, n: number): Puzzle {
+export function makePuzzle(p: Pools, n: number, level: GroupsLevel = 'hard'): Puzzle {
+  if (level !== 'hard') return makeEasier(p, n, level);
   const r = rng(n * 7919 + 17);
   for (let tries = 0; tries < 500; tries++) {
     const [t1, t2] = shuffle(r, p.topics);
@@ -149,6 +168,35 @@ export function makePuzzle(p: Pools, n: number): Puzzle {
   throw new Error(`groups: no puzzle for day ${n}`);
 }
 
+/** The easy and the normal puzzle of day `n`: topics (easy — of frequent words) and, on normal, a root; no gematria. */
+function makeEasier(p: Pools, n: number, level: 'easy' | 'normal'): Puzzle {
+  const r = rng(n * 7919 + (level === 'easy' ? 4001 : 9001));
+  const kinds = LEVEL_KINDS[level];
+  const topics = level === 'easy' && p.easy.length >= 4 ? p.easy : p.topics;
+  for (let tries = 0; tries < 2000; tries++) {
+    const ts = shuffle(r, topics);
+    const groups: Group[] = [];
+    for (const kind of kinds) {
+      if (kind === 'topic') {
+        const t = ts[groups.length];
+        const four = fourOf(r, t.words);
+        if (four) groups.push({ kind, key: t.id, ids: four.map((w) => w.id) });
+      } else {
+        const [key, ws] = pick(r, p.roots);
+        const four = fourOf(r, ws);
+        if (four) groups.push({ kind: 'root', key, ids: four.map((w) => w.id) });
+      }
+    }
+    if (groups.length !== 4) continue;
+    const all = groups.flatMap((g) => g.ids);
+    if (new Set(all).size !== 16) continue;
+    if (new Set(all.map((id) => skeleton(shown(p.byId.get(id)!)))).size !== 16) continue;
+    if (!all.every((id) => groups.filter((g) => fits(g, p.byId.get(id)!)).length === 1)) continue;
+    return { n, groups, order: shuffle(r, all) };
+  }
+  throw new Error(`groups: no ${level} puzzle for day ${n}`);
+}
+
 // ——— the game ———
 
 /** what the rules need of a puzzle: its groups of ids (the word puzzle and «Четвёрки: книги», src/core/bookGroups.ts) */
@@ -167,7 +215,7 @@ export interface Played {
 /** the group a guess matches, or -1 */
 export const matchOf = (pz: Board, g: Guess) => pz.groups.findIndex((x) => g.length === 4 && g.every((id) => x.ids.includes(id)));
 /** the guesses replayed */
-export function replay(pz: Board, guesses: Guess[]): Played {
+export function replay(pz: Board, guesses: Guess[], max = MISTAKES): Played {
   const found: number[] = [];
   let mistakes = 0;
   let lastAway = false;
@@ -182,7 +230,7 @@ export function replay(pz: Board, guesses: Guess[]): Played {
     }
   }
   const won = found.length === 4;
-  return { found, mistakes, lastAway, done: won || mistakes >= MISTAKES, won };
+  return { found, mistakes, lastAway, done: won || mistakes >= max, won };
 }
 /** the result squares: a row per guess, a colour per word (the group of the word) */
 export const SQUARES = ['🟨', '🟩', '🟦', '🟪'];
@@ -192,7 +240,8 @@ export const squares = (pz: Board, guesses: Guess[]) =>
 export interface GroupsStore {
   d: Record<string, [number, number]>;
   /** `ms` — time spent on today's puzzle (the friendly clock, GameKit.tsx) */
-  cur?: { d: string; g: Guess[]; ms?: number };
+  /** `l` — the level of the puzzle played (none — the hard one, as before the levels) */
+  cur?: { d: string; g: Guess[]; ms?: number; l?: GroupsLevel };
 }
 export function loadGroups(): GroupsStore {
   try {

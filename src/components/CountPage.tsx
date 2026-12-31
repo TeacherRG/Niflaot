@@ -15,7 +15,7 @@ import { useHebrewLevel } from '../core/hebrewLevel';
 import { COUNT_WORDS, LEVELS, REACTIONS, ROUNDS, TRIES, levelWords, roundMs, validCode, validLevel, type CountLang, type CountView, type Level, type SeatView } from '../core/countDuel';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { countBest, countOnline, countSet, createCount, LOCAL_PIDS, saveBest, saveCountSet, useCountRoom, useLocalCount, type CountMsg } from '../core/liveCount';
-import { Bubble, Clock, contentLang, Invite, Lobby, SoundToggle, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, SoundToggle, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './countPage.css';
 
@@ -514,6 +514,9 @@ function Final({ v, act, local, sound, best }: { v: CountView; act: HalfProps['a
   const right = me.total;
   const time = (me.log ?? []).reduce((a, ms) => a + (ms >= 0 ? ms : roundMs(v.level)), 0);
   const good = right >= Math.ceil(v.rounds * 0.75);
+  // «Продолжить» (owner, 31.12.2026): with friends online the room goes on — the host picks the level, the points stay
+  const online = !local && !v.solo && !!them;
+  const [goOn, setGoOn] = useState(false);
   const head = !them
     ? right === v.rounds
       ? t('duel.perfect')
@@ -566,6 +569,7 @@ function Final({ v, act, local, sound, best }: { v: CountView; act: HalfProps['a
               </span>
               <b className="num">{x.score}</b>
               <small className="duel-table-r">{t('duel.of', { i: x.total, n: v.rounds })}</small>
+              <RoomScore game={v.game} room={x.room} />
             </li>
           ))}
         </ol>
@@ -595,14 +599,38 @@ function Final({ v, act, local, sound, best }: { v: CountView; act: HalfProps['a
         )}
       </ul>
       {game && !local && <p className={'duel-coin' + (coin === 'won' ? ' won' : '')}>{coin === 'won' ? t('ct.coinWon') : coin === 'had' ? t('ct.coinHad') : t('ct.coinHint')}</p>}
+      {!local && <GameBalanceLine game="count" room={online ? v.code : undefined} n={v.game} points={me.score} />}
       <div className="duel-final-btns">
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
         </button>
-        <a className="btn ghost" href="#/count">
-          {t('ct.another')}
-        </a>
+        {online ? (
+          v.host && (
+            <button type="button" className={'btn ghost' + (goOn ? ' open' : '')} aria-expanded={goOn} onClick={() => setGoOn((x) => !x)}>
+              {t('duel.goOn')} ▾
+            </button>
+          )
+        ) : (
+          <a className="btn ghost" href="#/count">
+            {t('ct.another')}
+          </a>
+        )}
       </div>
+      {online && v.host && goOn && (
+        <section className="duel-goon">
+          <p>{t('duel.goOnHint')}</p>
+          <div className="ct-levels" role="group" aria-label={t('ct.level')}>
+            {LEVELS.map((l) => (
+              <button key={l} type="button" className={'ct-level' + (v.level === l ? ' on' : '')} onClick={() => act({ t: 'level', l })}>
+                <span className="ct-level-i" aria-hidden="true">{['🌱', '🔥', '👑'][l - 1]}</span>
+                <b>{t(`ct.lv${l}` as 'ct.lv1')}</b>
+                <small>{t(`ct.lv${l}P` as 'ct.lv1P', { n: levelWords(l).length, s: roundMs(l) / 1000 })}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      {online && !v.host && them && <GoOnNote host={them.name} />}
       {!local && v.words && (
         <section className="dg-review">
           <div className="dg-review-hd">
@@ -728,7 +756,8 @@ function OnlineGame({ code }: { code: string }) {
       {view.phase === 'lobby' ? (
         <>
           <Invite code={code} path="count" msgKey="ct.inviteMsg" title={t('ct.title')} />
-          <Lobby me={view.me.name} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
+          {view.game > 1 && <p className="duel-next-up">{t('duel.nextUp', { name: t(`ct.lv${view.level}` as 'ct.lv1') })}</p>}
+          <Lobby me={view.me.name} room={view.me.room} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
         </>
       ) : (
         view.others.length > 0 &&

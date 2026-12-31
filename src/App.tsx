@@ -129,6 +129,7 @@ const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
 const DuelPage = page(() => import('./components/DuelPage'), 'DuelPage');
 const ChainDuelPage = page(() => import('./components/ChainDuelPage'), 'ChainDuelPage');
 const CountPage = page(() => import('./components/CountPage'), 'CountPage');
+const MemoDuelPage = page(() => import('./components/MemoDuelPage'), 'MemoDuelPage');
 const MySetPage = page(() => import('./components/MySetPage'), 'MySetPage');
 const ClockPage = page(() => import('./components/ClockPage'), 'ClockPage');
 const KabbalahPage = page(() => import('./components/KabbalahPage'), 'KabbalahPage');
@@ -389,6 +390,8 @@ function Site() {
             <DreidelPage code={view === 'host' ? variant : view} host={view === 'host'} />
           ) : slug === 'duel' ? (
             <DuelPage key={route} view={view || undefined} variant={variant || undefined} />
+          ) : slug === 'memo-duel' ? (
+            <MemoDuelPage key={route} view={view || undefined} a={variant || undefined} b={route.split('/')[3] || undefined} />
           ) : slug === 'count' ? (
             <CountPage key={route} view={view || undefined} a={variant || undefined} />
           ) : (slug === 'chain' || slug === 'chain-duel') && !view ? (
@@ -496,8 +499,8 @@ function Site() {
       {/* «Тайна Коэлета» has its own guide (the Keeper) and buttons at the bottom of the game */}
       {/* the game pages: the floating buttons covered the players' coins (owner, 06.12.2026) */}
       {/* on a phone the ✦ lives in the bottom bar (owner, 07.12.2026: «убери кнопку ИИ с экрана, поставь в нижнее меню»); the chat itself is here */}
-      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'count' && slug !== 'cheder'} />}
-      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'count' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
+      {slug !== 'koelet' && !gated && <Assistant fab={AI_SHOWN && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'cheder'} />}
+      {slug !== 'koelet' && slug !== 'dreidel' && slug !== 'duel' && slug !== 'chain-duel' && slug !== 'memo-duel' && slug !== 'count' && slug !== 'cheder' && <DonateFab label={t('footer.donate')} />}
       <CoinToast />
       <AlarmRinger />
       {/* «Хохма плиа»: на странице игры, открытой из занятия, — дорога обратно */}
@@ -517,7 +520,7 @@ function Site() {
         </Suspense>
       )}
       {/* «Серия сохранена»: the day after a missed day that a freeze covered; one window at a time; not over a game */}
-      <FreezeNotice off={isReader() || !!notice || !!fastNotice || gated || mode === null || view === 'print' || ['admin', 'mode', 'quiz', 'duel', 'chain-duel', 'count', 'dreidel', 'koelet', 'cheder'].includes(slug ?? '')} />
+      <FreezeNotice off={isReader() || !!notice || !!fastNotice || gated || mode === null || view === 'print' || ['admin', 'mode', 'quiz', 'duel', 'chain-duel', 'memo-duel', 'count', 'dreidel', 'koelet', 'cheder'].includes(slug ?? '')} />
       {/* the tour after the onboarding: only on the home page, once the mode is chosen */}
       <Tour home={!slug && mode !== null && !gated} />
       {!gated && <SectionBar />}
