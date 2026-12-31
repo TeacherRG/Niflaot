@@ -74,6 +74,8 @@ const de: Messages = {
   'mode.start': "Los geht’s",
   'mode.myT': "Brauchst du nicht alles?",
   'mode.backP': "Melde dich an — deine Serie, deine Wörter und dein ganzer Fortschritt kommen aus deinem Konto zurück.",
+  'promo.t': 'Was ist Niflaot?',
+  'promo.sub': 'Video · 1 Minute · auf Russisch',
   'mode.backT': "Schon mit uns gelernt?",
   'mode.myP': "Wähle, was dir am Herzen liegt: Siddur, Tehillim, Spiele … und nutze nur das. Die ganze Seite bleibt im Menü.",
   'mode.menu': "Modus",

@@ -74,6 +74,8 @@ const en: Messages = {
   'mode.start': "Start",
   'mode.myT': "Don't need everything?",
   'mode.backP': "Sign in — your streak, words and all your progress come back from your account.",
+  'promo.t': 'What is Niflaot?',
+  'promo.sub': 'Video · 1 minute · in Russian',
   'mode.backT': "Studied with us before?",
   'mode.myP': "Pick what speaks to you: the Siddur, Tehillim, games… and use only that. The whole site stays in the menu.",
   'mode.menu': "Mode",
