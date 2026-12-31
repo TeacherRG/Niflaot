@@ -5,7 +5,7 @@
  */
 import { gematria } from '../src/core/gematria';
 import {
-  COUNT_WORDS, LEVELS, ROUNDS, TRIES, MAX_SEATS, answer, again, countView, join, levelOf, levelWords, newCountDuel, next, roundMs, start, tick, dealWords,
+  COUNT_WORDS, LEVELS, ROUNDS, TRIES, MAX_SEATS, answer, again, countView, join, levelOf, levelWords, newCountDuel, next, nextLevel, roundMs, start, tick, dealWords,
 } from '../src/core/countDuel';
 
 let errors = 0;
@@ -60,7 +60,21 @@ for (const lv of LEVELS) {
   ok(d.phase === 'final', 'the game ends by time');
   const f = countView(d, now, 'p1');
   ok(f.words?.length === ROUNDS && f.me!.log?.length === ROUNDS && f.me!.log![0] >= 0 && f.me!.log![1] === -1, 'final: the words and the log');
+  const won = d.seats[0].score;
   ok(again(d, 'p1', now) && d.phase === 'final' && again(d, 'p2', now) && d.phase === 'count' && d.game === 2 && d.seats.every((s) => s.score === 0), '«Again» from everyone');
+  ok(won > 0 && countView(d, now, 'p2').others[0].room === won, 'the room score is kept after «again»');
+  // «Продолжить»: the host picks the level after a game — the same room, back to the lobby, the room score goes on
+  ok(!nextLevel(d, 'p1', 3), 'no «continue» in the middle of a game');
+  now = d.deadline;
+  for (let k = 0; k < 40 && d.phase !== 'final'; k++) {
+    tick(d, now);
+    now = d.deadline + 1;
+  }
+  ok(!nextLevel(d, 'p2', 3) && !nextLevel(d, 'p1', 7), 'a guest and a wrong level are refused');
+  ok(nextLevel(d, 'p1', 3) && d.phase === 'lobby' && d.level === 3 && d.game === 3 && d.round === 0 && d.seats.length === 2 && d.seats.every((s) => s.score === 0 && !s.r.length), 'the host picks a level — the same room, the lobby');
+  ok(d.words.every((w) => levelOf(COUNT_WORDS[w].n) === 3), 'the words of the new level');
+  ok(countView(d, now, 'p1').me?.room === won, 'the room score goes on to the next level');
+  ok(join(d, 'p3', 'Levi', now) === 'ok' && !start(d, 'p2', now) && start(d, 'p1', now) && d.phase === 'count', 'a friend comes in, the host starts');
 }
 // up to MAX_SEATS, nobody after the start
 {

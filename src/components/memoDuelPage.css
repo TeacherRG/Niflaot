@@ -1,0 +1,17 @@
+/* «Memo с друзьями» (MemoDuelPage.tsx): one board for everybody, the players in a strip above it; the cards — as in Memo (.mc in styles.css) */
+.duel.md { max-width: 820px; margin: 0 auto; padding: 12px 12px 28px; }
+.md-wrap { display: block; }
+.md-h1 { margin: 6px 0 12px; text-align: center; font-family: var(--f-display); font-size: 26px; }
+.md-seats { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.md-seats li { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--card, #fff); border: 2px solid var(--line-soft, #ddd); }
+.md-seats li.mine .md-seat-name { font-weight: 700; }
+.md-seats li.turn { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 25%, transparent); }
+.md-seat-name { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-status { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin: 0 0 10px; font-weight: 600; color: var(--muted); }
+.md-status.mine { color: var(--ok, #2e7d32); }
+.md-status b { font-size: 1.5em; }
+.md-board { margin-bottom: 14px; }
+/* a phone: four in a row — 12 cards on one screen */
+@media (max-width: 559px) { .memo-board.md-board { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
+.md-sizes { justify-self: center; }
+.md-review { margin-top: 18px; text-align: start; }

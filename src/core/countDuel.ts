@@ -59,6 +59,8 @@ export interface Seat {
   pid: string;
   name: string;
   score: number;
+  /** очки прошлых игр в этой комнате (владелец, 31.12.2026: «очки сохраняются») */
+  room?: number;
   /** по раунду: [когда верно | 0, ошибок, последнее число, за сколько мс верно] */
   r: [number, number, number, number][];
   next?: boolean;
@@ -186,19 +188,38 @@ function advance(d: CountDuel, now: number) {
   count(d, now + START_MS);
 }
 
+/** Новая игра в той же комнате: очки сыгранной — в счёт комнаты (`room`). */
+function fresh(d: CountDuel, rnd: () => number) {
+  d.words = dealWords(d.level, rnd);
+  d.round = 0;
+  d.game++;
+  for (const x of d.seats) {
+    x.room = (x.room ?? 0) + x.score;
+    x.score = 0;
+    x.r = [];
+    delete x.again;
+    delete x.next;
+  }
+}
+
+/** «Продолжить» (владелец, 31.12.2026): первый за столом после игры выбирает уровень — та же комната и ссылка, счёт
+ * комнаты копится; комната возвращается к столу, начинает снова первый. */
+export function nextLevel(d: CountDuel, pid: string, level: unknown, rnd = Math.random): boolean {
+  if (d.solo || d.phase !== 'final' || d.seats[0]?.pid !== pid || !validLevel(level)) return false;
+  d.level = level;
+  fresh(d, rnd);
+  d.phase = 'lobby';
+  d.at = 0;
+  d.deadline = 0;
+  return true;
+}
+
 export function again(d: CountDuel, pid: string, now: number, rnd = Math.random): boolean {
   const s = seatOf(d, pid);
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
   if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
-    d.words = dealWords(d.level, rnd);
-    d.round = 0;
-    d.game++;
-    for (const x of d.seats) {
-      x.score = 0;
-      x.r = [];
-      delete x.again;
-    }
+    fresh(d, rnd);
     count(d, now + START_MS);
   }
   return true;
@@ -225,6 +246,8 @@ export const nextAt = (d: CountDuel) => (d.phase === 'count' || d.phase === 'rev
 export interface SeatView {
   name: string;
   score: number;
+  /** счёт в комнате: прошлые игры и эта */
+  room: number;
   /** в этом раунде: верно, ошибок, за сколько мс */
   right: boolean;
   misses: number;
@@ -262,7 +285,7 @@ export interface CountView {
 
 function seatView(d: CountDuel, s: Seat, show: boolean): SeatView {
   const r = s.r[d.round];
-  const v: SeatView = { name: s.name, score: s.score, right: !!r && r[0] > 0, misses: r?.[1] ?? 0, total: s.r.filter((x) => x && x[0] > 0).length, next: !!s.next, again: !!s.again };
+  const v: SeatView = { name: s.name, score: s.score, room: (s.room ?? 0) + s.score, right: !!r && r[0] > 0, misses: r?.[1] ?? 0, total: s.r.filter((x) => x && x[0] > 0).length, next: !!s.next, again: !!s.again };
   if (r && r[0] > 0) v.ms = r[3];
   if (show && r && (r[0] > 0 || r[1] > 0)) v.last = r[2];
   if (s.react) v.react = s.react;

@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { gematria } from '../src/core/gematria';
-import { PEOPLES, PLAIN, fits, makePuzzle, pools, replay, shown, skeleton, valueOf, stats, type Puzzle } from '../src/core/groups';
+import { LEVEL_KINDS, LEVEL_MISTAKES, PEOPLES, PLAIN, fits, makePuzzle, pools, replay, shown, skeleton, valueOf, stats, type Puzzle } from '../src/core/groups';
 import { answers, answerOf, display, keyLetter, lookalikeFix, score, squares, wordStats, LENGTH } from '../src/core/wordDay';
 import { buildForms, formsFile, FORMS_FILE } from './word-day-forms';
 import { AVOID, LEN, hintNext, ladderStats, ladderWords, makeLadder, neighbours, oneApart, rungs, shortest } from '../src/core/ladder';
@@ -51,6 +51,32 @@ for (let n = 1; n <= DAYS; n++) {
   }
   const root = pz.groups[2];
   if (new Set(root.ids.map((id) => skeleton(shown(p.byId.get(id)!)))).size !== 4) err(`groups ${n}: the root words look the same`);
+}
+// the easy and the normal level: their own puzzle of the day — topics (and a root), every word in one group, the same in all languages
+{
+  const place = new Map(words.map((w, k) => [w.id, k]));
+  for (const level of ['easy', 'normal'] as const)
+    for (let n = 1; n <= DAYS; n++) {
+      const ps = byLang.map((p) => makePuzzle(p, n, level));
+      const pz = ps[0];
+      if (ps.some((x) => JSON.stringify(x) !== JSON.stringify(pz))) err(`groups ${level} ${n}: not the same in all languages`);
+      const all = pz.groups.flatMap((g) => g.ids);
+      if (new Set(all).size !== 16 || new Set(pz.order).size !== 16 || !pz.order.every((id) => all.includes(id))) err(`groups ${level} ${n}: not 16 words`);
+      if (pz.groups.map((g) => g.kind).join() !== LEVEL_KINDS[level].join()) err(`groups ${level} ${n}: kinds ${pz.groups.map((g) => g.kind)}`);
+      if (new Set(pz.groups.map((g) => g.kind + g.key)).size !== 4) err(`groups ${level} ${n}: a group twice`);
+      for (const id of all) {
+        const w = byLang[0].byId.get(id)!;
+        const k = pz.groups.filter((g) => fits(g, w)).length;
+        if (k !== 1) err(`groups ${level} ${n}: ${shown(w)} fits ${k} groups`);
+        if (NAME.test(skeleton(w.he)) || /[-־]/.test(w.he)) err(`groups ${level} ${n}: a Name ${w.he}`);
+        if (level === 'easy' && (place.get(id) ?? 9999) >= 1000) err(`groups easy ${n}: ${shown(w)} is a rare word`);
+      }
+    }
+  const pz = makePuzzle(byLang[0], 1, 'easy');
+  const [a, b] = pz.groups.map((g) => [...g.ids].sort());
+  const near = [...a.slice(0, 3), b[0]].sort();
+  if (replay(pz, [near, near, near, near], LEVEL_MISTAKES.easy).done || !replay(pz, Array(LEVEL_MISTAKES.easy).fill(near), LEVEL_MISTAKES.easy).done) err('groups: the easy level allows 6 mistakes');
+  if (LEVEL_MISTAKES.easy <= LEVEL_MISTAKES.normal || LEVEL_MISTAKES.normal <= LEVEL_MISTAKES.hard) err('groups: mistakes by level');
 }
 {
   const pz = makePuzzle(byLang[0], 1);

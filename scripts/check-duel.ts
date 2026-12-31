@@ -10,7 +10,7 @@ import uk from '../src/i18n/locales/uk';
 import type { DayQuiz } from '../src/core/quizDecks';
 import { storyData } from './story-data';
 import { buildDecks } from '../src/core/quizDecks';
-import { again, answer, DISCUSS_MS, duelView, join, localView, MAX_SEATS, newDuel, QUESTION_MS, ready, start, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
+import { again, answer, canGoOn, nextDeck, DISCUSS_MS, duelView, join, localView, MAX_SEATS, newDuel, QUESTION_MS, ready, start, START_MS, statementsOf, tick, type Duel } from '../src/core/duel';
 import { LESSON_GROUPS } from '../src/lessons';
 import { validDeck, type QuizQuestion } from '../src/core/quizGame';
 
@@ -113,7 +113,22 @@ ok(d.i === d.st.length - 1, 'the game ends after the last statement');
 const fv = duelView(d, now, 'p1');
 ok(fv.log?.length === 10 && fv.log[0].me === truth && fv.log[0].them === !truth, 'the final log');
 ok(again(d, 'p1', now) && d.phase === 'final', 'one "again" is not enough');
+const won = d.seats[0].score;
+ok(!canGoOn(d, 'p2') && canGoOn(d, 'p1'), 'only the host can go on after a game');
 ok(again(d, 'p2', now) && d.phase === 'question' && d.game === 2 && d.seats.every((s) => s.score === 0), 'both "again" — a new game');
+ok(won > 0 && duelView(d, now, 'p2').them?.room === won, 'the room score is kept after "again"');
+{
+  // «Продолжить»: the host picks another deck after a game — the same room, back to the lobby, the room score goes on
+  const pool = d.pool;
+  const other = { id: 'other-deck', title: 'Other', questions: pool.slice(0, 6) };
+  ok(!canGoOn(d, 'p1') && !nextDeck(d, 'p1', other), 'no "continue" in the middle of a game');
+  while (d.phase !== 'final') { now = d.deadline + 1; tick(d, now); }
+  ok(!nextDeck(d, 'p2', other), 'a guest cannot pick the next deck');
+  ok(!nextDeck(d, 'p1', { ...other, questions: pool.slice(0, 3) }), 'a deck under 4 questions is refused');
+  ok(nextDeck(d, 'p1', other) && d.phase === 'lobby' && d.deck.id === 'other-deck' && d.game === 3 && d.seats.length === 2 && d.seats.every((s) => s.score === 0 && !Object.keys(s.ans).length), 'the host picks another deck — the same room, the lobby');
+  ok(duelView(d, now, 'p1').me?.room === won && duelView(d, now, 'p1').title === 'Other', 'the room score goes on to the next deck');
+  ok(join(d, 'p3', 'Levi', now) === 'ok' && !start(d, 'p2', now) && start(d, 'p1', now) && d.phase === 'question', 'a friend comes in, the host starts');
+}
 
 // 2b. with friends: up to MAX_SEATS, everyone answers — reveal, everyone «next» — on
 const f: Duel = newDuel('FGHJK', 'ru', deck, now, rnd);

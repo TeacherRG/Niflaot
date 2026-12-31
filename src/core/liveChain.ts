@@ -33,7 +33,7 @@ export async function createChainDuel(list: string, part: number, lang: ChainLan
 export const useChainRoom = (code: string, pid: string) => useRoom<ChainDuelView>('chain-duel', code, pid);
 
 export const LOCAL_PIDS = ['a', 'b'] as const;
-export type ChainMsg = { t: string; k?: number; e?: number };
+export type ChainMsg = { t: string; k?: number; e?: number; list?: string; part?: number; fam?: string };
 
 /** Игра на этом устройстве: та же комната в памяти страницы, таймер — по часам устройства. */
 export function useLocalChain(list: string, part: number, lang: ChainLang, names: string[], solo: boolean, fam?: string) {
