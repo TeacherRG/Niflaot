@@ -14,3 +14,14 @@ export const validScoreGame = (x: unknown): x is ScoreGame => SCORE_GAMES.includ
 /** номер игры: комната, какая это игра в ней и день — одна игра записывается один раз */
 export const validScoreRef = (x: unknown): x is string => typeof x === 'string' && /^[A-Za-z0-9-]{4,48}$/.test(x);
 export const validScore = (game: ScoreGame, points: unknown): points is number => Number.isInteger(points) && (points as number) > 0 && (points as number) <= SCORE_MAX[game];
+
+/**
+ * Перевод в Pelecoin (владелец, 31.12.2026: «пусть отдельно, но чтобы пользователь мог сам перевести»): только по кнопке
+ * игрока, целыми монетами. Дневной предел нужен: копилка цдаки платит настоящие деньги, а очки присылает экран игрока.
+ */
+export const POINTS_PER_COIN = 500;
+/** монет в день (UTC) с одного аккаунта */
+export const CONVERT_DAY = 20;
+/** сколько монет можно перевести сейчас: хватает очков и не больше остатка на сегодня */
+export const convertible = (total: number, usedToday: number) => Math.max(0, Math.min(Math.floor(total / POINTS_PER_COIN), CONVERT_DAY - usedToday));
+export const validConvertId = (x: unknown): x is string => typeof x === 'string' && /^[a-z0-9]{8,24}$/.test(x);

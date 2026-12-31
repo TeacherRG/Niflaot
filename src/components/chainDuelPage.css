@@ -164,3 +164,62 @@ html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0
 @media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.cd .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
 @media (max-width: 480px) { .duel.cd .duel-key { display: none; } }
 @media (prefers-reduced-motion: reduce) { .duel.cd .cd-tile { transition: none; } }
+
+/* ═════ «Золотая цепь» — и в игре на время, вдвоём и с друзьями (владелец, 31.12.2026; «Учить одному» — chainPage.css): золотые медальоны,
+   собранная часть цепи горит, несобранная бледная, «сила цепочки» у каждого, в конце звенья загораются по очереди. Только вид. ═════ */
+.duel.cd {
+  --cg-gold: var(--gold, #c9a227);
+  --cg-gold2: var(--gold-2, #f0d78c);
+  --cg-rim: color-mix(in srgb, var(--cg-gold) 70%, #5a430c);
+  --cg-medal: radial-gradient(circle at 32% 28%, var(--cg-gold2), var(--cg-gold) 72%);
+}
+.duel.cd .cd-power { flex: none; display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--cg-gold) 22%, transparent); overflow: hidden; }
+.duel.cd .cd-power i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cg-gold), var(--cg-gold2)); transition: width .45s cubic-bezier(.2, .8, .3, 1); }
+
+/* the chain to look at */
+.duel.cd .cd-links.dg-chain b { box-sizing: border-box; border: 2px solid var(--cg-rim); background: var(--cg-medal); color: var(--on-gold, #1b1b1b); box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.duel.cd .cd-links.dg-chain li:not(:last-child) b::after { width: 3px; inset-inline-start: 17.5px; background: var(--cg-gold); }
+
+/* the line runs behind the numbers of the medals */
+.duel.cd .cd-links.dg-chain { isolation: isolate; }
+.duel.cd .cd-links.dg-chain li:not(:last-child) b::after { z-index: -1; }
+/* 🔊 stands in the HUD's corner: only the HUD leaves it room, not the whole column (as in «Правда или ложь») */
+.duel.cd .duel-board.solo .duel-half, .duel.cd .duel-board.two .duel-half:last-of-type { padding-inline-end: 12px; }
+.duel.cd .duel-board.solo .duel-half { padding-inline: 16px; }
+
+/* the places: joined by a gold line — bright up to the last link put back */
+.duel.cd .cd-slots li { position: relative; }
+.duel.cd .cd-slots li:not(:last-child)::after { content: ''; position: absolute; top: calc(50% - 1.5px); inset-inline-start: 100%; width: 6px; height: 3px; background: var(--cg-gold); opacity: .3; }
+.duel.cd .cd-slots li.got:not(:last-child)::after { opacity: 1; }
+.duel.cd .cd-slots li b { flex: none; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px dashed color-mix(in srgb, var(--cg-gold) 65%, transparent); }
+.duel.cd .cd-slots li.now b { border: 1.5px solid var(--tchelet-deep); background: var(--tchelet-deep); color: #fff; }
+.duel.cd .cd-slots li.got { background: color-mix(in srgb, var(--cg-gold) 14%, var(--dg-card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cg-gold) 60%, transparent); animation: cd-join .45s cubic-bezier(.2, .8, .3, 1); }
+.duel.cd .cd-slots li.got b { border: 1.5px solid var(--cg-rim); background: var(--cg-medal); color: var(--on-gold, #1b1b1b); }
+.duel.cd .duel-board.two .cd-slots li b { width: 20px; height: 20px; }
+.duel.cd .duel-board.two .cd-slots li:not(:last-child)::after { width: 4px; }
+@keyframes cd-join { 0% { transform: scale(.94); } 55% { transform: scale(1.03); } 100% { transform: none; } }
+
+/* the friend's chain grows in gold too */
+.duel.cd .cd-them-bar i.got { background: linear-gradient(90deg, var(--cg-gold), var(--cg-gold2)); }
+
+/* the end: medals and the line, one after another; where the chain broke — red, the rest — pale */
+.duel.cd .dg-log li { position: relative; border-inline-start: 0; animation: cd-in .45s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.duel.cd .dg-log li.ok { box-shadow: var(--dg-shadow-s), inset 0 0 0 1.5px color-mix(in srgb, var(--cg-gold) 55%, transparent); }
+.duel.cd .dg-log .dg-log-n { box-sizing: border-box; position: relative; z-index: 1; }
+.duel.cd .dg-log li.ok .dg-log-n { border: 2px solid var(--cg-rim); background: var(--cg-medal); color: var(--on-gold, #1b1b1b); }
+.duel.cd .dg-log li.late .dg-log-n { border: 2px dashed color-mix(in srgb, var(--cg-gold) 65%, transparent); background: var(--dg-card); color: var(--muted); }
+.duel.cd .dg-log li:not(:last-child)::after, .duel.cd .dg-log li:not(:first-child)::before { content: ''; position: absolute; inset-inline-start: 25.5px; width: 3px; background: var(--cg-gold); opacity: .3; }
+.duel.cd .dg-log li:not(:last-child)::after { top: calc(50% + 15px); bottom: 0; }
+.duel.cd .dg-log li:not(:first-child)::before { top: -8px; height: calc(50% - 7px); }
+.duel.cd .dg-log li.ok:has(+ .ok)::after, .duel.cd .dg-log li.ok + li.ok::before { opacity: 1; }
+
+/* dark theme: the words are light, the navy stays for backgrounds */
+@media screen {
+  html[data-theme="dark"] .duel.cd { --cd-word: color-mix(in srgb, var(--tchelet, #5b84d6) 45%, #fff); }
+  html[data-theme="dark"] .duel.cd .duel-board :is(.cd-links.dg-chain .he, .cd-links.dg-chain .ch-name, .cd-slots .he, .cd-tile .he, .cd-tile .ch-name, .cd-ask, .dg-count, .dg-clock .duel-clock b, .dg-log-b > b) { color: var(--cd-word); }
+  html[data-theme="dark"] .duel.cd .cd-tile { background: color-mix(in srgb, #fff 9%, var(--dg-card)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel.cd .cd-slots li.got, .duel.cd .dg-log li { animation: none; }
+  .duel.cd .cd-power i { transition: none; }
+}

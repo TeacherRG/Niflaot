@@ -4,6 +4,7 @@
  */
 import { useEffect, useSyncExternalStore } from 'react';
 import { authToken, useAccount } from './account';
+import { announceCoins, refreshWallet } from './coins';
 import { validScore, validScoreRef, type ScoreGame } from './gameScore';
 
 const BASE = (import.meta.env?.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
@@ -14,6 +15,9 @@ export const gameBalanceOnline = !!BASE;
 export interface GameBalance {
   /** сумма очков всех игр аккаунта; null — ещё не известна */
   total: number | null;
+  /** сколько монет Pelecoin можно перевести сейчас и сколько ещё за сегодня */
+  can?: number;
+  left?: number;
   /** что добавила последняя записанная игра: её номер и очки */
   last?: { ref: string; gained: number };
 }
@@ -28,17 +32,20 @@ const subscribe = (f: () => void) => (subs.add(f), () => void subs.delete(f));
 /** games already sent from this page: a screen may mount twice */
 const sent = new Set<string>();
 
-async function call(token: string, body?: object): Promise<{ total: number; gained?: number } | null> {
+type Answer = { total: number; gained?: number; can?: number; left?: number };
+const int = (x: unknown) => (Number.isInteger(x) ? (x as number) : undefined);
+async function call(token: string, body?: object, path = 'score'): Promise<Answer | null> {
   try {
-    const res = await fetch(`${BASE}/account/games/score`, {
+    const res = await fetch(`${BASE}/account/games/${path}`, {
       method: body ? 'POST' : 'GET',
       headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
       cache: 'no-store',
     });
     if (!res.ok) return null;
-    const d = (await res.json()) as { total?: unknown; gained?: unknown };
-    return Number.isInteger(d.total) ? { total: d.total as number, ...(Number.isInteger(d.gained) ? { gained: d.gained as number } : {}) } : null;
+    const d = (await res.json()) as Record<string, unknown>;
+    const total = int(d.total);
+    return total === undefined ? null : { total, gained: int(d.gained), can: int(d.can), left: int(d.left) };
   } catch {
     return null;
   }
@@ -50,7 +57,7 @@ export async function loadGameBalance() {
   const r = await call(token);
   if (r && token === authToken()) {
     owner = token;
-    set({ ...state, total: r.total });
+    set({ ...state, total: r.total, can: r.can, left: r.left });
   }
 }
 
@@ -63,7 +70,25 @@ export async function creditGame(game: ScoreGame, ref: string, points: number) {
   if (!r) return void sent.delete(`${token}:${ref}`);
   if (token !== authToken()) return;
   owner = token;
-  set({ total: r.total, ...(r.gained ? { last: { ref, gained: r.gained } } : state.last ? { last: state.last } : {}) });
+  set({ total: r.total, can: r.can, left: r.left, ...(r.gained ? { last: { ref, gained: r.gained } } : state.last ? { last: state.last } : {}) });
+}
+
+/** «Перевести в Pelecoin»: `coins` монет за очки баланса; false — не вышло (нет очков, предел дня, нет связи). */
+export async function convertPoints(coins: number): Promise<boolean> {
+  const token = authToken();
+  if (!BASE || !token) return false;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+  const r = await call(token, { coins, id }, 'convert');
+  if (token !== authToken()) return false;
+  // refused or the answer was lost: show what the server really holds
+  if (!r) {
+    await Promise.all([loadGameBalance(), refreshWallet(token)]);
+    return false;
+  }
+  set({ total: r.total, can: r.can, left: r.left });
+  await refreshWallet(token);
+  announceCoins(coins);
+  return true;
 }
 
 /** Баланс вошедшего: `signed` — есть аккаунт; сумма подгружается сама. */

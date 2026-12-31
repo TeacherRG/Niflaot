@@ -16,7 +16,7 @@ import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
-import { SCORE_DAY, SCORE_GAMES, validScore, validScoreGame, validScoreRef } from '../../src/core/gameScore';
+import { CONVERT_DAY, POINTS_PER_COIN, SCORE_DAY, SCORE_GAMES, convertible, validConvertId, validScore, validScoreGame, validScoreRef } from '../../src/core/gameScore';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
@@ -692,7 +692,8 @@ export class Accounts extends DurableObject<MailEnv> {
       return fail('not found', 404);
     }
 
-    if (path === '/config') return json({ mail: !!this.env.RESEND_API_KEY || this.env.DEV_CODES === '1', google: this.env.GOOGLE_CLIENT_ID || null });
+    // `home` — сервер хранит записи «Моего еврейского дома» и сам бережёт серию, когда страница шлёт только их (public/home/index.html)
+    if (path === '/config') return json({ mail: !!this.env.RESEND_API_KEY || this.env.DEV_CODES === '1', google: this.env.GOOGLE_CLIENT_ID || null, home: true });
     if (path === '/chat-quota') return this.chatQuota(req);
     if (path === '/newsletter/code') return this.newsletterCode(body!, req);
     if (path === '/newsletter/confirm') return this.confirmNewsletter(body!);
@@ -887,20 +888,41 @@ export class Accounts extends DurableObject<MailEnv> {
     }
 
     // «Игровой баланс» (src/core/gameScore.ts): the points of the games add up in the account; a game (`ref`) counts once
-    if (path === '/games/score') {
+    // «Перевести в Pelecoin» (`/games/convert {coins, id}`): the points go (a row `convert` below zero), the coins come (`earn:game`)
+    if (path === '/games/score' || path === '/games/convert') {
       if (!active(u)) return fail('pending', 403);
+      const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+      const converted = () => this.one<{ n: number }>("SELECT COALESCE(SUM(amount), 0) AS n FROM wallet_ledger WHERE user = ? AND kind = 'earn:game' AND at >= ?", u.id, dayStart)?.n ?? 0;
       const sum = () => {
         const rows = this.sql.exec<{ game: string; n: number }>('SELECT game, COALESCE(SUM(points), 0) AS n FROM game_scores WHERE user = ? GROUP BY game', u.id).toArray();
         const games = Object.fromEntries(SCORE_GAMES.map((g) => [g, rows.find((r) => r.game === g)?.n ?? 0]));
-        return { total: rows.reduce((a, r) => a + r.n, 0), games };
+        const total = rows.reduce((a, r) => a + r.n, 0);
+        return { total, games, can: convertible(total, converted()), left: Math.max(0, CONVERT_DAY - converted()) };
       };
       if (req.method === 'GET') return json(sum());
+      if (path === '/games/convert') {
+        const { coins, id } = body!;
+        if (!Number.isInteger(coins) || coins < 1 || coins > CONVERT_DAY || !validConvertId(id)) return fail('convert');
+        const w = this.wallet(u);
+        if (!w) return fail('wallet', 409);
+        const ledgerId = `earn:${u.id}:game:${id}`;
+        if (this.one('SELECT id FROM wallet_ledger WHERE id = ?', ledgerId)) return json({ ok: true, coins: 0, duplicate: true, ...sum() });
+        if (coins > CONVERT_DAY - converted()) return fail('cap', 429);
+        if (coins > sum().can) return fail('points', 409);
+        this.ctx.storage.transactionSync(() => {
+          this.sql.exec('INSERT INTO game_scores (id, user, game, points, at) VALUES (?, ?, ?, ?, ?)', `${u.id}:convert:${id}`, u.id, 'convert', -coins * POINTS_PER_COIN, Date.now());
+          this.sql.exec('UPDATE wallets SET balance = balance + ? WHERE user = ?', coins, u.id);
+          const next = this.one<{ balance: number }>('SELECT balance FROM wallets WHERE user = ?', u.id)!.balance;
+          this.sql.exec('INSERT INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            ledgerId, u.id, 'earn:game', coins, next, id, Date.now());
+        });
+        return json({ ok: true, coins, ...sum() });
+      }
       const { game, ref, points } = body!;
       if (!validScoreGame(game) || !validScoreRef(ref) || !validScore(game, points)) return fail('score');
       const id = `${u.id}:${game}:${ref}`;
       if (this.one('SELECT id FROM game_scores WHERE id = ?', id)) return json({ ok: true, gained: 0, duplicate: true, ...sum() });
-      const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
-      const today = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM game_scores WHERE user = ? AND at >= ?', u.id, dayStart)?.n ?? 0;
+      const today = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM game_scores WHERE user = ? AND points > 0 AND at >= ?', u.id, dayStart)?.n ?? 0;
       if (today >= SCORE_DAY) return fail('cap', 429);
       this.sql.exec('INSERT INTO game_scores (id, user, game, points, at) VALUES (?, ?, ?, ?, ?)', id, u.id, game, points, Date.now());
       return json({ ok: true, gained: points, ...sum() });
@@ -1031,15 +1053,22 @@ export class Accounts extends DurableObject<MailEnv> {
       if (!data || typeof data !== 'object' || Array.isArray(data)) return fail('data');
       const clean: Record<string, string> = {};
       for (const [k, v] of Object.entries(data))
-        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|mashal-done|sofer-done|psukim-done|stories-done|stories-quiz|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
+        if (typeof v === 'string' && /^niflaot:(lesson:[a-z0-9-]{1,60}|daily|tanakh-quiz|hemshech|nigun|hemshech-done|tanakh-done|turim-done|rambam-done|tanya-done|maamar-done|mashal-done|sofer-done|psukim-done|stories-done|stories-quiz|words|halacha-words|notes|torah-words|torah-read|lashon|zip|patches|study-days|coins|library|chochma|chochma-games|push-want|home|mode|courses|hebrew|lang|math-level)$/.test(k)) clean[k] = v;
       // merged with what the account already has: a second device that hasn't seen the first one's progress
       // must not overwrite it (each device sends its whole copy)
-      const stored = this.one<{ data: string }>('SELECT data FROM progress WHERE user = ?', u.id);
+      const stored = this.one<{ data: string; summary: string }>('SELECT data, summary FROM progress WHERE user = ?', u.id);
       const merged = mergeSnapshots(clean, stored ? (JSON.parse(stored.data) as Snapshot) : {});
       const raw = JSON.stringify(merged);
       if (raw.length > MAX_PROGRESS) return fail('too large', 413);
       // the summary is counted here from the merged copy; only the streak comes from the device
-      const s = summarize(merged, clamp(body!.summary?.streak, 1e4));
+      // «Мой еврейский дом» шлёт только свои записи, без серии: серия остаётся прежней
+      let streak = body!.summary?.streak;
+      if (streak === undefined && stored) {
+        try {
+          streak = JSON.parse(stored.summary).streak;
+        } catch {}
+      }
+      const s = summarize(merged, clamp(streak, 1e4));
       const lessons: Record<string, number> = {};
       for (const [k, v] of Object.entries(s.lessons)) lessons[k] = clamp(v, 100);
       const summary = { points: clamp(s.points, 1e6), solved: clamp(s.solved, 1e4), days: clamp(s.days, 1e4), streak: s.streak, lessons };
