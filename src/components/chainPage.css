@@ -1,0 +1,105 @@
+/* «Цепочка» — стиль «Золотая цепь знаний» (владелец, 31.12.2026): тёмно-синий, пергамент, матовое золото. Звенья — карточки с золотыми
+   медальонами-номерами, между ними — золотая линия: собранная часть цепи горит, несобранная — бледным пунктиром. Три этапа видны
+   всегда (I «Узнай» · II «Собери» · III «Вспомни сам»), под ними — «сила цепочки». Правила игры — как были (src/core/chain.ts).
+   Все правила — под `.ch.chg`: сильнее общих правил `.ch …` в styles.css. */
+.ch.chg {
+  --cg-gold: var(--gold, #c9a227);
+  --cg-gold2: var(--gold-2, #f0d78c);
+  --cg-navy: var(--tchelet-deep, #1f3d7a);
+  --cg-night: var(--night, #141a33);
+  --cg-card: var(--plain, #fff);
+  --cg-shadow: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .07);
+}
+
+/* ── три этапа и «сила цепочки» ── */
+.ch.chg .ch-stages { list-style: none; margin: 2px 0 0; padding: 0 4px; display: flex; align-items: center; gap: 6px; flex: none; }
+.ch.chg .ch-stages li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ch.chg .ch-stages li:not(:last-child) { flex: 1 1 auto; }
+.ch.chg .ch-stages li:not(:last-child)::after { content: ''; flex: 1 1 8px; min-width: 8px; height: 2px; border-radius: 2px; background: var(--cg-gold); opacity: .3; }
+.ch.chg .ch-stages li.done:not(:last-child)::after { opacity: 1; }
+.ch.chg .ch-stages b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 1.5px solid color-mix(in srgb, var(--cg-gold) 60%, transparent); color: var(--muted); background: var(--cg-card); }
+.ch.chg .ch-stages span { overflow: hidden; text-overflow: ellipsis; }
+.ch.chg .ch-stages .now b { border-color: color-mix(in srgb, var(--cg-gold) 70%, #5a430c); background: radial-gradient(circle at 32% 28%, var(--cg-gold2), var(--cg-gold) 72%); color: var(--on-gold, #1b1b1b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cg-gold) 22%, transparent); }
+.ch.chg .ch-stages .now span { color: var(--cg-navy); font-weight: 700; }
+.ch.chg .ch-stages .done b { background: var(--cg-navy); border-color: var(--cg-navy); color: #fff; }
+.ch.chg .ch-stages .done span { color: var(--ink-2, var(--ink)); }
+.ch.chg .ch-power { flex: none; display: block; height: 6px; margin: 0 4px; border-radius: 99px; background: color-mix(in srgb, var(--cg-gold) 20%, transparent); overflow: hidden; }
+.ch.chg .ch-power i { display: block; height: 100%; min-width: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--cg-gold), var(--cg-gold2)); transition: width .5s cubic-bezier(.2, .8, .3, 1); }
+
+/* ── звено: карточка, медальон, золотая линия ── */
+.ch.chg .ch-chain { gap: 10px; }
+.ch.chg .ch-link { --pad: 8px; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; padding: var(--pad) 12px; min-height: 0; border: 0; border-radius: 16px; background: var(--cg-card); box-shadow: var(--cg-shadow); }
+.ch.chg .ch-num { width: 34px; height: 34px; font-size: 14px; font-weight: 700; border: 2px solid color-mix(in srgb, var(--cg-gold) 70%, #5a430c); background: radial-gradient(circle at 32% 28%, var(--cg-gold2), var(--cg-gold) 72%); color: var(--on-gold, #1b1b1b); box-shadow: 0 1px 3px rgb(0 0 0 / .22); }
+.ch.chg .ch-body { min-height: 34px; justify-content: center; }
+.ch.chg .ch-he { color: var(--cg-navy); font-weight: 500; }
+.ch.chg .ch-link::before, .ch.chg .ch-link::after { inset-inline-start: 27.5px; width: 3px; border-radius: 2px; background: var(--cg-gold); opacity: 1; }
+.ch.chg .ch-link::before { top: -10px; height: calc(12px + var(--pad)); }
+.ch.chg .ch-link::after { top: calc(var(--pad) + 32px); bottom: -1px; height: auto; }
+
+/* звено раскрывается: место в цепочке, чтение, перевод, соседи, голос */
+.ch.chg .ch-link.more { cursor: pointer; }
+.ch.chg .ch-more { position: relative; flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--cg-navy) 7%, transparent); color: var(--cg-navy); font-size: 15px; line-height: 1; cursor: pointer; transition: transform .2s; }
+.ch.chg .ch-more::before { content: ''; position: absolute; inset: -6px; }
+.ch.chg .ch-link.open .ch-more { transform: rotate(180deg); }
+.ch.chg .ch-detail { flex: 0 0 calc(100% - 46px); margin-inline-start: 46px; box-sizing: border-box; padding: 8px 0 4px; border-top: 1px solid color-mix(in srgb, var(--cg-gold) 35%, transparent); display: grid; gap: 4px; font-size: 14px; color: var(--ink); cursor: default; }
+.ch.chg .ch-detail p { margin: 0; text-align: start; }
+.ch.chg .ch-detail .ch-d-pos { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-deep, #8a6420); }
+.ch.chg .ch-detail .ch-d-read { color: var(--muted); font-style: italic; }
+.ch.chg .ch-detail .ch-d-l { color: var(--muted); }
+.ch.chg .ch-detail bdi { font-size: 17px; }
+.ch.chg .ch-say { justify-self: start; min-height: 44px; margin-top: 2px; }
+
+/* ── этапы II и III: собранное горит, несобранное ждёт ── */
+.ch.chg .ch-link.wait { --pad: 4px; background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cg-gold) 40%, transparent); }
+.ch.chg .ch-link.wait .ch-num { background: var(--cg-card); color: var(--muted); border-style: dashed; box-shadow: none; }
+.ch.chg .ch-link.cur { background: var(--tchelet-soft, #e8eef8); box-shadow: inset 0 0 0 2px var(--cg-navy), var(--cg-shadow); }
+.ch.chg .ch-link.cur .ch-num { background: var(--cg-navy); border-color: var(--cg-navy); border-style: solid; color: #fff; }
+.ch.chg .ch-link.put .ch-num { border-color: color-mix(in srgb, var(--cg-gold) 70%, #5a430c); background: radial-gradient(circle at 32% 28%, var(--cg-gold2), var(--cg-gold) 72%); color: var(--on-gold, #1b1b1b); }
+.ch.chg .ch-link.put .ch-he { color: var(--cg-navy); }
+.ch.chg .ch-recall .ch-link:not(.put)::before, .ch.chg .ch-recall .ch-link:has(+ .ch-link:not(.put))::after { opacity: .28; }
+.ch.chg .ch-recall .ch-link.put { animation: cg-join .45s cubic-bezier(.2, .8, .3, 1); }
+.ch.chg .ch-slot { border-bottom-color: color-mix(in srgb, var(--cg-gold) 55%, transparent); }
+.ch.chg .ch-hint { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; font-size: 13.5px; color: var(--gold-deep, #8a6420); }
+.ch.chg .ch-hint > span + span { padding-inline-start: 10px; border-inline-start: 1px solid color-mix(in srgb, var(--cg-gold) 50%, transparent); }
+.ch.chg .ch-hintbtn { min-height: 44px; border-color: var(--cg-gold); }
+.ch.chg .ch-hintbtn.last { border-style: dashed; }
+@keyframes cg-join { 0% { transform: scale(.96); box-shadow: 0 0 0 0 color-mix(in srgb, var(--cg-gold) 70%, transparent); } 55% { transform: scale(1.015); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cg-gold) 0%, transparent); } 100% { transform: none; } }
+
+/* ── новое звено: тёмно-синяя карточка с золотом ── */
+.ch.chg .ch-new { border: 0; border-radius: 22px; padding: 18px 14px 16px; color: #fff; background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--cg-gold) 36%, transparent), transparent 62%), linear-gradient(165deg, var(--cg-navy), var(--cg-night)); box-shadow: 0 1px 2px rgb(20 26 51 / .1), 0 12px 30px rgb(20 26 51 / .18); }
+.ch.chg .ch-new-num { width: 48px; height: 48px; margin: 0 auto 8px; font-size: 19px; }
+.ch.chg .ch-new-h { color: var(--cg-gold2); }
+.ch.chg .ch-new-he { color: #fff; }
+.ch.chg .ch-new .ml-tr { color: rgb(255 255 255 / .78); }
+.ch.chg .ch-new-t { color: rgb(255 255 255 / .9); }
+.ch.chg .ch-new .ch-year { background: rgb(255 255 255 / .14); color: var(--cg-gold2); }
+.ch.chg .ch-new .ch-year + .ch-year, .ch.chg .ch-new .ch-year-note { color: rgb(255 255 255 / .72); background: none; }
+.ch.chg .ch-new-prev { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .16); font-size: 13.5px; color: rgb(255 255 255 / .76); }
+.ch.chg .ch-new-prev bdi { font-size: 17px; color: #fff; }
+.ch.chg .ch-new-say { margin-top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; background: rgb(255 255 255 / .1); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+
+/* ── финал: вся цепь загорается звено за звеном ── */
+.ch.chg .ch-gold-h { margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gold-deep, #8a6420); }
+.ch.chg .ch-gold .ch-link { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cg-gold) 55%, transparent), var(--cg-shadow); animation: cg-light .5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cg-light { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.ch.chg .ch-trial-offer { margin: 4px 0 0; font-size: 14.5px; }
+
+/* телефон: звенья плотнее, но медальон и линия — те же */
+@media (max-width: 640px) {
+  .ch.chg .ch-chain { gap: 8px; }
+  .ch.chg .ch-link { --pad: 6px; padding: var(--pad) 10px; gap: 2px 10px; }
+  .ch.chg .ch-link.wait { --pad: 3px; }
+  .ch.chg .ch-num { width: 30px; height: 30px; font-size: 13px; }
+  .ch.chg .ch-new-num { width: 44px; height: 44px; font-size: 18px; }
+  .ch.chg .ch-body { min-height: 30px; }
+  .ch.chg .ch-link::before, .ch.chg .ch-link::after { inset-inline-start: 23.5px; }
+  .ch.chg .ch-link::before { top: -8px; height: calc(10px + var(--pad)); }
+  .ch.chg .ch-link::after { top: calc(var(--pad) + 28px); }
+  .ch.chg .ch-detail { flex-basis: calc(100% - 40px); margin-inline-start: 40px; }
+}
+@media (max-height: 700px) { .ch.chg.ch-play .ch-link { padding: var(--pad) 10px; min-height: 0; } }
+@media (max-width: 360px) { .ch.chg .ch-stages li { font-size: 12px; gap: 4px; } .ch.chg .ch-stages b { width: 22px; height: 22px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ch.chg .ch-recall .ch-link.put, .ch.chg .ch-gold .ch-link { animation: none; }
+  .ch.chg .ch-power i, .ch.chg .ch-more { transition: none; }
+}

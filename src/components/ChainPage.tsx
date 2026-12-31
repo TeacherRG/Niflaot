@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Learned } from './Learned';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
@@ -22,6 +22,8 @@ import { saveChainSet } from '../core/liveChain';
 import { FAMILY_MAX, FAMILY_MIN, NAME_MAX, TITLE_MAX, decodeFamily, editHash, editIndex, encodeFamily, familyIndex, familyList, familyTiles, loadFamilies, normFamily, putFamily, saveFamilies, type Family } from '../core/chainFamily';
 import { SITE_URL, type Ref } from '../core/site';
 import { track } from '../core/analytics';
+import { speakHe, useHeVoice } from '../core/heSpeech';
+import './chainPage.css';
 
 const ALEPH_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
 const ROWS = [ALEPH_BET.slice(0, 8), ALEPH_BET.slice(8, 15), ALEPH_BET.slice(15)];
@@ -155,6 +157,10 @@ function Parts({ list, store }: { list: ChainList; store: ChainStore }) {
 }
 
 type Phase = 'whole' | 'show' | 'look' | 'recall';
+/** a hint that helps to remember — the meaning, the first letter, the reading; after them the link is put for a ♥ */
+type HintKind = 'tr' | 'first' | 'read';
+const ROMAN = ['I', 'II', 'III'];
+const STAGES = ['ch.st1', 'ch.st2', 'ch.st3'] as const;
 
 function Game({ list, p, store: shared, setStore: setShared, family }: { list: ChainList; p: number; store: ChainStore; setStore: (s: ChainStore) => void; family?: string }) {
   // «Моя семья»: progress only for this visit — the names are not kept in the chain's store, no coins
@@ -206,12 +212,19 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
   const [streak, setStreak] = useState(0);
   const [shake, setShake] = useState(false);
   const [bad, setBad] = useState<string | null>(null);
-  const [result, setResult] = useState<{ outcome: ChainOutcome; errors: number; days: number } | null>(null);
-  const [peek, setPeek] = useState(false);
+  const [result, setResult] = useState<{ outcome: ChainOutcome; errors: number; days: number; hints: number; trial?: boolean } | null>(null);
+  // «Золотая цепь» (владелец, 31.12.2026): stage III — the whole chain by the first letters, without ready tiles; a link opened for more;
+  // hints one by one instead of «Подсмотреть»
+  const [trial, setTrial] = useState(false);
+  const [openAt, setOpenAt] = useState(-1);
+  const [hint, setHint] = useState(0);
+  const [hints, setHints] = useState(0);
+  const canSay = useHeVoice() && !family;
   const [rules, setRules] = useState(false);
   const [settings, setSettings] = useState(false);
 
-  const letters = view.input === 'letters';
+  const letters = !family && (trial || view.input === 'letters');
+  const hintKinds: HintKind[] = family ? ['first'] : letters ? ['tr', 'read'] : ['tr', 'first'];
   const tiles = useMemo(() => (family ? familyTiles(he, step, round + 1) : chainTiles(he, step, POOL, `${unit}:${step}:${round}`)), [he, step, unit, round, family]);
   /** the text of a link: Hebrew — right to left; a family name — as it was typed */
   const word = family ? { className: 'ch-name', dir: 'auto' as const } : { className: 'he', lang: 'he', dir: 'rtl' as const };
@@ -230,7 +243,8 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
     if (!recall) return;
     chainRef.current?.querySelector('.ch-link.cur')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [recall, k, step]);
-  const busy = !recall || peek || k >= step;
+  const busy = !recall || k >= step;
+  useEffect(() => setHint(0), [k, step, round, phase]);
 
   const restart = (s: number, ph: Phase, r = round) => {
     setStep(s);
@@ -241,15 +255,26 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
     setErrors(0);
     setStreak(0);
     setResult(null);
-    setPeek(false);
+    setHints(0);
+    setOpenAt(-1);
     setBad(null);
   };
 
   const finish = (errs: number) => {
+    if (trial) {
+      // stage III is a test of oneself: the stored state of the chain does not change
+      const ok = errs <= ALLOWED;
+      if (ok) {
+        markStudied();
+        feedback('perfect');
+        celebrate('big', adults);
+      }
+      setResult({ outcome: ok ? 'practice' : 'fail', errors: errs, days: 0, hints, trial: true });
+      return;
+    }
     const r = finishStep(store, unit, n, step, errs, today);
     if (!family) saveChain(r.store);
     setStore(r.store);
-    setPeek(false);
     const after = r.store.u[unit];
     if (r.outcome !== 'fail' && r.outcome !== 'forgot') markStudied();
     if (r.outcome === 'learned') {
@@ -261,7 +286,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
       feedback('finish');
       celebrate('small', adults);
     } else if (r.outcome === 'step' || r.outcome === 'practice') feedback('finish');
-    setResult({ outcome: r.outcome, errors: errs, days: after ? INTERVALS[after[1]] : 0 });
+    setResult({ outcome: r.outcome, errors: errs, days: after ? INTERVALS[after[1]] : 0, hints });
   };
 
   const miss = () => {
@@ -313,11 +338,41 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
   }, [letters]);
-  const startPeek = () => {
-    if (busy || peek) return;
-    setPeek(true);
-    miss();
+  /** 💡: first what helps to remember (free), then the link is put for the player — that costs a ♥ */
+  const askHint = () => {
+    if (busy) return;
+    if (hint < hintKinds.length) {
+      setHint(hint + 1);
+      setHints(hints + 1);
+      return;
+    }
+    const e = errors + 1;
+    setErrors(e);
+    setStreak(0);
+    setHints(hints + 1);
+    feedback('wrong');
+    if (e > ALLOWED) return finish(e);
+    if (!letters) {
+      const i = tiles.findIndex((w, j) => !used.has(j) && (family ? w === he[k] : bare(w) === bare(he[k])));
+      if (i >= 0) setUsed(new Set(used).add(i));
+    }
+    if (k + 1 === step) finish(e);
+    setK(k + 1);
   };
+  const hintText = (x: (typeof part.items)[number], kind: HintKind) =>
+    kind === 'tr' ? (
+      <span key={kind} dir="auto">
+        <TrText s={trOf(x, lang)} />
+      </span>
+    ) : kind === 'read' ? (
+      <span key={kind} lang={trLang} dir="ltr">
+        {read(x[0])}
+      </span>
+    ) : (
+      <span key={kind} {...word}>
+        {family ? [...x[0].trim()][0] : firstKey(x[0])}…
+      </span>
+    );
 
   const nextPart = list.parts.findIndex((_, i) => i !== p && !chainLearned(store.u[partId(list.id, i)]));
   const item = part.items[step - 1];
@@ -326,13 +381,20 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
 
   /** one link on the screen: the Hebrew, how it reads, the translation */
   const passed = !!result && result.outcome !== 'fail' && result.outcome !== 'forgot';
-  const link = (i: number, open: boolean) => {
+  const link = (i: number, open: boolean, detail = false) => {
     const x = part.items[i];
     const cur = recall && i === k;
     const filled = i < k || passed;
     const visible = open || filled;
+    const more = detail && visible;
+    const isOpen = more && openAt === i;
     return (
-      <li key={i} className={`ch-link${cur ? ' cur' : ''}${filled && phase === 'recall' ? ' put' : ''}`}>
+      <li
+        key={i}
+        style={{ '--i': Math.min(i, 14) } as CSSProperties}
+        className={`ch-link${cur ? ' cur' : ''}${filled && phase === 'recall' ? ' put' : ''}${visible ? '' : ' wait'}${more ? ' more' : ''}${isOpen ? ' open' : ''}`}
+        onClick={more ? () => setOpenAt(isOpen ? -1 : i) : undefined}
+      >
         <span className="ch-num">{i + 1}</span>
         <span className="ch-body">
           {visible ? (
@@ -348,11 +410,59 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               {view.trans && <small className="ch-tr"><TrText s={trOf(x, lang)} /></small>}
             </>
           ) : (
-            <span className={`ml-slot ch-slot${letters ? ' dots' : ''}`} lang="he">
-              {letters ? '·'.repeat(Math.min(letterCount(x[0]), 6)) : '?'}
-            </span>
+            <>
+              <span className={`ml-slot ch-slot${letters ? ' dots' : ''}`} lang="he">
+                {letters ? '·'.repeat(Math.min(letterCount(x[0]), 6)) : '?'}
+              </span>
+              {cur && hint > 0 && <small className="ch-hint">{hintKinds.slice(0, hint).map((kind) => hintText(x, kind))}</small>}
+            </>
           )}
         </span>
+        {more && (
+          <button
+            type="button"
+            className="ch-more"
+            aria-expanded={isOpen}
+            aria-label={t('ch.d.more')}
+            title={t('ch.d.more')}
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpenAt(isOpen ? -1 : i);
+            }}
+          >
+            ▾
+          </button>
+        )}
+        {isOpen && (
+          <div className="ch-detail" onClick={(e) => e.stopPropagation()}>
+            <p className="ch-d-pos" dir="auto">{t('ch.d.pos', { n: i + 1, m: n })}</p>
+            {!family && !view.tr && (
+              <p lang={trLang} dir="ltr" className="ch-d-read">
+                {read(x[0])}
+              </p>
+            )}
+            {!family && !view.trans && (
+              <p dir="auto">
+                <TrText s={trOf(x, lang)} />
+              </p>
+            )}
+            {i > 0 && (
+              <p dir="auto">
+                <span className="ch-d-l">↑ {t('ch.d.before')}</span> <bdi {...word}>{show(part.items[i - 1][0])}</bdi>
+              </p>
+            )}
+            {i < n - 1 && (
+              <p dir="auto">
+                <span className="ch-d-l">↓ {t('ch.d.after')}</span> <bdi {...word}>{show(part.items[i + 1][0])}</bdi>
+              </p>
+            )}
+            {canSay && (
+              <button type="button" className="btn ghost ch-say" onClick={() => speakHe(x[0])}>
+                🔊 {t('ch.d.say')}
+              </button>
+            )}
+          </div>
+        )}
       </li>
     );
   };
@@ -370,6 +480,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
     : recall ? (letters ? t('ch.howLetters') : t('ch.howTiles'))
     : '';
 
+  const canTrial = !family && !letters;
   const resultBox = result && (
     <div className={`ml-result ${result.outcome === 'step' ? 'level' : result.outcome}`} role="status">
       {result.outcome === 'step' && (
@@ -403,17 +514,33 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
         <>
           <WinHero
             game="chain"
-            outcome={result.errors ? 'won' : 'perfect'}
-            title={t(result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
+            outcome={result.errors || result.hints ? 'won' : 'perfect'}
+            title={t(result.trial ? 'ch.trialOk' : result.outcome === 'learned' ? 'ch.learned' : 'ml.reviewOk')}
             stats={[
               { icon: '♥', label: t('win.lives'), value: Math.max(0, 3 - result.errors) },
+              ...(result.hints ? [{ icon: '💡', label: t('ch.hints'), value: result.hints }] : []),
               ...(!family && result.outcome !== 'practice' && result.days ? [{ icon: '📅', label: t('win.days'), value: result.days }] : []),
             ]}
           />
-          <p>{family ? t('ch.my.done') : result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
+          <p>{result.trial ? t('ch.trialP') : family ? t('ch.my.done') : result.outcome === 'practice' ? t('ch.practiceP') : result.outcome === 'learned' ? t('ch.learnedP') : t('ml.reviewP', { n: result.days })}</p>
           {family && <FamilyShare code={family} />}
+          {canTrial && (
+            <>
+              <p className="ch-trial-offer">{t('ch.trialOffer')}</p>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  setTrial(true);
+                  restart(n, 'recall', round + 1);
+                }}
+              >
+                III · {t('ch.trialGo')}
+              </button>
+            </>
+          )}
           {!family && nextPart >= 0 && (
-            <a className="btn primary" href={`#/chain/${list.id}/${nextPart + 1}`}>
+            <a className={`btn ${canTrial ? 'ghost' : 'primary'}`} href={`#/chain/${list.id}/${nextPart + 1}`}>
               {t('ch.nextPart')}
             </a>
           )}
@@ -430,9 +557,10 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
     return (
       <>
         <TopBar title={t('ch.title')} />
-        <div className={`wrap zip ml ch ch-over${view.big ? ' ml-bigv' : ''}`}>
+        <div className={`wrap zip ml ch chg ch-over${view.big ? ' ml-bigv' : ''}`}>
           <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
-          <ol className="ch-chain">{part.items.map((_, i) => link(i, true))}</ol>
+          <p className="ch-gold-h">{t('ch.goldH')}</p>
+          <ol className="ch-chain ch-gold">{part.items.map((_, i) => link(i, true, true))}</ol>
           {resultBox}
           {!family && <MemorySettings view={view} set={setView} />}
         </div>
@@ -440,11 +568,14 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
       </>
     );
 
+  const stage = phase !== 'recall' ? 0 : letters ? 2 : 1;
+  const whole = review || rush || trial;
+  const power = Math.round(100 * (whole ? (phase === 'recall' ? k / n : 0) : (step - 1 + (phase === 'recall' ? k / step : 0)) / n));
   const stepLabel = review ? t('ch.reviewAll', { n }) : rush ? t('ch.wholeH', { n }) : t('ch.stepOf', { n: step, m: n });
   return (
     <>
       <TopBar title={t('ch.title')} />
-      <div className={`wrap zip ml ch ch-play${view.big ? ' ml-bigv' : ''}`}>
+      <div className={`wrap zip ml ch chg ch-play${view.big ? ' ml-bigv' : ''}`}>
         <FocusGame active />
         {/* шапка игры одной строкой — как в «Слове дня», «Четвёрках» и «Лестнице слов» (владелец, 15.12.2026: «сделай так же редизайн Цепочки») */}
         <header className="wd-hd ch-hd">
@@ -475,21 +606,29 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
             </button>
           </span>
         </header>
-        <span className="ch-dots" aria-hidden="true">
-          {part.items.map((_, i) => (
-            <span key={i} className={review || (!rush && i < step - 1) || (i === step - 1 && passed) ? 'on' : i === step - 1 ? 'now' : undefined} />
+        {/* три этапа — видно, где вы; под ними «сила цепочки» — золотая линия растёт с каждым звеном */}
+        <ol className="ch-stages" aria-label={t('ch.stages')}>
+          {(family ? [0, 1] : [0, 1, 2]).map((i) => (
+            <li key={i} className={i < stage ? 'done' : i === stage ? 'now' : undefined} aria-current={i === stage ? 'step' : undefined}>
+              <b aria-hidden="true">{i < stage ? '✓' : ROMAN[i]}</b>
+              <span>{t(STAGES[i])}</span>
+            </li>
           ))}
+        </ol>
+        <span className="ch-power" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={power} aria-label={t('ch.power', { n: power })} title={t('ch.power', { n: power })}>
+          <i style={{ width: `${power}%` }} />
         </span>
 
         <div ref={mainRef} className={`ch-main${phase === 'show' && !result ? ' center' : ''}`}>
           {phase === 'whole' && (
             <div className="ch-whole">
               <p className="ch-new-h">{t('ch.wholeH', { n })}</p>
-              <ol className={`ch-chain${hiding ? ' ch-hiding' : ''}`}>{part.items.map((_, i) => link(i, !hiding))}</ol>
+              <ol className={`ch-chain${hiding ? ' ch-hiding' : ''}`}>{part.items.map((_, i) => link(i, !hiding, true))}</ol>
             </div>
           )}
           {phase === 'show' && !result && (
             <div className="ch-new">
+              <span className="ch-num ch-new-num" aria-hidden="true">{step}</span>
               <p className="ch-new-h">{step === 1 ? t('ch.first') : t('ch.newLink', { n: step })}</p>
               <p {...word} className={`ch-new-he ${word.className}`}>
                 {show(item[0])}
@@ -500,11 +639,21 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                 </p>
               )}
               {view.trans && <p className="ch-new-t"><TrText s={trOf(item, lang)} /></p>}
+              {step > 1 && (
+                <p className="ch-new-prev" dir="auto">
+                  ↑ {t('ch.d.before')} <bdi {...word}>{show(part.items[step - 2][0])}</bdi>
+                </p>
+              )}
+              {canSay && (
+                <button type="button" className="ch-new-say" onClick={() => speakHe(item[0])}>
+                  🔊 {t('ch.d.say')}
+                </button>
+              )}
             </div>
           )}
           {(phase === 'look' || phase === 'recall') && (
-            <ol ref={chainRef} className={`ch-chain${shake ? ' shake' : ''}`}>
-              {part.items.slice(0, step).map((_, i) => link(i, phase === 'look' || peek || passed))}
+            <ol ref={chainRef} className={`ch-chain${phase === 'recall' ? ' ch-recall' : ''}${shake ? ' shake' : ''}`}>
+              {part.items.slice(0, step).map((_, i) => link(i, phase === 'look' || passed))}
             </ol>
           )}
         </div>
@@ -557,20 +706,8 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                     </span>
                   ))}
                 </span>
-                <button
-                  type="button"
-                  className={`btn ghost ml-peek${peek ? ' on' : ''}`}
-                  disabled={busy && !peek}
-                  onPointerDown={startPeek}
-                  onPointerUp={() => setPeek(false)}
-                  onPointerLeave={() => setPeek(false)}
-                  onPointerCancel={() => setPeek(false)}
-                  onContextMenu={(e) => e.preventDefault()}
-                  onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), startPeek())}
-                  onKeyUp={() => setPeek(false)}
-                  title={t('ch.peekD')}
-                >
-                  👁 {t('ml.peek')}
+                <button type="button" className={`btn ghost ch-hintbtn${hint >= hintKinds.length ? ' last' : ''}`} disabled={busy} onClick={askHint} title={t('ch.hintD')}>
+                  💡 {hint >= hintKinds.length ? t('ch.hintShow') : t('ch.hint')}
                 </button>
               </div>
               {letters ? (
@@ -609,7 +746,8 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
         <div className="wd-howto">
           <p>{t(family ? 'ch.my.lead' : 'ch.lead')}</p>
           {sub && <p className="zip-how">{sub}</p>}
-          <p><b>👁 {t('ml.peek')}.</b> {t('ch.peekD')}</p>
+          {!family && <p>{t('ch.stagesD')}</p>}
+          <p><b>💡 {t('ch.hint')}.</b> {t('ch.hintD')}</p>
         </div>
       </Sheet>
       <Sheet open={settings} onClose={() => setSettings(false)} title={t('ml.set')} closeLabel={t('menu.close')}>
