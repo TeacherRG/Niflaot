@@ -136,7 +136,7 @@ const de: LessonText = {
     },
     {
       title: 'Frieden und Schem',
-      cond: `<p>Die Hirten von Awram und Lot stritten sich. Awram sagte zu Lot: „Es soll kein Streit zwischen mir und dir sein… Gehst du nach links, gehe ich nach rechts.“ Lot wählte die Ebene am Jarden bei Sedom:</p><p class="verse" dir="rtl" lang="he">ויפרדו איש מעל אחיו. אברם ישב בארץ כנען</p><p>„…und sie trennten sich voneinander. Awram wohnte im Land Kenaan.“<sup data-src="gen-13-11"></sup></p><p>Später nahmen vier Könige Lot gefangen, und Awram befreite ihn. Da kam Awram <em>מלכי צדק מלך שלם</em> entgegen — Malki-Zedek, König von Schalem und Priester des Allmächtigen. Er brachte Brot und Wein und segnete Awram.<sup data-src="gen-14-18"></sup></p>`,
+      cond: `<p>Die Hirten von Awram und Lot stritten sich. Awram sagte zu Lot: „Es soll kein Streit zwischen mir und dir sein… Gehst du nach links, gehe ich nach rechts.“ Lot wählte die Ebene am Jarden bei Sedom:</p><p class="verse" dir="rtl" lang="he">ויפרדו איש מעל אחיו. אברם ישב בארץ כנען</p><p>„…und sie trennten sich voneinander. Awram wohnte im Land Kenaan.“<sup data-src="gen-13-11"></sup></p><p>Später nahmen vier Könige Lot gefangen, und Awram befreite ihn. Da kam Awram <em>מלכי צדק מלך שלם</em> entgegen — Malki-Zedek, König von Schalem und Kohen des Allmächtigen. Er brachte Brot und Wein und segnete Awram.<sup data-src="gen-14-18"></sup></p>`,
       steps: [
         {
           q: 'Bilde ein Wort aus den <b>letzten</b> Buchstaben der Wörter <span class="he">איש מעל אחיו אברם</span> („voneinander. Awram“). Du darfst die Buchstaben umstellen.',
@@ -166,7 +166,7 @@ const de: LessonText = {
         },
         {
           h: 'Malki-Zedek ist Schem',
-          b: `<p>Die ersten Buchstaben von <span class="he">מלך שלם</span> — <span class="he">מ</span> und <span class="he">ש</span> — bilden <span class="he">שם</span>.<sup data-src="bht-14-18"></sup> So erklärt es auch Raschi, nach dem Midrasch.<sup data-src="rashi-14-18"></sup></p><p class="expl"><b>Erklärung.</b> Schem, der Sohn von Noach, überlebte die Sintflut. Die Tora nennt ihn „Priester des Allmächtigen“.</p>`,
+          b: `<p>Die ersten Buchstaben von <span class="he">מלך שלם</span> — <span class="he">מ</span> und <span class="he">ש</span> — bilden <span class="he">שם</span>.<sup data-src="bht-14-18"></sup> So erklärt es auch Raschi, nach dem Midrasch.<sup data-src="rashi-14-18"></sup></p><p class="expl"><b>Erklärung.</b> Schem, der Sohn von Noach, überlebte die Sintflut. Die Tora nennt ihn „Kohen des Allmächtigen“.</p>`,
         },
       ],
       reflection: 'Awram ließ Lot zuerst das Land wählen — für den Frieden. In welchem Streit kann ich heute nachgeben, damit Frieden bleibt?',
@@ -373,7 +373,7 @@ const de: LessonText = {
         verse: '„König von Schalem“',
         quote: '„König von Schalem“ — die Anfangsbuchstaben: שם (Schem). Das ist Schem, der Sohn von Noach.',
         explain:
-          'Nach dem Sieg kam Malki-Zedek, der König von Schalem und Priester G-ttes, Awram entgegen, brachte Brot und Wein und segnete ihn. Die ersten Buchstaben der Wörter מלך שלם sind מ und ש; vertausche sie — dann steht da שם, Schem. Der Baal HaTurim lehrt: Malki-Zedek ist Schem, der Sohn von Noach, der zur Zeit Awrams noch lebte.',
+          'Nach dem Sieg kam Malki-Zedek, der König von Schalem und Kohen G-ttes, Awram entgegen, brachte Brot und Wein und segnete ihn. Die ersten Buchstaben der Wörter מלך שלם sind מ und ש; vertausche sie — dann steht da שם, Schem. Der Baal HaTurim lehrt: Malki-Zedek ist Schem, der Sohn von Noach, der zur Zeit Awrams noch lebte.',
         moral: 'Gerechte aus verschiedenen Generationen begegnen sich und segnen einander — so wird das Gute weitergegeben.',
       },
       {

@@ -1412,7 +1412,7 @@ const P: Record<string, L3> = {
   ceremony: {
     ru: 'На церемонии Хахнасат ле-хедер читают «Тора цива лану Моше» (Дварим 33:4), просьбу «Тора теґе эмунати…» и первый стих Ваикра. Просьба — не третий стих: она отдельной карточкой. Имя Всевышнего голос произносит «Ашем», как при учёбе. Тексты сверены с Ленинградским кодексом; раввином не проверено.',
     en: 'At the Hachnasat le-Cheder ceremony one reads «Torah tzivah lanu Moshe» (Devarim 33:4), the request «Torah tehei emunati…» and the first verse of Vayikra. The request is not a third verse: it has its own card. The voice says the Name of G-d as «Hashem», as in learning. The texts are checked against the Leningrad Codex; not checked by a rabbi.',
-    de: 'Bei der Zeremonie Hachnasat le-Cheder liest man «Tora ziwa lanu Mosche» (Dewarim 33,4), die Bitte «Tora tehe emunati…» und den ersten Vers von Wajikra. Die Bitte ist kein dritter Vers: Sie hat eine eigene Karte. Die Stimme sagt den Namen G-ttes als «Haschem», wie beim Lernen. Die Texte sind mit dem Codex Leningradensis verglichen; von einem Rabbiner nicht geprüft.',
+    de: 'Bei der Zeremonie Hachnasat le-Cheder liest man «Tora ziwa lanu Mosche» (Dewarim 33,4), die Bitte «Tora tehe emunati…» und den ersten Vers von Wajikra. Die Bitte ist kein dritter Vers: Sie hat eine eigene Karte. Die Stimme sagt den Namen G-ttes als «Haschem», wie beim Lernen. Die Texte sind mit dem Codex Leningradensis verglichen; von einem Rabbi nicht geprüft.',
   },
   settings: { ru: 'Настройки', en: 'Settings', de: 'Einstellungen' },
   pron: { ru: 'Произношение иврита', en: 'Hebrew pronunciation', de: 'Hebräische Aussprache' },
@@ -1421,7 +1421,7 @@ const P: Record<string, L3> = {
   pronNote: {
     ru: 'Ашкеназское — как в хедере Хабада: камац — «о» (Тойро), холам — «ой», цере — «эй», ת без точки — «с»; буквы — алеф, бейс, далед, тоф, соф. Сефардское — как в Израиле: Тора, бет, далет, тав. Голос — записи иврита, ашкеназское чтение построено проектом; носителем и раввином не проверено.',
     en: 'Ashkenazi — as in a Chabad cheder: kamatz is «o» (Toyro), cholam «oy», tzere «ey», ת without the dot «s»; letters — aleph, beis, daled, tof, sof. Sephardi — as in Israel: Torah, bet, dalet, tav. The voice is a Hebrew recording; the Ashkenazi reading is built by the project, not checked by a native speaker or a rabbi.',
-    de: 'Aschkenasisch — wie im Chabad-Cheder: Kamaz ist «o» (Tojro), Cholam «oj», Zere «ej», ת ohne Punkt «s»; Buchstaben — Alef, Bejs, Daled, Tof, Sof. Sephardisch — wie in Israel: Tora, Bet, Dalet, Taw. Die Stimme ist eine hebräische Aufnahme; die aschkenasische Lesung baut das Projekt, von Muttersprachler und Rabbiner nicht geprüft.',
+    de: 'Aschkenasisch — wie im Chabad-Cheder: Kamaz ist «o» (Tojro), Cholam «oj», Zere «ej», ת ohne Punkt «s»; Buchstaben — Alef, Bejs, Daled, Tof, Sof. Sephardisch — wie in Israel: Tora, Bet, Dalet, Taw. Die Stimme ist eine hebräische Aufnahme; die aschkenasische Lesung baut das Projekt, von Muttersprachler und Rabbi nicht geprüft.',
   },
   newN: {
     ru: 'Новых букв за занятие',
