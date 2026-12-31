@@ -167,7 +167,7 @@
   const TR = {
     "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
     "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
-    "Главная": ["ראשי", "Home"], "Мои мезузы и тфилин": ["המזוזות והתפילין שלי", "My mezuzot and tefillin"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
+    "Главная": ["ראשי", "Home"], "Мои мезузы и тфилин": ["המזוזות והתפילין שלי", "My mezuzot and tefillin"], "Справочник": ["מדריך", "Guide"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
     "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
     "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
     "Сегодня": ["היום", "Today"],
@@ -476,7 +476,7 @@
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
   // ---------- адрес: #/раздел/номер ----------
-  const TABS = [["", "Главная"], ["items", "Мои мезузы и тфилин"], ["study", "Учёба"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
+  const TABS = [["", "Главная"], ["items", "Мои мезузы и тфилин"], ["study", "Справочник"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
   const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
   let filter = "all", query = "", evFilter = "";
@@ -613,7 +613,7 @@
     const art = (cat, title, text, src) => `<div class="card"><span class="badge">${T(cat)}</span><h3 style="margin:8px 0">${T(title)}</h3><p class="small">${T(text)}</p>
       <p class="small muted" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>${T("Источник")}:</b> ${T(src)}<br>${T("Проверка раввином: ожидается")}</p></div>`;
     return `<div class="stack study">
-      <div class="row between"><h1>${T("Учёба")}</h1><button data-mirror>${T("Зеркало для тфилин")}</button></div>
+      <div class="row between"><h1>${T("Справочник")}</h1><button data-mirror>${T("Зеркало для тфилин")}</button></div>
       <p class="note" style="margin:0"><b aria-hidden="true">ⓘ</b><span>${T("Тексты и справки ещё не проверены раввином-редактором. Обычаи общин различаются — следуйте обычаю своей общины и спрашивайте своего раввина.")}</span></p>
       <h2>${T("Тфилин: благословения и чтение")}</h2>
       <details class="card" open><summary>${T("Благословения и Шма")}</summary><div class="stack" style="gap:10px">
