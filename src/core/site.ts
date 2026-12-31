@@ -76,3 +76,7 @@ export function currentLink(hash: string, ref: Ref, lang: string | undefined, is
 
 /** pages that are not to share: the home, the onboarding, the account and the admin's — no «Поделиться» */
 export const noShare = (hash: string) => /^#?\/?(?:$|mode|account|consent|admin|class|quiz\/host)/.test(hash);
+
+/** «Мой еврейский дом» — отдельный сайт владельца мезуз и тфилин (репозиторий Helper-soifer, `home/`); языки сайта — ru, he, en. */
+export const JEWISH_HOME = 'https://teacherrg.github.io/Helper-soifer/home/';
+export const jewishHomeUrl = (lang: string) => `${JEWISH_HOME}?lang=${lang === 'ru' || lang === 'uk' ? 'ru' : lang === 'he' ? 'he' : 'en'}`;

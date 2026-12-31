@@ -323,6 +323,8 @@ const de: Messages = {
   'mz.title': "Mesusa anbringen",
   'mz.shareText': '🚪 Mesusa – alles auf einer Seite: welche kaufen, auf welche Seite und in welche Höhe, der Segensspruch, 60 Fragen mit Antworten. Die ersten 2 Mesusot prüfen wir online kostenlos.',
   'mz.menuSub': "wo, auf welche Seite, der Segen — nach dem Brauch von Chabad",
+  'mjh.title': "Mein jüdisches Zuhause",
+  'mjh.menuSub': "Ihre Mesusot und Tefillin im Blick: wo, von wem geschrieben, wann geprüft",
   'mz.print': "Drucken",
   'mz.steps': "Schritt für Schritt",
   'mz.more': "Mehr",

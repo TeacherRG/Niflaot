@@ -4,6 +4,8 @@ import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { READING_TEXTS } from '../core/readingTexts';
 import { Html, useI18n } from '../i18n';
+import { uiLang } from '../i18n/uiLang';
+import { jewishHomeUrl } from '../core/site';
 import { LESSON_GROUPS, findLesson, weekParsha, type Lesson } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
 import { useMode } from '../core/mode';
@@ -333,6 +335,13 @@ export function Panels() {
               {heOk && link('#/rambam', num('ר', true), t('rm.menu'), rambamToday(locale))}
               {heOk && soferShown() && link('#/sofer', num('ס', true), t('sofer.menu'), t('sofer.menuSub'))}
               {link('#/mezuzah', num('ש', true), t('mz.title'), t('mz.menuSub'))}
+              {/* «Мой еврейский дом» — отдельный сайт владельца мезуз и тфилин (владелец, 31.12.2026); открывается в новой вкладке */}
+              <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} target="_blank" rel="noopener" onClick={close}>
+                {num('ב', true)}
+                <span>
+                  {t('mjh.title')} ↗<small>{t('mjh.menuSub')}</small>
+                </span>
+              </a>
               {link('#/halacha-words', <Icon name="cards" />, t('hw.title'), t('hw.menuSub'))}
               {link('#/dictionary', <Icon name="book" />, t('dict.title'), t('dict.menuSub'))}
             </>

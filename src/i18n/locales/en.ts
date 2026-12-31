@@ -323,6 +323,8 @@ const en: Messages = {
   'mz.title': "Affixing a mezuzah",
   'mz.shareText': '🚪 Mezuzah — all on one page: which to buy, which side and how high, the blessing, 60 questions answered. We check your first 2 mezuzot online for free.',
   'mz.menuSub': "where, on which side, the blessing — by Chabad custom",
+  'mjh.title': "My Jewish Home",
+  'mjh.menuSub': "a record of your mezuzot and tefillin: where, who wrote them, when checked",
   'mz.print': "Print",
   'mz.steps': "Step by step",
   'mz.more': "More",
