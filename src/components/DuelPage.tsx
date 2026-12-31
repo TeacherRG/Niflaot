@@ -69,9 +69,11 @@ const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 /** The pictures of a Torah deck: the lessons' heroes and the colour Memo sets of the portion — a picture per statement
  *  (the redesign, owner 22.12.2026: «историческая иллюстрация»); other themes — none. */
 function deckArt(deck?: string): { src: string; framed?: boolean }[] {
-  const g = deck?.startsWith('torah-') ? LESSON_GROUPS.find((x) => x.id === deck.slice(6)) : undefined;
-  if (!g) return [];
-  const ls = [...g.lessons, ...g.rebbe];
+  // each deck — its own teacher's pictures: Memo pictures of the Baal HaTurim never stand by the Rebbe's questions
+  const m = /^(torah|rebbe)-(.+)$/.exec(deck ?? '');
+  const g = m ? LESSON_GROUPS.find((x) => x.id === m[2]) : undefined;
+  if (!g || !m) return [];
+  const ls = m[1] === 'rebbe' ? g.rebbe : g.lessons;
   const pics: { src: string; framed?: boolean }[] = ls.flatMap((l) => lessonArt(l, 'hero') ?? []).map((src) => ({ src }));
   // Memo pictures carry a white frame with captions (portion, number, ©) — the card shows the picture inside it
   for (const l of ls) if (memoHasColor(l)) pics.push(...memoImages(l).map((src) => ({ src, framed: true })));

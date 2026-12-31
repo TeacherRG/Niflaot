@@ -1,7 +1,7 @@
 /**
  * «Викторина вместе»: колоды вопросов (src/core/quizGame.ts) — ничего нового не пишется, всё из данных сайта, уже
  * проверенных `npm run check`:
- * - **Тора** (`torah-<глава>`, оба режима): шаги-выборы загадок всех уроков главы (Бааль ґа-Турим и «Нифлаот Ребе»)
+ * - **Тора** (оба режима): `torah-<глава>` — шаги-выборы загадок урока Бааль ґа-Турима, `rebbe-<глава>` — беседы Ребе
  *   и карточки Ребе — «к какому стиху это объяснение?» (как «Проверь себя», src/core/readCheck.ts);
  * - **Пророки и Писания** (`tanakh-<воскресенье недели>`, взрослые): «Вопросы к отрывку» всех дней недели;
  * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
@@ -16,7 +16,6 @@
 import { LESSON_GROUPS, type Lesson } from '../lessons';
 import { PARSHIOT } from '../lessons/parshiot';
 import { displayNames } from './names';
-import { readQuestions } from './readCheck';
 import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
@@ -93,19 +92,12 @@ export function alone(group: string, key: string, lang: QuizLang, q: () => strin
 }
 
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
-function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
+function lessonQuestions(l: Lesson, lang: QuizLang, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
   const tx = (lang === 'uk' ? undefined : l.texts[lang]) ?? l.texts.ru!;
   /** текст урока: по-украински — перевод русского (deckUk.ts) */
   const T = (html: string) => (lang === 'uk' ? uk(plain(html)) : plain(html));
   const out: QuizQuestion[] = [];
-  for (const rq of readQuestions(l)) {
-    if (rq.card !== undefined) {
-      const items = tx.cards?.items ?? [];
-      const card = items[rq.card];
-      if (!card) continue;
-      out.push({ q: `${cardQ} «${T(card.card)}»`, o: rq.opts.map((k) => T(items[k].verse)), a: rq.c, ex: from(T(tx.title)), at: `${l.slug}/read/cards` });
-    }
-  }
+  // «к какому стиху это объяснение?» карточек Ребе в колоды не идёт: без урока перед глазами вопрос непонятен (владелец, 31.12.2026)
   // the choice steps of every riddle — also in a lesson with cards (its investigation)
   l.riddles.forEach((r, ri) =>
     r.steps.forEach((s, si) => {
@@ -151,20 +143,22 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...(from ? { from } : {}) });
   };
 
+  // Бааль ґа-Турим и беседа Ребе — отдельные колоды (владелец, 31.12.2026: вперемешку вопросы непонятны)
   for (const g of LESSON_GROUPS) {
-    const lessons = [...g.lessons, ...g.rebbe];
     const name = PARSHIOT[g.id].name;
-    add(
-      `torah-${g.id}`,
-      'torah',
-      (lang) => `${s(lang, 'lq.deckTorah')} ${inLang(name, lang)}`,
-      (lang) =>
-        lessons.flatMap((l) =>
-          lessonQuestions(l, lang, s(lang, 'rc.cardQ'), (lesson, riddle) =>
-            (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson),
+    for (const [id, key, lessons] of [
+      [`torah-${g.id}`, 'lq.deckTorah', g.lessons],
+      [`rebbe-${g.id}`, 'lq.deckRebbe', g.rebbe],
+    ] as const)
+      add(
+        id,
+        'torah',
+        (lang) => `${s(lang, key)} ${inLang(name, lang)}`,
+        (lang) =>
+          lessons.flatMap((l) =>
+            lessonQuestions(l, lang, (lesson, riddle) => (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson)),
           ),
-        ),
-    );
+      );
   }
 
   if (stories)
