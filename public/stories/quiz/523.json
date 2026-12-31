@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что во сне фараона сделали семь тощих коров?",
+   "en": "What did the seven thin cows do in Pharaoh’s dream?",
+   "de": "Was taten die sieben mageren Kühe im Traum des Pharaos?",
+   "uk": "Що уві сні фараона зробили семеро худих корів?"
+  },
+  "o": [
+   {
+    "ru": "Съели семь толстых",
+    "en": "They ate the seven fat ones",
+    "de": "Sie fraßen die sieben fetten auf",
+    "uk": "З’їли семеро товстих"
+   },
+   {
+    "ru": "Утонули в реке",
+    "en": "They drowned in the river",
+    "de": "Sie ertranken im Fluss",
+    "uk": "Утонули в річці"
+   },
+   {
+    "ru": "Стали толстыми",
+    "en": "They grew fat",
+    "de": "Sie wurden fett",
+    "uk": "Стали товстими"
+   },
+   {
+    "ru": "Убежали в пустыню",
+    "en": "They ran off into the desert",
+    "de": "Sie liefen in die Wüste",
+    "uk": "Утекли в пустелю"
+   }
+  ],
+  "e": {
+   "ru": "Йосеф объяснил: после семи сытых лет придут семь голодных.",
+   "en": "Yosef explained: after seven years of plenty would come seven years of hunger.",
+   "de": "Josef erklärte: Nach sieben satten Jahren kommen sieben Hungerjahre.",
+   "uk": "Йосеф пояснив: після семи ситих років прийдуть сім голодних."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что Йосеф ответил фараону, когда тот сказал, что он умеет понимать сны?",
+   "en": "What did Yosef answer when Pharaoh said that he could understand dreams?",
+   "de": "Was antwortete Josef dem Pharao, der sagte, er könne Träume verstehen?",
+   "uk": "Що Йосеф відповів фараонові, коли той сказав, що він уміє розуміти сни?"
+  },
+  "o": [
+   {
+    "ru": "«Это не я, ответит Всевышний»",
+    "en": "“It is not me, G-d will answer”",
+    "de": "„Nicht ich, G-tt wird antworten“",
+    "uk": "«Це не я, відповість Всевишній»"
+   },
+   {
+    "ru": "«Да, я самый мудрый»",
+    "en": "“Yes, I am the wisest of all”",
+    "de": "„Ja, ich bin der Weiseste“",
+    "uk": "«Так, я наймудріший»"
+   },
+   {
+    "ru": "«Сначала дай мне золота»",
+    "en": "“First give me some gold”",
+    "de": "„Gib mir zuerst Gold“",
+    "uk": "«Спершу дай мені золота»"
+   },
+   {
+    "ru": "«Я никогда не ошибаюсь»",
+    "en": "“I am never ever mistaken in dreams”",
+    "de": "„Ich irre mich bei Träumen nie“",
+    "uk": "«Я ніколи не помиляюся»"
+   }
+  ],
+  "e": {
+   "ru": "Он не приписал мудрость себе, хотя от ответа зависела его жизнь.",
+   "en": "He didn’t take the credit for himself, even though his life depended on the answer.",
+   "de": "Er rechnete die Weisheit nicht sich selbst an, obwohl sein Leben von der Antwort abhing.",
+   "uk": "Він не приписав мудрість собі, хоча від відповіді залежало його життя."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как Йосеф узнал, что братья пришли в Египет, по словам мидраша?",
+   "en": "How did Yosef find out that his brothers had come to Egypt, according to the Midrash?",
+   "de": "Wie erfuhr Josef nach dem Midrasch, dass seine Brüder in Ägypten waren?",
+   "uk": "Як Йосеф дізнався, що брати прийшли до Єгипту, за словами мідрашу?"
+  },
+  "o": [
+   {
+    "ru": "Сторожа записывали имена у ворот",
+    "en": "Guards wrote down names at the gates",
+    "de": "Wächter schrieben an den Toren die Namen auf",
+    "uk": "Сторожа записувала імена біля воріт"
+   },
+   {
+    "ru": "Ему это приснилось",
+    "en": "He saw it in a dream",
+    "de": "Er sah es im Traum",
+    "uk": "Йому це наснилося"
+   },
+   {
+    "ru": "Их выдал купец",
+    "en": "A merchant gave them away",
+    "de": "Ein Händler verriet sie",
+    "uk": "Їх видав купець"
+   },
+   {
+    "ru": "Он увидел их с крыши дворца",
+    "en": "He saw them from the roof of the palace",
+    "de": "Er sah sie vom Dach seines großen Palastes aus kommen",
+    "uk": "Він побачив їх із даху палацу"
+   }
+  ],
+  "e": {
+   "ru": "Вечером ему принесли записки: «Реувен, сын Яакова», «Шимон, сын Яакова»…",
+   "en": "In the evening they brought him notes: “Reuven, son of Yaakov,” “Shimon, son of Yaakov”…",
+   "de": "Am Abend brachte man ihm Zettel: „Reuwen, Sohn von Jaakow“, „Schimon, Sohn von Jaakow“…",
+   "uk": "Увечері йому принесли записки: «Реувен, син Яакова», «Шимон, син Яакова»…"
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему братья не узнали Йосефа в Египте?",
+   "en": "Why didn’t the brothers recognize Yosef in Egypt?",
+   "de": "Warum erkannten die Brüder Josef in Ägypten nicht?",
+   "uk": "Чому брати не впізнали Йосефа в Єгипті?"
+  },
+  "o": [
+   {
+    "ru": "Они помнили его без бороды",
+    "en": "They remembered him without a beard",
+    "de": "Sie kannten ihn nur ohne Bart",
+    "uk": "Вони пам’ятали його без бороди"
+   },
+   {
+    "ru": "Он был в маске",
+    "en": "He was wearing a mask",
+    "de": "Er trug eine Maske",
+    "uk": "Він був у масці"
+   },
+   {
+    "ru": "В зале было темно",
+    "en": "It was too dark in the hall to see anything",
+    "de": "Im Saal war es sehr dunkel",
+    "uk": "У залі було темно"
+   },
+   {
+    "ru": "Он говорил только шёпотом из-за двери",
+    "en": "He spoke in a whisper",
+    "de": "Er sprach nur im Flüsterton mit ihnen",
+    "uk": "Він говорив лише пошепки з-за дверей"
+   }
+  ],
+  "e": {
+   "ru": "Раши: когда они расстались, братья были уже с бородами, а у него бороды ещё не было.",
+   "en": "Rashi: when they parted, the brothers already had beards, but he did not have one yet.",
+   "de": "Raschi: Als sie sich trennten, hatten die Brüder schon Bärte, er aber noch keinen.",
+   "uk": "Раші: коли вони розлучилися, брати були вже з бородами, а в нього бороди ще не було."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "В чей мешок спрятали серебряный кубок правителя Египта?",
+   "en": "In whose sack was the silver cup of Egypt’s ruler hidden?",
+   "de": "In wessen Sack versteckte man den silbernen Becher des Herrschers?",
+   "uk": "У чий мішок сховали срібний кубок правителя Єгипту?"
+  },
+  "o": [
+   {
+    "ru": "В мешок Биньямина",
+    "en": "Binyamin’s",
+    "de": "In Binjamins Sack",
+    "uk": "У мішок Біньяміна"
+   },
+   {
+    "ru": "В мешок самого Реувена",
+    "en": "Reuven’s",
+    "de": "In Reuwens Sack",
+    "uk": "У мішок самого Реувена"
+   },
+   {
+    "ru": "В мешок Йеґуды",
+    "en": "Yehudah’s",
+    "de": "In Jehudas Sack",
+    "uk": "У мішок Єгуди"
+   },
+   {
+    "ru": "В мешок Шимона",
+    "en": "Shimon’s",
+    "de": "In Schimons Sack",
+    "uk": "У мішок Шимона"
+   }
+  ],
+  "e": {
+   "ru": "Йосеф проверял, оставят ли братья Биньямина в беде. Они вернулись все вместе.",
+   "en": "Yosef was testing whether the brothers would leave Binyamin in trouble. They came back all together.",
+   "de": "Josef prüfte, ob die Brüder Binjamin im Stich lassen. Sie kamen alle zusammen zurück.",
+   "uk": "Йосеф перевіряв, чи залишать брати Біньяміна в біді. Вони повернулися всі разом."
+  }
+ }
+]

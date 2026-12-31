@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Чем торговал Терах, отец Авраґама?",
+   "en": "What did Terach, Avraham’s father, sell?",
+   "de": "Was verkaufte Terach, der Vater von Awraham?",
+   "uk": "Чим торгував Терах, батько Аврагама?"
+  },
+  "o": [
+   {
+    "ru": "Идолами",
+    "en": "Idols",
+    "de": "Götzenfiguren",
+    "uk": "Ідолами"
+   },
+   {
+    "ru": "Верблюдами",
+    "en": "Camels",
+    "de": "Kamele",
+    "uk": "Верблюдами"
+   },
+   {
+    "ru": "Духами",
+    "en": "Perfume",
+    "de": "Parfüm",
+    "uk": "Парфумами"
+   },
+   {
+    "ru": "Обувью",
+    "en": "Shoes",
+    "de": "Schuhe",
+    "uk": "Взуттям"
+   }
+  ],
+  "e": {
+   "ru": "Терах продавал статуи, которым люди молились, а Авраґам их разбил.",
+   "en": "Terach sold statues that people prayed to, and Avraham smashed them.",
+   "de": "Terach verkaufte Figuren, die man anbetete, und Awraham zerschlug sie.",
+   "uk": "Терах продавав статуї, яким люди молилися, а Аврагам їх розбив."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "С чем мидраш сравнивает Авраґама до того, как он отправился в путь?",
+   "en": "To what does the Midrash compare Avraham before he set out on his way?",
+   "de": "Womit vergleicht der Midrasch Awraham, bevor er sich auf den Weg machte?",
+   "uk": "З чим мідраш порівнює Аврагама до того, як він вирушив у дорогу?"
+  },
+  "o": [
+   {
+    "ru": "С закрытым флаконом бальзама",
+    "en": "A sealed flask of balsam",
+    "de": "Mit einem verschlossenen Balsamfläschchen",
+    "uk": "Із закритим флаконом бальзаму"
+   },
+   {
+    "ru": "Со звездой, которую не видно за тучей",
+    "en": "A star hidden behind a cloud",
+    "de": "Mit einem Stern hinter einer Wolke",
+    "uk": "Із зіркою, якої не видно за хмарою"
+   },
+   {
+    "ru": "С кораблём без паруса",
+    "en": "A ship without a sail",
+    "de": "Mit einem Schiff ohne Segel",
+    "uk": "З кораблем без вітрила"
+   },
+   {
+    "ru": "С колодцем, засыпанным землёй",
+    "en": "A well filled up with earth",
+    "de": "Mit einem Brunnen, den man mit Erde zugeschüttet hat",
+    "uk": "З колодязем, засипаним землею"
+   }
+  ],
+  "e": {
+   "ru": "Флакон понесли — и аромат разошёлся. Так и об Авраґаме узнали, когда он пошёл.",
+   "en": "The flask was moved and its fragrance spread. So people came to know Avraham when he set out.",
+   "de": "Man bewegte das Fläschchen, und der Duft verbreitete sich. So wurde Awraham bekannt, als er loszog.",
+   "uk": "Флакон понесли — і аромат розійшовся. Так і про Аврагама дізналися, коли він пішов."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Зачем животным Авраґама надевали намордники?",
+   "en": "Why did Avraham’s animals wear muzzles?",
+   "de": "Warum trugen Awrahams Tiere Maulkörbe?",
+   "uk": "Навіщо тваринам Аврагама надягали намордники?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы не съели чужое",
+    "en": "So they wouldn’t eat what wasn’t theirs",
+    "de": "Damit sie nichts Fremdes fressen",
+    "uk": "Щоб не з’їли чужого"
+   },
+   {
+    "ru": "Чтобы не кусали людей",
+    "en": "So they wouldn’t bite people",
+    "de": "Damit sie keine Menschen beißen",
+    "uk": "Щоб не кусали людей"
+   },
+   {
+    "ru": "Чтобы не шумели ночью",
+    "en": "So they would be quiet at night",
+    "de": "Damit sie nachts still sind",
+    "uk": "Щоб не галасували вночі"
+   },
+   {
+    "ru": "Чтобы их не украли",
+    "en": "So that nobody would steal them",
+    "de": "Damit niemand sie stiehlt",
+    "uk": "Щоб їх не вкрали"
+   }
+  ],
+  "e": {
+   "ru": "Авраґам берёг чужие поля даже от своих верблюдов.",
+   "en": "Avraham protected other people’s fields even from his own camels.",
+   "de": "Awraham schützte fremde Felder sogar vor seinen eigenen Kamelen.",
+   "uk": "Аврагам беріг чужі поля навіть від своїх верблюдів."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что взял себе Авраґам, когда победил четырёх царей?",
+   "en": "What did Avraham take for himself after he defeated the four kings?",
+   "de": "Was nahm Awraham für sich, als er die vier Könige besiegt hatte?",
+   "uk": "Що взяв собі Аврагам, коли переміг чотирьох царів?"
+  },
+  "o": [
+   {
+    "ru": "Ни нитки, ни шнурка",
+    "en": "Not a thread, not a shoelace",
+    "de": "Keinen Faden, keinen Schnürsenkel",
+    "uk": "Ні нитки, ні шнурка"
+   },
+   {
+    "ru": "Половину сокровищ Сдома",
+    "en": "Half the treasure of Sodom",
+    "de": "Die Hälfte der Schätze von Sedom",
+    "uk": "Половину скарбів Сдома"
+   },
+   {
+    "ru": "Самых сильных коней",
+    "en": "The strongest horses",
+    "de": "Die stärksten Pferde",
+    "uk": "Найсильніших коней"
+   },
+   {
+    "ru": "Только золото и серебро",
+    "en": "Only the gold and silver",
+    "de": "Nur Gold und Silber",
+    "uk": "Лише золото і срібло"
+   }
+  ],
+  "e": {
+   "ru": "Он пришёл спасать племянника Лота, а не за чужим богатством.",
+   "en": "He came to save his nephew Lot, not to get rich.",
+   "de": "Er kam, um seinen Neffen Lot zu retten, nicht um reich zu werden.",
+   "uk": "Він прийшов рятувати племінника Лота, а не по чуже багатство."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "С чем Всевышний сравнил потомков Авраґама, когда вывел его ночью наружу?",
+   "en": "To what did G-d compare Avraham’s descendants when He took him outside at night?",
+   "de": "Womit verglich G-tt Awrahams Nachkommen, als Er ihn nachts hinausführte?",
+   "uk": "З чим Всевишній порівняв нащадків Аврагама, коли вивів його вночі надвір?"
+  },
+  "o": [
+   {
+    "ru": "Со звёздами",
+    "en": "The stars",
+    "de": "Mit den Sternen",
+    "uk": "Із зорями"
+   },
+   {
+    "ru": "С верблюдами",
+    "en": "Camels",
+    "de": "Mit Kamelen",
+    "uk": "З верблюдами"
+   },
+   {
+    "ru": "С каплями дождя",
+    "en": "Drops of rain",
+    "de": "Mit Regentropfen",
+    "uk": "З краплями дощу"
+   },
+   {
+    "ru": "С листьями дуба",
+    "en": "Oak leaves",
+    "de": "Mit Eichenblättern",
+    "uk": "З листям дуба"
+   }
+  ],
+  "e": {
+   "ru": "«Посчитай звёзды, если сможешь. Столько будет у тебя потомков».",
+   "en": "“Count the stars, if you can. That is how many descendants you will have.”",
+   "de": "„Zähl die Sterne, wenn du kannst. So viele Nachkommen wirst du haben.“",
+   "uk": "«Полічи зорі, якщо зможеш. Стільки буде в тебе нащадків»."
+  }
+ }
+]

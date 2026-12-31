@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Когда при сотворении мира появился человек?",
+   "en": "When in the creation of the world did the human being appear?",
+   "de": "Wann kam bei der Erschaffung der Welt der Mensch?",
+   "uk": "Коли під час створення світу з’явилася людина?"
+  },
+  "o": [
+   {
+    "ru": "В самом конце шестого дня",
+    "en": "At the very end of the sixth day",
+    "de": "Ganz am Ende des sechsten Tages",
+    "uk": "Наприкінці шостого дня"
+   },
+   {
+    "ru": "В первый день, раньше света",
+    "en": "On the first day, before the light",
+    "de": "Am ersten Tag, vor dem Licht",
+    "uk": "Першого дня, раніше за світло"
+   },
+   {
+    "ru": "Вместе с рыбами и птицами",
+    "en": "Together with the fish and the birds",
+    "de": "Zusammen mit Fischen und Vögeln",
+    "uk": "Разом із рибами й птахами"
+   },
+   {
+    "ru": "Уже после Шабата, на восьмой день",
+    "en": "After Shabbat, on the eighth day",
+    "de": "Erst nach dem Schabbat, am achten Tag",
+    "uk": "Уже після Шабату, на восьмий день"
+   }
+  ],
+  "e": {
+   "ru": "Мир приготовили заранее, как стол для гостя, и человека позвали последним.",
+   "en": "The world was made ready like a table for a guest, and the human being was called in last.",
+   "de": "Die Welt wurde vorbereitet wie ein Tisch für einen Gast, und der Mensch wurde zuletzt gerufen.",
+   "uk": "Світ приготували заздалегідь, як стіл для гостя, і людину покликали останньою."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Почему первого человека зовут Адам?",
+   "en": "Why is the first man called Adam?",
+   "de": "Warum heißt der erste Mensch Adam?",
+   "uk": "Чому першу людину звуть Адам?"
+  },
+  "o": [
+   {
+    "ru": "Он взят из земли, адама",
+    "en": "He was taken from the earth, adamah",
+    "de": "Er wurde aus der Erde genommen, Adama",
+    "uk": "Її взято із землі, адама"
+   },
+   {
+    "ru": "Он первым увидел солнце",
+    "en": "He was the first to see the sun",
+    "de": "Er sah als Erster die Sonne",
+    "uk": "Вона першою побачила сонце"
+   },
+   {
+    "ru": "Так его назвали ангелы",
+    "en": "The angels gave him that name",
+    "de": "Die Engel nannten ihn so",
+    "uk": "Так її назвали ангели"
+   },
+   {
+    "ru": "Так на святом языке говорят «царь»",
+    "en": "It means “king” in the holy tongue",
+    "de": "Das heißt in der heiligen Sprache „König“",
+    "uk": "Так святою мовою кажуть «цар»"
+   }
+  ],
+  "e": {
+   "ru": "Земля на святом языке — адама, и человек сам нашёл себе это имя.",
+   "en": "In the holy tongue earth is adamah, and the man found this name for himself.",
+   "de": "Erde heißt in der heiligen Sprache Adama, und der Mensch fand diesen Namen selbst.",
+   "uk": "Земля святою мовою — адама, і людина сама знайшла собі це ім’я."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Всевышний спросил Адама в саду Эден: «Где ты?» Почему, если Он и так знал?",
+   "en": "In the Garden of Eden G-d asked Adam, “Where are you?” Why, if He already knew?",
+   "de": "Im Garten Eden fragte G-tt Adam: „Wo bist du?“ Warum, wenn Er es schon wusste?",
+   "uk": "Всевишній спитав Адама в саду Еден: «Де ти?» Чому, якщо Він і так знав?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы начать мягко и дать ему признаться",
+    "en": "To begin gently and let him own up",
+    "de": "Um sanft zu beginnen, damit er es zugeben konnte",
+    "uk": "Щоб почати м’яко й дати йому зізнатися"
+   },
+   {
+    "ru": "Чтобы Адам лучше спрятался",
+    "en": "So that Adam would hide better",
+    "de": "Damit Adam sich besser versteckt",
+    "uk": "Щоб Адам краще сховався"
+   },
+   {
+    "ru": "Чтобы это услышали звери",
+    "en": "So that the animals would hear",
+    "de": "Damit die Tiere es hören",
+    "uk": "Щоб це почули звірі"
+   },
+   {
+    "ru": "Чтобы проверить, умеет ли Адам говорить",
+    "en": "To find out whether Adam could speak",
+    "de": "Um zu prüfen, ob Adam überhaupt sprechen kann und will",
+    "uk": "Щоб перевірити, чи вміє Адам говорити"
+   }
+  ],
+  "e": {
+   "ru": "Раши: Всевышний заговорил мягко, чтобы Адам не растерялся от страха и смог раскаяться.",
+   "en": "Rashi: G-d began gently, so that Adam would not be too frightened to repent.",
+   "de": "Raschi: G-tt begann das Gespräch sanft, damit Adam nicht vor Schreck verstummte und bereuen konnte.",
+   "uk": "Раші: Всевишній заговорив м’яко, щоб Адам не розгубився від страху й зміг розкаятися."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как Адам зажёг первый в мире огонь?",
+   "en": "How did Adam light the first fire in the world?",
+   "de": "Wie zündete Adam das erste Feuer der Welt an?",
+   "uk": "Як Адам запалив перший у світі вогонь?"
+  },
+  "o": [
+   {
+    "ru": "Ударил камнем о камень",
+    "en": "He struck one stone against another",
+    "de": "Er schlug zwei Steine aneinander",
+    "uk": "Ударив каменем об камінь"
+   },
+   {
+    "ru": "Взял его у солнца",
+    "en": "He took it from the sun",
+    "de": "Er holte es von der Sonne",
+    "uk": "Узяв його в сонця"
+   },
+   {
+    "ru": "Потёр сухие листья инжира",
+    "en": "He rubbed dry fig leaves together",
+    "de": "Er rieb trockene Feigenblätter",
+    "uk": "Потер сухе листя інжиру"
+   },
+   {
+    "ru": "Получил горящую ветку от ангела",
+    "en": "An angel gave him a burning branch",
+    "de": "Ein Engel gab ihm einen brennenden Zweig",
+    "uk": "Отримав палаючу гілку від ангела"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний дал ему два камня, и из них вылетела искра.",
+   "en": "G-d gave him two stones, and a spark flew out of them.",
+   "de": "G-tt gab ihm zwei Steine, und aus ihnen sprang ein Funke.",
+   "uk": "Всевишній дав йому два камені, і з них вилетіла іскра."
+  }
+ },
+ {
+  "p": 5,
+  "h": 1,
+  "q": {
+   "ru": "Чего испугался Адам, когда дни стали короче?",
+   "en": "What frightened Adam when the days grew shorter?",
+   "de": "Wovor erschrak Adam, als die Tage kürzer wurden?",
+   "uk": "Чого злякався Адам, коли дні стали коротшими?"
+  },
+  "o": [
+   {
+    "ru": "Что мир гаснет из-за него",
+    "en": "That the world was going out because of him",
+    "de": "Dass die Welt seinetwegen erlischt",
+    "uk": "Що світ гасне через нього"
+   },
+   {
+    "ru": "Что звери потеряют дорогу домой",
+    "en": "That the animals would lose their way home",
+    "de": "Dass die Tiere nicht mehr nach Hause finden",
+    "uk": "Що звірі загублять дорогу додому"
+   },
+   {
+    "ru": "Что он забудет имена животных",
+    "en": "That he would forget the animals’ names",
+    "de": "Dass er die Namen der Tiere vergisst",
+    "uk": "Що він забуде імена тварин"
+   },
+   {
+    "ru": "Что огонь больше не загорится",
+    "en": "That the fire would never burn again",
+    "de": "Dass das Feuer nie wieder brennt",
+    "uk": "Що вогонь більше не загориться"
+   }
+  ],
+  "e": {
+   "ru": "Он ещё не знал, что зимой дни короче, а потом снова становятся длиннее.",
+   "en": "He did not know yet that days are short in winter and then grow longer again.",
+   "de": "Er wusste noch nicht, dass die Tage im Winter kurz sind und dann wieder länger werden.",
+   "uk": "Він ще не знав, що взимку дні короткі, а потім знову довшають."
+  }
+ }
+]

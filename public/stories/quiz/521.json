@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Сколько человек шло с Эсавом навстречу Яакову?",
+   "en": "How many men were with Esav when he came to meet Yaakov?",
+   "de": "Wie viele Männer kamen mit Esaw Jaakow entgegen?",
+   "uk": "Скільки людей ішло з Есавом назустріч Яакову?"
+  },
+  "o": [
+   {
+    "ru": "Четыреста",
+    "en": "Four hundred",
+    "de": "Vierhundert",
+    "uk": "Чотириста"
+   },
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "Zehn",
+    "uk": "Десять"
+   },
+   {
+    "ru": "Семьдесят",
+    "en": "Seventy",
+    "de": "Siebzig",
+    "uk": "Сімдесят"
+   },
+   {
+    "ru": "Шестьсот тысяч",
+    "en": "Six hundred thousand",
+    "de": "Sechshunderttausend",
+    "uk": "Шістсот тисяч"
+   }
+  ],
+  "e": {
+   "ru": "Яаков испугался, помолился, приготовил подарки и разделил лагерь надвое.",
+   "en": "Yaakov was afraid. He prayed, prepared gifts and divided his camp in two.",
+   "de": "Jaakow hatte Angst. Er betete, bereitete Geschenke vor und teilte sein Lager in zwei.",
+   "uk": "Яаков злякався, помолився, приготував подарунки й поділив табір надвоє."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему богатый Яаков вернулся ночью за маленькими кувшинчиками?",
+   "en": "Why did wealthy Yaakov go back at night for some little jars?",
+   "de": "Warum ging der reiche Jaakow nachts wegen kleiner Krüge zurück?",
+   "uk": "Чому багатий Яаков повернувся вночі по маленькі глечики?"
+  },
+  "o": [
+   {
+    "ru": "Он всё заработал честно и берёг каждую мелочь",
+    "en": "He had earned it all honestly and valued every bit",
+    "de": "Er hatte alles ehrlich verdient und schätzte jede Kleinigkeit",
+    "uk": "Він усе заробив чесно й беріг кожну дрібницю"
+   },
+   {
+    "ru": "В них было спрятано золото",
+    "en": "There was gold hidden in them",
+    "de": "Darin war Gold versteckt",
+    "uk": "У них було сховане золото"
+   },
+   {
+    "ru": "Он хотел подарить их Эсаву",
+    "en": "He wanted to give them to Esav",
+    "de": "Er wollte sie Esaw schenken",
+    "uk": "Він хотів подарувати їх Есавові"
+   },
+   {
+    "ru": "Дети не могли без них уснуть",
+    "en": "The children couldn’t sleep without them",
+    "de": "Die Kinder schliefen nicht ohne sie",
+    "uk": "Діти не могли без них заснути"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы: праведнику дорого своё, потому что он не берёт чужого.",
+   "en": "Our Sages: the righteous treasure what is theirs, because they never take what isn’t.",
+   "de": "Unsere Weisen: Dem Gerechten ist sein Besitz wertvoll, weil er nie etwas Fremdes nimmt.",
+   "uk": "Мудреці: праведникові дороге своє, бо він не бере чужого."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "С кем Яаков боролся всю ночь у реки Ябок?",
+   "en": "With whom did Yaakov wrestle all night by the river Yabok?",
+   "de": "Mit wem rang Jaakow die ganze Nacht am Fluss Jabok?",
+   "uk": "З ким Яаков боровся всю ніч біля річки Ябок?"
+  },
+  "o": [
+   {
+    "ru": "С ангелом",
+    "en": "An angel",
+    "de": "Mit einem Engel",
+    "uk": "З ангелом"
+   },
+   {
+    "ru": "Со львом",
+    "en": "A lion",
+    "de": "Mit einem Löwen",
+    "uk": "З левом"
+   },
+   {
+    "ru": "С Лаваном",
+    "en": "Lavan",
+    "de": "Mit Lawan",
+    "uk": "З Лаваном"
+   },
+   {
+    "ru": "С царём Сдома",
+    "en": "The king of Sodom",
+    "de": "Mit dem König von Sedom",
+    "uk": "Із царем Сдома"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы говорят, что это был заступник Эсава. Победить Яакова он не смог.",
+   "en": "Our Sages say that this was Esav’s guardian. He could not defeat Yaakov.",
+   "de": "Unsere Weisen sagen, es war der Beschützer von Esaw. Er konnte Jaakow nicht besiegen.",
+   "uk": "Мудреці кажуть, що це був заступник Есава. Перемогти Яакова він не зміг."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Какое новое имя получил Яаков?",
+   "en": "What new name was Yaakov given?",
+   "de": "Welchen neuen Namen bekam Jaakow?",
+   "uk": "Яке нове ім’я отримав Яаков?"
+  },
+  "o": [
+   {
+    "ru": "Исраэль",
+    "en": "Yisrael",
+    "de": "Jisrael",
+    "uk": "Ісраель"
+   },
+   {
+    "ru": "Ицхак",
+    "en": "Yitzchak",
+    "de": "Jizchak",
+    "uk": "Іцхак"
+   },
+   {
+    "ru": "Авраґам",
+    "en": "Avraham",
+    "de": "Awraham",
+    "uk": "Аврагам"
+   },
+   {
+    "ru": "Моше",
+    "en": "Moshe",
+    "de": "Mosche",
+    "uk": "Моше"
+   }
+  ],
+  "e": {
+   "ru": "«Ты боролся и победил». Поэтому мы и называемся сыновьями Исраэля.",
+   "en": "“You have struggled and won.” That is why we are called the children of Israel.",
+   "de": "„Du hast gekämpft und gesiegt.“ Darum heißen wir Kinder Israels.",
+   "uk": "«Ти боровся і переміг». Тому ми й звемося синами Ісраеля."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Эсав сказал: «У меня много». А что ответил Яаков о себе?",
+   "en": "Esav said, “I have a lot.” What did Yaakov say about himself?",
+   "de": "Esaw sagte: „Ich habe viel.“ Was sagte Jaakow von sich?",
+   "uk": "Есав сказав: «У мене багато». А що відповів Яаков про себе?"
+  },
+  "o": [
+   {
+    "ru": "«У меня есть всё»",
+    "en": "“I have everything”",
+    "de": "„Ich habe alles“",
+    "uk": "«У мене є все»"
+   },
+   {
+    "ru": "«У меня ещё больше»",
+    "en": "“I have even more”",
+    "de": "„Ich habe noch mehr“",
+    "uk": "«У мене ще більше»"
+   },
+   {
+    "ru": "«У меня ничего нет»",
+    "en": "“I have nothing”",
+    "de": "„Ich habe nichts“",
+    "uk": "«У мене нічого немає»"
+   },
+   {
+    "ru": "«У меня было больше»",
+    "en": "“I used to have more”",
+    "de": "„Ich hatte früher mehr“",
+    "uk": "«У мене було більше»"
+   }
+  ],
+  "e": {
+   "ru": "Кому «много», тот хочет ещё. А у кого «всё», тот доволен.",
+   "en": "Someone with “a lot” wants more. Someone with “everything” is content.",
+   "de": "Wer „viel“ hat, will noch mehr. Wer „alles“ hat, ist zufrieden.",
+   "uk": "Кому «багато», той хоче ще. А в кого «все», той задоволений."
+  }
+ }
+]
