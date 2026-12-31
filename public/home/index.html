@@ -79,7 +79,7 @@
       .top a.me { display: grid !important; }
     }
 
-    main { padding-top: 18px; padding-bottom: 40px; }
+    main.wrap { padding-top: 18px; padding-bottom: 40px; }
     .note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); background: var(--gold-bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 18px; }
     .note b { color: var(--accent); }
     .stack { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
@@ -182,7 +182,6 @@
   </header>
 
   <main class="wrap">
-    <p class="note"><b aria-hidden="true">ⓘ</b><span id="disclaimer"></span></p>
     <div id="view"></div>
   </main>
 
@@ -202,7 +201,6 @@
   const TR = {
     "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
     "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
-    "Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.": ["הדף מיועד לרישום אישי ולקשר עם סופרים. הוא אינו קובע כשרות ואינו מחליף סופר, מגיה או רב.", "This page is for record-keeping and contacting sofrim. It does not determine kashrut and does not replace a sofer, a magiah or a rabbi."],
     "Главная": ["ראשי", "Home"], "Мои святыни": ["הפריטים שלי", "My items"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
     "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
     "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
@@ -217,7 +215,7 @@
     "Ближайшие напоминания": ["תזכורות קרובות", "Upcoming reminders"], "Последние события": ["אירועים אחרונים", "Recent events"],
     "Напоминаний нет": ["אין תזכורות", "No reminders"], "Событий пока нет": ["אין עדיין אירועים", "No events yet"],
     "Весь календарь": ["כל לוח השנה", "Full calendar"],
-    "Выбрать на портале": ["לבחור בפורטל", "Browse the portal"], "Зеркало для тфилин": ["מראה לתפילין", "Tefillin mirror"], "Найти софера": ["למצוא סופר", "Find a sofer"],
+    "Зеркало для тфилин": ["מראה לתפילין", "Tefillin mirror"],
     "Все": ["הכול", "All"], "Мезуза": ["מזוזה", "Mezuzah"], "Тфилин": ["תפילין", "Tefillin"], "Другое": ["אחר", "Other"], "Архив": ["ארכיון", "Archive"],
     "Поиск по названию или помещению": ["חיפוש לפי שם או חדר", "Search by name or room"],
     "Записей пока нет": ["אין עדיין רשומות", "No records yet"], "Ничего не найдено": ["לא נמצא דבר", "Nothing found"], "В архиве пусто": ["הארכיון ריק", "The archive is empty"],
@@ -547,9 +545,7 @@
         ${events.map(e => `<a class="li" href="#/item/${esc(e.it.id)}"><div class="cut">${esc(T(e.type))} · ${esc(e.it.title)}</div><span class="small muted" style="flex:none">${fmtDate(e.date)}</span></a>`).join("")}</div></details>` : ""}
       <div class="row">
         ${items.length ? `<button class="primary" data-add="mezuzah">+ ${T("Добавить запись")}</button>` : ""}
-        <a class="btn" href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Выбрать на портале")}</a>
         <button data-mirror>${T("Зеркало для тфилин")}</button>
-        <a class="btn" href="#/sofrim">${T("Найти софера")}</a>
       </div></div>`;
   }
 
@@ -825,7 +821,6 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
     document.title = T("Мой еврейский дом");
     $("brandName").textContent = T("Мой еврейский дом");
-    $("disclaimer").textContent = T("Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.");
     $("siteTop").textContent = T("Нифлаот");
     $("portalTop").href = portalUrl({}); $("portalTop").innerHTML = `<span>${T("Портал изделий")}</span> ↗`; $("portalTop").setAttribute("aria-label", T("Портал изделий"));
     $("meLink").setAttribute("aria-label", T("Профиль")); $("meLink").title = T("Профиль");
