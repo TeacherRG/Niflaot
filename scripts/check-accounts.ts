@@ -137,7 +137,7 @@ if (errors.length) {
 const routes: [string, string, boolean][] = [
   ['/config', 'GET', true], ['/config', 'POST', false],
   ['/profile', 'POST', true], ['/profile', 'GET', false],
-  ['/games/score', 'GET', true], ['/games/score', 'POST', true], ['/games/score', 'PUT', false],
+  ['/games/score', 'GET', true], ['/games/score', 'POST', true], ['/games/score', 'PUT', false], ['/games/convert', 'POST', true], ['/games/convert', 'GET', false],
   ['/logout', 'POST', true], ['/logout', 'GET', false],
   ['/delete', 'POST', true], ['/delete', 'GET', false], ['/delete', 'DELETE', false],
   ['/consent', 'POST', true], ['/consent', 'GET', false],

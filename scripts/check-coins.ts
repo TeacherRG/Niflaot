@@ -4,6 +4,7 @@
  * fills round by round; the texts exist in every language and the numbers of the «Свитки мудрости» are right.
  */
 import { addChest, addEarn, balance, buy, CAUSES, chestDue, earnedTotal, fold, give, givenTotal, ITEMS, maaserDue, maaserKept, mergeCoinStores, normCoins, PUSHKA_TARGET, pushkaAdd, READ_CAP, readsOn, REWARD, winningCause, type CoinStore } from '../src/core/coinsRules';
+import { CONVERT_DAY, POINTS_PER_COIN, convertible } from '../src/core/gameScore';
 import { gematria } from '../src/core/gematria';
 import { mergeSnapshots, SYNC_KEYS } from '../src/core/sync';
 import ru from '../src/i18n/locales/ru';
@@ -15,6 +16,9 @@ let bad = 0;
 const err = (m: string) => (console.error(`✗ coins: ${m}`), bad++);
 const ok = (c: unknown, m: string) => c || err(m);
 const D = '2026-11-12';
+// the game balance into coins: whole coins, by the points and by what is left of the day
+ok(convertible(POINTS_PER_COIN - 1, 0) === 0 && convertible(POINTS_PER_COIN * 3 + 1, 0) === 3, 'conversion: whole coins for the points');
+ok(convertible(1e9, 0) === CONVERT_DAY && convertible(1e9, CONVERT_DAY - 2) === 2 && convertible(1e9, CONVERT_DAY + 5) === 0, 'conversion: the cap of the day');
 let s: CoinStore = normCoins(null);
 const earn = (kind: 'read' | 'answer', id: string, day = D) => {
   const r = addEarn(s, kind, id, day);

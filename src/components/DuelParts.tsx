@@ -248,6 +248,12 @@ export function GameBalanceLine({ game, room, n, points }: { game: ScoreGame; ro
     <p className="duel-balance">
       🎮 {t('duel.balance')}: <b className="num">{b.total}</b>
       {b.last?.ref === ref && <span className="duel-balance-plus num"> +{b.last.gained}</span>}
+      {!!b.can && (
+        <>
+          {' '}
+          · <a href="#/coins">{t('coins.convLink')}</a>
+        </>
+      )}
     </p>
   );
 }

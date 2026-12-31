@@ -16,7 +16,7 @@ import { methodsFor, validEmail, validNick } from './rules';
 import { verifyGoogleToken } from './google';
 import { mergeSnapshots, summarize, type Snapshot } from '../../src/core/sync';
 import { GIFT_AGE_DAYS, GIFT_DAY, GIFT_MAX, GIFT_ROUND, PUSHKA_TARGET, isCause, pushkaAdd, winningCause, type PushkaState } from '../../src/core/coinsRules';
-import { SCORE_DAY, SCORE_GAMES, validScore, validScoreGame, validScoreRef } from '../../src/core/gameScore';
+import { CONVERT_DAY, POINTS_PER_COIN, SCORE_DAY, SCORE_GAMES, convertible, validConvertId, validScore, validScoreGame, validScoreRef } from '../../src/core/gameScore';
 import { DREIDEL_REWARD_GAMES, DREIDEL_REWARD_MAX } from '../../src/core/dreidelRules';
 import { balance as coinBalance, normCoins, type CoinStore } from '../../src/core/coinsRules';
 import { botRows, isBotNick, placeOf } from '../../src/core/leaderBots';
@@ -887,20 +887,41 @@ export class Accounts extends DurableObject<MailEnv> {
     }
 
     // «Игровой баланс» (src/core/gameScore.ts): the points of the games add up in the account; a game (`ref`) counts once
-    if (path === '/games/score') {
+    // «Перевести в Pelecoin» (`/games/convert {coins, id}`): the points go (a row `convert` below zero), the coins come (`earn:game`)
+    if (path === '/games/score' || path === '/games/convert') {
       if (!active(u)) return fail('pending', 403);
+      const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
+      const converted = () => this.one<{ n: number }>("SELECT COALESCE(SUM(amount), 0) AS n FROM wallet_ledger WHERE user = ? AND kind = 'earn:game' AND at >= ?", u.id, dayStart)?.n ?? 0;
       const sum = () => {
         const rows = this.sql.exec<{ game: string; n: number }>('SELECT game, COALESCE(SUM(points), 0) AS n FROM game_scores WHERE user = ? GROUP BY game', u.id).toArray();
         const games = Object.fromEntries(SCORE_GAMES.map((g) => [g, rows.find((r) => r.game === g)?.n ?? 0]));
-        return { total: rows.reduce((a, r) => a + r.n, 0), games };
+        const total = rows.reduce((a, r) => a + r.n, 0);
+        return { total, games, can: convertible(total, converted()), left: Math.max(0, CONVERT_DAY - converted()) };
       };
       if (req.method === 'GET') return json(sum());
+      if (path === '/games/convert') {
+        const { coins, id } = body!;
+        if (!Number.isInteger(coins) || coins < 1 || coins > CONVERT_DAY || !validConvertId(id)) return fail('convert');
+        const w = this.wallet(u);
+        if (!w) return fail('wallet', 409);
+        const ledgerId = `earn:${u.id}:game:${id}`;
+        if (this.one('SELECT id FROM wallet_ledger WHERE id = ?', ledgerId)) return json({ ok: true, coins: 0, duplicate: true, ...sum() });
+        if (coins > CONVERT_DAY - converted()) return fail('cap', 429);
+        if (coins > sum().can) return fail('points', 409);
+        this.ctx.storage.transactionSync(() => {
+          this.sql.exec('INSERT INTO game_scores (id, user, game, points, at) VALUES (?, ?, ?, ?, ?)', `${u.id}:convert:${id}`, u.id, 'convert', -coins * POINTS_PER_COIN, Date.now());
+          this.sql.exec('UPDATE wallets SET balance = balance + ? WHERE user = ?', coins, u.id);
+          const next = this.one<{ balance: number }>('SELECT balance FROM wallets WHERE user = ?', u.id)!.balance;
+          this.sql.exec('INSERT INTO wallet_ledger (id, user, kind, amount, balance_after, ref, at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            ledgerId, u.id, 'earn:game', coins, next, id, Date.now());
+        });
+        return json({ ok: true, coins, ...sum() });
+      }
       const { game, ref, points } = body!;
       if (!validScoreGame(game) || !validScoreRef(ref) || !validScore(game, points)) return fail('score');
       const id = `${u.id}:${game}:${ref}`;
       if (this.one('SELECT id FROM game_scores WHERE id = ?', id)) return json({ ok: true, gained: 0, duplicate: true, ...sum() });
-      const dayStart = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z');
-      const today = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM game_scores WHERE user = ? AND at >= ?', u.id, dayStart)?.n ?? 0;
+      const today = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM game_scores WHERE user = ? AND points > 0 AND at >= ?', u.id, dayStart)?.n ?? 0;
       if (today >= SCORE_DAY) return fail('cap', 429);
       this.sql.exec('INSERT INTO game_scores (id, user, game, points, at) VALUES (?, ?, ?, ?, ?)', id, u.id, game, points, Date.now());
       return json({ ok: true, gained: points, ...sum() });
