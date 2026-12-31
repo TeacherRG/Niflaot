@@ -100,7 +100,7 @@ const Bar = ({ k, n }: { k: number; n: number }) => (
  * three ★ a unit, the points of the day and the streak. A lesson opens over the page: one exercise at a time, «Проверить»,
  * the answer at once; a mistake comes back at the end.
  */
-/** `open` — `#/lashon/roots` (меню «Шорашим») и `#/lashon/snake` (плитка змейки на «Играх»): страница «Шорашим» — «Шореш-Лаб» в iframe */
+/** `open` — `#/lashon/roots` (меню «Шорашим») `#/lashon/snake` (плитка змейки на «Играх») и `#/lashon/snake2` (две змейки на одном поле, «Кто быстрее»): страница «Шорашим» — «Шореш-Лаб» в iframe */
 export function LashonPage({ open }: { open?: string } = {}) {
   const { t, locale } = useI18n();
   const adults = useMode() === 'adults';
@@ -383,7 +383,7 @@ export function LashonPage({ open }: { open?: string } = {}) {
   };
 
   // «Шорашим» — своя страница из главного меню (#/lashon/roots, змейка — #/lashon/snake), не вкладка курса (владелец, 17.12.2026)
-  if (open === 'roots' || open === 'snake')
+  if (open === 'roots' || open === 'snake' || open === 'snake2')
     return (
       <>
         <TopBar title={t('ln.tab.roots')} />
@@ -396,7 +396,7 @@ export function LashonPage({ open }: { open?: string } = {}) {
               </span>
             </h1>
           </header>
-          <ShoreshLab start={open === 'snake' ? 'snake' : undefined} />
+          <ShoreshLab start={open === 'snake' || open === 'snake2' ? open : undefined} />
         </div>
       </>
     );
@@ -2043,7 +2043,7 @@ function BaseQ({ ex, sel, state, onPick }: { ex: Extract<Exercise, { t: 'base' }
  * counts a day of study; it sends the balance and the game switch back ({shoresh: 'coins'}). Nothing there costs coins.
  * «На весь экран» — the same iframe over the page (not a new tab: there the app would have no Pelecoin).
  */
-function ShoreshLab({ start }: { start?: 'snake' }) {
+function ShoreshLab({ start }: { start?: 'snake' | 'snake2' }) {
   const { t, locale, ui } = useI18n();
   // Russian, English, German (scripts/shoresh-i18n.ts writes en/, de/); Ukrainian sees Russian, Hebrew — English, as the rest of the content
   const src = `/shoresh/${locale === 'ru' ? '' : `${locale}/`}index.html${start ? `?game=${start}` : ''}`;

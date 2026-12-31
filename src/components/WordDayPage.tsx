@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AllGamesLink } from './GamesList';
+import { RaceLink } from './RaceLink';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
 import { Colophon } from './Colophon';
@@ -334,6 +335,7 @@ export function WordDayPage() {
             ⏱ {clockText(ms)}
           </span>
           <span className="wd-tools">
+            <RaceLink game="word" icon />
             {!done && hints < HINTS && (
               <button type="button" className="wd-help wd-hint-btn" onClick={takeHint} aria-label={t(hints ? 'wd.hint2' : 'wd.hint1')} title={t(hints ? 'wd.hint2' : 'wd.hint1')}>
                 💡
@@ -557,6 +559,7 @@ export function WordDayPage() {
               </a>
             </div>
             <p className="zip-how">{t('grp.tomorrow')}</p>
+            <RaceLink game="word" />
           </section>
         )}
       </div>
@@ -591,6 +594,7 @@ export function WordDayPage() {
           >
             {t('wd.rulesStep')}
           </button>
+          <RaceLink game="word" />
         </div>
       </Sheet>
       <Sheet open={settings} onClose={() => setSettings(false)} title={t('wd.settings')} closeLabel={t('menu.close')}>

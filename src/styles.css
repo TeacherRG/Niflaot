@@ -5569,7 +5569,7 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .wd-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .wd-dot{display:inline-block;width:14px;height:14px;border-radius:4px}
 .wd-dot.g{background:var(--wd-g)}.wd-dot.y{background:var(--wd-y)}.wd-dot.b{background:var(--wd-b)}
-.wd-howto{--wd-g:#4E9F57;--wd-y:#C9A227;--wd-b:#8A8F98}
+.wd-howto,.rc{--wd-g:#4E9F57;--wd-y:#C9A227;--wd-b:#8A8F98}
 .wd-howto p{margin:0 0 10px;line-height:1.5}
 .wd-howto .wd-ex{display:grid;grid-template-columns:repeat(4,46px);gap:5px;justify-content:center;margin:6px 0 10px}
 .wd-howto .wd-ex .wd-cell{width:46px;height:46px;font-size:24px}
@@ -7004,3 +7004,8 @@ html[dir=rtl] .rd-part-h{direction:rtl}
 .memo-together h3{margin:0 0 4px;font-family:var(--f-display);font-size:22px}
 .memo-together p{margin:0 0 10px;color:var(--muted)}
 .memo-together .seg{display:inline-flex;margin-bottom:10px}
+
+/* «Вдвоём» — the way to «Кто быстрее» (#/race) from the pages of the games (owner, 31.12.2026) */
+.race-link{display:inline-flex;gap:6px;align-items:center;text-decoration:none;margin-top:8px}
+a.wd-help.race-i{text-decoration:none}
+@media (max-width:389px){.wd-help.race-i{display:none}}

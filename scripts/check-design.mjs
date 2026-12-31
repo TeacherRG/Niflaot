@@ -59,6 +59,11 @@ const ROUTES = [
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
+  // «Кто быстрее»: выбор игры и половины экрана
+  ['#/race', 'adults', {}],
+  ['#/race/pics', 'adults', {}],
+  ['#/race/pics/local', 'adults', {}],
+  ['#/race/ladder/local', 'kids', {}],
   ['#/word-day', 'adults', { 'niflaot:word-day-coach': '1' }],
   ['#/word-day', 'kids', { 'niflaot:word-day-coach': '1', 'niflaot:hebrew': 'none' }],
   ['#/groups', 'adults', { 'niflaot:groups-coach': '1' }],
