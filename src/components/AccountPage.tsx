@@ -519,6 +519,12 @@ function GameSwitch() {
       {balance.signed && balance.total !== null && (
         <p className="acc-note">
           🎮 {t('duel.balance')}: <b className="num">{balance.total}</b> — {t('duel.balanceSub')}
+          {!!balance.can && (
+            <>
+              {' '}
+              · <a href="#/coins">{t('coins.convLink')}</a>
+            </>
+          )}
         </p>
       )}
     </div>

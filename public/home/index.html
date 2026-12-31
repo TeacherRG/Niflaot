@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- сервер портала изделий соферов и его страница (репозиторий Helper-soifer) -->
+  <meta name="portal-api" content="https://sofer-portal.niflaot.workers.dev" />
+  <meta name="portal-page" content="https://teacherrg.github.io/Helper-soifer/" />
+  <!-- сервер аккаунтов «Нифлаот» (assistant/): записи хранятся в аккаунте вошедшего -->
+  <meta name="account-api" content="https://niflaot-assistant.niflaot.workers.dev" />
+  <meta name="description" content="Мой еврейский дом — личный учёт мезуз и тфилин: где висит, кто писал, когда проверяли, напоминания и связь с софером." />
+  <meta name="theme-color" content="#F7F3EC" />
+  <title>Мой еврейский дом</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C6A3F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff' font-family='serif'%3E%D7%91%3C/text%3E%3C/svg%3E" />
+  <style>
+    @font-face { font-family: 'Assistant'; font-weight: 400 600; font-display: swap; src: url(fonts/assistant-hebrew-0.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Assistant'; font-weight: 400 600; font-display: swap; src: url(fonts/assistant-latin-0.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: 'Cormorant Garamond'; font-weight: 500 600; font-display: swap; src: url(fonts/cormorant-garamond-cyrillic-1.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Cormorant Garamond'; font-weight: 500 600; font-display: swap; src: url(fonts/cormorant-garamond-latin-1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: 'Frank Ruhl Libre'; font-weight: 500 700; font-display: swap; src: url(fonts/frank-ruhl-libre-hebrew-0.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+    @font-face { font-family: 'Manrope'; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-cyrillic-0.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Manrope'; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-latin-0.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+    :root {
+      --bg: #F7F3EC; --card: #FFFFFF; --ink: #17130F; --muted: #6F6558; --line: #E6DED1; --accent: #8C6A3F; --accent-ink: #fff;
+      --soft: #F1EBE0; --ok: #2E6B58; --ok-bg: #E4F0EB; --gold-bg: #F4ECDC; --danger: #9A3324;
+      --serif: 'Cormorant Garamond', 'Frank Ruhl Libre', 'Times New Roman', serif;
+      --sans: 'Manrope', 'Assistant', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --he: 'Frank Ruhl Libre', 'Noto Serif Hebrew', 'David', serif;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #12100D; --card: #1A1713; --ink: #F2ECE2; --muted: #A89C8C; --line: #2E2921; --accent: #C9A46B; --accent-ink: #14110D;
+        --soft: #1F1B16; --ok: #8CC7B2; --ok-bg: #1B2B26; --gold-bg: #2A2318; --danger: #E08A7A; }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, dl, dd, ul { margin: 0; }
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+    h1 { font-size: clamp(28px, 5vw, 38px); }
+    h2 { font-size: 24px; }
+    h3 { font-size: 21px; }
+    a { color: var(--accent); }
+    .he { font-family: var(--he); }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    header.top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .logo { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 23px/1 var(--he); flex: none; }
+    .brand b { font: 600 20px/1.1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top .sp { flex: 1; }
+    .top a.out { font-size: 13px; white-space: nowrap; text-decoration: none; }
+    .top a.out:hover { text-decoration: underline; }
+    .top a.me { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-decoration: none; font-size: 19px; color: var(--ink); }
+
+    nav.tabs { display: flex; gap: 4px; }
+    nav.tabs a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+    nav.tabs a:hover { color: var(--ink); background: var(--soft); }
+    nav.tabs a.on { color: var(--accent-ink); background: var(--accent); }
+    nav.tabs a i { font-style: normal; display: none; }
+    #tabsTop { border-top: 1px solid var(--line); }
+    #tabsTop .wrap { padding-top: 6px; padding-bottom: 6px; }
+    #tabsBottom { display: none; }
+    @media (max-width: 719px) {
+      #tabsTop { display: none; }
+      #tabsBottom { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; justify-content: space-around; gap: 0; background: color-mix(in srgb, var(--bg) 94%, transparent);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+      #tabsBottom a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 11px; padding: 6px 4px; min-width: 56px; min-height: 48px; flex: 1; text-align: center; white-space: normal; line-height: 1.15; }
+      #tabsBottom a i { display: block; font-size: 19px; line-height: 1.2; }
+      #tabsBottom a.on { background: none; color: var(--accent); font-weight: 600; }
+      main { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+      .top a.out { display: none; }
+      .top a.me { display: grid !important; }
+    }
+
+    main { padding-top: 18px; padding-bottom: 40px; }
+    .note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); background: var(--gold-bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 18px; }
+    .note b { color: var(--accent); }
+    .stack { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row > *, .grid2 > * { min-width: 0; max-width: 100%; }
+    .between { justify-content: space-between; }
+    .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    a.card, button.card { display: block; text-align: start; text-decoration: none; color: inherit; width: 100%; font: inherit; cursor: pointer; transition: border-color .15s; }
+    a.card:hover, button.card:hover { border-color: var(--accent); }
+    .sub { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+
+    button, .btn, select, input, textarea { font: inherit; color: inherit; }
+    button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; text-decoration: none; font-size: 14px; font-weight: 500; }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    button.primary:hover, .btn.primary:hover { filter: brightness(.93); }
+    button.sm, .btn.sm { min-height: 36px; padding: 5px 11px; font-size: 13px; border-radius: 10px; }
+    button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--accent); font-weight: 600; }
+    button.link:hover { text-decoration: underline; }
+    button.danger { color: var(--danger); }
+    button.star { background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0; font-size: 22px; color: var(--muted); }
+    button.star.on { color: var(--accent); }
+    input, select, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+    textarea { min-height: 88px; resize: vertical; line-height: 1.45; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    label { display: block; font-size: 13px; font-weight: 500; }
+    label > span { display: block; margin-bottom: 4px; }
+    form.stack { gap: 12px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 420px) { .cols { grid-template-columns: 1fr; } }
+    .seg { display: flex; gap: 2px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 3px; overflow-x: auto; }
+    .seg button { border: 0; background: none; min-height: 36px; padding: 4px 12px; border-radius: 9px; color: var(--muted); white-space: nowrap; font-size: 13px; }
+    .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+    .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--gold-bg); color: var(--accent); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .glyph { width: 46px; height: 46px; border-radius: 13px; background: var(--gold-bg); color: var(--accent); display: grid; place-items: center; font: 700 26px/1 var(--he); flex: none; overflow: hidden; }
+    .glyph.t { background: var(--ok-bg); color: var(--ok); }
+    .glyph img, .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .line { display: flex; gap: 12px; align-items: center; min-width: 0; }
+    .line > div { min-width: 0; flex: 1; }
+    .cut { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list { display: grid; gap: 8px; }
+    .li { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+    .li > div:first-child { min-width: 0; flex: 1 1 180px; }
+    div.li { flex-wrap: wrap; }
+    button.li, a.li { width: 100%; text-align: start; font: inherit; color: inherit; text-decoration: none; cursor: pointer; min-height: 0; font-weight: 400; }
+    button.li:hover, a.li:hover { border-color: var(--accent); }
+    .li.done { opacity: .6; }
+    .li.done b { text-decoration: line-through; }
+    dl.facts { display: grid; gap: 6px; font-size: 14px; }
+    dl.facts div { display: flex; justify-content: space-between; gap: 12px; }
+    dl.facts dt { color: var(--muted); flex: none; }
+    dl.facts dd { font-weight: 500; text-align: end; overflow-wrap: anywhere; }
+    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .cover { width: 132px; height: 100px; border-radius: 12px; background: var(--gold-bg); border: 1px solid var(--line); display: grid; place-items: center; font: 700 40px/1 var(--he); color: var(--accent); flex: none; overflow: hidden; }
+    .empty { text-align: center; padding: 34px 18px; }
+    .empty .glyph { margin: 0 auto 12px; width: 60px; height: 60px; font-size: 34px; }
+    details.card { padding: 0; }
+    details.card > summary { list-style: none; cursor: pointer; padding: 15px 18px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    details.card > summary::-webkit-details-marker { display: none; }
+    details.card > summary::after { content: '▾'; color: var(--muted); transition: transform .15s; }
+    details.card[open] > summary::after { transform: rotate(180deg); }
+    details.card > div { padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+    .prayer { font: 500 22px/1.7 var(--he); margin: 4px 0 6px; }
+    .study ul { padding-inline-start: 20px; display: grid; gap: 4px; font-size: 14px; margin-top: 6px; }
+
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(23, 19, 15, .5); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 22px; }
+    .modal h2 { margin-bottom: 14px; }
+    .mirror { position: relative; border-radius: 16px; overflow: hidden; background: #17130F; aspect-ratio: 3/4; max-height: 60vh; margin: 0 auto; }
+    .mirror video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+    .mirror i { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed rgba(201, 164, 107, .85); pointer-events: none; }
+    .mirror p { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #F2ECE2; background: rgba(23, 19, 15, .92); font-size: 14px; }
+    #toast { position: fixed; inset-inline: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; max-width: 420px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+    @media (min-width: 720px) { #toast { bottom: 24px; } }
+    .langs { position: relative; }
+    .langs summary { list-style: none; cursor: pointer; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px; background: var(--card); }
+    .langs summary::-webkit-details-marker { display: none; }
+    .langs div { position: absolute; inset-inline-end: 0; top: 46px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; display: grid; min-width: 130px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    .langs div a { padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; }
+    .langs div a:hover { background: var(--soft); }
+    .langs div a.on { color: var(--accent); font-weight: 700; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 26px; font-size: 13px; color: var(--muted); text-align: center; }
+    @media (max-width: 719px) { footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#/"><span class="logo" aria-hidden="true">ב</span><b id="brandName"></b></a>
+      <span class="sp"></span>
+      <a class="out" id="siteTop" href="/"></a>
+      <a class="out" id="portalTop" target="_blank" rel="noopener"></a>
+      <a class="me" id="meLink" href="#/profile"><span aria-hidden="true">☺</span></a>
+      <details class="langs" id="langs"><summary aria-label="Язык / שפה / Language"><span aria-hidden="true">🌐</span><span id="langCur"></span></summary><div id="langMenu"></div></details>
+    </div>
+    <div id="tabsTop"><nav class="wrap tabs" data-tabs></nav></div>
+  </header>
+
+  <main class="wrap">
+    <p class="note"><b aria-hidden="true">ⓘ</b><span id="disclaimer"></span></p>
+    <div id="view"></div>
+  </main>
+
+  <footer><div class="wrap" id="foot"></div></footer>
+  <nav class="tabs" id="tabsBottom" data-tabs></nav>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div id="modalBody"></div></div>
+  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+  <script>
+  "use strict";
+  // «Мой еврейский дом» — личный учёт мезуз и тфилин владельца, страница сайта «Нифлаот».
+  // Записи лежат в localStorage под ключом `niflaot:home` — он входит в прогресс аккаунта (src/core/sync.ts, mergeHome):
+  // у вошедшего записи хранятся в аккаунте и сходятся между устройствами. Фото — `niflaot:home-photos`, только на устройстве.
+  // Каталог и соферы берутся с портала изделий (общедоступная часть /api/portal), ключи соферов сюда не попадают.
+
+  // ---------- словарь: русская строка — ключ; [иврит, английский] ----------
+  const TR = {
+    "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
+    "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
+    "Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.": ["הדף מיועד לרישום אישי ולקשר עם סופרים. הוא אינו קובע כשרות ואינו מחליף סופר, מגיה או רב.", "This page is for record-keeping and contacting sofrim. It does not determine kashrut and does not replace a sofer, a magiah or a rabbi."],
+    "Главная": ["ראשי", "Home"], "Мои святыни": ["הפריטים שלי", "My items"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
+    "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
+    "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
+    "Сегодня": ["היום", "Today"],
+    "Мои мезузы": ["המזוזות שלי", "My mezuzot"], "Мои тфилин": ["התפילין שלי", "My tefillin"],
+    "Записей: {n}": ["רשומות: {n}", "Records: {n}"],
+    "Последняя проверка": ["בדיקה אחרונה", "Last check"], "Последняя запись": ["רשומה אחרונה", "Latest record"], "нет записей": ["אין רשומות", "none recorded"],
+    "Добавьте первую мезузу или тфилин": ["הוסיפו מזוזה או תפילין ראשונים", "Add your first mezuzah or tefillin"],
+    "Запишите, где висит мезуза, кто её писал и когда её проверяли, — и всё это будет под рукой.": ["רשמו היכן קבועה המזוזה, מי כתב אותה ומתי נבדקה — והכול יהיה בהישג יד.", "Note where a mezuzah hangs, who wrote it and when it was checked — and it will all be at hand."],
+    "Добавить мезузу": ["הוספת מזוזה", "Add a mezuzah"], "Добавить тфилин": ["הוספת תפילין", "Add tefillin"], "Добавить запись": ["הוספת רשומה", "Add a record"],
+    "Мезузы по комнатам": ["מזוזות לפי חדרים", "Mezuzot by room"], "Помещение не указано": ["החדר לא צוין", "Room not given"],
+    "Ближайшие напоминания": ["תזכורות קרובות", "Upcoming reminders"], "Последние события": ["אירועים אחרונים", "Recent events"],
+    "Напоминаний нет": ["אין תזכורות", "No reminders"], "Событий пока нет": ["אין עדיין אירועים", "No events yet"],
+    "Весь календарь": ["כל לוח השנה", "Full calendar"],
+    "Выбрать на портале": ["לבחור בפורטל", "Browse the portal"], "Зеркало для тфилин": ["מראה לתפילין", "Tefillin mirror"], "Найти софера": ["למצוא סופר", "Find a sofer"],
+    "Все": ["הכול", "All"], "Мезуза": ["מזוזה", "Mezuzah"], "Тфилин": ["תפילין", "Tefillin"], "Другое": ["אחר", "Other"], "Архив": ["ארכיון", "Archive"],
+    "Поиск по названию или помещению": ["חיפוש לפי שם או חדר", "Search by name or room"],
+    "Записей пока нет": ["אין עדיין רשומות", "No records yet"], "Ничего не найдено": ["לא נמצא דבר", "Nothing found"], "В архиве пусто": ["הארכיון ריק", "The archive is empty"],
+    "Личная запись": ["רשומה אישית", "Personal record"], "Есть паспорт на портале": ["יש דרכון בפורטל", "Has a portal passport"],
+    "← Мои святыни": ["→ הפריטים שלי", "← My items"],
+    "Изменить": ["עריכה", "Edit"], "В архив": ["לארכיון", "Archive"], "Вернуть из архива": ["להחזיר מהארכיון", "Restore"], "Удалить навсегда": ["למחוק לצמיתות", "Delete forever"],
+    "Событие": ["אירוע", "Event"], "Добавить событие": ["הוספת אירוע", "Add an event"], "Напомнить": ["להזכיר", "Remind me"],
+    "Где висит мезуза": ["היכן קבועה המזוזה", "Where the mezuzah hangs"], "Фото двери или косяка — чтобы не путать мезузы между комнатами.": ["תמונת הדלת או המשקוף — כדי לא לבלבל בין מזוזות.", "A photo of the door or doorpost, so the mezuzot are not mixed up."],
+    "Фото": ["תמונה", "Photo"], "Загрузить фото": ["להעלות תמונה", "Upload a photo"], "Убрать фото": ["להסיר תמונה", "Remove the photo"],
+    "Фото сохранено": ["התמונה נשמרה", "Photo saved"], "Фото не прочиталось — выберите снимок jpeg или png": ["התמונה לא נקראה — בחרו תמונת jpeg או png", "The photo could not be read — choose a jpeg or png picture"],
+    "Не сохранилось: в браузере кончилось место. Уберите часть фото.": ["לא נשמר: נגמר המקום בדפדפן. הסירו חלק מהתמונות.", "Not saved: the browser storage is full. Remove some photos."],
+    "Сведения": ["פרטים", "Details"], "Вид": ["סוג", "Kind"], "Софер": ["סופר", "Sofer"], "Ктав": ["כתב", "Ktav"], "Размер": ["גודל", "Size"], "Дата установки": ["תאריך קביעה", "Installed on"], "Дата приобретения": ["תאריך רכישה", "Acquired on"], "Где приобретено": ["היכן נרכש", "Bought from"],
+    "Паспорт на портале": ["דרכון בפורטל", "Portal passport"], "Сведения внёс софер; изменить их здесь нельзя.": ["הפרטים הוזנו על ידי הסופר; אי אפשר לשנותם כאן.", "Entered by the sofer; they cannot be changed here."],
+    "Название на портале": ["השם בפורטל", "Title on the portal"], "Статус": ["סטטוס", "Status"], "Пергамент": ["קלף", "Parchment"], "Чернила": ["דיו", "Ink"], "Проверка": ["בדיקה", "Check"], "Обновлено": ["עודכן", "Updated"], "№ паспорта": ["מס׳ דרכון", "Passport no."],
+    "Готово к продаже": ["מוכן למכירה", "Ready for sale"], "На проверке": ["בבדיקה", "Being checked"], "Передано / Продано": ["נמסר / נמכר", "Handed over / Sold"],
+    "Открыть паспорт на портале": ["לפתוח את הדרכון בפורטל", "Open the passport on the portal"], "Убрать ссылку на паспорт": ["להסיר את הקישור לדרכון", "Remove the passport link"],
+    "Ссылка на паспорт — не подтверждение владения: это пометка для вас.": ["הקישור לדרכון אינו אישור בעלות: זו הערה עבורכם.", "The passport link is not proof of ownership: it is a note for yourself."],
+    "Паспорта сейчас нет на портале — показаны сведения на {date}.": ["הדרכון אינו בפורטל כעת — מוצגים הפרטים נכון ל־{date}.", "The passport is not on the portal now — showing the details as of {date}."],
+    "Личные заметки": ["הערות אישיות", "Private notes"], "Видны только вам.": ["גלויות רק לכם.", "Visible only to you."], "Заметка сохранена": ["ההערה נשמרה", "Note saved"],
+    "История": ["היסטוריה", "History"], "Запись владельца": ["רשומת הבעלים", "Owner's record"],
+    "Запись владельца о проверке — не официальное заключение.": ["רשומת הבעלים על בדיקה אינה אישור רשמי.", "An owner's record of a check is not an official certificate."],
+    "Удалить": ["למחוק", "Delete"], "Удалить это событие?": ["למחוק את האירוע?", "Delete this event?"],
+    "Новая запись": ["רשומה חדשה", "New record"], "Изменить запись": ["עריכת רשומה", "Edit the record"],
+    "Название": ["שם", "Name"], "Напр.: Входная дверь": ["למשל: דלת הכניסה", "E.g. Front door"], "Напр.: Тфилин Раши": ["למשל: תפילין רש״י", "E.g. Rashi tefillin"],
+    "Помещение": ["חדר", "Room"], "Напр.: Прихожая": ["למשל: מבואה", "E.g. Hallway"],
+    "Сохранить": ["לשמור", "Save"], "Отмена": ["ביטול", "Cancel"], "Закрыть": ["לסגור", "Close"],
+    "Запись добавлена": ["הרשומה נוספה", "Record added"], "Запись сохранена": ["הרשומה נשמרה", "Record saved"],
+    "Добавлена запись": ["נוספה רשומה", "Record created"], "Установка": ["קביעה", "Installation"], "Снятие": ["הסרה", "Removal"], "Приобретение": ["רכישה", "Purchase"], "Передача на проверку": ["נמסר לבדיקה", "Sent for checking"], "Проверка завершена": ["הבדיקה הסתיימה", "Check completed"], "Обслуживание / ремонт": ["תחזוקה / תיקון", "Maintenance / repair"], "Перенос в другое помещение": ["העברה לחדר אחר", "Moved to another room"], "Замена ремешков": ["החלפת רצועות", "Straps replaced"], "Другое событие": ["אירוע אחר", "Other event"],
+    "Тип события": ["סוג האירוע", "Event type"], "Дата": ["תאריך", "Date"], "Комментарий": ["הערה", "Comment"], "Кто проверял, что сказал": ["מי בדק ומה אמר", "Who checked and what they said"],
+    "Событие сохранено": ["האירוע נשמר", "Event saved"],
+    "Переместить «{title}» в архив? Запись и история сохранятся.": ["להעביר את ״{title}״ לארכיון? הרשומה וההיסטוריה יישמרו.", "Move “{title}” to the archive? The record and its history are kept."],
+    "Запись в архиве": ["הרשומה בארכיון", "Record archived"], "Запись возвращена": ["הרשומה הוחזרה", "Record restored"],
+    "Удалить «{title}» навсегда вместе с историей и фото? Это нельзя отменить.": ["למחוק את ״{title}״ לצמיתות עם ההיסטוריה והתמונה? אי אפשר לבטל.", "Delete “{title}” forever, with its history and photo? This cannot be undone."],
+    "Запись удалена": ["הרשומה נמחקה", "Record deleted"],
+    "Убрать ссылку на паспорт? Запись у софера и на портале останется как есть.": ["להסיר את הקישור לדרכון? הרשומה אצל הסופר ובפורטל תישאר כפי שהיא.", "Remove the passport link? The sofer's record and the portal stay as they are."],
+    "Ссылка на паспорт убрана": ["הקישור לדרכון הוסר", "Passport link removed"],
+    "Тфилин: благословения и чтение": ["תפילין: ברכות וקריאה", "Tefillin: blessings and readings"],
+    "Тексты и справки ещё не проверены раввином-редактором. Обычаи общин различаются — следуйте обычаю своей общины и спрашивайте своего раввина.": ["הטקסטים וההסברים טרם נבדקו על ידי רב עורך. מנהגי הקהילות שונים — נהגו כמנהג קהילתכם ושאלו את רבכם.", "These texts and notes have not yet been reviewed by a rabbinic editor. Customs differ between communities — follow your own community's custom and ask your rabbi."],
+    "Благословения и Шма": ["ברכות ושמע", "Blessings and Shema"],
+    "На тфилин на руку (шел яд)": ["על תפילין של יד", "On the arm tefillin (shel yad)"],
+    "«Благословен Ты, Г-сподь, Б-г наш, Царь вселенной, Который освятил нас Своими заповедями и заповедал нам возлагать тфилин».": ["", "“Blessed are You, L-rd our G-d, King of the universe, who has sanctified us with His commandments and commanded us to put on tefillin.”"],
+    "На тфилин на голову (шел рош)": ["על תפילין של ראש", "On the head tefillin (shel rosh)"],
+    "«…и заповедал нам заповедь о тфилин». По ашкеназскому обычаю это благословение произносят всегда и после него тихо говорят «Барух шем кевод малхуто леолам ваэд». По сефардскому обычаю и обычаю Хабада его произносят, только если прервались разговором между тфилин руки и головы.": ["למנהג אשכנז מברכים ברכה זו תמיד ואומרים אחריה בלחש ״ברוך שם כבוד מלכותו לעולם ועד״. למנהג הספרדים וחב״ד מברכים אותה רק אם הפסיק בדיבור בין של יד לשל ראש.", "“…and commanded us concerning the mitzvah of tefillin.” In the Ashkenazi custom this blessing is always said, followed quietly by “Baruch shem kevod malchuto le'olam va'ed”. In the Sephardi and Chabad customs it is said only if one spoke between the arm and the head tefillin."],
+    "Шма, первый стих": ["שמע, הפסוק הראשון", "Shema, the first verse"],
+    "«Слушай, Израиль: Г-сподь — Б-г наш, Г-сподь один».": ["", "“Hear, O Israel: the L-rd is our G-d, the L-rd is One.”"],
+    "Тфилин рабейну Там": ["תפילין דרבנו תם", "Rabbeinu Tam tefillin"],
+    "Их надевают те, у кого есть такой обычай, после тфилин Раши и без благословения. Затем обычно читают:": ["מניחים אותן מי שנוהגים כך, אחרי תפילין דרש״י ובלי ברכה. לאחר מכן נוהגים לקרוא:", "Those who have this custom put them on after the Rashi tefillin, without a blessing. Then it is customary to read:"],
+    "Шма — три отрывка": ["קריאת שמע — שלוש פרשיות", "Shema — three passages"],
+    "«Кадеш ли» (Шмот 13:1–10)": ["״קדש לי״ (שמות יג, א–י)", "“Kadesh li” (Shemot 13:1–10)"],
+    "«Веая ки йевиаха» (Шмот 13:11–16)": ["״והיה כי יביאך״ (שמות יג, יא–טז)", "“Vehaya ki yeviacha” (Shemot 13:11–16)"],
+    "Установка мезузы": ["קביעת מזוזה", "Affixing a mezuzah"],
+    "Как ставить мезузу": ["איך קובעים מזוזה", "How to affix a mezuzah"],
+    "Подробно и по порядку — на сайте «Нифлаот»: где нужна мезуза, сторона, высота, благословение, проверка.": ["בפירוט ולפי הסדר — בדף ״קביעת מזוזה״ (באנגלית): היכן נדרשת מזוזה, הצד, הגובה, הברכה והבדיקה.", "In detail and in order — on the “Affixing a mezuzah” page: where a mezuzah is needed, the side, the height, the blessing, checking."],
+    "Открыть «Установку мезузы»": ["לפתוח ״קביעת מזוזה״", "Open “Affixing a mezuzah”"],
+    "Нифлаот": ["נפלאות", "Niflaot"],
+    "Аккаунт «Нифлаот»": ["חשבון ״נפלאות״", "Niflaot account"],
+    "Вы вошли как {nick}. Записи хранятся в вашем аккаунте «Нифлаот» и видны на всех ваших устройствах. Фото остаются на этом устройстве.": ["נכנסתם בשם {nick}. הרשומות נשמרות בחשבון ״נפלאות״ שלכם וזמינות בכל המכשירים שלכם. התמונות נשארות במכשיר זה.", "You are signed in as {nick}. Your records are kept in your Niflaot account and are on all your devices. Photos stay on this device."],
+    "Записи сейчас только в этом браузере. Войдите в «Нифлаот» — и они будут храниться в вашем аккаунте и появятся на всех ваших устройствах.": ["הרשומות כעת רק בדפדפן זה. היכנסו ל״נפלאות״ — והן יישמרו בחשבונכם ויופיעו בכל המכשירים שלכם.", "Your records are only in this browser for now. Sign in to Niflaot and they will be kept in your account and appear on all your devices."],
+    "Аккаунт ещё не подтверждён — до подтверждения записи остаются в этом браузере.": ["החשבון טרם אושר — עד האישור הרשומות נשארות בדפדפן זה.", "The account is not confirmed yet — until then the records stay in this browser."],
+    "Войти в «Нифлаот»": ["להיכנס ל״נפלאות״", "Sign in to Niflaot"],
+    "Синхронизировать сейчас": ["לסנכרן עכשיו", "Sync now"],
+    "Синхронизировано в {time}": ["סונכרן ב־{time}", "Synced at {time}"],
+    "Синхронизация…": ["מסנכרן…", "Syncing…"],
+    "Не удалось синхронизировать — записи на устройстве целы, попробуем ещё раз.": ["הסנכרון נכשל — הרשומות במכשיר שלמות, ננסה שוב.", "Could not sync — the records on this device are safe; we will try again."],
+    "Записей слишком много для аккаунта — они остаются на этом устройстве.": ["יש יותר מדי רשומות לחשבון — הן נשארות במכשיר זה.", "Too many records for the account — they stay on this device."],
+    "Записи только на этом устройстве.": ["הרשומות רק במכשיר זה.", "Records are on this device only."],
+    "Копия записей в файле": ["עותק הרשומות בקובץ", "A copy of your records in a file"],
+    "Копия в файле — с фотографиями. Загрузка копии заменяет нынешние записи.": ["העותק בקובץ כולל תמונות. טעינת עותק מחליפה את הרשומות הנוכחיות.", "The file copy includes photos. Loading a copy replaces the current records."],
+    "Удалить все записи, историю, фото и напоминания? Они удалятся и из аккаунта, на всех устройствах. Это нельзя отменить.": ["למחוק את כל הרשומות, ההיסטוריה, התמונות והתזכורות? הן יימחקו גם מהחשבון, בכל המכשירים. אי אפשר לבטל.", "Delete all records, history, photos and reminders? They are deleted from the account too, on all devices. This cannot be undone."],
+    "Справочник": ["מדריך", "Reference"], "Источник": ["מקור", "Source"], "Проверка раввином: ожидается": ["בדיקת רב: ממתין", "Rabbinic review: pending"],
+    "Где и как крепят мезузу": ["היכן וכיצד קובעים מזוזה", "Where and how a mezuzah is affixed"],
+    "Мезузу крепят на правый косяк по ходу входа в помещение, в начале верхней трети высоты проёма. О наклоне, о комнатах, где мезуза не нужна, и о благословении спросите раввина.": ["קובעים את המזוזה במזוזת הפתח הימנית לנכנס, בתחילת השליש העליון של גובה הפתח. על ההטיה, על חדרים הפטורים ועל הברכה — שאלו רב.", "A mezuzah is affixed to the right doorpost as one enters, at the start of the upper third of the doorway's height. Ask a rabbi about the slant, rooms that are exempt, and the blessing."],
+    "Шулхан Арух, Йоре Деа 289": ["שולחן ערוך, יורה דעה רפט", "Shulchan Aruch, Yoreh De'ah 289"],
+    "Как беречь тфилин": ["כיצד שומרים על תפילין", "Looking after tefillin"],
+    "Держите тфилин в футляре и мешочке, берегите от влаги, жары и прямого солнца, не оставляйте в машине. Если краска на ремешках или коробочках стёрлась либо изменились углы коробочек — покажите соферу.": ["שמרו את התפילין בנרתיק ובשקית, הרחק מלחות, מחום ומשמש ישירה, ואל תשאירו אותן ברכב. אם הצבע ברצועות או בבתים דהה או שהריבוע נפגם — הראו לסופר.", "Keep tefillin in their cases and bag, away from damp, heat and direct sun; do not leave them in a car. If the paint on the straps or boxes has worn or the corners have lost their shape, show them to a sofer."],
+    "Шулхан Арух, Орах Хаим 32–33": ["שולחן ערוך, אורח חיים לב–לג", "Shulchan Aruch, Orach Chaim 32–33"],
+    "Кто такой софер и зачем нужен магиа": ["מי הוא סופר ולשם מה מגיה", "Who is a sofer and why a magiah"],
+    "Софер пишет свитки Торы, тфилин и мезузы (СТаМ) от руки на пергаменте. Магиа — проверяющий: он независимо читает написанное буква за буквой. Паспорт на портале показывает то, что внёс софер или проверяющий.": ["הסופר כותב ספרי תורה, תפילין ומזוזות (סת״ם) ביד על קלף. המגיה בודק את הכתוב אות אחר אות באופן בלתי תלוי. הדרכון בפורטל מציג את מה שהזין הסופר או המגיה.", "A sofer writes Torah scrolls, tefillin and mezuzot (STaM) by hand on parchment. A magiah is a checker who independently reads the writing letter by letter. A portal passport shows what the sofer or the checker entered."],
+    "Справка редакции": ["הערת המערכת", "Editors' note"],
+    "Напоминания": ["תזכורות", "Reminders"], "Новое напоминание": ["תזכורת חדשה", "New reminder"], "Изменить напоминание": ["עריכת תזכורת", "Edit the reminder"],
+    "Напоминания показываются на этой странице; уведомления на телефон пока не приходят.": ["התזכורות מוצגות בדף זה; התראות לטלפון עדיין אינן נשלחות.", "Reminders are shown on this page; phone notifications are not sent yet."],
+    "Что напомнить": ["מה להזכיר", "What to remind"], "Напр.: Уточнить у софера про проверку": ["למשל: לברר אצל הסופר על בדיקה", "E.g. Ask the sofer about a check"],
+    "Тип": ["סוג", "Type"], "Проверить / уточнить": ["לבדוק / לברר", "Check / ask"], "Визит к соферу": ["ביקור אצל הסופר", "Visit to the sofer"], "Личная задача": ["משימה אישית", "Personal task"], "Учебная задача": ["משימת לימוד", "Study task"], "Еврейская дата": ["תאריך עברי", "Jewish date"],
+    "К чему относится": ["למה שייך", "Related to"], "Ни к чему": ["לא משויך", "Nothing"],
+    "Выполнено": ["בוצע", "Done"], "Вернуть": ["להחזיר", "Reopen"], "Отложить на неделю": ["לדחות בשבוע", "Snooze a week"],
+    "Напоминание сохранено": ["התזכורת נשמרה", "Reminder saved"], "Отложено до {date}": ["נדחה ל־{date}", "Snoozed until {date}"], "Удалить напоминание?": ["למחוק את התזכורת?", "Delete the reminder?"],
+    "дата прошла": ["התאריך עבר", "date has passed"], "Завершённые": ["שהושלמו", "Completed"],
+    "Соферы и портал изделий": ["סופרים ופורטל סת״ם", "Sofrim and the STaM portal"],
+    "Каталог и заявки — на портале: там паспорт каждого изделия и кнопка «Оставить заявку».": ["הקטלוג והפניות — בפורטל: שם הדרכון של כל פריט וכפתור ״להשאיר פנייה״.", "The catalogue and requests live on the portal: every item has a passport and a “Leave a request” button there."],
+    "Открыть портал": ["לפתוח את הפורטל", "Open the portal"],
+    "Мои соферы": ["הסופרים שלי", "My sofrim"], "Все соферы портала": ["כל סופרי הפורטל", "All portal sofrim"], "Изделий на портале: {n}": ["פריטים בפורטל: {n}", "Items on the portal: {n}"],
+    "Страница софера": ["דף הסופר", "Sofer's page"], "В избранное": ["למועדפים", "Add to favourites"], "Убрать из избранного": ["להסיר מהמועדפים", "Remove from favourites"],
+    "Новое на портале": ["חדש בפורטל", "New on the portal"], "Паспорт": ["דרכון", "Passport"], "По запросу": ["לפי בקשה", "On request"],
+    "Загрузка…": ["טוען…", "Loading…"], "Портал не отвечает. Проверьте интернет.": ["הפורטל אינו מגיב. בדקו את החיבור לאינטרנט.", "The portal is not responding. Check your connection."], "Повторить": ["לנסות שוב", "Retry"],
+    "Эта копия страницы не подключена к порталу.": ["עותק זה של הדף אינו מחובר לפורטל.", "This copy of the page is not connected to the portal."],
+    "На портале пока нет соферов.": ["אין עדיין סופרים בפורטל.", "There are no sofrim on the portal yet."],
+    "Добавить в «Мой еврейский дом»?": ["להוסיף ל״הבית היהודי שלי״?", "Add to “My Jewish Home”?"],
+    "Будет создана личная запись со ссылкой на паспорт. Софер не узнаёт об этом, и ваши заметки ему не передаются.": ["תיווצר רשומה אישית עם קישור לדרכון. הסופר אינו יודע על כך, וההערות שלכם אינן נמסרות לו.", "A personal record linked to the passport will be created. The sofer is not told, and your notes are not shared with them."],
+    "Добавить": ["להוסיף", "Add"], "Изделие добавлено в ваш дом": ["הפריט נוסף לבית שלכם", "The item is added to your home"],
+    "Это изделие уже есть в ваших записях": ["הפריט כבר נמצא ברשומות שלכם", "This item is already in your records"],
+    "Такого изделия на портале нет": ["אין פריט כזה בפורטל", "There is no such item on the portal"],
+    "Добавлено по паспорту портала": ["נוסף לפי דרכון הפורטל", "Added from the portal passport"],
+    "Имя": ["שם", "Name"], "Как к вам обращаться": ["איך לפנות אליכם", "How to address you"], "Имя сохранено": ["השם נשמר", "Name saved"],
+    "Скачать копию": ["להוריד עותק", "Download a copy"], "Загрузить копию": ["לטעון עותק", "Load a copy"], "Удалить все записи": ["למחוק את כל הרשומות", "Delete all records"],
+    "Копия скачана": ["העותק הורד", "Copy downloaded"], "Копия загружена": ["העותק נטען", "Copy loaded"], "Файл не подходит: это не копия «Моего еврейского дома»": ["הקובץ אינו מתאים: זה אינו עותק של ״הבית היהודי שלי״", "The file does not fit: it is not a “My Jewish Home” copy"],
+    "Заменить все нынешние записи записями из файла?": ["להחליף את כל הרשומות הנוכחיות ברשומות מהקובץ?", "Replace all current records with those from the file?"],
+    "Все записи удалены": ["כל הרשומות נמחקו", "All records deleted"],
+    "Головной тфилин ставят по центру — посередине между глазами — и выше линии роста волос, не на лбу. Пунктир — середина кадра.": ["תפילין של ראש מניחים באמצע — בין העיניים — ומעל קו שורשי השיער, לא על המצח. הקו המקווקו — אמצע התמונה.", "The head tefillin sits in the centre — midway between the eyes — and above the hairline, not on the forehead. The dashed line is the middle of the picture."],
+    "Камера не открылась. Разрешите странице доступ к камере.": ["המצלמה לא נפתחה. אשרו לדף גישה למצלמה.", "The camera did not open. Allow this page to use the camera."],
+    "Зеркало": ["מראה", "Mirror"], "Благословения": ["ברכות", "Blessings"],
+    "Сделано софером для тех, кто пользуется его работой.": ["נעשה בידי סופר עבור מי שמשתמשים במלאכתו.", "Made by a sofer for those who use his work."],
+  };
+  const LANGS = { ru: "Рус", he: "עב", en: "EN" };
+  const LANG_KEY = "niflaot:home-lang", STORE_KEY = "niflaot:home", PHOTOS_KEY = "niflaot:home-photos";
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
+  let lang = (() => {
+    const q = new URLSearchParams(location.search).get("lang");
+    const nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
+    const site = ls.get("niflaot:lang");   // язык «Нифлаот»: немецкий — английская страница, украинский — русская
+    const pick = q || ls.get(LANG_KEY) || (site === "uk" ? "ru" : site === "de" ? "en" : site) || (["ru", "uk", "be", "kk"].includes(nav) ? "ru" : nav === "he" || nav === "iw" ? "he" : "en");
+    return LANGS[pick] ? pick : "ru";
+  })();
+  const T = (s, vars) => {
+    const tr = TR[s];
+    let out = lang === "ru" || !tr ? s : tr[lang === "he" ? 0 : 1] ?? s;   // пустой перевод — строка в этом языке не нужна
+    if (vars) for (const [k, v] of Object.entries(vars)) out = out.replaceAll(`{${k}}`, v);
+    return out;
+  };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = id => document.getElementById(id);
+
+  // ---------- портал ----------
+  const meta = n => (document.querySelector(`meta[name="${n}"]`)?.content || "").trim();
+  const API = meta("portal-api").replace(/\/+$/, "");
+  const PORTAL = new URL(meta("portal-page") || "../", location.href).toString();
+  const portalUrl = q => { const u = new URL(PORTAL); for (const [k, v] of Object.entries({ ...q, lang })) if (v) u.searchParams.set(k, v); return u.toString(); };
+  // «Установка мезузы» — страница ґалахи на сайте «Нифлаот» (ru, en, de; на иврите её нет — открывается английская)
+  const mezuzahGuide = () => "/" + (lang === "ru" ? "" : "en/") + "mezuzah/";
+  let portal = null, portalState = API ? "idle" : "off";   // idle | loading | ok | error | off
+  async function loadPortal(force) {
+    if (!API || portalState === "loading" || (portalState === "ok" && !force)) return portal;
+    portalState = "loading";
+    try {
+      const r = await fetch(API + "/api/portal", { headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(String(r.status));
+      const d = await r.json();
+      portal = { items: Array.isArray(d.items) ? d.items : [], sofers: Array.isArray(d.sofers) ? d.sofers : [] };
+      portalState = "ok";
+      refreshSnapshots();
+    } catch { portalState = "error"; }
+    const tab = route().tab;   // экран с данными портала перерисовывается, если человек в эту секунду ничего не вводит
+    if (tab === "sofrim" || (tab === "item" && !/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName || "") && $("modal").classList.contains("hidden"))) render();
+    return portal;
+  }
+  const typeOf = s => /мезуз|mezuz|מזוז/i.test(s || "") ? "mezuzah" : /тфил|тефил|tefil|תפיל/i.test(s || "") ? "tefillin" : "other";
+  const snapshot = p => ({ id: p.id, title: p.title || "", type: p.type || "", status: p.status || "", klaf: p.klaf_batch_id || "", dio: p.dio_batch_id || "", magia: p.magia_summary || "",
+    updated: p.updated_at || "", sofer: p.sofer_name || "", soferSlug: p.sofer_slug || "", seen: today() });
+  function refreshSnapshots() {   // паспорт в записи обновляется с портала; личные поля не трогаются
+    let changed = false;
+    for (const it of state.items) {
+      if (!it.portal) continue;
+      const p = portal.items.find(x => x.id === it.portal.id);
+      it.portal.gone = !p;
+      if (p) { const next = snapshot(p), same = o => JSON.stringify({ ...o, seen: "", gone: false }); if (same(next) !== same(it.portal)) { it.portal = next; changed = true; } else it.portal.gone = false; }
+    }
+    if (changed) ls.set(STORE_KEY, JSON.stringify(state));   // без отметки правки: это не правка владельца
+  }
+
+  // ---------- записи владельца ----------
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const uid = p => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const blank = () => ({ v: 1, name: "", nu: 0, items: [], reminders: [], del: {}, favSofers: [], fu: 0 });
+  const stamp = x => typeof x === "number" && isFinite(x) && x > 0 ? x : 0;   // время правки, мс: по нему сходятся копии разных устройств
+  function clean(raw) {   // всё, что читается из хранилища или из файла копии, приводится к ожидаемому виду
+    const s = blank(), str = (x, n = 200) => typeof x === "string" ? x.slice(0, n) : "", date = x => /^\d{4}-\d\d-\d\d$/.test(x) ? x : "";
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return null;
+    s.name = str(raw.name, 60); s.nu = stamp(raw.nu); s.fu = stamp(raw.fu);
+    if (raw.del && typeof raw.del === "object") for (const [id, at] of Object.entries(raw.del).slice(-2000)) if (id.length <= 60 && stamp(at)) s.del[id] = at;
+    s.items = raw.items.filter(i => i && typeof i === "object").slice(0, 500).map(i => ({
+      id: str(i.id, 60) || uid("it"), u: stamp(i.u), xe: (Array.isArray(i.xe) ? i.xe : []).filter(x => typeof x === "string" && x.length <= 60).slice(-500), type: ["mezuzah", "tefillin", "other"].includes(i.type) ? i.type : "other",
+      title: str(i.title, 120) || "—", room: str(i.room, 120), sofer: str(i.sofer, 120), from: str(i.from, 120), size: str(i.size, 60), ktav: str(i.ktav, 60),
+      date: date(i.date), notes: str(i.notes, 4000), archived: !!i.archived,
+      portal: i.portal && typeof i.portal === "object" && /^[A-Za-z0-9_\-]{1,64}$/.test(i.portal.id) ? {
+        id: i.portal.id, title: str(i.portal.title), type: str(i.portal.type), status: str(i.portal.status, 20), klaf: str(i.portal.klaf), dio: str(i.portal.dio),
+        magia: str(i.portal.magia, 2000), updated: str(i.portal.updated, 40), sofer: str(i.portal.sofer), soferSlug: /^[a-z0-9\-]{2,40}$/.test(i.portal.soferSlug) ? i.portal.soferSlug : "", seen: date(i.portal.seen), gone: !!i.portal.gone } : null,
+      events: (Array.isArray(i.events) ? i.events : []).filter(e => e && typeof e === "object").slice(0, 1000).map(e => ({ id: str(e.id, 60) || uid("ev"), type: str(e.type, 80), date: date(e.date) || today(), note: str(e.note, 2000) })),
+    }));
+    s.reminders = (Array.isArray(raw.reminders) ? raw.reminders : []).filter(r => r && typeof r === "object").slice(0, 1000).map(r => ({
+      id: str(r.id, 60) || uid("rem"), u: stamp(r.u), itemId: str(r.itemId, 60), title: str(r.title, 200) || "—", date: date(r.date) || today(), type: str(r.type, 80), done: !!r.done }));
+    s.favSofers = (Array.isArray(raw.favSofers) ? raw.favSofers : []).filter(x => typeof x === "string" && /^[a-z0-9\-]{2,40}$/.test(x)).slice(0, 200);
+    return s;
+  }
+  const readState = () => { try { return clean(JSON.parse(ls.get(STORE_KEY))) || blank(); } catch { return blank(); } };
+  let state = readState();
+  const full = () => toast(T("Не сохранилось: в браузере кончилось место. Уберите часть фото."));
+  const save = () => { const ok = ls.set(STORE_KEY, JSON.stringify(state)); if (ok) syncSoon(); else full(); return ok; };
+  const touch = x => { x.u = Date.now(); return x; };
+  const forget = id => { state.del[id] = Date.now(); };   // удалённое не вернётся с другого устройства
+  // фото — только на этом устройстве: номер записи → картинка
+  const PHOTO_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const cleanPhotos = raw => Object.fromEntries(Object.entries(raw && typeof raw === "object" ? raw : {}).filter(([k, v]) => k.length <= 60 && PHOTO_RE.test(v)).slice(0, 500));
+  let photos = (() => { try { return cleanPhotos(JSON.parse(ls.get(PHOTOS_KEY))); } catch { return {}; } })();
+  const savePhotos = () => { const ok = ls.set(PHOTOS_KEY, JSON.stringify(photos)); if (!ok) full(); return ok; };
+  const itemById = id => state.items.find(i => i.id === id);
+  const live = () => state.items.filter(i => !i.archived);
+  const sortedEvents = it => [...it.events].sort((a, b) => b.date.localeCompare(a.date));
+  const CHECK_DONE = "Проверка завершена";
+  const EVENTS = { mezuzah: ["Установка", "Снятие", "Передача на проверку", CHECK_DONE, "Обслуживание / ремонт", "Перенос в другое помещение", "Другое событие"],
+    tefillin: ["Приобретение", "Передача на проверку", CHECK_DONE, "Обслуживание / ремонт", "Замена ремешков", "Другое событие"],
+    other: ["Приобретение", "Передача на проверку", CHECK_DONE, "Обслуживание / ремонт", "Другое событие"] };
+  const REM_TYPES = ["Проверить / уточнить", "Визит к соферу", "Личная задача", "Учебная задача", "Еврейская дата"];
+  const TYPE_RU = { mezuzah: "Мезуза", tefillin: "Тфилин", other: "Другое" };
+  const GLYPH = { mezuzah: "מ", tefillin: "ת", other: "ס" };
+  const STATUS_RU = { ready: "Готово к продаже", magia: "На проверке", sold: "Передано / Продано" };
+
+  // Заменить все записи (загрузка копии, «Удалить все»): прежние помечаются удалёнными — иначе аккаунт вернул бы их обратно,
+  // а новые получают новые номера — иначе их стёрла бы отметка об удалении записи с тем же номером.
+  function replaceAll(next, pics) {
+    const now = Date.now(), del = { ...state.del }, ids = {}, newPhotos = {};
+    for (const x of [...state.items, ...state.reminders]) del[x.id] = now;
+    for (const it of next.items) { const id = uid("it"); ids[it.id] = id; if (pics[it.id]) newPhotos[id] = pics[it.id]; it.id = id; it.u = now; it.xe = []; for (const e of it.events) e.id = uid("ev"); }
+    for (const r of next.reminders) { r.id = uid("rem"); r.u = now; r.itemId = ids[r.itemId] || ""; }
+    const old = [state, photos];
+    state = { ...next, del, nu: now, fu: now }; photos = newPhotos;
+    if (savePhotos() && save()) return true;
+    [state, photos] = old; savePhotos(); return false;
+  }
+
+  // ---------- аккаунт «Нифлаот»: записи вошедшего хранятся на сервере аккаунтов вместе с остальным прогрессом ----------
+  // Вход — на самом сайте (`#/account`); здесь читается его сессия (`niflaot:account`). Страница шлёт серверу только свой ключ,
+  // сервер сам сливает его с тем, что в аккаунте (mergeHome), и отдаёт итог — он и становится записями этого устройства.
+  const ACC = meta("account-api").replace(/\/+$/, "");
+  const session = () => { try { const a = JSON.parse(ls.get("niflaot:account")); return a && typeof a.token === "string" && a.me && a.me.user ? a : null; } catch { return null; } };
+  const typing = () => /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName || "") || !$("modal").classList.contains("hidden");
+  let syncInfo = { at: 0, ok: null, big: false, busy: false }, serverHome = null, syncTimer;
+  const syncSoon = () => { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 2500); };
+  async function sync() {
+    const a = session();
+    if (!ACC || !a || !a.me.user.active || syncInfo.busy) return;
+    syncInfo.busy = true; if (route().tab === "profile" && !typing()) render();
+    try {
+      if (serverHome === null) serverHome = !!(await (await fetch(ACC + "/account/config")).json()).home;
+      if (!serverHome) throw new Error("server");   // сервер ещё не умеет хранить записи «Дома»
+      const sent = JSON.stringify(state), h = { Authorization: "Bearer " + a.token, "Content-Type": "application/json" };
+      let r = await fetch(ACC + "/account/progress", { method: "PUT", headers: h, body: JSON.stringify({ data: { [STORE_KEY]: sent } }) });
+      if (!r.ok) { syncInfo.big = r.status === 413; throw new Error(String(r.status)); }
+      r = await fetch(ACC + "/account/progress", { headers: h });
+      if (!r.ok) throw new Error(String(r.status));
+      const remote = (await r.json()).data?.[STORE_KEY];
+      // пока шёл обмен, запись могли править — тогда итог придёт со следующим обменом
+      if (typeof remote === "string" && remote !== sent && JSON.stringify(state) === sent && !typing()) {
+        const next = clean(JSON.parse(remote));
+        if (next) { state = next; ls.set(STORE_KEY, JSON.stringify(state)); if (portal) refreshSnapshots(); }
+      }
+      syncInfo = { at: Date.now(), ok: true, big: false, busy: false };
+    } catch { syncInfo = { at: Date.now(), ok: false, big: syncInfo.big, busy: false }; }
+    if (!typing()) render();
+  }
+  // записи изменились в другой вкладке (сам сайт «Нифлаот» тоже синхронизирует этот ключ)
+  window.addEventListener("storage", e => { if (e.key === STORE_KEY && e.newValue !== JSON.stringify(state)) { state = readState(); if (!typing()) render(); } if (e.key === "niflaot:account" && !typing()) render(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+
+  // ---------- даты ----------
+  const loc = () => ({ ru: "ru-RU", he: "he-IL", en: "en-GB" }[lang]);
+  const asDate = s => new Date(s + "T12:00:00");
+  const fmtDate = s => { if (!s) return "—"; try { return new Intl.DateTimeFormat(loc(), { day: "numeric", month: "short", year: "numeric" }).format(asDate(s.slice(0, 10))); } catch { return s; } };
+  const hebDate = s => {   // день, месяц и год еврейского календаря — без «г.» и обозначения эры
+    try {
+      const parts = new Intl.DateTimeFormat((lang === "he" ? "he" : lang === "ru" ? "ru" : "en") + "-u-ca-hebrew", { day: "numeric", month: "long", year: "numeric" }).formatToParts(asDate(s));
+      const g = k => parts.find(x => x.type === k)?.value || "";
+      return g("day") && g("month") && g("year") ? `${g("day")} ${g("month")} ${g("year")}` : "";
+    } catch { return ""; }
+  };
+
+  // ---------- мелочи интерфейса ----------
+  let toastTimer;
+  function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 3500); }
+  let mirrorStream = null, lastFocus = null;
+  function openModal(html) {
+    lastFocus = document.activeElement;
+    $("modalBody").innerHTML = html; $("modal").classList.remove("hidden");
+    ($("modalBody").querySelector("input:not([type=hidden]), select, textarea, button") || $("modalBody")).focus();
+  }
+  function closeModal() {
+    if (mirrorStream) { mirrorStream.getTracks().forEach(tr => tr.stop()); mirrorStream = null; }
+    $("modal").classList.add("hidden"); $("modalBody").innerHTML = "";
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  const glyph = (it, cls = "") => `<span class="glyph ${it.type === "tefillin" ? "t" : ""} ${cls}" aria-hidden="true">${photos[it.id] ? `<img src="${esc(photos[it.id])}" alt="" />` : GLYPH[it.type]}</span>`;
+  const opt = (v, label, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(label)}</option>`;
+  const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
+
+  // ---------- адрес: #/раздел/номер ----------
+  const TABS = [["", "Главная", "⌂"], ["items", "Мои святыни", "מ"], ["study", "Учёба", "✡"], ["calendar", "Календарь", "◷"], ["sofrim", "Соферы", "✎"], ["profile", "Профиль", "☺"]];
+  const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
+  const go = h => { if (location.hash === h) render(); else location.hash = h; };
+  let filter = "all", query = "", evFilter = "";
+
+  // ---------- экраны ----------
+  function viewHome() {
+    const items = live(), mez = items.filter(i => i.type === "mezuzah"), tef = items.filter(i => i.type === "tefillin");
+    const pending = state.reminders.filter(r => !r.done).sort((a, b) => a.date.localeCompare(b.date));
+    const events = items.flatMap(it => it.events.map(e => ({ ...e, it }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+    const lastCheck = list => list.flatMap(i => i.events.filter(e => e.type === CHECK_DONE).map(e => e.date)).sort().pop();
+    const lastEvent = list => list.flatMap(i => i.events.map(e => e.date)).sort().pop();
+    const tile = (type, title, list) => `
+      <button class="card" data-go="#/items" data-filter="${type}">
+        <span class="line"><span class="glyph ${type === "tefillin" ? "t" : ""}" aria-hidden="true">${GLYPH[type]}</span>
+          <span style="flex:1;min-width:0"><b class="serif" style="font-size:22px;display:block">${T(title)}</b><span class="small muted">${T("Записей: {n}", { n: list.length })}</span></span><span class="muted" aria-hidden="true">${lang === "he" ? "←" : "→"}</span></span>
+        <span class="small muted" style="display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">${T("Последняя проверка")}: ${lastCheck(list) ? fmtDate(lastCheck(list)) : T("нет записей")} · ${T("Последняя запись")}: ${lastEvent(list) ? fmtDate(lastEvent(list)) : "—"}</span>
+      </button>`;
+    const hd = hebDate(today());
+    return `<div class="stack">
+      <div><h1>${state.name ? esc(T("Шалом, {name}", { name: state.name })) : T("Шалом")}</h1>
+        <p class="muted" style="margin-top:4px">${T("Учёт ваших мезуз и тфилин")}${hd ? ` · ${T("Сегодня")}: <span>${esc(hd)}</span>` : ""}</p></div>
+      ${items.length ? `<div class="grid2">${tile("mezuzah", "Мои мезузы", mez)}${tile("tefillin", "Мои тфилин", tef)}</div>` : `
+        <div class="card empty"><span class="glyph" aria-hidden="true">מ</span><h2>${T("Добавьте первую мезузу или тфилин")}</h2>
+          <p class="muted" style="margin:8px auto 16px;max-width:460px">${T("Запишите, где висит мезуза, кто её писал и когда её проверяли, — и всё это будет под рукой.")}</p>
+          <div class="row" style="justify-content:center"><button class="primary" data-add="mezuzah">${T("Добавить мезузу")}</button><button data-add="tefillin">${T("Добавить тфилин")}</button></div></div>`}
+      ${items.length && !session() ? `<p class="small muted">${T("Записи только на этом устройстве.")} <a href="#/profile" style="font-weight:600">${T("Войти в «Нифлаот»")}</a></p>` : ""}
+      ${mez.length ? `<details class="card"><summary>${T("Мезузы по комнатам")} (${mez.length})</summary><div class="grid2" style="gap:8px">
+        ${mez.map(m => `<a class="li" href="#/item/${esc(m.id)}"><div class="line">${glyph(m)}<div><b class="cut" style="display:block">${esc(m.room || T("Помещение не указано"))}</b><span class="small muted cut" style="display:block">${esc(m.title)}</span></div></div></a>`).join("")}</div></details>` : ""}
+      ${items.length || pending.length ? `<details class="card" ${pending.length ? "open" : ""}><summary>${T("Ближайшие напоминания")} (${pending.length})</summary><div class="list">
+        ${pending.slice(0, 3).map(remRow).join("") || `<p class="small muted">${T("Напоминаний нет")}</p>`}
+        <p><a href="#/calendar" class="small" style="font-weight:600">${T("Весь календарь")}</a></p></div></details>` : ""}
+      ${events.length ? `<details class="card"><summary>${T("Последние события")} (${events.length})</summary><div class="list">
+        ${events.map(e => `<a class="li" href="#/item/${esc(e.it.id)}"><div class="cut">${esc(T(e.type))} · ${esc(e.it.title)}</div><span class="small muted" style="flex:none">${fmtDate(e.date)}</span></a>`).join("")}</div></details>` : ""}
+      <div class="row">
+        ${items.length ? `<button class="primary" data-add="mezuzah">+ ${T("Добавить запись")}</button>` : ""}
+        <a class="btn" href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Выбрать на портале")}</a>
+        <button data-mirror>${T("Зеркало для тфилин")}</button>
+        <a class="btn" href="#/sofrim">${T("Найти софера")}</a>
+      </div></div>`;
+  }
+
+  function itemsList() {
+    const q = query.trim().toLowerCase();
+    const list = state.items.filter(i => (filter === "archive" ? i.archived : !i.archived && (filter === "all" || i.type === filter)) &&
+      (!q || i.title.toLowerCase().includes(q) || i.room.toLowerCase().includes(q)));
+    if (!list.length) {
+      const none = !q && filter === "all";
+      return `<div class="card empty"><span class="glyph" aria-hidden="true">מ</span><h3>${T(q ? "Ничего не найдено" : filter === "archive" ? "В архиве пусто" : "Записей пока нет")}</h3>
+        ${none ? `<p class="muted" style="margin:8px 0 16px">${T("Запишите, где висит мезуза, кто её писал и когда её проверяли, — и всё это будет под рукой.")}</p><button class="primary" data-add="mezuzah">${T("Добавить запись")}</button>` : ""}</div>`;
+    }
+    return `<div class="grid2">${list.map(it => {
+      const ev = sortedEvents(it)[0], rem = state.reminders.filter(r => !r.done && r.itemId === it.id).sort((a, b) => a.date.localeCompare(b.date))[0];
+      return `<a class="card" href="#/item/${esc(it.id)}">
+        <span class="line">${glyph(it)}<span style="flex:1;min-width:0"><b class="serif cut" style="font-size:21px;display:block">${esc(it.title)}</b>
+          <span class="small muted cut" style="display:block">${T(TYPE_RU[it.type])}${it.room ? " · " + esc(it.room) : ""}</span></span></span>
+        <span class="row small muted" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+          ${it.portal ? `<span class="badge ok">${T("Есть паспорт на портале")}</span>` : ""}
+          <span>${ev ? `${esc(T(ev.type))}, ${fmtDate(ev.date)}` : "—"}</span>${rem ? `<span>◷ ${fmtDate(rem.date)}</span>` : ""}</span></a>`;
+    }).join("")}</div>`;
+  }
+  function viewItems() {
+    const seg = [["all", "Все"], ["mezuzah", "Мезуза"], ["tefillin", "Тфилин"], ["other", "Другое"], ["archive", "Архив"]];
+    return `<div class="stack">
+      <div class="row between"><h1>${T("Мои святыни")}</h1><button class="primary" data-add="${filter === "tefillin" || filter === "other" ? filter : "mezuzah"}">+ ${T("Добавить запись")}</button></div>
+      <div class="row"><input id="search" type="search" style="flex:1 1 220px" value="${esc(query)}" placeholder="${T("Поиск по названию или помещению")}" aria-label="${T("Поиск по названию или помещению")}" />
+        <div class="seg">${seg.map(([k, l]) => `<button data-filter="${k}" class="${filter === k ? "on" : ""}" aria-pressed="${filter === k}">${T(l)}</button>`).join("")}</div></div>
+      <div id="itemsList">${itemsList()}</div></div>`;
+  }
+
+  function passportBox(it) {
+    const p = it.portal;
+    return `<div class="sub"><p class="kicker">${T("Паспорт на портале")}</p>
+      <dl class="facts">
+        ${fact(T("Название на портале"), esc(p.title))}${fact(T("Вид"), esc(p.type))}${fact(T("Софер"), esc(p.sofer))}
+        ${fact(T("Статус"), STATUS_RU[p.status] ? T(STATUS_RU[p.status]) : "")}
+        ${fact(`${T("Пергамент")} <span class="he">קלף</span>`, esc(p.klaf))}${fact(`${T("Чернила")} <span class="he">דיו</span>`, esc(p.dio))}
+        ${fact(T("Обновлено"), p.updated ? fmtDate(p.updated) : "")}${fact(T("№ паспорта"), `<span dir="ltr">${esc(p.id)}</span>`)}
+      </dl>
+      ${p.magia ? `<p class="small" style="margin-top:10px"><b>${T("Проверка")} <span class="he">מגיה</span>:</b> ${esc(p.magia)}</p>` : ""}
+      <p class="small muted" style="margin-top:10px">${p.gone ? T("Паспорта сейчас нет на портале — показаны сведения на {date}.", { date: fmtDate(p.seen) }) + " " : ""}${T("Сведения внёс софер; изменить их здесь нельзя.")} ${T("Ссылка на паспорт — не подтверждение владения: это пометка для вас.")}</p>
+      <div class="row" style="margin-top:10px">${p.gone ? "" : `<a class="btn sm" href="${esc(portalUrl({ item: p.id }))}" target="_blank" rel="noopener">${T("Открыть паспорт на портале")}</a>`}
+        ${p.soferSlug ? `<a class="btn sm" href="${esc(portalUrl({ sofer: p.soferSlug }))}" target="_blank" rel="noopener">${T("Страница софера")}</a>` : ""}
+        <button class="sm" data-unlink="${esc(it.id)}">${T("Убрать ссылку на паспорт")}</button></div></div>`;
+  }
+  function viewItem(id) {
+    const it = itemById(id);
+    if (!it) return viewItems();
+    const types = [...new Set(it.events.map(e => e.type))];
+    if (!types.includes(evFilter)) evFilter = "";
+    const events = sortedEvents(it).filter(e => !evFilter || e.type === evFilter);
+    return `<div class="stack">
+      <p><a href="#/items" style="font-weight:600;text-decoration:none">${T("← Мои святыни")}</a></p>
+      <div class="card stack">
+        <div class="row between" style="align-items:flex-start">
+          <div class="line" style="flex:1 1 240px">${glyph(it)}<div><h1 style="overflow-wrap:anywhere">${esc(it.title)}</h1>
+            <p class="muted small" style="margin-top:3px">${T(TYPE_RU[it.type])}${it.room ? " · " + esc(it.room) : ""}${it.archived ? " · " + T("Архив") : ""}</p></div></div>
+          <div class="row">
+            <button class="primary sm" data-event="${esc(it.id)}">+ ${T("Событие")}</button>
+            <button class="sm" data-remind="${esc(it.id)}">◷ ${T("Напомнить")}</button>
+            <button class="sm" data-edit="${esc(it.id)}">${T("Изменить")}</button>
+            ${it.type === "mezuzah" ? `<a class="btn sm" href="${mezuzahGuide()}">${T("Как ставить мезузу")}</a>` : ""}
+            ${it.type === "tefillin" ? `<button class="sm" data-mirror>${T("Зеркало")}</button><a class="btn sm" href="#/study">${T("Благословения")}</a>` : ""}
+          </div>
+        </div>
+        <div class="sub row" style="align-items:center;gap:14px">
+          <div class="cover">${photos[it.id] ? `<img src="${esc(photos[it.id])}" alt="${esc(it.title)}" />` : GLYPH[it.type]}</div>
+          <div style="flex:1 1 200px"><p class="kicker" style="margin-bottom:4px">${T(it.type === "mezuzah" ? "Где висит мезуза" : "Фото")}</p>
+            ${it.type === "mezuzah" ? `<p class="small muted" style="margin-bottom:8px">${T("Фото двери или косяка — чтобы не путать мезузы между комнатами.")}</p>` : ""}
+            <div class="row"><label class="btn sm" style="cursor:pointer">${T("Загрузить фото")}<input type="file" accept="image/*" class="hidden" data-photo="${esc(it.id)}" /></label>
+              ${photos[it.id] ? `<button class="sm" data-nophoto="${esc(it.id)}">${T("Убрать фото")}</button>` : ""}</div></div>
+        </div>
+        <div class="grid2">
+          <div class="sub"><p class="kicker">${T("Сведения")}</p><dl class="facts">
+            ${fact(T("Софер"), esc(it.sofer)) + fact(T("Ктав"), esc(it.ktav)) + fact(T("Размер"), esc(it.size)) + fact(T("Где приобретено"), esc(it.from)) + fact(T(it.type === "mezuzah" ? "Дата установки" : "Дата приобретения"), it.date ? fmtDate(it.date) : "") || `<div><dt>—</dt><dd><button class="link" data-edit="${esc(it.id)}">${T("Изменить")}</button></dd></div>`}
+          </dl></div>
+          <div class="sub"><label><span class="kicker" style="margin-bottom:6px">${T("Личные заметки")}</span>
+            <textarea data-notes="${esc(it.id)}" maxlength="4000">${esc(it.notes)}</textarea></label><p class="small muted" style="margin-top:4px">${T("Видны только вам.")}</p></div>
+        </div>
+        ${it.portal ? passportBox(it) : ""}
+      </div>
+      <div class="card stack">
+        <div class="row between"><h2>${T("История")}</h2>
+          ${types.length > 1 ? `<select data-evfilter style="width:auto" aria-label="${T("Тип события")}">${opt("", T("Все"), !evFilter)}${types.map(x => opt(x, T(x), x === evFilter)).join("")}</select>` : ""}</div>
+        <div class="list">${events.map(e => `<div class="li" style="align-items:flex-start"><div><b>${esc(T(e.type))}</b> <span class="badge">${T("Запись владельца")}</span>
+            ${e.note ? `<p class="small muted" style="margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(e.note)}</p>` : ""}</div>
+          <div class="small muted" style="text-align:end;flex:none">${fmtDate(e.date)}<br><button class="link small" data-delevent="${esc(e.id)}" data-item="${esc(it.id)}">${T("Удалить")}</button></div></div>`).join("") || `<p class="small muted">${T("Событий пока нет")}</p>`}</div>
+        <p class="small muted">${T("Запись владельца о проверке — не официальное заключение.")}</p>
+      </div>
+      <div class="row">${it.archived ? `<button data-restore="${esc(it.id)}">${T("Вернуть из архива")}</button><button class="danger" data-delete="${esc(it.id)}">${T("Удалить навсегда")}</button>`
+        : `<button class="danger" data-archive="${esc(it.id)}">${T("В архив")}</button>`}</div>
+    </div>`;
+  }
+
+  function viewStudy() {
+    const box = (title, he, text) => `<div class="sub"><p class="kicker" style="margin-bottom:2px">${T(title)}</p>${he ? `<p class="prayer" lang="he" dir="rtl">${he}</p>` : ""}${T(text) ? `<p class="small muted">${T(text)}</p>` : ""}</div>`;
+    const art = (cat, title, text, src) => `<div class="card"><span class="badge">${T(cat)}</span><h3 style="margin:8px 0">${T(title)}</h3><p class="small">${T(text)}</p>
+      <p class="small muted" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>${T("Источник")}:</b> ${T(src)}<br>${T("Проверка раввином: ожидается")}</p></div>`;
+    return `<div class="stack study">
+      <div class="row between"><h1>${T("Учёба")}</h1><button data-mirror>${T("Зеркало для тфилин")}</button></div>
+      <p class="note" style="margin:0"><b aria-hidden="true">ⓘ</b><span>${T("Тексты и справки ещё не проверены раввином-редактором. Обычаи общин различаются — следуйте обычаю своей общины и спрашивайте своего раввина.")}</span></p>
+      <h2>${T("Тфилин: благословения и чтение")}</h2>
+      <details class="card" open><summary>${T("Благословения и Шма")}</summary><div class="stack" style="gap:10px">
+        ${box("На тфилин на руку (шел яд)", "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהָנִיחַ תְּפִלִּין", "«Благословен Ты, Г-сподь, Б-г наш, Царь вселенной, Который освятил нас Своими заповедями и заповедал нам возлагать тфилин».")}
+        ${box("На тфилин на голову (шел рош)", "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל מִצְוַת תְּפִלִּין", "«…и заповедал нам заповедь о тфилин». По ашкеназскому обычаю это благословение произносят всегда и после него тихо говорят «Барух шем кевод малхуто леолам ваэд». По сефардскому обычаю и обычаю Хабада его произносят, только если прервались разговором между тфилин руки и головы.")}
+        ${box("Шма, первый стих", "שְׁמַע יִשְׂרָאֵל יְיָ אֱלֹהֵינוּ יְיָ אֶחָד", "«Слушай, Израиль: Г-сподь — Б-г наш, Г-сподь один».")}
+      </div></details>
+      <details class="card"><summary>${T("Тфилин рабейну Там")}</summary><div class="stack" style="gap:10px">
+        <div class="sub"><p class="small">${T("Их надевают те, у кого есть такой обычай, после тфилин Раши и без благословения. Затем обычно читают:")}</p>
+          <ul><li>${T("Шма — три отрывка")}</li><li>${T("«Кадеш ли» (Шмот 13:1–10)")}</li><li>${T("«Веая ки йевиаха» (Шмот 13:11–16)")}</li></ul></div>
+        <div class="sub"><p class="prayer" lang="he" dir="rtl">קַדֶּשׁ לִי כָל בְּכוֹר פֶּטֶר כָּל רֶחֶם בִּבְנֵי יִשְׂרָאֵל בָּאָדָם וּבַבְּהֵמָה לִי הוּא</p></div>
+      </div></details>
+      <h2>${T("Установка мезузы")}</h2>
+      <div class="card row between"><p class="small" style="flex:1 1 260px">${T("Подробно и по порядку — на сайте «Нифлаот»: где нужна мезуза, сторона, высота, благословение, проверка.")}</p>
+        <a class="btn primary" href="${mezuzahGuide()}">${T("Открыть «Установку мезузы»")}</a></div>
+      <h2>${T("Справочник")}</h2>
+      <div class="grid2">
+        ${art("Мезуза", "Где и как крепят мезузу", "Мезузу крепят на правый косяк по ходу входа в помещение, в начале верхней трети высоты проёма. О наклоне, о комнатах, где мезуза не нужна, и о благословении спросите раввина.", "Шулхан Арух, Йоре Деа 289")}
+        ${art("Тфилин", "Как беречь тфилин", "Держите тфилин в футляре и мешочке, берегите от влаги, жары и прямого солнца, не оставляйте в машине. Если краска на ремешках или коробочках стёрлась либо изменились углы коробочек — покажите соферу.", "Шулхан Арух, Орах Хаим 32–33")}
+        ${art("Софер", "Кто такой софер и зачем нужен магиа", "Софер пишет свитки Торы, тфилин и мезузы (СТаМ) от руки на пергаменте. Магиа — проверяющий: он независимо читает написанное буква за буквой. Паспорт на портале показывает то, что внёс софер или проверяющий.", "Справка редакции")}
+      </div></div>`;
+  }
+
+  function remRow(r) {
+    const it = itemById(r.itemId), past = !r.done && r.date < today(), hd = r.type === "Еврейская дата" ? hebDate(r.date) : "";
+    return `<div class="li ${r.done ? "done" : ""}"><div><b style="overflow-wrap:anywhere">${esc(r.title)}</b>
+      <p class="small muted">${fmtDate(r.date)}${hd ? " · " + esc(hd) : ""}${past ? " · " + T("дата прошла") : ""}${r.type ? " · " + esc(T(r.type)) : ""}${it ? ` · <a href="#/item/${esc(it.id)}">${esc(it.title)}</a>` : ""}</p></div>
+      <div class="row" style="flex:none;justify-content:flex-end">
+        ${r.done ? "" : `<button class="sm" data-snooze="${esc(r.id)}" title="${T("Отложить на неделю")}" aria-label="${T("Отложить на неделю")}">+7</button><button class="sm" data-editrem="${esc(r.id)}" aria-label="${T("Изменить")}">✎</button>`}
+        <button class="sm" data-done="${esc(r.id)}">${T(r.done ? "Вернуть" : "Выполнено")}</button>
+        ${r.done ? `<button class="sm danger" data-delrem="${esc(r.id)}" aria-label="${T("Удалить")}">✕</button>` : ""}</div></div>`;
+  }
+  function viewCalendar() {
+    const open = state.reminders.filter(r => !r.done).sort((a, b) => a.date.localeCompare(b.date)), done = state.reminders.filter(r => r.done).sort((a, b) => b.date.localeCompare(a.date));
+    return `<div class="stack">
+      <div class="row between"><h1>${T("Напоминания")}</h1><button class="primary" data-remind="">+ ${T("Новое напоминание")}</button></div>
+      <p class="small muted">${T("Напоминания показываются на этой странице; уведомления на телефон пока не приходят.")}</p>
+      <div class="list">${open.map(remRow).join("") || `<div class="card empty"><p class="muted">${T("Напоминаний нет")}</p></div>`}</div>
+      ${done.length ? `<details class="card"><summary>${T("Завершённые")} (${done.length})</summary><div class="list">${done.map(remRow).join("")}</div></details>` : ""}</div>`;
+  }
+
+  function viewSofrim() {
+    let body;
+    if (portalState === "off") body = `<p class="muted">${T("Эта копия страницы не подключена к порталу.")}</p>`;
+    else if (portalState === "error") body = `<div class="card empty"><p class="muted" style="margin-bottom:12px">${T("Портал не отвечает. Проверьте интернет.")}</p><button data-reload>${T("Повторить")}</button></div>`;
+    else if (portalState !== "ok") body = `<p class="muted">${T("Загрузка…")}</p>`;
+    else {
+      const card = s => { const fav = state.favSofers.includes(s.slug); return `<div class="card line">
+        <div><h3 style="overflow-wrap:anywhere">${esc(s.name)}</h3><p class="small muted" style="margin:3px 0 10px">${T("Изделий на портале: {n}", { n: Number(s.items) || 0 })}</p>
+          <a class="btn sm" href="${esc(portalUrl({ sofer: s.slug }))}" target="_blank" rel="noopener">${T("Страница софера")}</a></div>
+        <button class="star ${fav ? "on" : ""}" data-fav="${esc(s.slug)}" aria-pressed="${fav}" aria-label="${T(fav ? "Убрать из избранного" : "В избранное")}" title="${T(fav ? "Убрать из избранного" : "В избранное")}">${fav ? "★" : "☆"}</button></div>`; };
+      const favs = portal.sofers.filter(s => state.favSofers.includes(s.slug)), fresh = portal.items.filter(i => i.status !== "sold").slice(0, 6);
+      body = `${favs.length ? `<h2>${T("Мои соферы")}</h2><div class="grid2">${favs.map(card).join("")}</div>` : ""}
+        <h2>${T("Все соферы портала")}</h2>
+        ${portal.sofers.length ? `<div class="grid2">${portal.sofers.map(card).join("")}</div>` : `<p class="muted">${T("На портале пока нет соферов.")}</p>`}
+        ${fresh.length ? `<h2>${T("Новое на портале")}</h2><div class="grid2">${fresh.map(p => `<a class="card" href="${esc(portalUrl({ item: p.id }))}" target="_blank" rel="noopener">
+          <span class="line"><span class="glyph" aria-hidden="true">${p.photo_data && /^data:image\//.test(p.photo_data) ? `<img src="${esc(p.photo_data)}" alt="" />` : GLYPH[typeOf(p.type)]}</span>
+          <span style="flex:1;min-width:0"><b class="serif" style="font-size:20px;display:block;overflow-wrap:anywhere">${esc(p.title)}</b><span class="small muted">${esc(p.sofer_name)} · ${esc(!p.price || p.price === "По запросу" ? T("По запросу") : p.price)}</span></span></span>
+          <span class="small" style="display:block;margin-top:10px;font-weight:600;color:var(--accent)">${T("Паспорт")} ${lang === "he" ? "←" : "→"}</span></a>`).join("")}</div>` : ""}`;
+    }
+    return `<div class="stack"><div><h1>${T("Соферы и портал изделий")}</h1><p class="muted" style="margin-top:4px">${T("Каталог и заявки — на портале: там паспорт каждого изделия и кнопка «Оставить заявку».")}</p></div>
+      <p><a class="btn primary" href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Открыть портал")}</a></p>${body}</div>`;
+  }
+
+  function accountBox() {
+    const a = session(), signIn = `<p><a class="btn primary" href="/#/account">${T("Войти в «Нифлаот»")}</a></p>`;
+    if (!a) return `<p class="small muted">${T("Записи сейчас только в этом браузере. Войдите в «Нифлаот» — и они будут храниться в вашем аккаунте и появятся на всех ваших устройствах.")}</p>${signIn}`;
+    if (!a.me.user.active) return `<p class="small muted">${T("Аккаунт ещё не подтверждён — до подтверждения записи остаются в этом браузере.")}</p><p><a class="btn" href="/#/account">${T("Аккаунт «Нифлаот»")}</a></p>`;
+    const time = syncInfo.at ? new Intl.DateTimeFormat(loc(), { hour: "2-digit", minute: "2-digit" }).format(syncInfo.at) : "";
+    const status = syncInfo.busy ? T("Синхронизация…") : syncInfo.ok ? T("Синхронизировано в {time}", { time }) : syncInfo.ok === false ? T(syncInfo.big ? "Записей слишком много для аккаунта — они остаются на этом устройстве." : "Не удалось синхронизировать — записи на устройстве целы, попробуем ещё раз.") : "";
+    return `<p class="small muted">${esc(T("Вы вошли как {nick}. Записи хранятся в вашем аккаунте «Нифлаот» и видны на всех ваших устройствах. Фото остаются на этом устройстве.", { nick: a.me.user.nick || a.me.user.email || "" }))}</p>
+      <p class="small" aria-live="polite">${status}</p><p><button data-syncnow ${syncInfo.busy ? "disabled" : ""}>${T("Синхронизировать сейчас")}</button></p>`;
+  }
+  function viewProfile() {
+    return `<div class="stack"><h1>${T("Профиль")}</h1>
+      <div class="card"><label><span>${T("Имя")}</span><input id="nameInput" maxlength="60" value="${esc(state.name)}" placeholder="${T("Как к вам обращаться")}" autocomplete="given-name" /></label></div>
+      <div class="card stack" style="gap:10px"><h3>${T("Аккаунт «Нифлаот»")}</h3>${accountBox()}</div>
+      <div class="card stack" style="gap:10px"><h3>${T("Копия записей в файле")}</h3>
+        <p class="small muted">${T("Копия в файле — с фотографиями. Загрузка копии заменяет нынешние записи.")}</p>
+        <div class="row"><button data-export>${T("Скачать копию")}</button>
+          <label class="btn" style="cursor:pointer">${T("Загрузить копию")}<input type="file" accept="application/json,.json" class="hidden" data-import /></label>
+          <button class="danger" data-wipe>${T("Удалить все записи")}</button></div></div></div>`;
+  }
+
+  // ---------- окна ----------
+  function itemForm(it, type) {
+    const tp = it ? it.type : type, v = k => esc(it ? it[k] : "");
+    openModal(`<h2>${T(it ? "Изменить запись" : "Новая запись")}</h2>
+      <form class="stack" data-form="item" data-id="${it ? esc(it.id) : ""}">
+        <label><span>${T("Вид")}</span><select name="type">${Object.keys(TYPE_RU).map(k => opt(k, T(TYPE_RU[k]), k === tp)).join("")}</select></label>
+        <label><span>${T("Название")} *</span><input name="title" required maxlength="120" value="${v("title")}" placeholder="${T(tp === "tefillin" ? "Напр.: Тфилин Раши" : "Напр.: Входная дверь")}" /></label>
+        <label><span>${T("Помещение")}</span><input name="room" maxlength="120" value="${v("room")}" placeholder="${T("Напр.: Прихожая")}" /></label>
+        <div class="cols"><label><span>${T("Софер")}</span><input name="sofer" maxlength="120" value="${v("sofer")}" /></label>
+          <label><span>${T("Где приобретено")}</span><input name="from" maxlength="120" value="${v("from")}" /></label></div>
+        <div class="cols"><label><span>${T("Ктав")}</span><input name="ktav" maxlength="60" value="${v("ktav")}" /></label>
+          <label><span>${T("Размер")}</span><input name="size" maxlength="60" value="${v("size")}" /></label></div>
+        <label><span>${T("Дата")}</span><input type="date" name="date" value="${v("date")}" max="2999-12-31" /></label>
+        ${it ? "" : `<label><span>${T("Личные заметки")}</span><textarea name="notes" maxlength="4000"></textarea></label>`}
+        <div class="row" style="justify-content:flex-end"><button type="button" data-close>${T("Отмена")}</button><button class="primary">${T("Сохранить")}</button></div>
+      </form>`);
+  }
+  function eventForm(it) {
+    openModal(`<h2>${T("Добавить событие")}</h2><p class="small muted" style="margin:-8px 0 12px">${esc(it.title)}</p>
+      <form class="stack" data-form="event" data-id="${esc(it.id)}">
+        <label><span>${T("Тип события")}</span><select name="type">${EVENTS[it.type].map(e => opt(e, T(e), e === CHECK_DONE)).join("")}</select></label>
+        <label><span>${T("Дата")}</span><input type="date" name="date" required value="${today()}" max="2999-12-31" /></label>
+        <label><span>${T("Комментарий")}</span><textarea name="note" maxlength="2000" placeholder="${T("Кто проверял, что сказал")}"></textarea></label>
+        <div class="row" style="justify-content:flex-end"><button type="button" data-close>${T("Отмена")}</button><button class="primary">${T("Сохранить")}</button></div>
+      </form>`);
+  }
+  function remForm(r, itemId) {
+    const sel = r ? r.itemId : itemId || "";
+    openModal(`<h2>${T(r ? "Изменить напоминание" : "Новое напоминание")}</h2>
+      <form class="stack" data-form="rem" data-id="${r ? esc(r.id) : ""}">
+        <label><span>${T("Что напомнить")} *</span><input name="title" required maxlength="200" value="${esc(r ? r.title : "")}" placeholder="${T("Напр.: Уточнить у софера про проверку")}" /></label>
+        <div class="cols"><label><span>${T("Дата")} *</span><input type="date" name="date" required value="${esc(r ? r.date : today())}" max="2999-12-31" /></label>
+          <label><span>${T("Тип")}</span><select name="type">${REM_TYPES.map(x => opt(x, T(x), r && r.type === x)).join("")}</select></label></div>
+        <label><span>${T("К чему относится")}</span><select name="itemId">${opt("", T("Ни к чему"), !sel)}${live().map(i => opt(i.id, i.title, i.id === sel)).join("")}</select></label>
+        <div class="row" style="justify-content:flex-end"><button type="button" data-close>${T("Отмена")}</button><button class="primary">${T("Сохранить")}</button></div>
+      </form>`);
+  }
+  function mirror() {
+    openModal(`<div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${T("Зеркало для тфилин")}</h2><button class="sm" data-close aria-label="${T("Закрыть")}">✕</button></div>
+      <p class="small muted" style="margin-bottom:12px">${T("Головной тфилин ставят по центру — посередине между глазами — и выше линии роста волос, не на лбу. Пунктир — середина кадра.")}</p>
+      <div class="mirror"><video id="mirrorVideo" autoplay playsinline muted></video><i></i><p id="mirrorErr" class="hidden">${T("Камера не открылась. Разрешите странице доступ к камере.")}</p></div>`);
+    const fail = () => $("mirrorErr")?.classList.remove("hidden");
+    if (!navigator.mediaDevices?.getUserMedia) return fail();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }).then(s => {
+      const v = $("mirrorVideo");
+      if (!v) return s.getTracks().forEach(tr => tr.stop());   // окно уже закрыли
+      mirrorStream = s; v.srcObject = s;
+    }).catch(fail);
+  }
+  function offerPortalItem(p) {
+    openModal(`<h2>${T("Добавить в «Мой еврейский дом»?")}</h2>
+      <div class="sub" style="margin-bottom:12px"><b class="serif" style="font-size:21px">${esc(p.title)}</b>
+        <p class="small muted">${esc(p.type)}${p.sofer_name ? " · " + esc(p.sofer_name) : ""}</p></div>
+      <p class="small muted" style="margin-bottom:14px">${T("Будет создана личная запись со ссылкой на паспорт. Софер не узнаёт об этом, и ваши заметки ему не передаются.")} ${T("Ссылка на паспорт — не подтверждение владения: это пометка для вас.")}</p>
+      <div class="row" style="justify-content:flex-end"><button data-close>${T("Отмена")}</button><button class="primary" data-addportal="${esc(p.id)}">${T("Добавить")}</button></div>`);
+  }
+  async function handleAddParam() {   // переход с портала: …/home/?add=НОМЕР_ПАСПОРТА
+    const u = new URL(location.href), id = u.searchParams.get("add");
+    if (!id) return;
+    u.searchParams.delete("add"); history.replaceState(null, "", u);
+    if (!/^[A-Za-z0-9_\-]{1,64}$/.test(id)) return;
+    const have = state.items.find(i => i.portal && i.portal.id === id);
+    if (have) { toast(T("Это изделие уже есть в ваших записях")); return go("#/item/" + have.id); }
+    await loadPortal();
+    if (portalState !== "ok") return toast(T(portalState === "off" ? "Эта копия страницы не подключена к порталу." : "Портал не отвечает. Проверьте интернет."));
+    const p = portal.items.find(x => x.id === id);
+    if (!p) return toast(T("Такого изделия на портале нет"));
+    offerPortalItem(p);
+  }
+
+  // ---------- фото: уменьшается до 900 px, чтобы хранилище браузера не переполнялось ----------
+  function readPhoto(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+      img.src = url;
+    });
+  }
+
+  // ---------- отрисовка ----------
+  function chrome() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    document.title = T("Мой еврейский дом");
+    $("brandName").textContent = T("Мой еврейский дом");
+    $("disclaimer").textContent = T("Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.");
+    $("siteTop").textContent = T("Нифлаот");
+    $("portalTop").href = portalUrl({}); $("portalTop").innerHTML = `<span>${T("Портал изделий")}</span> ↗`; $("portalTop").setAttribute("aria-label", T("Портал изделий"));
+    $("meLink").setAttribute("aria-label", T("Профиль")); $("meLink").title = T("Профиль");
+    $("langCur").textContent = LANGS[lang];
+    $("langMenu").innerHTML = Object.entries({ ru: "Русский", he: "עברית", en: "English" }).map(([k, n]) => `<a href="?lang=${k}" data-lang="${k}" class="${k === lang ? "on" : ""}" lang="${k}">${n}</a>`).join("");
+    $("foot").innerHTML = `<p>${T("Сделано софером для тех, кто пользуется его работой.")}</p><p style="margin-top:6px"><a href="/">${T("Нифлаот")}</a> · <a href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Портал изделий")}</a> · <a href="#/profile">${T("Профиль")}</a></p>`;
+    const r = route(), cur = r.tab === "item" ? "items" : r.tab;
+    for (const nav of document.querySelectorAll("[data-tabs]")) {
+      const list = nav.id === "tabsBottom" ? TABS.slice(0, 5) : TABS;
+      nav.innerHTML = list.map(([k, l, i]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}><i class="he" aria-hidden="true">${i}</i>${T(l)}</a>`).join("");
+    }
+  }
+  function render() {
+    chrome();
+    const r = route();
+    $("view").innerHTML = r.tab === "items" ? viewItems() : r.tab === "item" ? viewItem(r.id) : r.tab === "study" ? viewStudy() : r.tab === "calendar" ? viewCalendar()
+      : r.tab === "sofrim" ? viewSofrim() : r.tab === "profile" ? viewProfile() : viewHome();
+    if (r.tab === "sofrim" && portalState === "idle") loadPortal();
+  }
+
+  // ---------- действия ----------
+  document.addEventListener("click", async e => {
+    const el = e.target.closest("button, a, [data-close]");
+    if (e.target === $("modal")) return closeModal();
+    if (!el) return;
+    const d = el.dataset;
+    if (d.lang) { e.preventDefault(); lang = d.lang; ls.set(LANG_KEY, lang); const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); $("langs").open = false; return render(); }
+    if ("close" in d) return closeModal();
+    if (d.filter) { filter = d.filter; query = d.go ? "" : query; if (d.go) return go(d.go); return render(); }
+    if (d.add) return itemForm(null, d.add);
+    if (d.edit) return itemForm(itemById(d.edit));
+    if (d.event) return eventForm(itemById(d.event));
+    if ("remind" in d) return remForm(null, d.remind);
+    if (d.editrem) return remForm(state.reminders.find(r => r.id === d.editrem));
+    if ("mirror" in d) return mirror();
+    if ("reload" in d) { portalState = "idle"; return render(); }
+    if (d.fav) { state.favSofers = state.favSofers.includes(d.fav) ? state.favSofers.filter(x => x !== d.fav) : [...state.favSofers, d.fav]; state.fu = Date.now(); save(); return render(); }
+    if (d.done) { const r = state.reminders.find(x => x.id === d.done); if (r) { r.done = !r.done; touch(r); save(); render(); } return; }
+    if (d.snooze) { const r = state.reminders.find(x => x.id === d.snooze); if (!r) return;
+      const base = asDate(r.date < today() ? today() : r.date); base.setDate(base.getDate() + 7); r.date = base.toISOString().slice(0, 10); touch(r); save(); render(); return toast(T("Отложено до {date}", { date: fmtDate(r.date) })); }
+    if (d.delrem) { if (confirm(T("Удалить напоминание?"))) { state.reminders = state.reminders.filter(x => x.id !== d.delrem); forget(d.delrem); save(); render(); } return; }
+    if (d.delevent) { const it = itemById(d.item); if (it && confirm(T("Удалить это событие?"))) { it.events = it.events.filter(x => x.id !== d.delevent); it.xe.push(d.delevent); touch(it); save(); render(); } return; }
+    if (d.archive) { const it = itemById(d.archive); if (it && confirm(T("Переместить «{title}» в архив? Запись и история сохранятся.", { title: it.title }))) { it.archived = true; touch(it); save(); filter = "all"; go("#/items"); toast(T("Запись в архиве")); } return; }
+    if (d.restore) { const it = itemById(d.restore); if (it) { it.archived = false; touch(it); save(); render(); toast(T("Запись возвращена")); } return; }
+    if (d.delete) { const it = itemById(d.delete); if (it && confirm(T("Удалить «{title}» навсегда вместе с историей и фото? Это нельзя отменить.", { title: it.title }))) {
+      for (const r of state.reminders) if (r.itemId === it.id) forget(r.id);
+      state.items = state.items.filter(x => x !== it); state.reminders = state.reminders.filter(r => r.itemId !== it.id); forget(it.id);
+      if (photos[it.id]) { delete photos[it.id]; savePhotos(); }
+      save(); go("#/items"); toast(T("Запись удалена")); } return; }
+    if (d.unlink) { const it = itemById(d.unlink); if (it && confirm(T("Убрать ссылку на паспорт? Запись у софера и на портале останется как есть."))) { it.portal = null; touch(it); save(); render(); toast(T("Ссылка на паспорт убрана")); } return; }
+    if (d.nophoto) { const it = itemById(d.nophoto); if (it) { delete photos[it.id]; savePhotos(); render(); } return; }
+    if (d.addportal) {
+      const p = portal?.items.find(x => x.id === d.addportal); closeModal(); if (!p) return;
+      const type = typeOf(p.type + " " + p.title), it = { id: uid("it"), u: Date.now(), xe: [], type, title: p.title || T(TYPE_RU[type]), room: "", sofer: p.sofer_name || "", from: T("Портал изделий"), size: "", ktav: "", date: "", notes: "", archived: false,
+        portal: snapshot(p), events: [{ id: uid("ev"), type: "Добавлена запись", date: today(), note: T("Добавлено по паспорту портала") }] };
+      state.items.unshift(it);
+      if (p.sofer_slug && !state.favSofers.includes(p.sofer_slug)) { state.favSofers.push(p.sofer_slug); state.fu = Date.now(); }
+      if (save()) toast(T("Изделие добавлено в ваш дом"));
+      return go("#/item/" + it.id);
+    }
+    if ("export" in d) {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "my-jewish-home", ...state, del: {}, photos }, null, 1)], { type: "application/json" }));
+      a.download = `my-jewish-home-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return toast(T("Копия скачана"));
+    }
+    if ("wipe" in d) { if (confirm(T("Удалить все записи, историю, фото и напоминания? Они удалятся и из аккаунта, на всех устройствах. Это нельзя отменить."))) { replaceAll(blank(), {}); go("#/"); toast(T("Все записи удалены")); } return; }
+    if ("syncnow" in d) { await sync(); return; }
+  });
+  document.addEventListener("submit", e => {
+    const f = e.target.closest("form[data-form]"); if (!f) return;
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(f)), kind = f.dataset.form, id = f.dataset.id;
+    const s = k => String(fd[k] || "").trim();
+    if (kind === "item") {
+      if (!s("title")) return;
+      const fields = { type: s("type"), title: s("title"), room: s("room"), sofer: s("sofer"), from: s("from"), ktav: s("ktav"), size: s("size"), date: s("date") };
+      let it = itemById(id);
+      if (it) touch(Object.assign(it, fields));
+      else { it = { id: uid("it"), u: Date.now(), xe: [], ...fields, notes: s("notes"), archived: false, portal: null, events: [{ id: uid("ev"), type: "Добавлена запись", date: today(), note: "" }] };
+        if (fields.date) it.events.push({ id: uid("ev"), type: fields.type === "mezuzah" ? "Установка" : "Приобретение", date: fields.date, note: "" });
+        state.items.unshift(it); }
+      const ok = save(); closeModal(); if (ok) toast(T(id ? "Запись сохранена" : "Запись добавлена"));
+      return go("#/item/" + it.id);
+    }
+    if (kind === "event") {
+      const it = itemById(id); if (!it || !s("date")) return;
+      it.events.push({ id: uid("ev"), type: s("type"), date: s("date"), note: s("note") }); touch(it);
+      const ok = save(); closeModal(); render(); if (ok) toast(T("Событие сохранено"));
+      return;
+    }
+    if (kind === "rem") {
+      if (!s("title") || !s("date")) return;
+      const fields = { title: s("title"), date: s("date"), type: s("type"), itemId: s("itemId") };
+      const r = state.reminders.find(x => x.id === id);
+      if (r) touch(Object.assign(r, fields)); else state.reminders.push({ id: uid("rem"), u: Date.now(), ...fields, done: false });
+      const ok = save(); closeModal(); render(); if (ok) toast(T("Напоминание сохранено"));
+    }
+  });
+  document.addEventListener("input", e => {
+    if (e.target.id === "search") { query = e.target.value; $("itemsList").innerHTML = itemsList(); }   // список обновляется, поле ввода не трогается
+  });
+  document.addEventListener("change", async e => {
+    const el = e.target, d = el.dataset;
+    if (d.notes) { const it = itemById(d.notes); if (it) { it.notes = el.value.slice(0, 4000); touch(it); if (save()) toast(T("Заметка сохранена")); } return; }
+    if (el.id === "nameInput") { state.name = el.value.trim().slice(0, 60); state.nu = Date.now(); if (save()) toast(T("Имя сохранено")); return; }
+    if ("evfilter" in d) { evFilter = el.value; return render(); }
+    if (d.photo) {
+      const it = itemById(d.photo), file = el.files?.[0]; if (!it || !file) return;
+      try { const old = photos[it.id]; photos[it.id] = await readPhoto(file); if (savePhotos()) toast(T("Фото сохранено")); else if (old) photos[it.id] = old; else delete photos[it.id]; render(); }
+      catch { toast(T("Фото не прочиталось — выберите снимок jpeg или png")); }
+      return;
+    }
+    if ("import" in d) {
+      const file = el.files?.[0]; if (!file) return;
+      let next = null;
+      let raw = null;
+      try { raw = JSON.parse(await file.text()); if (raw && raw.app === "my-jewish-home") next = clean(raw); } catch { /* не тот файл */ }
+      el.value = "";
+      if (!next) return toast(T("Файл не подходит: это не копия «Моего еврейского дома»"));
+      if (!confirm(T("Заменить все нынешние записи записями из файла?"))) return;
+      // фото: из новой копии — отдельным списком, из копии первой версии — внутри записи
+      const pics = cleanPhotos({ ...Object.fromEntries(raw.items.filter(i => i && i.photo).map(i => [i.id, i.photo])), ...raw.photos });
+      if (replaceAll(next, pics)) { toast(T("Копия загружена")); go("#/"); }
+    }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").classList.contains("hidden")) closeModal(); });
+  window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
+
+  render();
+  handleAddParam();
+  sync();
+  if (API && state.items.some(i => i.portal)) loadPortal();
+  </script>
+</body>
+</html>
