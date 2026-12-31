@@ -169,7 +169,8 @@ function checkUnits(units: Unit[], who: string) {
 
 const TR = { ru: trRu, en: trEn, de: trDe } as Record<string, Record<string, string>>;
 const words = (wordsJson as unknown as { words: Word[]; total: number }).words;
-for (const locale of ['ru', 'en', 'de'] as const) {
+// LASHON_LANG=ru — только один язык: три языка можно проверить параллельно (без переменной — все, как в `npm run check`)
+for (const locale of (['ru', 'en', 'de'] as const).filter((l) => !process.env.LASHON_LANG || l === process.env.LASHON_LANG)) {
   checkUnits(abcUnits(locale), `буквы ${locale}`);
   // children: «Составьте стих» — the short Torah verses of the lessons' sources, each with a word of the unit in it
   const source = (id: string) => {

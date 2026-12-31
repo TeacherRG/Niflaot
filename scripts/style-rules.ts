@@ -71,6 +71,16 @@ export const STYLE_RULES: Record<'en' | 'de', StyleRule[]> = {
     { re: /\bKabbalah\b|\bCabala/, use: 'Kabbala' },
     { re: /\bTikun\b/, use: 'Tikkun' },
     { re: /\bTzaddik|\bZadik\b/, use: 'Zaddik' },
+    // Wörter der Kirchenbibel (31.12.2026)
+    { re: /\bCherub/, use: 'Keruw, Keruwim' },
+    { re: /\bUnterwelt|\bTotenreich|\bHölle\b/, use: 'Scheol (Gehinnom)' },
+    { re: /\bNebukadne/, use: 'Newuchadnezar' },
+    { re: /\bGoliat/, use: 'Goljat' },
+    { re: /\bKanaan|\bkanaan/, use: 'Kenaan, Kenaaniter' },
+    { re: /\bBundeslade/, use: 'die Lade des Bundes' },
+    { re: /\bHeiland/, use: 'Retter, Erlöser' },
+    { re: /\b[Hh]eilige[nmrs]? Geist/, use: 'Ruach HaKodesch' },
+    { re: /\bJordan\b(?! auf Hebräisch)/, use: 'Jarden' },
     // die Kinder sprechen wir mit „du“ an
     { re: /\b(Kommen|Lesen|Spielen|Prüfen|Tippen|Wählen) Sie\b|\bIhre Stadt\b|\bIhnen\b/, use: 'die du-Form („Komm…“, „deine Stadt“)' },
   ],

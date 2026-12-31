@@ -300,7 +300,7 @@ const de: LessonText = {
       cond: `<p>G-tt prüfte Awraham: „Nimm deinen Sohn, deinen einzigen, den du liebst, Jizchak, und geh in das Land Morija…“</p><p class="verse" dir="rtl" lang="he">ביום השלישי וישא אברהם את עיניו וירא את המקום מרחק</p><p>„Am dritten Tag hob Awraham die Augen und sah den Ort von weitem.“ Und er sagte zu den jungen Männern: „Bleibt hier mit dem Esel; ich und der Junge gehen dorthin, wir werfen uns nieder und kehren zu euch zurück.“<sup data-src="gen-22-4"></sup></p><p>Awraham nannte den Ort „der Ewige sieht“ — darum sagt man bis heute: „Auf dem Berg des Ewigen wird Er gesehen.“<sup data-src="gen-22-14"></sup> Und am Ende sagte ihm der Engel: Durch deine Nachkommen werden alle Völker der Erde gesegnet — „weil du auf Meine Stimme gehört hast“.<sup data-src="gen-22-18"></sup></p>`,
       steps: [
         {
-          q: 'Das Wort „von weitem“ schreibt man meistens <span class="he">מרחוק</span>. Aber in diesem Vers der Tora fehlt ein Buchstabe. Tippe auf den Buchstaben, der fehlt. Der Baal HaTurim: Ohne ihn kann man das Wort „der entfernt“ lesen — der Satan entfernte den Ort vor ihnen.',
+          q: 'Das Wort „von weitem“ schreibt man meistens <span class="he">מרחוק</span>. Aber in diesem Vers der Tora fehlt ein Buchstabe. Tippe auf den Buchstaben, der fehlt. Der Baal HaTurim: Ohne ihn kann man das Wort „der entfernt“ lesen — der Ankläger entfernte den Ort vor ihnen.',
           hint: 'Vergleiche mit dem letzten Wort des Verses.',
         },
         {
@@ -318,7 +318,7 @@ const de: LessonText = {
       ],
       reveal: {
         h: 'Der Berg des Ewigen',
-        p: 'In der Tora steht „von weitem“ ohne ו — man kann „der entfernt“ lesen: Der Satan entfernte den Ort, damit Awraham nicht hinkommt. „Wir werfen uns nieder und kehren zurück“ — durch das Verdienst dieser Worte bekam Israel die Teschuwa. „Auf dem Berg des Ewigen“ — dreimal im Tanach, wie die drei Feste, an denen man auf den Tempelberg hinaufgeht. Und die letzten Buchstaben von „weil du auf Meine Stimme gehört hast“ sind „Brit“, der Bund.',
+        p: 'In der Tora steht „von weitem“ ohne ו — man kann „der entfernt“ lesen: Der Ankläger entfernte den Ort, damit Awraham nicht hinkommt. „Wir werfen uns nieder und kehren zurück“ — durch das Verdienst dieser Worte bekam Israel die Teschuwa. „Auf dem Berg des Ewigen“ — dreimal im Tanach, wie die drei Feste, an denen man auf den Tempelberg hinaufgeht. Und die letzten Buchstaben von „weil du auf Meine Stimme gehört hast“ sind „Brit“, der Bund.',
       },
       lessons: [
         {
@@ -340,7 +340,7 @@ const de: LessonText = {
       ],
       reflection: 'Awraham ging drei Tage lang — und kehrte nicht um. Welche schwere gute Tat habe ich angefangen und kann sie zu Ende bringen?',
       takeaways: [
-        '„Von weitem“ steht als מרחק, ohne ו: Der Satan „entfernte“ den Ort — und Awraham kam trotzdem an.',
+        '„Von weitem“ steht als מרחק, ohne ו: Der Ankläger „entfernte“ den Ort — und Awraham kam trotzdem an.',
         '„Wir werfen uns nieder und kehren zurück“: Durch Awrahams Verdienst bekam Israel die Teschuwa.',
         '„Auf dem Berg des Ewigen“ — dreimal im Tanach, wie die drei Wallfahrtsfeste.',
         'Die letzten Buchstaben von „עקב אשר שמעת בקלי“ sind ברית, der Bund.',

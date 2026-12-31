@@ -9,8 +9,16 @@
   <!-- сервер аккаунтов «Нифлаот» (assistant/): записи хранятся в аккаунте вошедшего -->
   <meta name="account-api" content="https://niflaot-assistant.niflaot.workers.dev" />
   <meta name="description" content="Мой еврейский дом — личный учёт мезуз и тфилин: где висит, кто писал, когда проверяли, напоминания и связь с софером." />
-  <meta name="theme-color" content="#F7F3EC" />
   <title>Мой еврейский дом</title>
+  <!-- страница живёт внутри сайта (`#/my-home`, src/components/JewishHomePage.tsx): шапка, меню и нижняя панель — его; открытая сама по себе ведёт туда -->
+  <script>
+    if (window.top === window) {
+      var q = new URLSearchParams(location.search), l = q.get("lang"), a = q.get("add");
+      location.replace("/" + (/^(ru|he|en)$/.test(l) && !localStorage.getItem("niflaot:lang") ? "?lang=" + l : "") + "#/my-home" + location.hash.replace(/^#\/?(.)/, "/$1") + (a ? "?add=" + encodeURIComponent(a) : ""));
+    }
+  </script>
+  <!-- тема и фон, выбранные на сайте -->
+  <script src="/look.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C6A3F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff' font-family='serif'%3E%D7%91%3C/text%3E%3C/svg%3E" />
   <style>
     @font-face { font-family: 'Assistant'; font-weight: 400 600; font-display: swap; src: url(fonts/assistant-hebrew-0.woff2) format('woff2'); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
@@ -21,18 +29,21 @@
     @font-face { font-family: 'Manrope'; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-cyrillic-0.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
     @font-face { font-family: 'Manrope'; font-weight: 400 600; font-display: swap; src: url(fonts/manrope-latin-0.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 
+    /* цвета «Нифлаот» (src/styles.css) */
     :root {
-      --bg: #F7F3EC; --card: #FFFFFF; --ink: #17130F; --muted: #6F6558; --line: #E6DED1; --accent: #8C6A3F; --accent-ink: #fff;
-      --soft: #F1EBE0; --ok: #2E6B58; --ok-bg: #E4F0EB; --gold-bg: #F4ECDC; --danger: #9A3324;
+      --bg: #F4F5F8; --card: #FFFFFF; --ink: #141A33; --muted: #5D6482; --line: #E3E5EE; --accent: #85631F; --night: #141A33;
+      --soft: #F4F5F8; --ok: #2A7448; --ok-bg: #E5F3EA; --gold-bg: #F7F0E1; --danger: #AE2A21; --shadow: 0 1px 2px rgba(20,26,51,.04), 0 8px 28px -12px rgba(20,26,51,.14);
       --serif: 'Cormorant Garamond', 'Frank Ruhl Libre', 'Times New Roman', serif;
       --sans: 'Manrope', 'Assistant', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --he: 'Frank Ruhl Libre', 'Noto Serif Hebrew', 'David', serif;
-      color-scheme: light dark;
+      color-scheme: light;
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #12100D; --card: #1A1713; --ink: #F2ECE2; --muted: #A89C8C; --line: #2E2921; --accent: #C9A46B; --accent-ink: #14110D;
-        --soft: #1F1B16; --ok: #8CC7B2; --ok-bg: #1B2B26; --gold-bg: #2A2318; --danger: #E08A7A; }
-    }
+    html[data-theme="dark"] { --bg: #0E1222; --card: #171C30; --ink: #E7E9F2; --muted: #A3AAC4; --line: #2B3250; --accent: #D9B66A; --night: #262E4F;
+      --soft: #1D233A; --ok: #6BCB94; --ok-bg: #15301F; --gold-bg: #2A2416; --danger: #F2867D; --shadow: none; color-scheme: dark; }
+    html[data-bg="white"] { --bg: #FFFFFF; }
+    html[data-bg="cream"] { --bg: #FBF7EF; }
+    html[data-bg="sepia"] { --bg: #F1E7D2; --card: #FBF5E8; --line: #E2D5BA; --soft: #F1E7D2; }
+    html[data-theme="dark"][data-bg="black"] { --bg: #000; --card: #10131F; --line: #232838; }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased; }
@@ -49,37 +60,14 @@
     .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-    header.top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
-    .logo { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 23px/1 var(--he); flex: none; }
-    .brand b { font: 600 20px/1.1 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top .sp { flex: 1; }
-    .top a.out { font-size: 13px; white-space: nowrap; text-decoration: none; }
-    .top a.out:hover { text-decoration: underline; }
-    .top a.me { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); text-decoration: none; font-size: 19px; color: var(--ink); }
+    /* разделы страницы — как «Моё обучение» на сайте (.my-tabs) */
+    nav.tabs { position: sticky; top: 8px; z-index: 20; display: flex; gap: 2px; margin-top: 12px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); box-shadow: var(--shadow); overflow-x: auto; scrollbar-width: none; }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    nav.tabs a.on { background: var(--night); color: #fff; }
+    @media (max-width: 719px) { nav.tabs a { padding: 8px 12px; font-size: 13.5px; } }
 
-    nav.tabs { display: flex; gap: 4px; }
-    nav.tabs a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
-    nav.tabs a:hover { color: var(--ink); background: var(--soft); }
-    nav.tabs a.on { color: var(--accent-ink); background: var(--accent); }
-    nav.tabs a i { font-style: normal; display: none; }
-    #tabsTop { border-top: 1px solid var(--line); }
-    #tabsTop .wrap { padding-top: 6px; padding-bottom: 6px; }
-    #tabsBottom { display: none; }
-    @media (max-width: 719px) {
-      #tabsTop { display: none; }
-      #tabsBottom { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; justify-content: space-around; gap: 0; background: color-mix(in srgb, var(--bg) 94%, transparent);
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-      #tabsBottom a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 11px; padding: 6px 4px; min-width: 56px; min-height: 48px; flex: 1; text-align: center; white-space: normal; line-height: 1.15; }
-      #tabsBottom a i { display: block; font-size: 19px; line-height: 1.2; }
-      #tabsBottom a.on { background: none; color: var(--accent); font-weight: 600; }
-      main { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
-      .top a.out { display: none; }
-      .top a.me { display: grid !important; }
-    }
-
-    main { padding-top: 18px; padding-bottom: 40px; }
+    main.wrap { padding-top: 18px; padding-bottom: 40px; }
     .note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); background: var(--gold-bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 18px; }
     .note b { color: var(--accent); }
     .stack { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
@@ -87,7 +75,7 @@
     .row > *, .grid2 > * { min-width: 0; max-width: 100%; }
     .between { justify-content: space-between; }
     .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
     a.card, button.card { display: block; text-align: start; text-decoration: none; color: inherit; width: 100%; font: inherit; cursor: pointer; transition: border-color .15s; }
     a.card:hover, button.card:hover { border-color: var(--accent); }
     .sub { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -95,7 +83,7 @@
     button, .btn, select, input, textarea { font: inherit; color: inherit; }
     button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; text-decoration: none; font-size: 14px; font-weight: 500; }
     button:hover, .btn:hover { border-color: var(--accent); }
-    button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    button.primary, .btn.primary { background: var(--night); color: #fff; border-color: transparent; }
     button.primary:hover, .btn.primary:hover { filter: brightness(.93); }
     button.sm, .btn.sm { min-height: 36px; padding: 5px 11px; font-size: 13px; border-radius: 10px; }
     button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--accent); font-weight: 600; }
@@ -155,39 +143,16 @@
     .mirror video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
     .mirror i { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed rgba(201, 164, 107, .85); pointer-events: none; }
     .mirror p { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #F2ECE2; background: rgba(23, 19, 15, .92); font-size: 14px; }
-    #toast { position: fixed; inset-inline: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; max-width: 420px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
-    @media (min-width: 720px) { #toast { bottom: 24px; } }
-    .langs { position: relative; }
-    .langs summary { list-style: none; cursor: pointer; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px; background: var(--card); }
-    .langs summary::-webkit-details-marker { display: none; }
-    .langs div { position: absolute; inset-inline-end: 0; top: 46px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; display: grid; min-width: 130px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
-    .langs div a { padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); font-size: 14px; }
-    .langs div a:hover { background: var(--soft); }
-    .langs div a.on { color: var(--accent); font-weight: 700; }
-    footer { border-top: 1px solid var(--line); padding: 18px 0 26px; font-size: 13px; color: var(--muted); text-align: center; }
-    @media (max-width: 719px) { footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+    #toast { position: fixed; inset-inline: 16px; bottom: 20px; z-index: 60; margin: 0 auto; max-width: 420px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="#/"><span class="logo" aria-hidden="true">ב</span><b id="brandName"></b></a>
-      <span class="sp"></span>
-      <a class="out" id="siteTop" href="/"></a>
-      <a class="out" id="portalTop" target="_blank" rel="noopener"></a>
-      <a class="me" id="meLink" href="#/profile"><span aria-hidden="true">☺</span></a>
-      <details class="langs" id="langs"><summary aria-label="Язык / שפה / Language"><span aria-hidden="true">🌐</span><span id="langCur"></span></summary><div id="langMenu"></div></details>
-    </div>
-    <div id="tabsTop"><nav class="wrap tabs" data-tabs></nav></div>
-  </header>
 
+  <div class="wrap"><nav class="tabs" id="tabs"></nav></div>
   <main class="wrap">
-    <p class="note"><b aria-hidden="true">ⓘ</b><span id="disclaimer"></span></p>
     <div id="view"></div>
   </main>
 
-  <footer><div class="wrap" id="foot"></div></footer>
-  <nav class="tabs" id="tabsBottom" data-tabs></nav>
   <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div id="modalBody"></div></div>
   <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
@@ -202,7 +167,6 @@
   const TR = {
     "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
     "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
-    "Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.": ["הדף מיועד לרישום אישי ולקשר עם סופרים. הוא אינו קובע כשרות ואינו מחליף סופר, מגיה או רב.", "This page is for record-keeping and contacting sofrim. It does not determine kashrut and does not replace a sofer, a magiah or a rabbi."],
     "Главная": ["ראשי", "Home"], "Мои святыни": ["הפריטים שלי", "My items"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
     "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
     "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
@@ -217,7 +181,7 @@
     "Ближайшие напоминания": ["תזכורות קרובות", "Upcoming reminders"], "Последние события": ["אירועים אחרונים", "Recent events"],
     "Напоминаний нет": ["אין תזכורות", "No reminders"], "Событий пока нет": ["אין עדיין אירועים", "No events yet"],
     "Весь календарь": ["כל לוח השנה", "Full calendar"],
-    "Выбрать на портале": ["לבחור בפורטל", "Browse the portal"], "Зеркало для тфилин": ["מראה לתפילין", "Tefillin mirror"], "Найти софера": ["למצוא סופר", "Find a sofer"],
+    "Зеркало для тфилин": ["מראה לתפילין", "Tefillin mirror"],
     "Все": ["הכול", "All"], "Мезуза": ["מזוזה", "Mezuzah"], "Тфилин": ["תפילין", "Tefillin"], "Другое": ["אחר", "Other"], "Архив": ["ארכיון", "Archive"],
     "Поиск по названию или помещению": ["חיפוש לפי שם או חדר", "Search by name or room"],
     "Записей пока нет": ["אין עדיין רשומות", "No records yet"], "Ничего не найдено": ["לא נמצא דבר", "Nothing found"], "В архиве пусто": ["הארכיון ריק", "The archive is empty"],
@@ -355,7 +319,7 @@
   const PORTAL = new URL(meta("portal-page") || "../", location.href).toString();
   const portalUrl = q => { const u = new URL(PORTAL); for (const [k, v] of Object.entries({ ...q, lang })) if (v) u.searchParams.set(k, v); return u.toString(); };
   // «Установка мезузы» — страница ґалахи на сайте «Нифлаот» (ru, en, de; на иврите её нет — открывается английская)
-  const mezuzahGuide = () => "/" + (lang === "ru" ? "" : "en/") + "mezuzah/";
+  const mezuzahGuide = () => "/#/mezuzah";
   let portal = null, portalState = API ? "idle" : "off";   // idle | loading | ok | error | off
   async function loadPortal(force) {
     if (!API || portalState === "loading" || (portalState === "ok" && !force)) return portal;
@@ -477,7 +441,8 @@
     if (!typing()) render();
   }
   // записи изменились в другой вкладке (сам сайт «Нифлаот» тоже синхронизирует этот ключ)
-  window.addEventListener("storage", e => { if (e.key === STORE_KEY && e.newValue !== JSON.stringify(state)) { state = readState(); if (!typing()) render(); } if (e.key === "niflaot:account" && !typing()) render(); });
+  window.addEventListener("storage", e => {
+    if (e.key === "niflaot:look") location.reload(); if (e.key === STORE_KEY && e.newValue !== JSON.stringify(state)) { state = readState(); if (!typing()) render(); } if (e.key === "niflaot:account" && !typing()) render(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
 
   // ---------- даты ----------
@@ -511,7 +476,7 @@
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
   // ---------- адрес: #/раздел/номер ----------
-  const TABS = [["", "Главная", "⌂"], ["items", "Мои святыни", "מ"], ["study", "Учёба", "✡"], ["calendar", "Календарь", "◷"], ["sofrim", "Соферы", "✎"], ["profile", "Профиль", "☺"]];
+  const TABS = [["", "Главная"], ["items", "Мои святыни"], ["study", "Учёба"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
   const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
   let filter = "all", query = "", evFilter = "";
@@ -547,9 +512,7 @@
         ${events.map(e => `<a class="li" href="#/item/${esc(e.it.id)}"><div class="cut">${esc(T(e.type))} · ${esc(e.it.title)}</div><span class="small muted" style="flex:none">${fmtDate(e.date)}</span></a>`).join("")}</div></details>` : ""}
       <div class="row">
         ${items.length ? `<button class="primary" data-add="mezuzah">+ ${T("Добавить запись")}</button>` : ""}
-        <a class="btn" href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Выбрать на портале")}</a>
         <button data-mirror>${T("Зеркало для тфилин")}</button>
-        <a class="btn" href="#/sofrim">${T("Найти софера")}</a>
       </div></div>`;
   }
 
@@ -612,7 +575,7 @@
             <button class="primary sm" data-event="${esc(it.id)}">+ ${T("Событие")}</button>
             <button class="sm" data-remind="${esc(it.id)}">◷ ${T("Напомнить")}</button>
             <button class="sm" data-edit="${esc(it.id)}">${T("Изменить")}</button>
-            ${it.type === "mezuzah" ? `<a class="btn sm" href="${mezuzahGuide()}">${T("Как ставить мезузу")}</a>` : ""}
+            ${it.type === "mezuzah" ? `<a class="btn sm" href="${mezuzahGuide()}" target="_top">${T("Как ставить мезузу")}</a>` : ""}
             ${it.type === "tefillin" ? `<button class="sm" data-mirror>${T("Зеркало")}</button><a class="btn sm" href="#/study">${T("Благословения")}</a>` : ""}
           </div>
         </div>
@@ -665,7 +628,7 @@
       </div></details>
       <h2>${T("Установка мезузы")}</h2>
       <div class="card row between"><p class="small" style="flex:1 1 260px">${T("Подробно и по порядку — на сайте «Нифлаот»: где нужна мезуза, сторона, высота, благословение, проверка.")}</p>
-        <a class="btn primary" href="${mezuzahGuide()}">${T("Открыть «Установку мезузы»")}</a></div>
+        <a class="btn primary" href="${mezuzahGuide()}" target="_top">${T("Открыть «Установку мезузы»")}</a></div>
       <h2>${T("Справочник")}</h2>
       <div class="grid2">
         ${art("Мезуза", "Где и как крепят мезузу", "Мезузу крепят на правый косяк по ходу входа в помещение, в начале верхней трети высоты проёма. О наклоне, о комнатах, где мезуза не нужна, и о благословении спросите раввина.", "Шулхан Арух, Йоре Деа 289")}
@@ -716,9 +679,9 @@
   }
 
   function accountBox() {
-    const a = session(), signIn = `<p><a class="btn primary" href="/#/account">${T("Войти в «Нифлаот»")}</a></p>`;
+    const a = session(), signIn = `<p><a class="btn primary" href="/#/account" target="_top">${T("Войти в «Нифлаот»")}</a></p>`;
     if (!a) return `<p class="small muted">${T("Записи сейчас только в этом браузере. Войдите в «Нифлаот» — и они будут храниться в вашем аккаунте и появятся на всех ваших устройствах.")}</p>${signIn}`;
-    if (!a.me.user.active) return `<p class="small muted">${T("Аккаунт ещё не подтверждён — до подтверждения записи остаются в этом браузере.")}</p><p><a class="btn" href="/#/account">${T("Аккаунт «Нифлаот»")}</a></p>`;
+    if (!a.me.user.active) return `<p class="small muted">${T("Аккаунт ещё не подтверждён — до подтверждения записи остаются в этом браузере.")}</p><p><a class="btn" href="/#/account" target="_top">${T("Аккаунт «Нифлаот»")}</a></p>`;
     const time = syncInfo.at ? new Intl.DateTimeFormat(loc(), { hour: "2-digit", minute: "2-digit" }).format(syncInfo.at) : "";
     const status = syncInfo.busy ? T("Синхронизация…") : syncInfo.ok ? T("Синхронизировано в {time}", { time }) : syncInfo.ok === false ? T(syncInfo.big ? "Записей слишком много для аккаунта — они остаются на этом устройстве." : "Не удалось синхронизировать — записи на устройстве целы, попробуем ещё раз.") : "";
     return `<p class="small muted">${esc(T("Вы вошли как {nick}. Записи хранятся в вашем аккаунте «Нифлаот» и видны на всех ваших устройствах. Фото остаются на этом устройстве.", { nick: a.me.user.nick || a.me.user.email || "" }))}</p>
@@ -824,19 +787,10 @@
   function chrome() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
     document.title = T("Мой еврейский дом");
-    $("brandName").textContent = T("Мой еврейский дом");
-    $("disclaimer").textContent = T("Страница для учёта и связи с соферами. Она не определяет кашерность и не заменяет софера, магиа или раввина.");
-    $("siteTop").textContent = T("Нифлаот");
-    $("portalTop").href = portalUrl({}); $("portalTop").innerHTML = `<span>${T("Портал изделий")}</span> ↗`; $("portalTop").setAttribute("aria-label", T("Портал изделий"));
-    $("meLink").setAttribute("aria-label", T("Профиль")); $("meLink").title = T("Профиль");
-    $("langCur").textContent = LANGS[lang];
-    $("langMenu").innerHTML = Object.entries({ ru: "Русский", he: "עברית", en: "English" }).map(([k, n]) => `<a href="?lang=${k}" data-lang="${k}" class="${k === lang ? "on" : ""}" lang="${k}">${n}</a>`).join("");
-    $("foot").innerHTML = `<p>${T("Сделано софером для тех, кто пользуется его работой.")}</p><p style="margin-top:6px"><a href="/">${T("Нифлаот")}</a> · <a href="${esc(portalUrl({}))}" target="_blank" rel="noopener">${T("Портал изделий")}</a> · <a href="#/profile">${T("Профиль")}</a></p>`;
     const r = route(), cur = r.tab === "item" ? "items" : r.tab;
-    for (const nav of document.querySelectorAll("[data-tabs]")) {
-      const list = nav.id === "tabsBottom" ? TABS.slice(0, 5) : TABS;
-      nav.innerHTML = list.map(([k, l, i]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}><i class="he" aria-hidden="true">${i}</i>${T(l)}</a>`).join("");
-    }
+    $("tabs").setAttribute("aria-label", T("Мой еврейский дом"));
+    $("tabs").innerHTML = TABS.map(([k, l]) => `<a href="#/${k}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${T(l)}</a>`).join("");
+    const on = $("tabs").querySelector(".on"), nav = $("tabs"); if (on) { const n = nav.getBoundingClientRect(), o = on.getBoundingClientRect(); nav.scrollLeft += o.left + o.width / 2 - n.left - n.width / 2; }
   }
   function render() {
     chrome();
@@ -852,7 +806,6 @@
     if (e.target === $("modal")) return closeModal();
     if (!el) return;
     const d = el.dataset;
-    if (d.lang) { e.preventDefault(); lang = d.lang; ls.set(LANG_KEY, lang); const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); $("langs").open = false; return render(); }
     if ("close" in d) return closeModal();
     if (d.filter) { filter = d.filter; query = d.go ? "" : query; if (d.go) return go(d.go); return render(); }
     if (d.add) return itemForm(null, d.add);

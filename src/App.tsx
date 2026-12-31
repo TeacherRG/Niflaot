@@ -138,6 +138,7 @@ const CoinsPage = page(() => import('./components/CoinsPage'), 'CoinsPage');
 const MonthNotice = page(() => import('./components/MonthNotice'), 'MonthNotice');
 const FastNotice = page(() => import('./components/FastNotice'), 'FastNotice');
 const KoeletPage = page(() => import('./components/KoeletPage'), 'KoeletPage');
+const JewishHomePage = page(() => import('./components/JewishHomePage'), 'JewishHomePage');
 const Admin = page(() => import('./components/Admin'), 'Admin');
 
 const SIGNATURE = `\n\n${SITE_HOST}\n©niflaot.app`;
@@ -439,6 +440,8 @@ function Site() {
             <KabbalahPage />
           ) : slug === 'clock' && (!view || view === 'calendar') && !variant ? (
             <ClockPage calendar={view === 'calendar'} />
+          ) : slug === 'my-home' ? (
+            <JewishHomePage />
           ) : slug === 'koelet' ? (
             <KoeletPage />
           ) : slug === 'print' && !view ? (
