@@ -70,6 +70,8 @@ export function useGames(): GameItem[] {
   const items: Omit<GameItem, 'streak'>[] = [
     // «Правда или ложь» — хеврута вдвоём (владелец, 15.12.2026: «добавь и на главную»); игры дня у неё нет — «сыграно» не бывает
     { href: '#/duel', name: t('duel.title'), he: 'אֱמֶת אוֹ שֶׁקֶר', icon: '✓✗', sub: t('duel.tileSub'), done: false, menorah: null, need: 'none' },
+    // «Викторина» — плиткой среди игр (владелец, 31.12.2026: «вынеси её в страницу игры»)
+    { href: '#/quiz', name: t('lq.title'), he: 'חִידוֹן', icon: '📱', sub: t('lq.tileSub'), done: false, menorah: null, need: 'none' },
     { href: '#/count', name: t('ct.title'), he: 'מִי יְחַשֵּׁב מַהֵר', icon: '⏱', sub: t('ct.tileSub'), done: false, menorah: null, need: 'letters' },
     // «Кто быстрее» — вдвоём на одном экране: слово, лестница, стих, картинки и змейка (владелец, 31.12.2026)
     { href: '#/race', name: t('race.title'), he: 'מִי מַהֵר יוֹתֵר', icon: '👥', sub: t('race.tileSub'), done: false, menorah: null, need: 'letters' },

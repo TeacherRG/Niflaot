@@ -246,7 +246,8 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 /* the end for two: who, points, right answers — the winner first, «you» marked */
 .duel-table { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 6px; width: min(100%, 360px); }
 .duel-table li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--plain, #f4f6f8); text-align: start; }
-.duel-table li.top { background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); }
+/* `.top` is also the site's top bar — its place, margins and blur are not for this row */
+.duel-table li.top { position: static; margin: 0; padding: 8px 12px; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); }
 .duel-table li.mine { outline: 2px solid var(--tchelet-deep); }
 .duel-table-who { font-weight: 600; overflow-wrap: anywhere; }
 .duel-table-who small { font-weight: 400; color: var(--muted); }

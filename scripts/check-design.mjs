@@ -56,6 +56,8 @@ const ROUTES = [
   ['#/mashal/bati-5727/1', 'adults', { 'niflaot:profession': '{"id":"dev"}', 'niflaot:mashal-voice': '1' }],
   ['#/mashal/bati-5727/1', 'adults', {}],
   ['#/games', 'adults', {}],
+  ['#/quiz', 'adults', {}],
+  ['#/quiz', 'kids', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
@@ -122,7 +124,7 @@ for (const [route, mode, extra] of routes) {
       const where = (el) => (el.getAttribute('aria-label') || el.textContent || el.getAttribute('class') || el.tagName).toString().replace(/\s+/g, ' ').trim().slice(0, 50);
       const doc = document.documentElement;
       if (doc.scrollWidth > innerWidth + 1) out.push(`горизонтальная прокрутка: ширина ${doc.scrollWidth} px`);
-      const main = document.querySelector('.wrap') || document.body;
+      const main = document.querySelector('.wrap') || document.querySelector('main') || document.body;
       // tap targets: buttons, summaries and links that look like buttons (not a link inside a sentence)
       for (const el of main.querySelectorAll('button, summary, a[class], [role=button]')) {
         if (!vis(el)) continue;

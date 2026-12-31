@@ -2,8 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
-import { Sheet } from './ui';
-import { HebrewRuns } from './Hebrew';
 import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
 import { markStudied } from '../core/habit';
@@ -15,9 +13,9 @@ import type { QuizDeck } from '../core/quizGame';
 import { LESSON_GROUPS } from '../lessons';
 import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
-import type { DeckInfo, DeckKind } from '../core/quizDecks';
+import type { DeckInfo } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { DECK_KINDS as THEMES, initial, shortTitle as short, sortDecks, Source, Text, THEME_ICON, Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -54,18 +52,8 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
 }
 
 
-/** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
-const THEMES: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
-const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
-/** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
-const short = (title: string) => {
-  const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
-  const s = m ? m[1] : title;
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
 /** the share of right answers that earns Pelecoin: 8 of 10 */
 const WIN_SHARE = 0.8;
-const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 /** The pictures of a Torah deck: the lessons' heroes and the colour Memo sets of the portion — a picture per statement
  *  (the redesign, owner 22.12.2026: «историческая иллюстрация»); other themes — none. */
 function deckArt(deck?: string): { src: string; framed?: boolean }[] {
@@ -78,7 +66,6 @@ function deckArt(deck?: string): { src: string; framed?: boolean }[] {
   return pics;
 }
 type Mark = 'ok' | 'bad' | 'late';
-const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 
 /* ───────── the start page: questions and the way to play ───────── */
 
@@ -102,11 +89,7 @@ function DuelHome() {
     );
   }, [adults, t]);
   const groups = useMemo(() => {
-    return THEMES.map((k) => {
-      const of = (decks ?? []).filter((d) => d.kind === k);
-      // the list comes newest first; the stories go in the order of the Tanakh
-      return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
-    }).filter((g) => g.decks.length);
+    return THEMES.map((k) => ({ k, decks: sortDecks(decks ?? [], k) })).filter((g) => g.decks.length);
   }, [decks]);
   const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
@@ -425,47 +408,6 @@ function Half({ v, offset, act, local, flip, sound = true, keys, hold }: HalfPro
   );
 }
 
-/**
- * «ⓘ» — откуда вопрос: урок и загадка (стих, книга, отрывок) и ссылка на это место (владелец, 27.12.2026: «эти слова — в
- * кнопку i, и там ссылка»). Ссылка — в новой вкладке: игра одному живёт в памяти страницы и иначе началась бы заново.
- */
-function Source({ q, right, ex, at, hold }: { q: string; right: string; ex?: string; at?: string; hold?: (on: boolean) => void }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    hold?.(true);
-    history.pushState({ duelSrc: 1 }, '');
-    const back = () => setOpen(false);
-    addEventListener('popstate', back);
-    return () => {
-      hold?.(false);
-      removeEventListener('popstate', back);
-      if (history.state?.duelSrc) history.back();
-    };
-  }, [open, hold]);
-  if (!ex && !at) return null;
-  return (
-    <>
-      <button type="button" className="dg-info" aria-label={t('duel.source')} title={t('duel.source')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span aria-hidden="true">i</span>
-      </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={t('duel.source')} closeLabel={t('ct.whyClose')}>
-        <div className="dg-src">
-          <p className="dg-src-q"><Text s={q} /></p>
-          <p className="dg-src-a"><Text s={right} /></p>
-          {ex && <p className="dg-src-ex"><Text s={ex} /></p>}
-          {at && (
-            <a className="btn" href={`#/${at}`} target="_blank" rel="noopener">
-              {t('duel.sourceOpen')} ↗
-            </a>
-          )}
-        </div>
-      </Sheet>
-    </>
-  );
-}
-
 function Reveal({ v, act, me, hold }: { v: DuelView; act: HalfProps['act']; me: SeatView; hold?: HalfProps['hold'] }) {
   const { t } = useI18n();
   const r = v.reveal!;
@@ -677,10 +619,7 @@ function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => voi
       () => setFailed(true),
     );
   }, [adults]);
-  const groups = THEMES.map((k) => {
-    const of = (decks ?? []).filter((d) => d.kind === k);
-    return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
-  }).filter((g) => g.decks.length);
+  const groups = THEMES.map((k) => ({ k, decks: sortDecks(decks ?? [], k) })).filter((g) => g.decks.length);
   const theme = decks?.find((d) => d.id === deck)?.kind;
   return (
     <section className="duel-goon">

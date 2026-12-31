@@ -4,7 +4,7 @@
  * QuizRoom), их проверяет `npm run check` (scripts/check-quiz.ts), типы видов берёт страница (src/components/QuizPage.tsx).
  *
  * Сервер — единственный судья: правильный ответ знает только он и открывает его после вопроса; ход игры меняет
- * только ведущий (секретный ключ комнаты); очки — 500 за верный ответ и до 500 за скорость. Имя — только на эту игру:
+ * только ведущий (секретный ключ комнаты); очки — 100 за верный ответ и до 100 за скорость, как в других играх. Имя — только на эту игру:
  * комната со всеми именами стирается через ROOM_TTL после создания, ничего не сохраняется в аккаунтах.
  */
 
@@ -36,8 +36,23 @@ export const QUESTION_MS = 30_000;
 export const MAX_PLAYERS = 60;
 export const ROOM_TTL = 6 * 3600_000;
 export const MAX_QUESTIONS = 80;
-/** сколько вопросов можно выбрать для игры */
+/** старая страница сайта (без частей) выбирает, сколько вопросов взять */
 export const GAME_SIZES = [6, 12, 20] as const;
+/** в одной игре — не больше 20 вопросов: колода делится на равные части (владелец, 31.12.2026) */
+export const PART_MAX = 20;
+export const partCount = (n: number) => Math.max(1, Math.ceil(n / PART_MAX));
+/** вопросы части `p` (с 1) колоды из `n`: [первый, за последним]; части отличаются не больше чем на вопрос */
+export function partRange(n: number, p: number): [number, number] {
+  const c = partCount(n);
+  return [Math.round(((p - 1) * n) / c), Math.round((p * n) / c)];
+}
+export const validPart = (n: number, p: unknown): p is number => Number.isInteger(p) && (p as number) >= 1 && (p as number) <= partCount(n);
+/** Часть колоды — для одной игры: её вопросы (у каждого — номер в колоде) и «… · 2/4» в названии. */
+export function deckPart(d: QuizDeck, p: number): QuizDeck {
+  const [from, to] = partRange(d.questions.length, p);
+  const c = partCount(d.questions.length);
+  return { id: d.id, title: c > 1 ? `${d.title} · ${p}/${c}` : d.title, questions: d.questions.map((q, k) => ({ ...q, k })).slice(from, to) };
+}
 /** код комнаты: 5 знаков без похожих (0/O, 1/I/L) */
 export const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const validCode = (c: unknown): c is string => typeof c === 'string' && new RegExp(`^[${CODE_CHARS}]{5}$`).test(c);
@@ -107,6 +122,8 @@ export interface Player {
   score: number;
   /** ответы: номер вопроса → [вариант, очки] */
   ans: Record<number, [number, number]>;
+  /** очки прошлых игр этой комнаты (вместе с этой не считаются) */
+  room?: number;
 }
 
 export interface Room {
@@ -123,10 +140,31 @@ export interface Room {
   deadline: number;
   players: Record<string, Player>;
   created: number;
+  /** какая это игра в комнате (с 1) и часть колоды */
+  game?: number;
+  part?: number;
 }
 
-export function newRoom(code: string, hostKey: string, lang: string, deck: QuizDeck, now: number): Room {
-  return { code, hostKey, lang, deck: { id: deck.id, title: deck.title }, qs: deck.questions, phase: 'lobby', i: 0, shown: 0, deadline: 0, players: {}, created: now };
+export function newRoom(code: string, hostKey: string, lang: string, deck: QuizDeck, now: number, part?: number): Room {
+  return { code, hostKey, lang, deck: { id: deck.id, title: deck.title }, qs: deck.questions, phase: 'lobby', i: 0, shown: 0, deadline: 0, players: {}, created: now, game: 1, ...(part ? { part } : {}) };
+}
+
+/** Следующая игра в той же комнате: другие вопросы, игроки те же, их очки складываются в счёт комнаты; начинает ведущий. */
+export function nextQuiz(r: Room, deck: QuizDeck, part: number): boolean {
+  if (r.phase !== 'final') return false;
+  r.deck = { id: deck.id, title: deck.title };
+  r.qs = deck.questions;
+  r.part = part;
+  r.phase = 'lobby';
+  r.i = 0;
+  r.shown = 0;
+  r.game = (r.game ?? 1) + 1;
+  for (const p of Object.values(r.players)) {
+    p.room = (p.room ?? 0) + p.score;
+    p.score = 0;
+    p.ans = {};
+  }
+  return true;
 }
 
 export const expired = (r: Room, now: number) => now >= r.created + ROOM_TTL;
@@ -150,8 +188,8 @@ export function join(r: Room, pid: string, name: unknown): 'ok' | 'same' | 'full
 
 const answered = (r: Room) => Object.values(r.players).filter((p) => p.ans[r.i]).length;
 
-/** Очки за верный ответ: 500 и до 500 за скорость. */
-export const points = (r: Room, at: number) => 500 + Math.round((500 * Math.max(0, r.deadline - at)) / QUESTION_MS);
+/** Очки за верный ответ: 100 и до 100 за скорость. */
+export const points = (r: Room, at: number) => 100 + Math.round((100 * Math.max(0, r.deadline - at)) / QUESTION_MS);
 
 /** Ответ игрока — один раз, только пока вопрос открыт. Ответили все — вопрос закрывается сам. */
 export function answer(r: Room, pid: string, i: unknown, c: unknown, now: number): boolean {
@@ -201,6 +239,20 @@ export function tick(r: Room, now: number): boolean {
 export interface ScoreRow {
   name: string;
   score: number;
+  /** счёт комнаты: прошлые игры и эта */
+  room: number;
+}
+
+/** вопрос сыгранной игры — для разбора в конце */
+export interface LogRow {
+  q: string;
+  o: string[];
+  a: number;
+  ex?: string;
+  at?: string;
+  k?: number;
+  /** мой ответ */
+  pick?: number;
 }
 
 export interface View {
@@ -214,8 +266,11 @@ export interface View {
   q?: { q: string; o: string[]; deadline: number; k?: number };
   /** колода — чтобы телефон игрока взял вопрос на своём языке */
   deck?: string;
+  part?: number;
+  /** какая это игра в комнате */
+  game?: number;
   /** после вопроса: верный вариант, сколько выбрали каждый, пояснение */
-  reveal?: { a: number; counts: number[]; ex?: string };
+  reveal?: { a: number; counts: number[]; ex?: string; at?: string };
   /** игроков и сколько уже ответили */
   players: number;
   answered: number;
@@ -223,7 +278,9 @@ export interface View {
   names: string[];
   top: ScoreRow[];
   /** только игроку: его имя, очки, ответ на этот вопрос и место */
-  me?: { name: string; score: number; pick?: number; got?: number; place: number };
+  me?: { name: string; score: number; room?: number; pick?: number; got?: number; place: number };
+  /** в конце, игроку: все заданные вопросы */
+  log?: LogRow[];
   /** часы сервера — экран считает таймер от них */
   now: number;
 }
@@ -239,27 +296,31 @@ export function view(r: Room, now: number, pid?: string): View {
     code: r.code,
     title: r.deck.title,
     deck: r.deck.id,
+    ...(r.part ? { part: r.part } : {}),
+    game: r.game ?? 1,
     lang: r.lang,
     i: r.i,
     n: r.qs.length,
     players: ranked.length,
     answered: open ? answered(r) : 0,
     names: r.phase === 'lobby' ? ranked.map(([, p]) => p.name) : [],
-    top: r.phase === 'reveal' || r.phase === 'final' ? ranked.slice(0, 10).map(([, p]) => ({ name: p.name, score: p.score })) : [],
+    top: r.phase === 'reveal' || r.phase === 'final' ? ranked.slice(0, 10).map(([, p]) => ({ name: p.name, score: p.score, room: (p.room ?? 0) + p.score })) : [],
     now,
   };
   if (open) v.q = { q: q.q, o: q.o, deadline: r.deadline, ...(q.k !== undefined ? { k: q.k } : {}) };
   if (r.phase === 'reveal') {
     const counts = q.o.map(() => 0);
     for (const p of Object.values(r.players)) if (p.ans[r.i]) counts[p.ans[r.i][0]]++;
-    v.reveal = { a: q.a, counts, ex: q.ex };
+    v.reveal = { a: q.a, counts, ex: q.ex, ...(q.at ? { at: q.at } : {}) };
   }
   const me = pid ? r.players[pid] : undefined;
   if (me) {
     const a = me.ans[r.i];
-    v.me = { name: me.name, score: me.score, place: ranked.findIndex(([k]) => k === pid) + 1 };
+    v.me = { name: me.name, score: me.score, room: (me.room ?? 0) + me.score, place: ranked.findIndex(([k]) => k === pid) + 1 };
     if (open && a) v.me.pick = a[0];
     if (r.phase === 'reveal') v.me.got = a ? a[1] : 0;
+    // the game may be ended early: only the questions that were asked
+    if (r.phase === 'final' && r.shown) v.log = r.qs.slice(0, r.i + 1).map(({ q, o, a, ex, at, k }, i) => ({ q, o, a, ...(ex ? { ex } : {}), ...(at ? { at } : {}), ...(k !== undefined ? { k } : {}), ...(me.ans[i] ? { pick: me.ans[i][0] } : {}) }));
   }
   return v;
 }
@@ -267,7 +328,14 @@ export function view(r: Room, now: number, pid?: string): View {
 /** Вид игрока — на языке его телефона: вопрос, варианты и пояснение — из колоды на его языке (колоды на ru/en/de
  * одинаковы по порядку; владелец, 16.12.2026: «приглашение не должно влиять на язык»). Не та колода — как прислано. */
 export function localQuizView(v: View, deck: QuizDeck | null): View {
-  const x = deck && v.q?.k !== undefined ? deck.questions[v.q.k] : undefined;
-  if (!x || !v.q || x.o.length !== v.q.o.length || (v.reveal && x.a !== v.reveal.a)) return v;
-  return { ...v, q: { ...v.q, q: x.q, o: x.o }, ...(v.reveal ? { reveal: { ...v.reveal, ex: x.ex } } : {}) };
+  if (!deck) return v;
+  const log = v.log?.map((l) => {
+    const y = l.k !== undefined ? deck.questions[l.k] : undefined;
+    return y && y.o.length === l.o.length && y.a === l.a ? { ...l, q: y.q, o: y.o, ex: y.ex } : l;
+  });
+  // the title in my language, the part — as the room says
+  const out: View = { ...v, title: deck.title + (/ · \d+\/\d+$/.exec(v.title)?.[0] ?? ''), ...(log ? { log } : {}) };
+  const x = v.q?.k !== undefined ? deck.questions[v.q.k] : undefined;
+  if (!x || !v.q || x.o.length !== v.q.o.length || (v.reveal && x.a !== v.reveal.a)) return out;
+  return { ...out, q: { ...v.q, q: x.q, o: x.o }, ...(v.reveal ? { reveal: { ...v.reveal, ex: x.ex } } : {}) };
 }

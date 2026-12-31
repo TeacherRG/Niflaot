@@ -67,6 +67,23 @@ counts.forEach((n, i) => {
     if (!existsSync(path) || readFileSync(path, 'utf8') !== out) errors.push(`${path}: not as the days of the cycle — run npx tsx scripts/melt-mishlei.ts`);
   } else writeFileSync(path, out);
 });
+/**
+ * «Кто быстрее», «Тающий стих» (src/core/race.ts): short verses of Mishlei anybody understands — next to the texts of «Наизусть», so
+ * that a verse doesn't come back every other game (owner, 31.12.2026: «Шма Исраэль буквально через один… неинтересно»).
+ */
+const RACE = `3:1 3:2 3:6 3:13 3:15 3:18 3:27 3:30 3:35 10:1 10:7 10:8 10:11 10:12 10:19 10:25 11:2 11:13 11:14 11:17 11:25 11:30 12:14 12:15 12:16
+  12:18 12:19 12:25 12:28 13:3 13:7 13:9 13:14 13:20 15:1 15:2 15:4 15:13 15:14 15:15 15:17 15:18 15:22 15:23 15:28 15:30 16:16 16:18 16:19 16:24
+  16:31 16:32 17:1 17:6 17:9 17:17 17:22 17:27 17:28 18:4 18:13 18:15 18:16 18:17 20:3 20:5 20:13 20:15 20:18 20:29 22:1 22:6 22:9 22:28 27:1 27:2
+  27:5 27:10 27:17 27:18 27:19`.split(/\s+/);
+{
+  const rows = RACE.map((r) => ({ r, he: he.get(r)?.[0] ?? '', en: he.get(r)?.[1] ?? '', ru: ru[r]?.t ?? '', de: de[r]?.t ?? '' }));
+  for (const x of rows) if (!x.he || !x.en || !x.ru || !x.de) errors.push(`race ${x.r}: a text is missing`);
+  const out = JSON.stringify(rows) + '\n';
+  const path = 'public/reading/mishlei/race.json';
+  if (check) {
+    if (!existsSync(path) || readFileSync(path, 'utf8') !== out) errors.push(`${path}: old — run npx tsx scripts/melt-mishlei.ts`);
+  } else writeFileSync(path, out);
+}
 if (errors.length) {
   console.error(`✗ melt-mishlei: ${errors.length}\n` + errors.slice(0, 20).join('\n'));
   process.exit(1);

@@ -20,7 +20,7 @@ import { readQuestions } from './readCheck';
 import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
-import { validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
+import { partCount, partRange, validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
 import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
@@ -41,6 +41,8 @@ export interface DeckInfo {
   n: number;
   /** колода недели — с этого дня (раньше её не предлагают) */
   from?: string;
+  /** колода недели, разделённая на части: с какого дня открыта каждая (первый её вопрос) */
+  open?: string[];
 }
 
 type T3 = Record<'ru' | 'en' | 'de', string> & { uk?: string };
@@ -148,7 +150,9 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     const per = QUIZ_LANGS.map((lang) => ({ lang, deck: { id, title: title(lang), questions: qs(lang) } }));
     if (!per[0].deck.questions.length) return;
     for (const { lang, deck } of per) decks[lang].push(deck);
-    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...(from ? { from } : {}) });
+    const first = per[0].deck.questions;
+    const open = from ? Array.from({ length: partCount(first.length) }, (_, k) => first[partRange(first.length, k + 1)[0]].d ?? from) : undefined;
+    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...(from ? { from, open } : {}) });
   };
 
   for (const g of LESSON_GROUPS) {

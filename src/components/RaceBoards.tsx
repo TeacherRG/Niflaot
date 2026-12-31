@@ -14,7 +14,8 @@ import { LEN, hintNext, ladderWords, type Ladder } from '../core/ladder';
 import { bare, type splitWords } from '../core/melt';
 import type { MeltLang } from '../core/meltTexts';
 import { PIC_WORDS, picSrc, type PicQuestion } from '../core/picWords';
-import { HINT_MS, LADDER_STEPS, MISS_MS, PIC_N, WORD_HELP, raceLadders, racePics, raceVerse, raceWords, type RaceGame, type RaceVerse } from '../core/race';
+import { HINT_MS, LADDER_STEPS, MISS_MS, PIC_N, WORD_HELP, raceLadders, RACE_VERSES, mishleiVerses, racePics, raceVerse, raceWords, turnVerse, turnWords, type MishleiRow, type RaceGame, type RaceVerse, type Turn } from '../core/race';
+import { root } from '../core/tanakh';
 import type { RoomGame } from '../core/raceRoom';
 import { press, useSideCursor, type Side } from '../core/raceKeys';
 
@@ -40,30 +41,39 @@ export type Task =
   | { game: 'melt'; v: RaceVerse }
   | { game: 'pics'; q: PicQuestion[][] };
 
+/** the verses: «Наизусть» and Mishlei; no net — only the first ones */
+const loadVerses = (): Promise<RaceVerse[]> =>
+  fetch(`${root()}reading/mishlei/race.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<MishleiRow[]>) : []))
+    .then((x) => [...RACE_VERSES, ...mishleiVerses(x)])
+    .catch(() => RACE_VERSES);
+
 /** the dictionary and the word lists a game needs; null — loading (or no game) */
 export function useRaceBase(game: RaceGame | null) {
   const { locale } = useI18n();
   const lang = locale as WordLang;
   const [dict, setDict] = useState<Dict | null>(null);
-  const [got, setGot] = useState<{ game: RaceGame; forms: Set<string> } | null>(null);
+  const [got, setGot] = useState<{ game: RaceGame; forms: Set<string>; verses: RaceVerse[] } | null>(null);
   useEffect(() => {
     if (!game) return;
     let on = true;
     loadDict(lang).then((d) => on && setDict(d));
     const need = game === 'word' ? LENGTH : game === 'ladder' ? LEN : 0;
-    if (need) loadForms(need).then((f) => on && setGot({ game, forms: f }));
-    else setGot({ game, forms: new Set() });
+    if (need) loadForms(need).then((f) => on && setGot({ game, forms: f, verses: [] }));
+    else if (game === 'melt') loadVerses().then((verses) => on && setGot({ game, forms: new Set(), verses }));
+    else setGot({ game, forms: new Set(), verses: [] });
     return () => {
       on = false;
     };
   }, [lang, game]);
   return useMemo(() => {
     if (!dict || !game || got?.game !== game) return null;
-    const { forms } = got;
+    const { forms, verses } = got;
     return {
       game,
       dict,
       forms,
+      verses,
       list: game === 'word' ? answers(dict.words, dict.tr, forms) : [],
       nodes: game === 'ladder' ? ladderWords(dict.words, dict.tr, forms) : new Map<string, Word>(),
       pics: game === 'pics' ? PIC_WORDS.filter((id) => dict.tr[id] && dict.rank.has(id)) : [],
@@ -72,11 +82,12 @@ export function useRaceBase(game: RaceGame | null) {
 }
 export type RaceBase = NonNullable<ReturnType<typeof useRaceBase>>;
 
-/** the tasks of `n` players; `seen` — words and verses not to give again; `verse` — the chosen one */
-export function makeTask(b: RaceBase, rnd: () => number, n: number, seen: string[] = [], verse?: string): Task {
-  if (b.game === 'word') return { game: 'word', w: raceWords(b.list, (id) => b.dict.rank.get(id) ?? 1e9, rnd, seen, n), forms: b.forms };
+/** the tasks of `n` players; `seen` — words and verses of the last games; `verse` — the chosen one; `turn` — a room online: its own order */
+export function makeTask(b: RaceBase, rnd: () => number, n: number, seen: string[] = [], verse?: string, turn?: Turn): Task {
+  const rank = (id: string) => b.dict.rank.get(id) ?? 1e9;
+  if (b.game === 'word') return { game: 'word', w: turn ? turnWords(b.list, rank, turn, n) : raceWords(b.list, rank, rnd, seen, n), forms: b.forms };
   if (b.game === 'ladder') return { game: 'ladder', l: raceLadders(b.nodes, b.dict.words, b.forms, rnd, n), nodes: b.nodes, forms: b.forms };
-  if (b.game === 'melt') return { game: 'melt', v: raceVerse(verse, rnd, seen[seen.length - 1]) };
+  if (b.game === 'melt') return { game: 'melt', v: turn ? turnVerse(b.verses, turn) : raceVerse(verse, rnd, seen, b.verses) };
   return { game: 'pics', q: racePics(b.pics, rnd, n) };
 }
 /** the pictures of the first questions of player `k` — ahead of the start */
@@ -112,6 +123,32 @@ export function Countdown({ n, game, keys }: { n: number; game: RaceGame; keys: 
       <b key={n} className="num">{n}</b>
       <span>{t(GOAL[game], { n: goalN(game) })}</span>
       <small className="rc-keys">{t(keys)}</small>
+    </div>
+  );
+}
+
+/** before the start: what to do and «Я готов(а)»; the countdown begins when everybody has pressed (owner, 31.12.2026) */
+export function ReadyGate({ game, on, wait, keys, onReady, children }: { game: RoomGame; on: boolean; wait: string[]; keys?: MessageKey; onReady?: () => void; children?: ReactNode }) {
+  const { t } = useI18n();
+  return (
+    <div className="rc-body rc-ready">
+      <span className="rc-game-i" aria-hidden="true">{GAMES[game].icon}</span>
+      <p className="rc-ready-goal">{game === 'snake' ? t('race.snakeP') : t(GOAL[game], { n: goalN(game) })}</p>
+      {keys && <small className="rc-keys">{t(keys)}</small>}
+      {on ? (
+        <p className="rc-ready-wait" role="status">
+          <b>✓ {t('race.ready')}</b>
+          <span>{t('race.waitFor', { names: wait.join(', ') })}</span>
+        </p>
+      ) : (
+        <>
+          <button type="button" className="btn" data-k disabled={!onReady} {...press(() => onReady?.())}>
+            {t('race.ready')}
+          </button>
+          <p className="rc-note">{t('race.readyP')}</p>
+        </>
+      )}
+      {children}
     </div>
   );
 }

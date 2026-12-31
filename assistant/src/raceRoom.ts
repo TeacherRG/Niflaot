@@ -7,7 +7,7 @@
  */
 import { DurableObject } from 'cloudflare:workers';
 import {
-  CODE_CHARS, done, expired, join, newRaceRoom, next, nextAt, out, progress, raceView, react, relayTo, snakeOver, start, tick, validCode, validGame, validPid,
+  CODE_CHARS, done, expired, join, newRaceRoom, next, nextAt, out, progress, raceView, react, ready, relayTo, snakeOver, start, tick, validCode, validGame, validPid, without,
   type RaceRoom as Room,
 } from '../../src/core/raceRoom';
 
@@ -98,7 +98,7 @@ export class RaceRoom extends DurableObject<RaceEnv> {
     if (tooFast(ws, now)) return;
     const pid = ws.deserializeAttachment() as string | null;
     if (!pid) return;
-    let m: { t?: string; name?: unknown; p?: unknown; s?: unknown; g?: unknown; e?: unknown; m?: unknown };
+    let m: { t?: string; name?: unknown; p?: unknown; s?: unknown; g?: unknown; e?: unknown; m?: unknown; r?: unknown };
     try { m = JSON.parse(msg); } catch { return; }
     // the snake: the board of the first player to the second, the turns back — only passed on, never stored
     if (m.t === 'relay') {
@@ -109,11 +109,13 @@ export class RaceRoom extends DurableObject<RaceEnv> {
     if (msg.length > 256) return;
     let changed = false;
     if (m.t === 'hello') {
-      const res = join(d, pid, m.name);
+      const res = join(d, pid, m.name, m.r === 1);
       if (res === 'same') return this.broadcast();
       if (res !== 'ok') ws.send(JSON.stringify({ error: res }));
       changed = res === 'ok';
     } else if (m.t === 'start') changed = start(d, pid, now);
+    else if (m.t === 'ready') changed = ready(d, pid, now);
+    else if (m.t === 'without') changed = without(d, pid, now);
     else if (m.t === 'p') {
       // the way of a player lives on the screens: written with the next stored change
       if (progress(d, pid, m.p, now)) this.broadcast();

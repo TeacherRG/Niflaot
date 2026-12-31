@@ -1429,7 +1429,7 @@ function quizPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
   const url = `${SITE_URL}${staticPath('quiz', lang)}`;
   const title = s(ui, 'lq.seoTitle');
   const lead = s(ui, 'lq.lead');
-  const kinds = ['torah', 'tanakh', 'hs'] as const;
+  const kinds = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'] as const;
   const sets = kinds
     .map((k) => ({ k, ds: quiz.index.filter((d) => d.kind === k && (!d.from || d.from <= today)) }))
     .filter((g) => g.ds.length)

@@ -4,8 +4,7 @@
  * возвращает в ту же игру с теми же очками. Без VITE_ASSISTANT_URL викторины нет.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { View } from './quizGame';
-import type { DeckInfo } from './quizDecks';
+import { answer, deckPart, hostCommand, join, newRoom, tick, validDeck, validPart, view as roomView, type QuizDeck, type Room, type View } from './quizGame';
 import { readJSON as read, writeJSON as write } from './storage';
 
 const BASE: string = (import.meta.env.VITE_ASSISTANT_URL ?? '').replace(/\/$/, '');
@@ -16,18 +15,67 @@ const HOSTS = 'niflaot:quiz-host';
 const PLAYER = 'niflaot:quiz-player';
 
 
-/** Колоды — список с сайта (`/quiz/index.json`, собирает scripts/prerender.ts). */
-export async function loadDecks(): Promise<DeckInfo[]> {
-  // from the site's root (as src/core/tanakh.ts: the build is relative, the code lives in /assets/)
+/** Часть колоды для игры на этом устройстве; вопросов ещё не наступивших дней нет. */
+export async function loadPart(id: string, lang: string, part: number): Promise<QuizDeck> {
   const root = import.meta.env.DEV ? import.meta.env.BASE_URL : new URL(up, import.meta.url).href;
-  const res = await fetch(`${root.replace(/\/?$/, '/')}quiz/index.json`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`quiz index: ${res.status}`);
-  return res.json();
+  const res = await fetch(`${root.replace(/\/?$/, '/')}quiz/${lang}/${id}.json`);
+  const d = res.ok ? validDeck(await res.json()) : null;
+  if (!d || !validPart(d.questions.length, part)) throw new Error('deck');
+  const p = deckPart(d, part);
+  const today = new Date().toLocaleDateString('sv');
+  p.questions = p.questions.filter((q) => !q.d || q.d <= today);
+  if (!p.questions.length) throw new Error('not open yet');
+  return p;
+}
+
+/* ───── what was played on this device ───── */
+
+const BEST = 'niflaot:quiz-best';
+/** лучший результат части, %: ключ — «колода:часть»; только на этом устройстве */
+export const quizBest = () => read<Record<string, number>>(BEST, {});
+export function saveQuizBest(deck: string, part: number, pct: number) {
+  const all = quizBest();
+  const key = `${deck}:${part}`;
+  if ((all[key] ?? -1) < pct) write(BEST, { ...all, [key]: pct });
+}
+
+/* ───── a game on this device ───── */
+
+export const QUIZ_PIDS = ['a', 'b'] as const;
+/** Одному или вдвоём на одном устройстве: та же комната, что на сервере, — в памяти страницы, без ведущего. */
+export function useLocalQuiz(deck: QuizDeck | null, part: number, names: string[]) {
+  const room = useRef<Room | null>(null);
+  const [, bump] = useState(0);
+  const start = useCallback(() => {
+    if (!deck) return;
+    const now = Date.now();
+    const r = newRoom('LOCAL', '', '', deck, now, part);
+    r.game = (room.current?.game ?? 0) + 1;
+    names.forEach((n, k) => join(r, QUIZ_PIDS[k], n));
+    hostCommand(r, 'start', now);
+    room.current = r;
+    bump((n) => n + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deck, part]);
+  useEffect(start, [start]);
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (room.current && tick(room.current, Date.now())) bump((n) => n + 1);
+    }, 250);
+    return () => clearInterval(t);
+  }, []);
+  const act = useCallback((pid: string, m: { t: 'answer'; i: number; c: number } | { t: 'next' }) => {
+    const r = room.current;
+    if (!r) return;
+    if (m.t === 'answer' ? answer(r, pid, m.i, m.c, Date.now()) : hostCommand(r, 'next', Date.now())) bump((n) => n + 1);
+  }, []);
+  const viewOf = (pid: string) => (room.current ? roomView(room.current, Date.now(), pid) : null);
+  return { viewOf, act, again: start, ready: !!room.current };
 }
 
 /** Новая комната; ключ ведущего запоминается на этом устройстве (на сутки — комната живёт меньше). */
-export async function createRoom(deck: string, lang: string, n: number): Promise<string> {
-  const res = await fetch(`${BASE}/quiz/new`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deck, lang, n, today: new Date().toLocaleDateString('sv') }) });
+export async function createRoom(deck: string, lang: string, part: number): Promise<string> {
+  const res = await fetch(`${BASE}/quiz/new`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deck, lang, part, n: 20, today: new Date().toLocaleDateString('sv') }) });
   if (!res.ok) throw new Error(`quiz/new: ${res.status}`);
   const { code, key } = (await res.json()) as { code: string; key: string };
   const now = Date.now();
