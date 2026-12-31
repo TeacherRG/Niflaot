@@ -75,6 +75,8 @@ export interface Seat {
   pid: string;
   name: string;
   score: number;
+  /** очки прошлых игр в этой комнате (владелец, 31.12.2026: «очки сохраняются») */
+  room?: number;
   /** ответы: номер утверждения → [ответ «правда»?, очки, мс от показа] */
   ans: Record<number, [boolean, number, number]>;
   /** нажал «Дальше» на этом утверждении / «Ещё раз» в конце */
@@ -186,20 +188,43 @@ export function ready(d: Duel, pid: string, i: unknown, now: number): boolean {
   return true;
 }
 
-/** «Ещё раз» в конце: нажали оба — новые утверждения той же колоды, очки с нуля. */
+/** Новая игра в той же комнате: очки сыгранной — в счёт комнаты (`room`). */
+function fresh(d: Duel, rnd: () => number) {
+  d.st = statementsOf(d.pool, DUEL_SIZE, rnd);
+  d.game++;
+  for (const x of d.seats) {
+    x.room = (x.room ?? 0) + x.score;
+    x.score = 0;
+    x.ans = {};
+    delete x.again;
+    delete x.ready;
+  }
+}
+
+/** можно ли сейчас «Продолжить»: только первый за столом, после игры, не одному */
+export const canGoOn = (d: Duel, pid: string) => !d.solo && d.phase === 'final' && d.seats[0]?.pid === pid;
+
+/** «Продолжить» (владелец, 31.12.2026): первый за столом после игры выбирает другую тему — та же комната и ссылка,
+ * счёт комнаты копится; комната возвращается к столу, начинает снова первый. Колоду берёт и проверяет сервер. */
+export function nextDeck(d: Duel, pid: string, deck: { id: string; title: string; questions: QuizQuestion[] }, rnd = Math.random): boolean {
+  if (!canGoOn(d, pid) || deck.questions.length < 4) return false;
+  d.deck = { id: deck.id, title: deck.title };
+  d.pool = deck.questions;
+  fresh(d, rnd);
+  d.phase = 'lobby';
+  d.i = 0;
+  d.shown = 0;
+  d.deadline = 0;
+  return true;
+}
+
+/** «Ещё раз» в конце: нажали все — новые утверждения той же колоды; счёт комнаты копится. */
 export function again(d: Duel, pid: string, now: number, rnd = Math.random): boolean {
   const s = seatOf(d, pid);
   if (!s || d.phase !== 'final' || s.again) return false;
   s.again = true;
   if (d.seats.length >= seatsNeeded(d) && d.seats.every((x) => x.again)) {
-    d.st = statementsOf(d.pool, DUEL_SIZE, rnd);
-    d.game++;
-    for (const x of d.seats) {
-      x.score = 0;
-      x.ans = {};
-      delete x.again;
-      delete x.ready;
-    }
+    fresh(d, rnd);
     ask(d, 0, now + START_MS);
   }
   return true;
@@ -228,6 +253,8 @@ export const nextAt = (d: Duel) => (d.phase === 'question' || d.phase === 'revea
 export interface SeatView {
   name: string;
   score: number;
+  /** счёт в комнате: прошлые игры и эта */
+  room: number;
   /** ответил на это утверждение и за сколько мс */
   done: boolean;
   ms?: number;
@@ -265,7 +292,7 @@ export interface DuelView {
 
 function seatView(d: Duel, s: Seat, open: boolean): SeatView {
   const a = s.ans[d.i];
-  const v: SeatView = { name: s.name, score: s.score, done: !!a && d.phase !== 'final', ready: s.ready === d.i, again: !!s.again };
+  const v: SeatView = { name: s.name, score: s.score, room: (s.room ?? 0) + s.score, done: !!a && d.phase !== 'final', ready: s.ready === d.i, again: !!s.again };
   if (a && d.phase !== 'final') {
     v.ms = a[2];
     if (open) {

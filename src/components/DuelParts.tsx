@@ -177,10 +177,12 @@ export function watchSides(el: HTMLElement | null, set: (bLeft: boolean) => void
 /* ───────── the lobby: who is at the table, «Start» for the first ───────── */
 
 /** Под приглашением: кто уже за столом (до 8), у первого — «Начать игру» (от двоих), у остальных — кого ждём. */
-export function Lobby({ me, others, host, onStart }: { me: string; others: { name: string }[]; host: boolean; onStart: () => void }) {
+export function Lobby({ me, room, others, host, onStart }: { me: string; room?: number; others: { name: string; room?: number }[]; host: boolean; onStart: () => void }) {
   const { t } = useI18n();
-  const all = (host ? [{ name: me, mine: true }, ...others] : [others[0], { name: me, mine: true }, ...others.slice(1)]).filter(Boolean) as { name: string; mine?: boolean }[];
+  const all = (host ? [{ name: me, room, mine: true }, ...others] : [others[0], { name: me, room, mine: true }, ...others.slice(1)]).filter(Boolean) as { name: string; room?: number; mine?: boolean }[];
   const n = others.length + 1;
+  // the room goes on after a game (owner, 31.12.2026: «очки сохраняются»): the room score next to each name
+  const scores = all.some((p) => (p.room ?? 0) > 0);
   return (
     <section className="duel-lobby" aria-live="polite">
       <p className="duel-lobby-n">{t('duel.atTable', { n })}</p>
@@ -190,6 +192,7 @@ export function Lobby({ me, others, host, onStart }: { me: string; others: { nam
             {k === 0 ? '⭐ ' : ''}
             {p.name}
             {p.mine && <small> ({t('duel.you')})</small>}
+            {scores && <b className="num duel-lobby-room"> ★ {p.room ?? 0}</b>}
           </li>
         ))}
       </ul>
@@ -205,4 +208,16 @@ export function Lobby({ me, others, host, onStart }: { me: string; others: { nam
       )}
     </section>
   );
+}
+
+/** The room score under a name in the final table — from the second game in the room on. */
+export function RoomScore({ game, room }: { game: number; room: number }) {
+  const { t } = useI18n();
+  return game > 1 ? <small className="duel-table-room">{t('duel.room', { n: room })}</small> : null;
+}
+
+/** After a game, for a guest: the first at the table picks what is next — the room, the link and the score stay. */
+export function GoOnNote({ host }: { host: string }) {
+  const { t } = useI18n();
+  return <p className="duel-note duel-goon-note">{t('duel.goOnHost', { name: host })}</p>;
 }

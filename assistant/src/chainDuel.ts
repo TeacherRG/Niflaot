@@ -4,6 +4,7 @@
  * запроса; какая плитка чужая — знает только комната. Через ROOM_TTL комната стирает всё.
  *
  * POST /chain-duel/new {list, part, lang} → {code}. GET /chain-duel/ws/<CODE>?pid=… — WebSocket игрока.
+ * Сообщение `{t:'next', list, part, fam?}` — первый за столом после игры выбирает другую цепочку: комната и счёт те же.
  */
 import { DurableObject } from 'cloudflare:workers';
 import {
@@ -13,6 +14,7 @@ import {
   expired,
   join,
   newChainDuel,
+  next,
   nextAt,
   pick,
   react,
@@ -105,12 +107,12 @@ export class ChainRoom extends DurableObject<ChainEnv> {
 
   async webSocketMessage(ws: WebSocket, msg: string | ArrayBuffer) {
     const d = await this.load();
-    if (!d || typeof msg !== 'string' || msg.length > 256) return;
+    if (!d || typeof msg !== 'string' || msg.length > 4400) return;
     const now = Date.now();
     if (tooFast(ws, now)) return;
     const pid = ws.deserializeAttachment() as string | null;
     if (!pid) return;
-    let m: { t?: string; name?: unknown; k?: unknown; e?: unknown };
+    let m: { t?: string; name?: unknown; k?: unknown; e?: unknown; list?: unknown; part?: unknown; fam?: unknown };
     try { m = JSON.parse(msg); } catch { return; }
     let changed = false;
     if (m.t === 'hello') {
@@ -122,6 +124,8 @@ export class ChainRoom extends DurableObject<ChainEnv> {
     else if (m.t === 'pick') changed = !!pick(d, pid, m.k, now);
     else if (m.t === 'ready') changed = ready(d, pid, now);
     else if (m.t === 'again') changed = again(d, pid, now);
+    // «Продолжить»: the host picks another chain — the same room, the room score is kept
+    else if (m.t === 'next') changed = next(d, pid, m.list, m.part, m.fam);
     else if (m.t === 'react') {
       // a reaction lives only on the screens: no write to storage
       if (react(d, pid, m.e, now)) this.broadcast();

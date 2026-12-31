@@ -17,7 +17,7 @@ import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, deckLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, deckLang, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -228,7 +228,7 @@ function DuelHome() {
 interface HalfProps {
   v: DuelView;
   offset: number;
-  act: (m: { t: string; i?: number; v?: boolean; e?: number }) => void;
+  act: (m: { t: string; i?: number; v?: boolean; e?: number; deck?: string; today?: string }) => void;
   /** two halves on one phone: the other's name and score on this half */
   local?: boolean;
   flip?: boolean;
@@ -498,6 +498,9 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
   const me = v.me!;
   const them = v.them;
   const rights = v.log?.filter((x) => x.me === x.t).length ?? 0;
+  // «Продолжить» (owner, 31.12.2026): with friends online the room goes on — the host picks another theme, the points stay
+  const online = !local && !!them;
+  const [goOn, setGoOn] = useState(false);
   // everyone at the table: me and the friends, by points (owner, 16.12.2026: «игры не только на двоих»)
   const table = [{ s: me, r: rights, mine: true }, ...v.others.map((s, k) => ({ s, r: v.log?.filter((x) => x.oth[k] === x.t).length ?? 0, mine: false }))].sort((a, b) => b.s.score - a.s.score);
   const top = table[0];
@@ -548,6 +551,7 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
               </span>
               <b className="num">{mine ? score : x.score}</b>
               <small className="duel-table-r">{t('duel.rights', { n: r, of: v.n })}</small>
+              <RoomScore game={v.game} room={x.room} />
             </li>
           ))}
         </ol>
@@ -583,10 +587,20 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
         </button>
-        <a className="btn ghost" href="#/duel">
-          {t('duel.another')}
-        </a>
+        {online ? (
+          v.host && (
+            <button type="button" className={'btn ghost' + (goOn ? ' open' : '')} aria-expanded={goOn} onClick={() => setGoOn((x) => !x)}>
+              {t('duel.goOn')} ▾
+            </button>
+          )
+        ) : (
+          <a className="btn ghost" href="#/duel">
+            {t('duel.another')}
+          </a>
+        )}
       </div>
+      {online && v.host && goOn && <NextDeck now={v.deck} onPick={(deck) => act({ t: 'deck', deck, today: new Date().toLocaleDateString('sv') })} />}
+      {online && !v.host && them && <GoOnNote host={them.name} />}
       {!local && v.log && (
         <section className="dg-review">
           <div className="dg-review-hd">
@@ -641,6 +655,71 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
         </section>
       )}
     </div>
+  );
+}
+
+/** «Продолжить»: the host picks the theme of the next game of the same room (the themes — as on the start page). */
+function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => void }) {
+  const { t, ui } = useI18n();
+  const adults = useMode() === 'adults';
+  const lang = deckLang(ui);
+  const [decks, setDecks] = useState<DeckInfo[] | null>(null);
+  const [deck, setDeck] = useState(now ?? '');
+  const [failed, setFailed] = useState(false);
+  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    loadDuelDecks(adults).then(
+      (d) => {
+        setDecks(d);
+        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d[0]?.id ?? '')));
+      },
+      () => setFailed(true),
+    );
+  }, [adults]);
+  const groups = THEMES.map((k) => {
+    const of = (decks ?? []).filter((d) => d.kind === k);
+    return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
+  }).filter((g) => g.decks.length);
+  const theme = decks?.find((d) => d.id === deck)?.kind;
+  return (
+    <section className="duel-goon">
+      <p>{failed ? t('duel.failed') : t('duel.goOnHint')}</p>
+      {decks && (
+        <label className="duel-pick">
+          <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
+          <select
+            value={deck}
+            onChange={(e) => {
+              setDeck(e.target.value);
+              setSent(false);
+            }}
+            aria-label={t('duel.theme')}
+          >
+            {groups.map((g) => (
+              <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
+                {g.decks.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {short(d.title[lang as 'ru'] ?? d.title.en)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+        </label>
+      )}
+      <button
+        type="button"
+        className="btn"
+        disabled={!deck || sent}
+        onClick={() => {
+          setSent(true);
+          onPick(deck);
+        }}
+      >
+        {sent ? '…' : t('duel.choose')}
+      </button>
+    </section>
   );
 }
 
@@ -747,7 +826,8 @@ function OnlineGame({ code }: { code: string }) {
       {view.phase === 'lobby' ? (
         <>
           <Invite code={code} />
-          <Lobby me={view.me!.name} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
+          {view.game > 1 && <p className="duel-next-up">{t('duel.nextUp', { name: view.title })}</p>}
+          <Lobby me={view.me!.name} room={view.me!.room} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
         </>
       ) : (
         view.others.length > 0 && (

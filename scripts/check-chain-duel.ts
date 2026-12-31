@@ -14,6 +14,7 @@ import {
   LIVES,
   MAX_SEATS,
   newChainDuel,
+  next,
   pick,
   ready,
   recallMs,
@@ -106,7 +107,32 @@ const play = (d: ChainDuel, pid: string, wrongFirst = 0) => {
   const fv = chainDuelView(d, at + 60_000, 'p1');
   ok(fv.links && fv.decoy?.filter(Boolean).length === DECOYS, 'final: the chain and the decoys');
   ok(again(d, 'p1', at + 61_000) && d.phase === 'final', 'one «again» — waits');
+  const won = p1.score;
   ok(again(d, 'p2', at + 62_000) && d.phase === 'show' && d.game === 2 && d.seats.every((s) => !s.got.length && !s.score), 'both «again» — a new game');
+  // the room goes on: the points of the played game stay in the room score
+  ok(won > 0 && chainDuelView(d, at + 62_000, 'p2').them?.room === won && chainDuelView(d, at + 62_000, 'p1').me?.room === won, 'the room score is kept after «again»');
+  // «Продолжить»: only the host, only after a game — another chain in the same room, back to the lobby
+  ok(!next(d, 'p1', 'tribes', 0), 'no «continue» in the middle of a game');
+  const at2 = d.at;
+  ok(ready(d, 'p1', at2 + 100) && ready(d, 'p2', at2 + 200) && d.phase === 'recall', 'game 2 — recall');
+  play(d, 'p1');
+  play(d, 'p2');
+  ok(d.phase === 'final', 'game 2 — final');
+  const sum = won + d.seats[0].score;
+  const other = CHAIN_LISTS.find((l) => l.id !== 'tribes' && l.parts[0].items.length >= 3)!;
+  ok(!next(d, 'p2', other.id, 0), 'a guest cannot pick the next chain');
+  ok(!next(d, 'p1', 'nope', 0) && !next(d, 'p1', other.id, 99), 'no such chain — refused');
+  ok(next(d, 'p1', other.id, 0) && d.phase === 'lobby' && d.list === other.id && d.game === 3 && d.code === 'ABCDE' && d.seats.length === 2, 'the host picks another chain — the same room, the lobby');
+  ok(d.links.length === other.parts[0].items.length && d.seats.every((s) => !s.score && !s.got.length && !s.miss.length && s.end === undefined), 'the new chain is dealt, the game starts clean');
+  ok(chainDuelView(d, at2, 'p1').me?.room === sum, 'the room score goes on to the next chain');
+  ok(join(d, 'p3', 'Levi', at2) === 'ok' && d.seats.length === 3, 'between the games a friend can come in by the same link');
+  ok(!start(d, 'p2', at2) && start(d, 'p1', at2) && d.phase === 'show', 'the host starts the next chain');
+}
+{
+  const d = newChainDuel('LOCAL', 'ru', 'tribes', 0, t0, rnd, true);
+  join(d, 'a', 'One', t0);
+  while (d.phase !== 'final') tick(d, d.deadline + 1);
+  ok(!next(d, 'a', 'tribes', 0), 'alone — no «continue»');
 }
 
 // 3. time runs out: look → recall by itself; recall → final, unfinished seats end

@@ -42,7 +42,7 @@ export async function createCount(level: Level): Promise<string> {
 export const useCountRoom = (code: string, pid: string) => useRoom<CountView>('count', code, pid);
 
 export const LOCAL_PIDS = ['a', 'b'] as const;
-export type CountMsg = { t: string; v?: number; r?: number; e?: number };
+export type CountMsg = { t: string; v?: number; r?: number; e?: number; l?: number };
 
 /** Игра на этом устройстве: та же комната в памяти страницы, таймер — по часам устройства. */
 export function useLocalCount(level: Level, names: string[], solo: boolean) {

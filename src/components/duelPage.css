@@ -565,3 +565,12 @@ html:has(.duel.tf .duel-board.two) .duel.tf { flex: 1 1 0; width: 100%; height: 
 }
 /* карточка прокручивается (самый длинный вопрос на маленьком экране) — само утверждение всё равно видно */
 .duel.tf .duel-half .dg-card > .duel-o { position: sticky; bottom: 0; background: var(--dg-card); }
+
+/* «Продолжить»: the same room after a game — the room score and the host's choice of what is next (owner, 31.12.2026) */
+.duel-lobby-room { color: var(--gold-deep, var(--gold)); font-weight: 600; }
+.duel-table-room { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.duel-goon { display: grid; gap: 10px; margin: 14px auto 0; max-width: 460px; text-align: start; }
+.duel-goon > p { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.duel-goon .btn { justify-self: center; min-height: 50px; }
+.duel-goon-note { margin-top: 12px; }
+.duel-next-up { text-align: center; font-weight: 600; margin: 0 0 8px; }

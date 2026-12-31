@@ -15,7 +15,7 @@ import { chainDueParts, chainLearned, loadChain, partId } from '../core/chain';
 import { todayIso } from '../core/habit';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
-import { Bubble, Clock, contentLang, Invite, Lobby, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { Bubble, Clock, contentLang, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 import './chainDuelPage.css';
 
@@ -519,6 +519,9 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v.game]);
   const name = useChainName(v.list, v.part, v.fam);
+  // «Продолжить» (owner, 31.12.2026): with friends online the room goes on — the host picks another chain, the points stay
+  const online = !local && !!them;
+  const [goOn, setGoOn] = useState(false);
   return (
     <div className="duel-final dg-final">
       <div className={'dg-hero' + (won ? ' won' : '')}>
@@ -538,6 +541,7 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
               </span>
               <b className="num">{x.score}</b>
               <small className="duel-table-r">{t('duel.of', { i: x.n, n: v.size })}</small>
+              <RoomScore game={v.game} room={x.room} />
             </li>
           ))}
         </ol>
@@ -565,10 +569,20 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
         <button type="button" className="btn" disabled={me.again} onClick={() => act({ t: 'again' })}>
           {me.again ? t('duel.waitAgain') : t('duel.again')}
         </button>
-        <a className="btn ghost" href="#/chain">
-          {t('cd.another')}
-        </a>
+        {online ? (
+          v.host && (
+            <button type="button" className={'btn ghost' + (goOn ? ' open' : '')} aria-expanded={goOn} onClick={() => setGoOn((x) => !x)}>
+              {t('duel.goOn')} ▾
+            </button>
+          )
+        ) : (
+          <a className="btn ghost" href="#/chain">
+            {t('cd.another')}
+          </a>
+        )}
       </div>
+      {online && v.host && goOn && <NextChain v={v} onPick={(m) => act({ t: 'next', ...m })} />}
+      {online && !v.host && them && <GoOnNote host={them.name} />}
       {!local && v.links && (
         <section className="dg-review">
           <div className="dg-review-hd">
@@ -603,6 +617,76 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
         </section>
       )}
     </div>
+  );
+}
+
+/** «Продолжить»: the host picks the next chain of the same room (the lists — as on the start page). */
+function NextChain({ v, onPick }: { v: ChainDuelView; onPick: (m: { list: string; part: number; fam?: string }) => void }) {
+  const { t, locale } = useI18n();
+  const lang = chainLang(locale);
+  const fams = useMemo(loadFamilies, []);
+  const famCodes = fams.map(encodeFamily);
+  const [list, setList] = useState(v.list);
+  const [fam, setFam] = useState(v.fam);
+  const [part, setPart] = useState(v.part);
+  const family = list === FAMILY && fam ? decodeFamily(fam) : null;
+  const l = chainList(list);
+  const size = family ? family.n.length : (l?.parts[part]?.items.length ?? 0);
+  const pickList = (id: string) => {
+    setPart(0);
+    if (id.startsWith('my:')) {
+      setList(FAMILY);
+      setFam(id.slice(3));
+    } else {
+      setList(id);
+      setFam(undefined);
+    }
+  };
+  return (
+    <section className="duel-goon">
+      <p>{t('duel.goOnHint')}</p>
+      <label className="duel-pick">
+        <span className="duel-pick-i" aria-hidden="true">🔗</span>
+        <select value={family ? `my:${fam}` : list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
+          {(fams.length > 0 || family) && (
+            <optgroup label={t('ch.my.mine')}>
+              {fams.map((f, k) => (
+                <option key={famCodes[k]} value={`my:${famCodes[k]}`}>
+                  👪 {f.t || t('ch.my.title')}
+                </option>
+              ))}
+              {family && !famCodes.includes(fam!) && <option value={`my:${fam}`}>👪 {family.t || t('ch.my.title')}</option>}
+            </optgroup>
+          )}
+          {CHAIN_GROUPS.map((g) => (
+            <optgroup key={g} label={t(`ch.g.${g}`)}>
+              {CHAIN_LISTS.filter((x) => x.g === g).map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.title[lang]}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+      </label>
+      {!family && l && l.parts.length > 1 && (
+        <label className="duel-pick cd-part">
+          <span className="duel-pick-i" aria-hidden="true">#</span>
+          <select value={part} onChange={(e) => setPart(Number(e.target.value))} aria-label={t('cd.partL')}>
+            {l.parts.map((p, k) => (
+              <option key={k} value={k}>
+                {p.t?.[lang] ?? t('cd.part', { n: k + 1 })} · {t('cd.links', { n: p.items.length })}
+              </option>
+            ))}
+          </select>
+          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+        </label>
+      )}
+      <button type="button" className="btn" disabled={size < 3} onClick={() => onPick({ list, part: family ? 0 : part, ...(family ? { fam } : {}) })}>
+        {t('duel.choose')} · {t('cd.links', { n: size })}
+      </button>
+    </section>
   );
 }
 
@@ -695,7 +779,8 @@ function OnlineGame({ code }: { code: string }) {
       {view.phase === 'lobby' ? (
         <>
           <Invite code={code} path="chain-duel" msgKey="cd.inviteMsg" title={t('cd.title')} />
-          <Lobby me={view.me.name} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
+          {view.game > 1 && <p className="duel-next-up">{t('duel.nextUp', { name: title })}</p>}
+          <Lobby me={view.me.name} room={view.me.room} others={view.others} host={view.host} onStart={() => send({ t: 'start' })} />
         </>
       ) : (
         view.others.length > 0 && (
