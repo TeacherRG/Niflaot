@@ -1,0 +1,249 @@
+{
+ "501": [
+  {
+   "p": 2,
+   "q": {
+    "ru": "Куда фараон приказал бросать новорождённых мальчиков?",
+    "en": "Where did Pharaoh order the newborn boys to be thrown?",
+    "de": "Wohin sollten die neugeborenen Jungen auf Befehl des Pharaos geworfen werden?",
+    "uk": "Куди фараон наказав кидати новонароджених хлопчиків?"
+   },
+   "o": [
+    {
+     "ru": "В реку Нил",
+     "en": "Into the river Nile",
+     "de": "In den Nil",
+     "uk": "У річку Ніл"
+    },
+    {
+     "ru": "В море",
+     "en": "Into the sea",
+     "de": "Ins Meer",
+     "uk": "У море"
+    },
+    {
+     "ru": "В глубокий колодец",
+     "en": "Into a deep well",
+     "de": "In einen tiefen Brunnen",
+     "uk": "У глибокий колодязь"
+    },
+    {
+     "ru": "В пустыню, к змеям",
+     "en": "Into the desert, among the snakes",
+     "de": "In die Wüste, zu den Schlangen",
+     "uk": "У пустелю, до змій"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Фараон приказал Шифре и Пуе не оставлять мальчиков в живых. Что они сделали?",
+    "en": "Pharaoh ordered Shifrah and Puah not to let the boys live. What did they do?",
+    "de": "Der Pharao befahl Schifra und Pua, die Jungen nicht am Leben zu lassen. Was taten sie?",
+    "uk": "Фараон наказав Шифрі й Пуї не залишати хлопчиків живими. Що вони зробили?"
+   },
+   "o": [
+    {
+     "ru": "Не послушались: приносили малышам воду и еду",
+     "en": "They disobeyed: they brought the babies food and water",
+     "de": "Sie gehorchten nicht: Sie brachten den Babys Wasser und Essen",
+     "uk": "Не послухалися: приносили малюкам воду і їжу"
+    },
+    {
+     "ru": "Убежали из Египта",
+     "en": "They fled from Egypt",
+     "de": "Sie flohen aus Ägypten",
+     "uk": "Втекли з Єгипту"
+    },
+    {
+     "ru": "Попросили у фараона награду",
+     "en": "They asked Pharaoh for a reward",
+     "de": "Sie baten den Pharao um eine Belohnung",
+     "uk": "Попросили у фараона нагороду"
+    },
+    {
+     "ru": "Рассказали о приказе всему свету",
+     "en": "They told the whole world about the order",
+     "de": "Sie erzählten der ganzen Welt von dem Befehl",
+     "uk": "Розповіли про наказ усьому світові"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Сколько месяцев маленького Моше прятали дома?",
+    "en": "For how many months was baby Moshe hidden at home?",
+    "de": "Wie viele Monate wurde der kleine Mosche zu Hause versteckt?",
+    "uk": "Скільки місяців маленького Моше ховали вдома?"
+   },
+   "o": [
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei",
+     "uk": "Три"
+    },
+    {
+     "ru": "Один",
+     "en": "One",
+     "de": "Einen",
+     "uk": "Один"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf",
+     "uk": "Дванадцять"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Из чего была корзинка, в которой маленького Моше оставили у реки?",
+    "en": "What was the basket made of, in which baby Moshe was left by the river?",
+    "de": "Woraus war das Körbchen, in dem der kleine Mosche am Fluss lag?",
+    "uk": "З чого був кошик, у якому маленького Моше залишили біля річки?"
+   },
+   "o": [
+    {
+     "ru": "Из тростника, обмазанного смолой и глиной",
+     "en": "Of reeds, sealed with tar and clay",
+     "de": "Aus Schilf, mit Pech und Lehm abgedichtet",
+     "uk": "З очерету, обмазаного смолою й глиною"
+    },
+    {
+     "ru": "Из кедрового дерева",
+     "en": "Of cedar wood",
+     "de": "Aus Zedernholz",
+     "uk": "З кедрового дерева"
+    },
+    {
+     "ru": "Из овечьей кожи",
+     "en": "Of sheepskin",
+     "de": "Aus Schafsleder",
+     "uk": "З овечої шкіри"
+    },
+    {
+     "ru": "Из меди",
+     "en": "Of copper",
+     "de": "Aus Kupfer",
+     "uk": "З міді"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Кто нашёл корзинку с маленьким Моше в камышах?",
+    "en": "Who found the basket with baby Moshe among the reeds?",
+    "de": "Wer fand das Körbchen mit dem kleinen Mosche im Schilf?",
+    "uk": "Хто знайшов кошик із маленьким Моше в комишах?"
+   },
+   "o": [
+    {
+     "ru": "Дочь фараона",
+     "en": "Pharaoh’s daughter",
+     "de": "Die Tochter des Pharaos",
+     "uk": "Донька фараона"
+    },
+    {
+     "ru": "Рыбак",
+     "en": "A fisherman",
+     "de": "Ein Fischer",
+     "uk": "Рибалка"
+    },
+    {
+     "ru": "Жена фараона",
+     "en": "Pharaoh’s wife",
+     "de": "Die Frau des Pharaos",
+     "uk": "Дружина фараона"
+    },
+    {
+     "ru": "Стражник у реки",
+     "en": "A guard by the river",
+     "de": "Ein Wächter am Fluss",
+     "uk": "Вартовий біля річки"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "q": {
+    "ru": "Почему дочь фараона назвала мальчика Моше?",
+    "en": "Why did Pharaoh’s daughter name the boy Moshe?",
+    "de": "Warum nannte die Tochter des Pharaos den Jungen Mosche?",
+    "uk": "Чому донька фараона назвала хлопчика Моше?"
+   },
+   "o": [
+    {
+     "ru": "Потому что вытащила его из воды",
+     "en": "Because she drew him out of the water",
+     "de": "Weil sie ihn aus dem Wasser gezogen hatte",
+     "uk": "Бо витягла його з води"
+    },
+    {
+     "ru": "Потому что он громко плакал",
+     "en": "Because he was crying loudly",
+     "de": "Weil er laut weinte",
+     "uk": "Бо він голосно плакав"
+    },
+    {
+     "ru": "Потому что так звали её отца",
+     "en": "Because that was her father’s name",
+     "de": "Weil ihr Vater so hieß",
+     "uk": "Бо так звали її батька"
+    },
+    {
+     "ru": "Потому что он родился ночью",
+     "en": "Because he was born at night",
+     "de": "Weil er in der Nacht geboren wurde",
+     "uk": "Бо він народився вночі"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "q": {
+    "ru": "Дочь фараона отдала младенца Моше кормилице. Что она ей пообещала?",
+    "en": "Pharaoh’s daughter gave baby Moshe to a nurse. What did she promise her?",
+    "de": "Die Tochter des Pharaos gab den kleinen Mosche einer Amme. Was versprach sie ihr?",
+    "uk": "Донька фараона віддала немовля Моше годувальниці. Що вона їй пообіцяла?"
+   },
+   "o": [
+    {
+     "ru": "Заплатить",
+     "en": "To pay her",
+     "de": "Sie zu bezahlen",
+     "uk": "Заплатити"
+    },
+    {
+     "ru": "Отпустить её на свободу",
+     "en": "To set her free",
+     "de": "Sie freizulassen",
+     "uk": "Відпустити її на волю"
+    },
+    {
+     "ru": "Дать ей дом во дворце",
+     "en": "To give her a home in the palace",
+     "de": "Ihr ein Zuhause im Palast zu geben",
+     "uk": "Дати їй дім у палаці"
+    },
+    {
+     "ru": "Отменить приказ фараона",
+     "en": "To cancel Pharaoh’s order",
+     "de": "Den Befehl des Pharaos aufzuheben",
+     "uk": "Скасувати наказ фараона"
+    }
+   ]
+  }
+ ]
+}

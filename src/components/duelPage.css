@@ -580,3 +580,10 @@ html:has(.duel.tf .duel-board.two) .duel.tf { flex: 1 1 0; width: 100%; height: 
 .duel-balance b { font-size: 1.15em; }
 .duel-balance-plus { color: var(--ok, #2e7d32); font-weight: 700; }
 .duel-balance.guest { font-weight: 400; font-size: 14px; }
+
+/* the Torah by portions: three readings — the plain meaning, the Baal HaTurim, the Rebbe's talk (owner, 31.12.2026) */
+.duel-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.duel-views button { min-height: 52px; padding: 6px; border: 0; border-radius: 14px; background: var(--dg-card, #fff); color: inherit; font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.2; box-shadow: var(--dg-shadow-s); cursor: pointer; }
+.duel-views button.on { background: var(--dg-ink, #1b2a5e); color: #fff; }
+.duel-views button:disabled { opacity: .6; box-shadow: none; cursor: default; }
+.duel-views small { display: block; font-size: .75rem; font-weight: 400; }

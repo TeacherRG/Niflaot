@@ -12,7 +12,7 @@ import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
-import { LESSON_GROUPS } from '../lessons';
+import { LESSON_GROUPS, weekParsha } from '../lessons';
 import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo, DeckKind } from '../core/quizDecks';
@@ -79,6 +79,13 @@ function deckArt(deck?: string): { src: string; framed?: boolean }[] {
   for (const l of ls) if (memoHasColor(l)) pics.push(...memoImages(l).map((src) => ({ src, framed: true })));
   return pics;
 }
+/** a deck of a portion: which reading, which portion (`-plus` — the adults' set of the stories' questions) */
+const VIEWS = ['pshat', 'torah', 'rebbe'] as const;
+type TorahView = (typeof VIEWS)[number];
+const torahDeck = (id: string) => {
+  const m = /^(pshat|torah|rebbe)-(.+?)(?:-plus)?$/.exec(id);
+  return m ? { view: m[1] as TorahView, parsha: m[2] } : undefined;
+};
 type Mark = 'ok' | 'bad' | 'late';
 const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 
@@ -98,7 +105,9 @@ function DuelHome() {
     loadDuelDecks(adults).then(
       (d) => {
         setDecks(d);
-        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d.find((x) => x.kind === 'torah') ?? d[0])?.id ?? ''));
+        // the first time — the portion of the week, by the plain meaning when it is there
+        const week = d.filter((x) => torahDeck(x.id)?.parsha === weekParsha()).sort((a, b) => VIEWS.indexOf(torahDeck(a.id)!.view) - VIEWS.indexOf(torahDeck(b.id)!.view));
+        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (week[0] ?? d.find((x) => x.kind === 'torah') ?? d[0])?.id ?? ''));
       },
       () => setNote(t('duel.failed')),
     );
@@ -112,7 +121,17 @@ function DuelHome() {
   }, [decks]);
   const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
-  const pick = (id: string) => {
+  // the Torah: a portion is chosen in the list, the reading — by the three buttons under it (owner, 31.12.2026)
+  const now = torahDeck(deck);
+  const of = (parsha: string, view: TorahView) => decks?.find((d) => torahDeck(d.id)?.parsha === parsha && torahDeck(d.id)?.view === view)?.id;
+  const portions = [...new Set((decks ?? []).flatMap((d) => torahDeck(d.id)?.parsha ?? []))];
+  const portionName = (parsha: string) => {
+    const title = decks!.find((d) => torahDeck(d.id)?.parsha === parsha)!.title;
+    return (title[lang as 'ru'] ?? title.en).split(': ').slice(1).join(': ').replace(/^./, (c) => c.toUpperCase());
+  };
+  const pick = (value: string) => {
+    const parsha = value.startsWith('portion:') ? value.slice(8) : '';
+    const id = parsha ? ((now && of(parsha, now.view)) ?? of(parsha, 'pshat') ?? of(parsha, 'torah') ?? of(parsha, 'rebbe'))! : value;
     setDeck(id);
     saveDuelSet({ deck: id });
   };
@@ -148,23 +167,42 @@ function DuelHome() {
         {decks && (
           <label className="duel-pick">
             <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
-            <select value={deck} onChange={(e) => pick(e.target.value)} aria-label={t('duel.theme')}>
+            <select value={now ? `portion:${now.parsha}` : deck} onChange={(e) => pick(e.target.value)} aria-label={t('duel.theme')}>
               {groups.map((g) => (
                 <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
-                  {g.decks.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {short(d.title[lang as 'ru'] ?? d.title.en)}
-                    </option>
-                  ))}
+                  {g.k === 'torah'
+                    ? portions.map((p) => (
+                        <option key={p} value={`portion:${p}`}>
+                          {portionName(p)}
+                        </option>
+                      ))
+                    : g.decks.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {short(d.title[lang as 'ru'] ?? d.title.en)}
+                        </option>
+                      ))}
                 </optgroup>
               ))}
             </select>
             <span className="duel-pick-arrow" aria-hidden="true">▾</span>
           </label>
         )}
+        {now && (
+          <div className="duel-views" role="radiogroup" aria-label={t('duel.tv.h')}>
+            {VIEWS.map((v) => {
+              const id = of(now.parsha, v);
+              return (
+                <button key={v} type="button" role="radio" aria-checked={now.view === v} className={now.view === v ? 'on' : undefined} disabled={!id} onClick={() => id && pick(id)}>
+                  {t(`duel.tv.${v}`)}
+                  {!id && <small>{t('duel.tv.none')}</small>}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {theme && (
           <p className="duel-pick-note">
-            <b>{t(`lq.group.${theme}`)}</b> · {t(`duel.th.${theme}`)}
+            <b>{t(now ? `duel.tv.${now.view}` : `lq.group.${theme}`)}</b> · {t(now ? `duel.tv.${now.view}.p` : `duel.th.${theme}`)}
           </p>
         )}
       </section>

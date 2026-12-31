@@ -26,6 +26,7 @@ import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
 import type { StoriesIndex } from './stories';
 import { inLang, uk } from './deckUk';
 import aloneJson from '../quiz/alone.json';
+import EXTRA from '../quiz/stories-extra.json';
 import { commentQuestions, gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de' | 'uk';
@@ -143,12 +144,30 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...(from ? { from } : {}) });
   };
 
+  // «Тора по простому смыслу» (владелец, 31.12.2026: «на основе рассказов по Торе… 3 варианта: по простому смыслу, по Бааль ґа-Турим,
+  // по сихе Ребе»): вопросы «Рассказов Торы» главы; где рассказов мало — ещё src/quiz/stories-extra.json. Дети — без трудных.
+  const pshat = (parsha: string) => {
+    const k = stories ? stories.index.ru.books.findIndex((b) => b.parsha === parsha) : -1;
+    if (!stories || k < 0) return;
+    for (const plus of [false, true])
+      add(
+        `pshat-${parsha}${plus ? '-plus' : ''}`,
+        'torah',
+        (lang) => `${s(lang, 'lq.deckPshat')} ${stories.index[lang].books[k].title}`,
+        (lang) =>
+          stories.index[lang].books[k].stories.flatMap((m) =>
+            [...stories.quiz[m.n], ...((EXTRA as Record<string, Omit<StoryQuestion, 'e'>[]>)[m.n] ?? [])].flatMap((x, i) =>
+              x.h && !plus ? [] : [shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `story:${m.n}:${i}`, 'e' in x ? (x as StoryQuestion).e[lang] : m.t, undefined, `stories/${m.n}/${x.p}`)],
+            ),
+          ),
+      );
+  };
   // Бааль ґа-Турим и беседа Ребе — отдельные колоды (владелец, 31.12.2026: вперемешку вопросы непонятны)
   for (const g of LESSON_GROUPS) {
     const name = PARSHIOT[g.id].name;
     for (const [id, key, lessons] of [
-      [`torah-${g.id}`, 'lq.deckTorah', g.lessons],
       [`rebbe-${g.id}`, 'lq.deckRebbe', g.rebbe],
+      [`torah-${g.id}`, 'lq.deckTorah', g.lessons],
     ] as const)
       add(
         id,
@@ -161,7 +180,10 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
             ...(l.kind === 'sicha' ? [] : commentQuestions(l, lang, ui[lang])),
           ]),
       );
+    pshat(g.id);
   }
+  // рассказы готовятся раньше уроков: главы, у которых урока ещё нет
+  for (const b of stories?.index.ru.books ?? []) if (b.parsha && !LESSON_GROUPS.some((g) => g.id === b.parsha)) pshat(b.parsha);
 
   if (stories)
     for (const plus of [false, true])

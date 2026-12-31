@@ -5,7 +5,7 @@
  * сказан ответ, `h: 1` — труднее (таких два), `e` — одно предложение после ответа. Проверка — scripts/check-story-quiz.ts.
  *
  * Из тех же вопросов — колоды «Викторины вместе» и «Правды или лжи» (src/core/quizDecks.ts): детям — три лёгких к каждому
- * рассказу (`stories-<набор>`), взрослым — все пять (`stories-<набор>-plus`). Книги, где рассказов мало, — в одном наборе (STORY_SETS).
+ * рассказу (`stories-<набор>`; «Рассказы Торы» — `pshat-<глава>`, «Тора по простому смыслу»), взрослым — все пять (`stories-<набор>-plus`). Книги, где рассказов мало, — в одном наборе (STORY_SETS).
  *
  * Результаты — `niflaot:stories-quiz` = {<номер>: {p, best, n}}, как «Вопросы к отрывку»; синхронизируются (`mergeQuiz`).
  */
@@ -15,7 +15,7 @@ import { markStudied } from './habit';
 import { earn } from './coins';
 import { readJSON, writeJSON } from './storage';
 import type { QuizResult } from './academy';
-import type { StoriesIndex, StoryLang, StoryMeta } from './stories';
+import { TORAH_FIRST, type StoriesIndex, type StoryLang, type StoryMeta } from './stories';
 
 type T3 = Record<StoryLang, string>;
 export interface StoryQuestion {
@@ -43,8 +43,6 @@ export const STORY_SETS: [string, number[], number?][] = [
   ['wisdom', [11, 12]],
   ['scrolls', [13, 14, 15]],
   ['exile', [16, 17, 18]],
-  // «Рассказы Торы»: по недельным главам
-  ['shemot', [19, 20, 21]],
 ];
 const THIRDS = 3;
 /** рассказы набора в порядке чтения */
@@ -56,9 +54,9 @@ export function storiesOfSet(x: StoriesIndex, [, books, third]: (typeof STORY_SE
 }
 /** колода набора, где есть этот рассказ */
 export const deckOfStory = (x: StoriesIndex, n: number, adults: boolean) =>
-  `stories-${STORY_SETS.find((set) => storiesOfSet(x, set).some((m) => m.n === n))![0]}${adults ? '-plus' : ''}`;
+  `${n >= TORAH_FIRST ? `pshat-${x.books.find((b) => b.stories.some((m) => m.n === n))!.parsha}` : `stories-${STORY_SETS.find((set) => storiesOfSet(x, set).some((m) => m.n === n))![0]}`}${adults ? '-plus' : ''}`;
 /** детям — лёгкие вопросы, взрослым — все (колоды других видов — как были) */
-export const storyDeckFor = (d: { id: string; kind: string }, adults: boolean) => d.kind !== 'stories' || d.id.endsWith('-plus') === adults;
+export const storyDeckFor = (d: { id: string; kind: string }, adults: boolean) => !/^(stories|pshat)-/.test(d.id) || d.id.endsWith('-plus') === adults;
 
 export const loadStoryQuiz = (n: number): Promise<StoryQuestion[] | null> =>
   fetch(`${root()}stories/quiz/${n}.json`).then(

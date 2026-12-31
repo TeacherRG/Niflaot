@@ -9,6 +9,7 @@ import { useMode } from '../core/mode';
 import { routeLink, SITE_HOST } from '../core/site';
 import { GAME_SIZES, localQuizView, validCode, type QuizDeck, type View } from '../core/quizGame';
 import { loadDeck } from '../core/liveDuel';
+import { weekParsha } from '../lessons';
 import { storyDeckFor } from '../core/storyQuiz';
 import { deckLang } from './DuelParts';
 import type { DeckInfo, DeckKind, QuizLang } from '../core/quizDecks';
@@ -170,7 +171,7 @@ function QuizHome() {
         const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
         const shown = all.filter((d) => (adults || d.kind === 'torah' || d.kind === 'stories' || d.kind === 'books') && books(d) && storyDeckFor(d, adults) && (!d.from || d.from <= today)).reverse();
         setDecks(shown);
-        setDeck((shown.find((d) => d.kind === 'torah') ?? shown[0])?.id ?? '');
+        setDeck((shown.find((d) => d.id === `torah-${weekParsha()}`) ?? shown.find((d) => d.kind === 'torah') ?? shown[0])?.id ?? '');
       },
       () => setNote(t('lq.failed')),
     );
