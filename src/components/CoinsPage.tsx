@@ -8,6 +8,8 @@ import { useAccount } from '../core/account';
 import { useHabit, todayIso } from '../core/habit';
 import { buy, give, hasPushka, loadPushka, pendingGifts, takeRefusal, useCoins, usePushka } from '../core/coins';
 import { balance, CAUSES, CHEST_DAYS, chestProgress, earnedOn, earnedTotal, GIFT_AGE_DAYS, GIFT_ROUND, givenTotal, ITEMS, maaserDue, maaserKept, owns, PUSHKA_TARGET, READ_CAP, readsOn, REWARD, type Cause } from '../core/coinsRules';
+import { convertPoints, useGameBalance } from '../core/gameBalance';
+import { CONVERT_DAY, POINTS_PER_COIN } from '../core/gameScore';
 import coin from '../assets/coins/coin.webp';
 import coin3 from '../assets/coins/coin3.webp';
 import chest from '../assets/coins/chest.webp';
@@ -110,6 +112,8 @@ export function CoinsPage() {
             </div>
           </div>
         </section>
+
+        <Convert />
 
         <section className="coins-box">
           <div className="coins-box-head">
@@ -226,5 +230,47 @@ export function CoinsPage() {
       </div>
       <Colophon />
     </>
+  );
+}
+
+/** «Игровой баланс → Pelecoin» (owner, 31.12.2026: «пусть отдельно, но чтобы пользователь мог сам перевести»): only by the player's tap. */
+function Convert() {
+  const { t, locale } = useI18n();
+  const b = useGameBalance();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  if (!b.signed || b.total === null) return null;
+  const can = b.can ?? 0;
+  const num = (n: number) => n.toLocaleString(uiLang(locale));
+  const go = async (n: number) => {
+    setBusy(true);
+    setMsg('');
+    const ok = await convertPoints(n);
+    setMsg(ok ? t('coins.convDone', { n, p: num(n * POINTS_PER_COIN) }) : t('coins.convFail'));
+    setBusy(false);
+  };
+  return (
+    <section className="coins-convert" id="coins-convert">
+      <h2>🎮 {t('duel.balance')}: <span className="num">{num(b.total)}</span></h2>
+      <p className="coins-lead">{t('coins.convLead', { p: POINTS_PER_COIN, n: CONVERT_DAY })}</p>
+      {can > 0 ? (
+        <div className="coins-give">
+          <b>{t('coins.convH')}</b>
+          {[1, 5].filter((n) => n < can).map((n) => (
+            <button key={n} type="button" className="btn ghost" disabled={busy} onClick={() => go(n)}>
+              {n}
+            </button>
+          ))}
+          <button type="button" className="btn" disabled={busy} onClick={() => go(can)}>
+            {t('coins.convAll', { n: can })}
+          </button>
+        </div>
+      ) : (
+        <p className="coins-note">{b.left === 0 ? t('coins.convCap') : t('coins.convMore', { p: num(POINTS_PER_COIN - (b.total % POINTS_PER_COIN)) })}</p>
+      )}
+      <p className="coins-note" role="status">
+        {msg}
+      </p>
+    </section>
   );
 }

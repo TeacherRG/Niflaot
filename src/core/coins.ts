@@ -81,6 +81,7 @@ export async function refreshWallet(token: string): Promise<CoinStore | null> {
           : row.kind === 'earn:read' ? `r:${row.ref ?? ''}`
           : row.kind === 'earn:answer' ? `a:${row.ref ?? ''}`
           : row.kind === 'earn:chest' ? 'c'
+          : row.kind === 'earn:game' ? `game:${row.ref ?? ''}`
           : `${row.kind}:${row.ref ?? ''}`;
         const entry = d[day] ?? (d[day] = [0, {}]);
         if (!(key in entry[1])) { entry[1][key] = row.amount; entry[0] += row.amount; }
