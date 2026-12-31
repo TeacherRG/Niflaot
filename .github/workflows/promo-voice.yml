@@ -1,0 +1,31 @@
+# Голос ролика «Тора, в которую играют» (scripts/data/promo/voice.json) — Gemini TTS, 1–9 запросов; записи — коммитом в ту же ветку.
+# Сам ролик собирается без ИИ: node scripts/promo-video.mjs.
+name: Promo voice
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/data/promo/voice.json']
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0
+          pip install --quiet pillow numpy
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/promo-voice.py ru
+      - run: |
+          git add scripts/data/promo
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Голос ролика «Тора, в которую играют»'
+          for try in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1
