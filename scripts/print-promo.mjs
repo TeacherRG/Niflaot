@@ -69,7 +69,7 @@ const poster = `<div class="pg" style="width:303mm;height:426mm;background:#141A
 const card = (n) => `<i style="background:url(${u(`src/lessons/26-baal-haturim-shemot/memo/color/${n}.webp`)}) center 50%/100% auto"></i>`;
 const front = `<div class="face" style="background:#141A33;color:#FFF6DF">
 <img class="abs" style="left:-66mm;top:-12mm;width:224mm;height:126mm" src="${u('src/lessons/04-shalosh-shaot/art/hero.webp')}">
-<div class="abs" style="left:0;top:84mm;width:154mm;height:29mm;background:linear-gradient(#141A3300,#141A33)"></div>
+<div class="abs" style="left:0;top:84mm;width:154mm;height:31mm;background:linear-gradient(#141A3300,#141A33 94%)"></div>
 <div class="abs" style="left:14mm;right:14mm;top:115mm"><h1 style="font-size:18.5mm;line-height:.92;white-space:nowrap">Тора, в&nbsp;которую<br>играют</h1>
 <p style="font-size:5mm;line-height:1.42;font-weight:500;margin-top:5mm">Загадки, игры и иврит на экране.<br>Memo и вопросы для семьи — за столом.</p></div>
 <div class="abs" style="left:14mm;right:14mm;bottom:12mm;display:flex;align-items:center;gap:5mm"><img src="${u('scripts/assets/niflaot-logo.webp')}" style="width:27mm"><div><b style="font:700 9.5mm/1 'Cormorant Garamond'">Нифлаот</b><p style="font-size:4mm;font-weight:500;margin-top:1mm">Академия Торы от 8 до 120</p></div><b style="margin-left:auto;font-size:5.6mm;font-weight:800;color:#D8B565">niflaot.app</b></div></div>`;
