@@ -167,7 +167,7 @@
   const TR = {
     "Мой еврейский дом": ["הבית היהודי שלי", "My Jewish Home"],
     "Портал изделий": ["פורטל סת״ם", "STaM Portal"],
-    "Главная": ["ראשי", "Home"], "Мои святыни": ["הפריטים שלי", "My items"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
+    "Главная": ["ראשי", "Home"], "Мои мезузы и тфилин": ["המזוזות והתפילין שלי", "My mezuzot and tefillin"], "Учёба": ["לימוד", "Study"], "Календарь": ["לוח שנה", "Calendar"], "Соферы": ["סופרים", "Sofrim"], "Профиль": ["פרופיל", "Profile"],
     "Шалом": ["שלום", "Shalom"], "Шалом, {name}": ["שלום, {name}", "Shalom, {name}"],
     "Учёт ваших мезуз и тфилин": ["רישום המזוזות והתפילין שלכם", "A record of your mezuzot and tefillin"],
     "Сегодня": ["היום", "Today"],
@@ -186,7 +186,7 @@
     "Поиск по названию или помещению": ["חיפוש לפי שם או חדר", "Search by name or room"],
     "Записей пока нет": ["אין עדיין רשומות", "No records yet"], "Ничего не найдено": ["לא נמצא דבר", "Nothing found"], "В архиве пусто": ["הארכיון ריק", "The archive is empty"],
     "Личная запись": ["רשומה אישית", "Personal record"], "Есть паспорт на портале": ["יש דרכון בפורטל", "Has a portal passport"],
-    "← Мои святыни": ["→ הפריטים שלי", "← My items"],
+    "← Мои мезузы и тфилин": ["→ הפריטים שלי", "← My items"],
     "Изменить": ["עריכה", "Edit"], "В архив": ["לארכיון", "Archive"], "Вернуть из архива": ["להחזיר מהארכיון", "Restore"], "Удалить навсегда": ["למחוק לצמיתות", "Delete forever"],
     "Событие": ["אירוע", "Event"], "Добавить событие": ["הוספת אירוע", "Add an event"], "Напомнить": ["להזכיר", "Remind me"],
     "Где висит мезуза": ["היכן קבועה המזוזה", "Where the mezuzah hangs"], "Фото двери или косяка — чтобы не путать мезузы между комнатами.": ["תמונת הדלת או המשקוף — כדי לא לבלבל בין מזוזות.", "A photo of the door or doorpost, so the mezuzot are not mixed up."],
@@ -476,7 +476,7 @@
   const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
   // ---------- адрес: #/раздел/номер ----------
-  const TABS = [["", "Главная"], ["items", "Мои святыни"], ["study", "Учёба"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
+  const TABS = [["", "Главная"], ["items", "Мои мезузы и тфилин"], ["study", "Учёба"], ["calendar", "Календарь"], ["sofrim", "Соферы"], ["profile", "Профиль"]];
   const route = () => { const [a = "", b = ""] = location.hash.replace(/^#\/?/, "").split("/"); return { tab: TABS.some(x => x[0] === a) ? a : a === "item" ? "item" : "", id: decodeURIComponent(b) }; };
   const go = h => { if (location.hash === h) render(); else location.hash = h; };
   let filter = "all", query = "", evFilter = "";
@@ -538,7 +538,7 @@
   function viewItems() {
     const seg = [["all", "Все"], ["mezuzah", "Мезуза"], ["tefillin", "Тфилин"], ["other", "Другое"], ["archive", "Архив"]];
     return `<div class="stack">
-      <div class="row between"><h1>${T("Мои святыни")}</h1><button class="primary" data-add="${filter === "tefillin" || filter === "other" ? filter : "mezuzah"}">+ ${T("Добавить запись")}</button></div>
+      <div class="row between"><h1>${T("Мои мезузы и тфилин")}</h1><button class="primary" data-add="${filter === "tefillin" || filter === "other" ? filter : "mezuzah"}">+ ${T("Добавить запись")}</button></div>
       <div class="row"><input id="search" type="search" style="flex:1 1 220px" value="${esc(query)}" placeholder="${T("Поиск по названию или помещению")}" aria-label="${T("Поиск по названию или помещению")}" />
         <div class="seg">${seg.map(([k, l]) => `<button data-filter="${k}" class="${filter === k ? "on" : ""}" aria-pressed="${filter === k}">${T(l)}</button>`).join("")}</div></div>
       <div id="itemsList">${itemsList()}</div></div>`;
@@ -566,7 +566,7 @@
     if (!types.includes(evFilter)) evFilter = "";
     const events = sortedEvents(it).filter(e => !evFilter || e.type === evFilter);
     return `<div class="stack">
-      <p><a href="#/items" style="font-weight:600;text-decoration:none">${T("← Мои святыни")}</a></p>
+      <p><a href="#/items" style="font-weight:600;text-decoration:none">${T("← Мои мезузы и тфилин")}</a></p>
       <div class="card stack">
         <div class="row between" style="align-items:flex-start">
           <div class="line" style="flex:1 1 240px">${glyph(it)}<div><h1 style="overflow-wrap:anywhere">${esc(it.title)}</h1>
