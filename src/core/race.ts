@@ -5,7 +5,7 @@
  * одном поле (public/shoresh/js/snake2.js). Чистые функции: задания для двоих и проверка ответов; ничего не пишут в записи игр дня.
  */
 import type { Word } from './words';
-import { shuffle } from './groups';
+import { rng, shuffle } from './groups';
 import { makeLadder, type Ladder } from './ladder';
 import { splitWords } from './melt';
 import { MELT_TEXTS, type MeltLang } from './meltTexts';
@@ -35,6 +35,17 @@ export function raceWords(list: Word[], rank: (id: string) => number, rnd: Rnd, 
   return shuffle(rnd, fresh.length >= n ? fresh : easy).slice(0, n);
 }
 
+/** the order of a room (`mix` — for all its games, `k` — how many times this game was played there): nothing comes twice until all did */
+export interface Turn {
+  mix: number;
+  k: number;
+}
+export function turnWords(list: Word[], rank: (id: string) => number, { mix, k }: Turn, n: number): Word[] {
+  const all = shuffle(rng(mix), list.filter((w) => rank(w.id) <= WORD_RANK));
+  return Array.from({ length: n }, (_, i) => all[(k * n + i) % all.length]);
+}
+export const turnVerse = (pool: RaceVerse[], { mix, k }: Turn): RaceVerse => shuffle(rng(mix), pool)[k % pool.length];
+
 /** the fewest steps of a ladder here: equal for both */
 export const LADDER_STEPS = 3;
 export function raceLadders(nodes: Map<string, Word>, words: Word[], forms: Set<string>, rnd: Rnd, n = 2): Ladder[] {
@@ -60,10 +71,19 @@ export interface RaceVerse {
 export const RACE_VERSES: RaceVerse[] = MELT_TEXTS.flatMap((x) =>
   x.units.map((u, i) => ({ id: `${x.id}:${i}`, title: x.title, words: splitWords(u.he), tr: u.tr })).filter((v) => v.words.length >= MELT_MIN && v.words.length <= MELT_MAX),
 );
-export function raceVerse(id: string | undefined, rnd: Rnd, not?: string): RaceVerse {
-  const v = RACE_VERSES.find((x) => x.id === id);
+/** the verses of Mishlei beside them — public/reading/mishlei/race.json (scripts/melt-mishlei.ts) */
+export type MishleiRow = { r: string; he: string } & Record<MeltLang, string>;
+export const mishleiVerses = (rows: MishleiRow[]): RaceVerse[] =>
+  rows
+    .map((x) => ({ id: `pr${x.r}`, title: { ru: `Мишлей ${x.r}`, en: `Mishlei ${x.r}`, de: `Mischle ${x.r.replace(':', ',')}` }, words: splitWords(x.he), tr: { ru: x.ru, en: x.en, de: x.de } }))
+    .filter((v) => v.words.length >= MELT_MIN && v.words.length <= MELT_MAX);
+
+/** the chosen verse, or one that wasn't among `not` (the last ones on this device; all were — not the very last ones) */
+export function raceVerse(id: string | undefined, rnd: Rnd, not: string[] = [], pool = RACE_VERSES): RaceVerse {
+  const v = pool.find((x) => x.id === id);
   if (v) return v;
-  const free = RACE_VERSES.filter((x) => x.id !== not);
+  const last = not.slice(-Math.floor(pool.length * 0.8));
+  const free = pool.filter((x) => !last.includes(x.id));
   return free[Math.floor(rnd() * free.length)];
 }
 
@@ -91,10 +111,15 @@ export function racePics(ids: string[], rnd: Rnd, players = 2, n = PIC_N): PicQu
 }
 
 const KEY = 'niflaot:race';
-/** the names and the verse chosen last — only on this device */
+/** how many verses and words of the last games to remember */
+const PAST = 120;
+/** the names, the verse chosen for the next game and what was played — only on this device */
 export interface RaceSet {
   names?: [string, string];
   verse?: string;
+  past?: string[];
 }
+export const racePast = () => raceSet().past ?? [];
+export const addPast = (ids: string[]) => saveRaceSet({ past: [...racePast().filter((x) => !ids.includes(x)), ...ids].slice(-PAST) });
 export const raceSet = () => readJSON<RaceSet>(KEY, {});
 export const saveRaceSet = (s: RaceSet) => writeJSON(KEY, { ...raceSet(), ...s });

@@ -10,13 +10,13 @@
  */
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { LADDER_STEPS, MELT_MAX, MELT_MIN, PIC_N, RACE_VERSES, raceLadders, racePics, raceVerse, raceWords, WORD_RANK } from '../src/core/race';
+import { LADDER_STEPS, MELT_MAX, MELT_MIN, PIC_N, RACE_VERSES, raceLadders, racePics, raceVerse, raceWords, mishleiVerses, turnVerse, turnWords, WORD_RANK } from '../src/core/race';
 import { nearest } from '../src/core/raceKeys';
 import { answers } from '../src/core/wordDay';
 import { ladderWords, oneApart, shortest } from '../src/core/ladder';
 import { rng, skeleton } from '../src/core/groups';
 import { apart, PIC_WORDS } from '../src/core/picWords';
-import { MAX_SEATS, SNAKE_MAX, WIN_POINTS, done, join, newRaceRoom, next, out, progress, raceView, relayTo, snakeOver, start, tick } from '../src/core/raceRoom';
+import { MAX_SEATS, SNAKE_MAX, WIN_POINTS, done, join, newRaceRoom, next, out, progress, raceView, ready, relayTo, snakeOver, start, tick, without, START_MS, WAIT_MS, type RaceRoom } from '../src/core/raceRoom';
 import { SCORE_MAX } from '../src/core/gameScore';
 import type { Word } from '../src/core/words';
 import ru from '../src/i18n/locales/ru';
@@ -55,7 +55,7 @@ for (let i = 0; i < 300; i++) {
     ok(x.options.length === 4 && new Set(x.options).size === 4 && x.options.includes(x.id), `pics: options of ${x.id}`);
     ok(x.options.every((a, k) => x.options.every((b, j) => k === j || apart(a, b))), `pics: alike beside ${x.id}`);
   }
-  const v = raceVerse(undefined, r, 'shema:0');
+  const v = raceVerse(undefined, r, ['shema:0']);
   ok(v.id !== 'shema:0' && v.words.length >= MELT_MIN && v.words.length <= MELT_MAX, `verse ${v.id}`);
 }
 for (let i = 0; i < 40; i++) {
@@ -68,6 +68,23 @@ for (let i = 0; i < 40; i++) {
 }
 ok(RACE_VERSES.length >= 10, `only ${RACE_VERSES.length} verses`);
 ok(raceVerse(RACE_VERSES[3].id, r).id === RACE_VERSES[3].id, 'the chosen verse is not taken');
+
+// ——— nothing comes back soon (owner, 31.12.2026: «Шма Исраэль буквально через один») ———
+const verses = [...RACE_VERSES, ...mishleiVerses(JSON.parse(readFileSync('public/reading/mishlei/race.json', 'utf8')))];
+ok(verses.length >= 80 && new Set(verses.map((v) => v.words.join())).size === verses.length, `verses: ${verses.length}`);
+for (let mix = 1; mix <= 20; mix++) {
+  ok(new Set(verses.map((_, k) => turnVerse(verses, { mix, k }).id)).size === verses.length, 'room: a verse twice');
+  const w = Array.from({ length: Math.floor(easy.length / MAX_SEATS) }, (_, k) => turnWords(list, (id) => rank.get(id)!, { mix, k }, MAX_SEATS)).flat();
+  ok(new Set(w.map((x) => x.id)).size === w.length, 'room: a word twice');
+}
+{
+  const past: string[] = [];
+  for (let i = 0; i < 300; i++) {
+    const { id } = raceVerse(undefined, r, past, verses);
+    ok(!past.slice(-50).includes(id), `device: ${id} comes back too soon`);
+    past.push(id);
+  }
+}
 
 // ——— the tasks of a full table from one seed: everybody builds the same, everybody has an own one ———
 for (let seed = 1; seed <= 12; seed++) {
@@ -83,20 +100,27 @@ for (let seed = 1; seed <= 12; seed++) {
 
 // ——— the room: each on their own screen ———
 {
+  /** everybody presses «Я готов(а)» */
+  const all = (x: RaceRoom, now: number) => x.seats.forEach((s) => ready(x, s.pid, now));
   const d = newRaceRoom('ABCDE', 'word', 0);
   ok(join(d, 'p1', 'Рут') === 'ok' && !start(d, 'p1', 0) && join(d, 'p2', 'Ноах') === 'ok' && join(d, 'p1', 'Рут') === 'same' && join(d, 'p3', '') === 'name', 'room: joining');
-  ok(!start(d, 'p2', 0) && start(d, 'p1', 0) && d.phase === 'play' && join(d, 'p9', 'Дан') === 'busy', 'room: only the first starts');
+  ok(!start(d, 'p2', 0) && start(d, 'p1', 0) && d.phase === 'ready' && join(d, 'p9', 'Дан') === 'busy', 'room: only the first starts');
+  ok(!done(d, 'p1', 9e3) && !progress(d, 'p1', 40, 9e3) && !ready(d, 'p1', 9e3) && !without(d, 'p1', WAIT_MS), 'room: the first plays before the second is ready');
+  ok(ready(d, 'p2', 9e3) && (d.phase as string) === 'play' && d.at === 9e3 + START_MS, 'room: the countdown when all are ready');
   const at = d.at;
   ok(!progress(d, 'p1', 40, at - 1) && progress(d, 'p1', 40, at) && !progress(d, 'p1', 30, at) && !progress(d, 'p1', 100, at) && !progress(d, 'x', 50, at), 'room: the way only forward, after the start');
   ok(!done(d, 'p2', at + 100) && done(d, 'p2', at + 9000) && d.phase === 'final' && !done(d, 'p1', at + 9001), 'room: the first to finish ends the race, once');
   ok(d.seats[1].score === WIN_POINTS && d.seats[0].score === 40, 'room: points');
-  ok(!next(d, 'p2', 'melt', 1e5) && !next(d, 'p1', 'x', 1e5) && next(d, 'p1', 'snake', 1e5) && d.phase === 'play' && d.n === 2 && raceView(d, 0, 'p2').seats[1].room === WIN_POINTS, 'room: the first picks the next game, the score stays');
+  ok(!next(d, 'p2', 'melt', 1e5) && !next(d, 'p1', 'x', 1e5) && next(d, 'p1', 'snake', 1e5) && (d.phase as string) === 'ready' && ready(d, 'p2', 1e5) && (d.phase as string) === 'play' && d.n === 2 && raceView(d, 0, 'p2').seats[1].room === WIN_POINTS, 'room: the first picks the next game, the score stays');
   ok(relayTo(d, 'p1') === 'p2' && relayTo(d, 'p2') === 'p1' && relayTo(d, 'x') === null && !done(d, 'p1', 1e6) && !snakeOver(d, 'p2', [1, 2], 1e6) && !snakeOver(d, 'p1', [1, 99], 1e6), 'room: the snakes');
   ok(snakeOver(d, 'p1', [3, 7], 1e6) && d.seats[1].score === 70 && relayTo(d, 'p1') === null, 'room: the snakes are over');
   ok(SNAKE_MAX * 10 <= SCORE_MAX.race && WIN_POINTS <= SCORE_MAX.race, 'room: the score fits the balance');
   next(d, 'p1', 'word', 0);
+  all(d, 0);
+  ok(raceView(d, 0).k === 1, 'room: the second time of a game');
   ok(out(d, 'p1', d.at) && d.phase === 'play' && !done(d, 'p1', d.at + 9e3) && out(d, 'p2', d.at) && d.phase === 'final', 'room: all out of tries — a draw');
   next(d, 'p1', 'pics', 0);
+  all(d, 0);
   ok(!tick(d, d.at + 1e3) && tick(d, d.at + 1e9) && d.phase === 'final', 'room: a race nobody finishes ends by itself');
   const s = newRaceRoom('ABCDF', 'snake', 0);
   join(s, 'a', 'А');
@@ -106,8 +130,14 @@ for (let seed = 1; seed <= 12; seed++) {
   for (let i = 0; i < MAX_SEATS; i++) ok(join(f, `q${i}`, `И${i}`) === 'ok', 'room: eight');
   ok(join(f, 'q9', 'Л') === 'full', 'room: a ninth');
   start(f, 'q0', 0);
+  for (const q of ['q1', 'q2', 'q3']) ready(f, q, 0);
+  ok(!without(f, 'q0', WAIT_MS - 1) && !without(f, 'q1', WAIT_MS) && without(f, 'q0', WAIT_MS) && f.phase === 'play' && !done(f, 'q5', f.at + 5000), 'room: without those who do not answer');
   done(f, 'q3', f.at + 5000);
   ok(!next(f, 'q0', 'snake', 0) && next(f, 'q0', 'melt', 0), 'room: eight cannot go to the snake');
+  const o = newRaceRoom('ABCDH', 'word', 0);
+  join(o, 'a', 'А');
+  join(o, 'b', 'Б', false);
+  ok(start(o, 'a', 0) && o.phase === 'play', 'room: an old page has no button — not waited for');
 }
 
 // ——— the cursor ———
@@ -179,4 +209,4 @@ if (errors.length) {
   console.error([...new Set(errors)].slice(0, 30).join('\n'));
   process.exit(1);
 }
-console.log(`✓ race: ${easy.length} words, ${RACE_VERSES.length} verses, ${pics.length} pictures; the snakes — parts ${total.join(' : ')}`);
+console.log(`✓ race: ${easy.length} words, ${verses.length} verses, ${pics.length} pictures; the snakes — parts ${total.join(' : ')}`);

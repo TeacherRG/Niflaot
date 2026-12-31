@@ -11,11 +11,11 @@ import { earn } from '../core/coins';
 import { celebrate, sfx } from '../core/fx';
 import type { Dict } from '../core/words';
 import type { MeltLang } from '../core/meltTexts';
-import { RACE_COUNT_MS, RACE_VERSES, isRaceGame, raceSet, saveRaceSet, type RaceGame } from '../core/race';
+import { RACE_COUNT_MS, RACE_VERSES, addPast, isRaceGame, racePast, raceSet, saveRaceSet, type RaceGame } from '../core/race';
 import { ROOM_GAMES, validCode, validGame, type RoomGame } from '../core/raceRoom';
 import { createRace, raceOnline } from '../core/liveRace';
-import type { Side } from '../core/raceKeys';
-import { Board, Countdown, GAMES, Half, Learn, WordLine, makeTask, useRaceBase, warmPics, type Task } from './RaceBoards';
+import { press, type Side } from '../core/raceKeys';
+import { Board, Countdown, GAMES, Half, Learn, ReadyGate, WordLine, makeTask, useRaceBase, warmPics, type Task } from './RaceBoards';
 import { RaceOnline } from './RaceOnline';
 import './duelPage.css';
 import './racePage.css';
@@ -173,31 +173,41 @@ function Race({ game }: { game: RaceGame }) {
   const { t } = useI18n();
   const adults = useMode() === 'adults';
   const base = useRaceBase(game);
-  const [round, setRound] = useState(1);
+  /** 0 — nobody has pressed «Я готов(а)» yet */
+  const [round, setRound] = useState(0);
   const [start, setStart] = useState(0);
   /** the end: the winner (null — a draw) and the time */
   const [end, setEnd] = useState<{ win: 0 | 1 | null; ms: number } | null>(null);
   const [out, setOut] = useState<[boolean, boolean]>([false, false]);
   const [wins, setWins] = useState<[number, number]>([0, 0]);
   const [bLeft, setBLeft] = useState(true);
-  const seen = useRef<string[]>([]);
+  const [ready, setReady] = useState<[boolean, boolean]>([false, false]);
   const names = useMemo(() => ([0, 1] as const).map((k) => raceSet().names?.[k]?.trim() || t('duel.player', { n: k + 1 })), [t]);
 
-  // the tasks of a round — once; the clock starts when they are there
+  // a round begins when both have said they are ready (owner, 31.12.2026) — the first one and every next
   const [task, setTask] = useState<Task | null>(null);
-  useEffect(() => {
+  const both = useRef<[boolean, boolean]>([false, false]);
+  const say = (k: 0 | 1) => {
     if (!base) return;
-    // the chosen verse — the first round; then others
-    const x = makeTask(base, Math.random, 2, seen.current, round === 1 ? raceSet().verse : undefined);
-    if (x.game === 'word') seen.current.push(...x.w.map((w) => w.id));
-    if (x.game === 'melt') seen.current.push(x.v.id);
+    both.current[k] = true;
+    if (!both.current[1 - k]) return setReady([both.current[0], both.current[1]]);
+    both.current = [false, false];
+    setReady([false, false]);
+    // the chosen verse — for one round; then others, not the ones of the last games
+    const x = makeTask(base, Math.random, 2, racePast(), raceSet().verse);
+    if (x.game === 'word') addPast(x.w.map((w) => w.id));
+    if (x.game === 'melt') {
+      addPast([x.v.id]);
+      saveRaceSet({ verse: undefined });
+    }
     warmPics(x, 0);
     warmPics(x, 1);
     setTask(x);
     setOut([false, false]);
     setEnd(null);
+    setRound((n) => n + 1);
     setStart(Date.now() + RACE_COUNT_MS);
-  }, [base, round]);
+  };
 
   const now = useNow(!!task && !end);
   const left = start - now;
@@ -206,7 +216,7 @@ function Race({ game }: { game: RaceGame }) {
   useEffect(() => {
     if (!task || end || !start) return;
     sfx(count > 0 ? 'tick' : 'go');
-  }, [Math.max(0, count), !!task]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [Math.max(0, count), round]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const over = useRef(0);
   const finish = (win: 0 | 1 | null) => {
@@ -227,11 +237,13 @@ function Race({ game }: { game: RaceGame }) {
     setOut((o) => (k ? [o[0], true] : [true, o[1]]));
   };
 
-  if (!base || !task) return <p className="duel-note">{t('grp.loading')}</p>;
+  if (!base) return <p className="duel-note">{t('grp.loading')}</p>;
   const side = (k: 0 | 1, s: Side) => (
-    <Half key={k} flip={k === 1} side={s} name={names[k]} wins={wins[k]} ms={end ? end.ms : Math.max(0, now - start)}>
-      {end ? (
-        <End task={task} k={k} dict={base.dict} win={end.win} ms={end.ms} names={names} again={() => setRound((n) => n + 1)} />
+    <Half key={k} flip={k === 1} side={s} name={names[k]} wins={wins[k]} ms={end ? end.ms : start ? Math.max(0, now - start) : 0}>
+      {!task ? (
+        <ReadyGate game={game} on={ready[k]} wait={[names[1 - k]]} keys={s === 'left' ? 'race.keysL' : 'race.keysR'} onReady={() => say(k)} />
+      ) : end ? (
+        <End task={task} k={k} dict={base.dict} win={end.win} ms={end.ms} names={names} said={ready[k]} other={ready[1 - k]} again={() => say(k)} />
       ) : (
         <>
           <Board key={round} task={task} k={k} dict={base.dict} live={live && !out[k]} done={() => finish(k)} fail={() => fail(k)} />
@@ -255,12 +267,12 @@ function Race({ game }: { game: RaceGame }) {
   );
 }
 
-function End({ task, k, dict, win, ms, names, again }: { task: Task; k: 0 | 1; dict: Dict; win: 0 | 1 | null; ms: number; names: string[]; again: () => void }) {
+function End({ task, k, dict, win, ms, names, said, other, again }: { task: Task; k: 0 | 1; dict: Dict; win: 0 | 1 | null; ms: number; names: string[]; said: boolean; other: boolean; again: () => void }) {
   const { t } = useI18n();
   // the last taps of the race don't start the next one
-  const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
-    const id = setTimeout(() => setReady(true), 1200);
+    const id = setTimeout(() => setOpen(true), 1200);
     return () => clearTimeout(id);
   }, []);
   return (
@@ -271,9 +283,16 @@ function End({ task, k, dict, win, ms, names, again }: { task: Task; k: 0 | 1; d
       </h2>
       <Learn task={task} k={k} dict={dict} />
       <div className="rc-end-btns">
-        <button type="button" className="btn" data-k disabled={!ready} onClick={again}>
-          {t('duel.again')}
-        </button>
+        {said ? (
+          <p className="rc-ready-wait" role="status">
+            <b>✓ {t('race.ready')}</b>
+            <span>{t('race.waitFor', { names: names[1 - k] })}</span>
+          </p>
+        ) : (
+          <button type="button" className="btn" data-k disabled={!open} {...press(again)}>
+            {t(other ? 'race.ready' : 'duel.again')}
+          </button>
+        )}
         <a className="btn ghost" href="#/race">{t('race.other')}</a>
       </div>
     </div>

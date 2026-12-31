@@ -167,3 +167,12 @@ html:has(.rc-board) .duel.rc { flex: 1 1 0; width: 100%; height: auto; min-heigh
 .rc-next h2 { font-size: 1.05rem; margin: 14px 0 8px; }
 .rc-next-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .rc-next-btns .btn { min-height: 46px; }
+
+/* «Я готов(а)»: the race begins when everybody has pressed (owner, 31.12.2026) */
+.rc-ready { gap: 10px; text-align: center; }
+.rc-ready .rc-game-i { font-size: 36px; }
+.rc-ready-goal { margin: 0; max-width: 34ch; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.rc-ready .btn { min-height: 48px; }
+.rc-ready .duel-lobby-list { margin: 4px 0 0; }
+.rc-ready-wait { margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; line-height: 1.3; }
+.rc-ready-wait b { color: var(--ok-deep, #1c7a4a); font-size: 16px; }
