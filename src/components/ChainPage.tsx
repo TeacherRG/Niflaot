@@ -212,6 +212,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
   const [settings, setSettings] = useState(false);
 
   const letters = view.input === 'letters';
+  const showTr = view.tr && !list.noTr;
   const tiles = useMemo(() => (family ? familyTiles(he, step, round + 1) : chainTiles(he, step, POOL, `${unit}:${step}:${round}`)), [he, step, unit, round, family]);
   /** the text of a link: Hebrew — right to left; a family name — as it was typed */
   const word = family ? { className: 'ch-name', dir: 'auto' as const } : { className: 'he', lang: 'he', dir: 'rtl' as const };
@@ -340,7 +341,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               <span {...word} className={`ch-he ${word.className}`}>
                 {show(x[0])}
               </span>
-              {view.tr && (
+              {showTr && (
                 <small className="ml-tr" lang={trLang}>
                   {read(x[0])}
                 </small>
@@ -434,7 +435,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
           <Head title={list.title[lang]} he={list.he} lead={sub} back={back} />
           <ol className="ch-chain">{part.items.map((_, i) => link(i, true))}</ol>
           {resultBox}
-          {!family && <MemorySettings view={view} set={setView} />}
+          {!family && <MemorySettings view={view} set={setView} noTr={list.noTr} />}
         </div>
         <Colophon />
       </>
@@ -494,7 +495,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               <p {...word} className={`ch-new-he ${word.className}`}>
                 {show(item[0])}
               </p>
-              {view.tr && (
+              {showTr && (
                 <p className="ml-tr ch-new-tr" lang={trLang}>
                   {read(item[0])}
                 </p>
@@ -591,7 +592,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                   {tiles.map((w, i) => (
                     <button key={i} type="button" {...word} className={`ml-tile ${word.className}${bad === `t${i}` ? ' bad' : ''}`} disabled={used.has(i) || busy} onClick={() => press(i)}>
                       {show(w)}
-                      {view.tr && (
+                      {showTr && (
                         <small className="ml-tr" lang={trLang} dir="ltr">
                           {read(w)}
                         </small>
@@ -613,7 +614,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
         </div>
       </Sheet>
       <Sheet open={settings} onClose={() => setSettings(false)} title={t('ml.set')} closeLabel={t('menu.close')}>
-        <MemorySettings view={view} set={setView} plain />
+        <MemorySettings view={view} set={setView} plain noTr={list.noTr} />
       </Sheet>
     </>
   );

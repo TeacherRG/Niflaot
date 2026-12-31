@@ -16,6 +16,8 @@ export interface ChainList {
   title: Tri;
   he: string;
   note?: Tri;
+  /** имена людей: без транслита, только иврит и перевод (владелец, 31.12.2026) */
+  noTr?: boolean;
   parts: ChainPart[];
 }
 export type ChainGroup = 'tanakh' | 'people' | 'books' | 'more';
@@ -431,6 +433,7 @@ export const CHAIN_LISTS: ChainList[] = [
     // 40 звеньев сверены с текстом введения (выгрузка Sefaria, 31.12.2026): порядок и имена совпадают; у Рамбама «יוסף בן יועזר ויוסף בן יוחנן» и «שׂוכו» — здесь как в Авот 1.
     // У Рамбама три «рабан Шимон» и два «рабан Гамлиэль» — в звеньях они названы так, чтобы их различать.
     id: 'moshe',
+    noTr: true,
     g: 'more',
     title: {
       ru: 'От Моше до Моше',

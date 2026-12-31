@@ -7,7 +7,7 @@ import type { MeltView } from '../core/melt';
  * «⚙ Настройки» of the memory games — «Тающий стих» and «Цепочка» (one setting for both, `niflaot:melt-view`, this device only):
  * how to answer (tiles / the first letters), the transliteration, the vowels, the translation, large print, sound and vibration.
  */
-export function MemorySettings({ view, set, plain }: { view: MeltView; set: (v: Partial<MeltView>) => void; plain?: boolean }) {
+export function MemorySettings({ view, set, plain, noTr }: { view: MeltView; set: (v: Partial<MeltView>) => void; plain?: boolean; noTr?: boolean }) {
   const { t } = useI18n();
   const [sound, setSnd] = useState(soundOn);
   const [vibe, setVb] = useState(vibeOn);
@@ -36,7 +36,7 @@ export function MemorySettings({ view, set, plain }: { view: MeltView; set: (v: 
         </fieldset>
         <fieldset>
           <legend>{t('ml.setText')}</legend>
-          {box(view.tr, (on) => set({ tr: on }), t('ml.translit'), t('ml.setTrD'))}
+          {!noTr && box(view.tr, (on) => set({ tr: on }), t('ml.translit'), t('ml.setTrD'))}
           {box(view.nikud, (on) => set({ nikud: on }), t('ml.setNikud'), t('ml.setNikudD'))}
           {box(view.trans, (on) => set({ trans: on }), t('ml.setTrans'), t('ml.setTransD'))}
           {box(view.big, (on) => set({ big: on }), t('ml.setBig'))}
