@@ -12,6 +12,8 @@ import { LEVEL_KINDS, LEVEL_MISTAKES, PEOPLES, PLAIN, fits, makePuzzle, pools, r
 import { answers, answerOf, display, keyLetter, lookalikeFix, score, squares, wordStats, LENGTH } from '../src/core/wordDay';
 import { buildForms, formsFile, FORMS_FILE } from './word-day-forms';
 import { AVOID, LEN, hintNext, ladderStats, ladderWords, makeLadder, neighbours, oneApart, rungs, shortest } from '../src/core/ladder';
+import { HOUR_SIGNS } from '../src/core/kabbalahHours';
+import { TRIBE_ATTRS, makeTribePuzzle, parseTile, tileText } from '../src/core/tribeGroups';
 import type { Word } from '../src/core/words';
 import ru from '../src/i18n/locales/ru';
 import en from '../src/i18n/locales/en';
@@ -90,6 +92,29 @@ for (let n = 1; n <= DAYS; n++) {
   const s = stats({ '2026-12-10': [0, 1], '2026-12-11': [1, 1], '2026-12-13': [0, 1] }, '2026-12-14');
   if (s.streak !== 3 || s.played !== 3) err(`groups: stats ${JSON.stringify(s)}`);
 }
+
+// ——— «Четвёрки: колена» ———
+for (const kids of [true, false]) {
+  const pairs = new Set<string>();
+  for (let n = 1; n <= DAYS; n++) {
+    const pz = makeTribePuzzle(n, kids);
+    if (JSON.stringify(pz) !== JSON.stringify(makeTribePuzzle(n, kids))) err(`tribes ${n}: not the same twice`);
+    if (pz.groups.length !== 4 || new Set(pz.order).size !== 16 || pz.groups.some((g) => g.ids.length !== 4 || !g.ids.every((id) => pz.order.includes(id)))) err(`tribes ${n}: not 4 × 4`);
+    if (!pz.attrs.includes('tribe') || !pz.attrs.includes('month') || (kids && pz.attrs.includes('sense'))) err(`tribes ${n}: ${pz.attrs}`);
+    pairs.add(pz.attrs.join());
+    // every tile fits one group: no two tiles of a puzzle read the same (Ephraim and Menashe have one stone)
+    for (const ui of ['ru', 'en', 'de', 'uk', 'he']) if (new Set(pz.order.map((id) => parseTile(id).attr + tileText(id, ui).text)).size !== 16) err(`tribes ${n}: two equal tiles (${ui})`);
+    if (n % 3 === 1 && new Set([0, 1, 2].flatMap((k) => makeTribePuzzle(n + k, kids).groups.map((g) => g.row))).size !== 12) err(`tribes ${n}: three days — not all 12`);
+  }
+  if (pairs.size !== (kids ? 1 : 6)) err(`tribes: ${pairs.size} sets of properties`);
+}
+HOUR_SIGNS.forEach((_, row) => {
+  for (const a of TRIBE_ATTRS)
+    for (const ui of ['ru', 'en', 'de', 'uk', 'he']) {
+      const x = tileText(`${a}-${row}`, ui);
+      if (!x.text || !x.he || (ui === 'uk' && /[ыэъё]/i.test(x.text))) err(`tribes: ${a}-${row} ${ui} «${x.text}»`);
+    }
+});
 
 // ——— «Слово дня» ———
 const forms = new Set<string>(JSON.parse(readFileSync(FORMS_FILE, 'utf8')));
@@ -179,7 +204,7 @@ if (ls2.streak !== 3) err(`ladder: streak over Shabbat ${JSON.stringify(ls2)}`);
 }
 
 // ——— the texts ———
-const keys = Object.keys(ru).filter((k) => /^(grp|wd|wl)\./.test(k) || /^home\.(wd|grp|wl)/.test(k));
+const keys = Object.keys(ru).filter((k) => /^(grp|tg|wd|wl)\./.test(k) || /^home\.(wd|grp|wl)/.test(k));
 if (keys.length < 60) err(`texts: only ${keys.length} keys`);
 for (const [lang, m] of Object.entries({ en, de, he, uk }) as [string, Record<string, unknown>][]) for (const k of keys) if (!m[k]) err(`texts: ${lang} has no ${k}`);
 

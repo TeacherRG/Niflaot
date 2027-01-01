@@ -6906,3 +6906,16 @@ a.wd-help.race-i{text-decoration:none}
   html:not(.tabbed) .top-in:has(>.menu-btn)>.brand{display:none}
   html:not(.tabbed) .top-in>.menu-btn{margin-inline-end:auto}
 }
+
+/* «Четвёрки: колена» — таблица соответствий */
+.grp-ex p{margin:4px 0 0;font-size:14px}
+.bg-tile>span.he:first-child{font-size:24px}
+.tg-table{margin-top:12px;text-align:start}
+.tg-table summary{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;list-style:none}
+.tg-table summary::-webkit-details-marker{display:none}
+.tg-table[open] summary span{transform:rotate(180deg)}
+.pt-legend .tg-table ul{display:block;list-style:none;margin:0;padding:0}
+.pt-legend .tg-table li{display:block;padding:8px 0;border-top:1px solid var(--line)}
+.tg-table li b,.tg-table li span{display:block}
+.tg-table li span,.tg-table>p{font-size:14px;color:var(--muted)}
+@media (max-width:440px){.seg.grp-modes a{min-width:80px;padding:4px 12px}}

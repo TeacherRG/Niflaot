@@ -62,15 +62,20 @@ export function dayGameTile(raw: string | null, today: string): { today: boolean
 }
 /** «Четвёрки: книги» (src/core/bookGroups.ts) — второй вид той же игры: на «Играх» у них одна плитка */
 export const BOOK_GROUPS_TILE_KEY = 'niflaot:book-groups';
+/** «Четвёрки: колена» (src/core/tribeGroups.ts) — третий вид */
+export const TRIBE_GROUPS_TILE_KEY = 'niflaot:tribe-groups';
 /**
- * Плитка «Четвёрки» — одна на оба вида игры, слова Танаха и книги (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в
- * „Четвёрки“ — на странице будет снова 14 плиток»). Ведёт к виду, который сегодня ещё не сыгран, — сначала слова; тому, кто не
- * знает букв, — всегда книги (они без иврита). `done` — сыграны оба.
+ * Плитка «Четвёрки» — одна на все виды игры: слова Танаха, книги и (с 01.01.2027) колена (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в
+ * „Четвёрки“ — на странице будет снова 14 плиток»). Ведёт к виду, который сегодня ещё не сыгран, — сначала слова, потом книги,
+ * потом колена; тому, кто не знает букв, — книги и колена (они без иврита). `done` — сыграны все три.
  */
-export function groupsTile(wordsRaw: string | null, booksRaw: string | null, today: string, noLetters: boolean) {
+export function groupsTile(wordsRaw: string | null, booksRaw: string | null, tribesRaw: string | null, today: string, noLetters: boolean) {
   const words = dayGameTile(wordsRaw, today);
   const books = dayGameTile(booksRaw, today);
-  return { words, books, href: noLetters || (words.today && !books.today) ? '#/book-groups' : '#/groups', done: words.today && books.today };
+  const tribes = dayGameTile(tribesRaw, today);
+  const done = words.today && books.today && tribes.today;
+  const href = !noLetters && (!words.today || done) ? '#/groups' : books.today && !tribes.today ? '#/tribe-groups' : '#/book-groups';
+  return { words, books, tribes, href, done };
 }
 
 /** The «Игры» tile of «Тающий стих» (src/core/melt.ts; read here without the texts): verses to review today, learned, played today. */
