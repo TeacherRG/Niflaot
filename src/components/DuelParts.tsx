@@ -7,7 +7,7 @@ import { QrCode } from './QrCode';
 import { track } from '../core/analytics';
 import { setSound, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
-import type { DeckInfo, DeckKind } from '../core/quizDecks';
+import type { DeckInfo, DeckKind, TorahLevel } from '../core/quizDecks';
 import { Sheet } from './ui';
 import { HebrewRuns } from './Hebrew';
 import { REACTIONS } from '../core/duel';
@@ -33,6 +33,60 @@ export const shortTitle = (title: string) => {
 export function sortDecks(decks: DeckInfo[], k: DeckKind): DeckInfo[] {
   const of = decks.filter((d) => d.kind === k);
   return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of;
+}
+/** the Torah decks by portion, the newest first; in a portion — its levels: stories, Baal HaTurim, the Rebbe's talk */
+export function torahChapters(decks: DeckInfo[], lang: string): { parsha: string; name: string; decks: DeckInfo[] }[] {
+  const order: TorahLevel[] = ['stories', 'turim', 'rebbe'];
+  const by = new Map<string, DeckInfo[]>();
+  for (const d of decks) if (d.parsha && d.level) by.set(d.parsha, [...(by.get(d.parsha) ?? []), d]);
+  return [...by].map(([parsha, ds]) => ({
+    parsha,
+    name: shortTitle(ds[0].title[lang as 'ru'] ?? ds[0].title.en).split(' · ')[0],
+    decks: ds.sort((x, y) => order.indexOf(x.level!) - order.indexOf(y.level!)),
+  }));
+}
+/** «Правда или ложь»: the theme — one dropdown (owner, 16.12.2026); under a portion of the Torah — its levels (01.01.2027) */
+export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: string; onPick: (id: string) => void }) {
+  const { t, ui } = useI18n();
+  const lang = deckLang(ui);
+  const now = decks.find((d) => d.id === deck);
+  const chapters = torahChapters(decks, lang);
+  const levels = chapters.find((c) => c.parsha === now?.parsha)?.decks ?? [];
+  const choose = (v: string) => {
+    const c = v.startsWith('parsha:') && chapters.find((x) => x.parsha === v.slice(7));
+    // the same level in another portion, if it has one
+    onPick(c ? (c.decks.find((d) => d.level === now?.level) ?? c.decks[0]).id : v);
+  };
+  return (
+    <>
+      <label className="duel-pick">
+        <span className="duel-pick-i" aria-hidden="true">{now ? THEME_ICON[now.kind] : ''}</span>
+        <select value={now?.parsha ? `parsha:${now.parsha}` : deck} onChange={(e) => choose(e.target.value)} aria-label={t('duel.theme')}>
+          {DECK_KINDS.map((k) => ({ k, of: k === 'torah' ? [] : sortDecks(decks, k) })).map(({ k, of }) =>
+            k === 'torah' && chapters.length ? (
+              <optgroup key={k} label={t('lq.group.torah')}>
+                {chapters.map((c) => <option key={c.parsha} value={`parsha:${c.parsha}`}>{c.name}</option>)}
+              </optgroup>
+            ) : of.length ? (
+              <optgroup key={k} label={t(`lq.group.${k}`)}>
+                {of.map((d) => <option key={d.id} value={d.id}>{shortTitle(d.title[lang as 'ru'] ?? d.title.en)}</option>)}
+              </optgroup>
+            ) : null,
+          )}
+        </select>
+        <span className="duel-pick-arrow" aria-hidden="true">▾</span>
+      </label>
+      {levels.length > 0 && (
+        <div className="duel-levels" role="group" aria-label={t('lq.level')}>
+          {levels.map((d) => (
+            <button key={d.id} type="button" aria-pressed={d.id === deck} onClick={() => onPick(d.id)}>
+              {t(`lq.level.${d.level!}`)}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
 }
 export const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 export const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';

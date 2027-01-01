@@ -43,8 +43,10 @@ export const STORY_SETS: [string, number[], number?][] = [
   ['wisdom', [11, 12]],
   ['scrolls', [13, 14, 15]],
   ['exile', [16, 17, 18]],
-  // «Рассказы Торы»: по недельным главам
-  ['shemot', [19, 20, 21]],
+  // «Рассказы Торы»: набор — одна глава (её уровень «Рассказы», src/core/quizDecks.ts)
+  ['shemot', [19]],
+  ['vaera', [20]],
+  ['bo', [21]],
 ];
 const THIRDS = 3;
 /** рассказы набора в порядке чтения */
@@ -58,7 +60,7 @@ export function storiesOfSet(x: StoriesIndex, [, books, third]: (typeof STORY_SE
 export const deckOfStory = (x: StoriesIndex, n: number, adults: boolean) =>
   `stories-${STORY_SETS.find((set) => storiesOfSet(x, set).some((m) => m.n === n))![0]}${adults ? '-plus' : ''}`;
 /** детям — лёгкие вопросы, взрослым — все (колоды других видов — как были) */
-export const storyDeckFor = (d: { id: string; kind: string }, adults: boolean) => d.kind !== 'stories' || d.id.endsWith('-plus') === adults;
+export const storyDeckFor = (d: { id: string; kind: string }, adults: boolean) => !d.id.startsWith('stories-') || d.id.endsWith('-plus') === adults;
 
 export const loadStoryQuiz = (n: number): Promise<StoryQuestion[] | null> =>
   fetch(`${root()}stories/quiz/${n}.json`).then(
