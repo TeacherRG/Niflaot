@@ -7,8 +7,8 @@
   --cg-gold2: var(--gold-2, #f0d78c);
   --cg-navy: var(--tchelet-deep, #1f3d7a);
   --cg-night: var(--night, #141a33);
-  --cg-card: var(--plain, #fff);
-  --cg-shadow: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .07);
+  --cg-card: var(--card);
+  --cg-shadow: 0 0 0 1px var(--card-line), var(--card-shadow);
 }
 
 /* ── три этапа и «сила цепочки» ── */
