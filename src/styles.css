@@ -1748,11 +1748,12 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .print-sheet{display:grid;gap:2px}
 .print-sheet-note{margin:10px 12px 0;color:var(--muted);font-size:13px}
 .pw-game .tw-ask{margin:0}
-.pw-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.pw-tile{display:block;padding:0;border:0;background:none;cursor:pointer;position:relative}
+/* каждая картинка — своя карточка: у соседних бывает один и тот же фон, без промежутка они сливались (владелец, 01.01.2027) */
+.pw-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.pw-tile{display:block;padding:0;border:0;background:none;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(31,42,68,.16),0 4px 14px rgba(0,0,0,.14)}
 .pw-tile img{display:block;width:100%;height:auto;aspect-ratio:1}
 .pw-tile:focus-visible{outline:4px solid var(--tchelet);outline-offset:-4px}
-.pw-tile.right::after,.pw-tile.wrong::after{content:"";position:absolute;inset:0;border:7px solid var(--ok)}
+.pw-tile.right::after,.pw-tile.wrong::after{content:"";position:absolute;inset:0;border:7px solid var(--ok);border-radius:inherit}
 .pw-tile.wrong::after{border-color:var(--fire)}
 .pw-tile.off img{opacity:.35}
 .pw-tile:disabled{cursor:default}
@@ -1777,6 +1778,9 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .pw-all li{display:grid;justify-items:center;gap:2px;padding-bottom:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);text-align:center}
 .pw-all li.done{border-color:var(--ok)}
 .pw-all img{width:100%;height:auto;aspect-ratio:1;margin-bottom:6px}
+.pw-dots{color:var(--ok);font-size:13px;letter-spacing:3px}
+.pw-dots i{font-style:normal;color:var(--muted)}
+.pw-how{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35}
 .pw-all .he{font-family:var(--f-he);font-size:24px}
 .pw-tr{font-size:14px;padding:0 6px}
 @media (max-width:640px){.pw-word .he{font-size:28px}.pw-word{padding:6px 12px}.pw-all{grid-template-columns:repeat(2,1fr)}}

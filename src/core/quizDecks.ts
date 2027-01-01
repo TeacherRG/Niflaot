@@ -103,6 +103,9 @@ export function alone(group: string, key: string, lang: QuizLang, q: () => strin
   return x?.lead ? `${x.lead[lang]} ${q()}` : q();
 }
 
+/** первые слова на иврите в тексте вопроса; нет — то, чего в вопросах не бывает */
+const he = (x: string) => /[\u05d0-\u05ea][\u05d0-\u05ea׳״"'\- ]*[\u05d0-\u05ea]/.exec(x)?.[0] ?? '\0';
+
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
 function lessonQuestions(l: Lesson, lang: QuizLang, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
   const tx = (lang === 'uk' ? undefined : l.texts[lang]) ?? l.texts.ru!;
@@ -186,7 +189,11 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       for (const plus of [false, true]) add(`stories-${set[0]}${plus ? '-plus' : ''}`, 'torah', level('stories'), (lang) => ofStories(stories!, set, plus, lang), undefined, { parsha, level: 'stories' });
     if (!g) continue;
     add(`torah-${parsha}-turim`, 'torah', level('turim'), (lang) => {
-      const qs = [...ofLessons(g.lessons, lang), ...gematriaQuestions(g.lessons, lang, ui[lang]), ...g.lessons.flatMap((l) => commentQuestions(l, lang, ui[lang]))];
+      // одно равенство — один вопрос: загадка урока, иначе вопрос по комментарию, иначе «чему равна гематрия»
+      const riddles = ofLessons(g.lessons, lang);
+      const comments = g.lessons.flatMap((l) => commentQuestions(l, lang, ui[lang])).filter((c) => !riddles.some((r) => r.o[r.a].includes(he(c.o[c.a])) && r.q.includes(he(c.q))));
+      const numbers = gematriaQuestions(g.lessons, lang, ui[lang]).filter((n) => ![...riddles, ...comments].some((x) => x.q.includes(he(n.q))));
+      const qs = [...riddles, ...comments, ...numbers];
       return fixedOrder(qs.length, parsha).map((k) => qs[k]);
     }, undefined, { parsha, level: 'turim' });
     add(`torah-${parsha}-rebbe`, 'torah', level('rebbe'), (lang) => ofLessons(g.rebbe, lang), undefined, { parsha, level: 'rebbe' });

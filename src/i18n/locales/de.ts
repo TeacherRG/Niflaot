@@ -3478,6 +3478,8 @@ const de: Messages = {
   'pic.lead': "Die häufigsten Wörter des Tanach — in Bildern. In der Mitte steht ein hebräisches Wort: Tippe auf sein Bild! Manchmal andersherum: ein Bild und vier Wörter.",
   'pic.leadA': "Die häufigsten Wörter der Propheten und Schriften — in Bildern: ein hebräisches Wort und vier Bilder, manchmal andersherum. Die Antworten zählen in „Heilige Sprache“ und „Meine Wörter“.",
   'pic.known': "Wörter, die ich kenne: {k} von {n}",
+  'pic.begun': "am Lernen: {n}",
+  'pic.how': "Ein Wort ist nach {n} richtigen Antworten gelernt. Was in „Meine Wörter“ als bekannt markiert ist, zählt auch.",
   'pic.play': "Spielen: {n} Wörter",
   'pic.allH': "Alle Wörter mit Bildern",
   'pic.askPic': "Welches Bild ist es?",

@@ -60,7 +60,7 @@ const shuffle = <T>(a: T[], rnd: () => number) => {
   return b;
 };
 
-/** right answers on this device: id → count (the less, the sooner the word comes back) */
+/** right answers: id → count; synced with the account (src/core/sync.ts, `mergePics`) */
 export const PICS_KEY = 'niflaot:pics';
 export type PicScore = Record<string, number>;
 export function readPicScore(): PicScore {
@@ -81,12 +81,22 @@ export function notePic(id: string, right: boolean) {
 /** a word is «known» after this many right answers */
 export const PIC_KNOWN = 3;
 
+/** a word known in «Мои слова» is known here too */
+export const withKnown = (score: PicScore, known: (id: string) => boolean): PicScore =>
+  Object.fromEntries(PIC_WORDS.map((id) => [id, known(id) ? Math.max(PIC_KNOWN, score[id] ?? 0) : (score[id] ?? 0)]));
+/** of `n` words of a round — so many already begun (1–2 right answers): they come back until they are known */
+export const PIC_BACK = 6;
+
 /**
- * A round: `n` words, the least known first (the same score — in random order); every question has three other pictures that
+ * A round: `n` words — first up to `PIC_BACK` begun ones, the nearest to «знаю» first, then new ones, then the other begun and the known
+ * (owner, 01.01.2027: the least known always went first, and of 72 words none was «known» for a dozen games); every question has three other pictures that
  * cannot be mixed up with it and with one another; from the second half — sometimes the other way (a picture → the word).
  */
 export function makePicRound(ids: string[], score: PicScore, n = 10, rnd: () => number = Math.random): PicQuestion[] {
-  const order = shuffle(ids, rnd).sort((a, b) => (score[a] ?? 0) - (score[b] ?? 0));
+  const all = shuffle(ids, rnd).sort((a, b) => (score[a] ?? 0) - (score[b] ?? 0));
+  const begun = all.filter((id) => (score[id] ?? 0) > 0 && (score[id] ?? 0) < PIC_KNOWN).reverse();
+  const back = begun.slice(0, PIC_BACK);
+  const order = [...back, ...all.filter((id) => !(score[id] ?? 0)), ...begun.slice(PIC_BACK), ...all.filter((id) => (score[id] ?? 0) >= PIC_KNOWN)];
   const pick = order.slice(0, Math.min(n, ids.length));
   return shuffle(pick, rnd).map((id, i) => {
     const options = [id];

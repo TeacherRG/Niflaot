@@ -3478,6 +3478,8 @@ const en: Messages = {
   'pic.lead': "The most frequent words of Tanakh — in pictures. In the middle is a Hebrew word: tap its picture! Sometimes the other way round: a picture and four words.",
   'pic.leadA': "The most frequent words of the Prophets and Writings — in pictures: a Hebrew word and four pictures, sometimes the other way round. Answers count in “Holy Language” and “My words”.",
   'pic.known': "Words I know: {k} of {n}",
+  'pic.begun': "learning: {n}",
+  'pic.how': "A word is learned after {n} right answers. Words marked “I know” in “My words” count too.",
   'pic.play': "Play: {n} words",
   'pic.allH': "All the words with pictures",
   'pic.askPic': "Which picture is it?",

@@ -10,9 +10,10 @@ import { useMode } from '../core/mode';
 import { celebrate, feedback } from '../core/fx';
 import { noteAnswer } from '../core/lashonStore';
 import { markStudied } from '../core/habit';
-import { headOf, loadDict, reviewFromCourse, type Dict, type WordLang } from '../core/words';
+import { headOf, isKnown, loadDict, readWordStore, reviewFromCourse, type Dict, type WordLang } from '../core/words';
+import { onPulled } from '../core/account';
 import { readHebrew } from '../core/translit';
-import { makePicRound, notePic, notePicBest, PIC_KNOWN, PIC_WORDS, picPoints, picSrc, picTime, readPicBest, readPicScore, type PicQuestion } from '../core/picWords';
+import { makePicRound, notePic, notePicBest, PIC_KNOWN, PIC_WORDS, picPoints, picSrc, picTime, readPicBest, readPicScore, withKnown, type PicQuestion } from '../core/picWords';
 
 /**
  * `#/pics` — «Слово — картинка» (src/core/picWords.ts): four pictures and a word in Hebrew in the middle — tap the right picture;
@@ -27,7 +28,13 @@ export function PicWordsPage() {
   const lang = locale as WordLang;
   const [dict, setDict] = useState<Dict | null>(null);
   const [round, setRound] = useState<PicQuestion[] | null>(null);
-  const [score, setScore] = useState(readPicScore);
+  // what is known in «Мои слова» is known here
+  const readScore = () => {
+    const mine = readWordStore();
+    return withKnown(readPicScore(), (id) => isKnown(mine, id));
+  };
+  const [score, setScore] = useState(readScore);
+  useEffect(() => onPulled(() => setScore(readScore())), []);
 
   useEffect(() => {
     document.title = `${t('pic.title')} · ${t('app.title')}`;
@@ -45,7 +52,10 @@ export function PicWordsPage() {
   const tr = (id: string) => dict?.tr[id] ?? '';
   const read = (id: string) => (level === 'none' ? readHebrew(he(id), lang) : '');
   const known = ids.filter((id) => (score[id] ?? 0) >= PIC_KNOWN).length;
-  const start = () => setRound(makePicRound(ids, readPicScore()));
+  const begun = ids.filter((id) => (score[id] ?? 0) > 0 && (score[id] ?? 0) < PIC_KNOWN).length;
+  /** every right answer moves the bar — not only the third one */
+  const share = (100 * ids.reduce((n, id) => n + Math.min(PIC_KNOWN, score[id] ?? 0), 0)) / Math.max(1, ids.length * PIC_KNOWN);
+  const start = () => setRound(makePicRound(ids, readScore()));
 
   return (
     <>
@@ -72,16 +82,20 @@ export function PicWordsPage() {
             tr={tr}
             read={read}
             spelled={level === 'none'}
-            onClose={() => (setRound(null), setScore(readPicScore()))}
-            onAgain={() => (setScore(readPicScore()), start())}
+            onClose={() => (setRound(null), setScore(readScore()))}
+            onAgain={() => (setScore(readScore()), start())}
           />
         ) : (
           <>
             <section className="ws-stats">
-              <b className="ws-cov">{t('pic.known', { k: known, n: ids.length })}</b>
-              <span className="tk-words-bar" role="img" aria-label={`${Math.round((100 * known) / Math.max(1, ids.length))}%`}>
-                <span style={{ width: `${(100 * known) / Math.max(1, ids.length)}%` }} />
+              <b className="ws-cov">
+                {t('pic.known', { k: known, n: ids.length })}
+                {begun > 0 && <> · {t('pic.begun', { n: begun })}</>}
+              </b>
+              <span className="tk-words-bar" role="img" aria-label={`${Math.round(share)}%`}>
+                <span style={{ width: `${share}%` }} />
               </span>
+              <small className="pw-how">{t('pic.how', { n: PIC_KNOWN })}</small>
             </section>
             <button type="button" className="btn tw-play" onClick={start}>
               ▶ {t('pic.play', { n: Math.min(10, ids.length) })}
@@ -106,6 +120,10 @@ export function PicWordsPage() {
                   </span>
                   {read(id) && <small className="tw-translit">{read(id)}</small>}
                   <span className="pw-tr">{tr(id)}</span>
+                  <small className="pw-dots" role="img" aria-label={`${Math.min(PIC_KNOWN, score[id] ?? 0)} / ${PIC_KNOWN}`}>
+                    {'●'.repeat(Math.min(PIC_KNOWN, score[id] ?? 0))}
+                    <i>{'○'.repeat(PIC_KNOWN - Math.min(PIC_KNOWN, score[id] ?? 0))}</i>
+                  </small>
                 </li>
               ))}
             </ul>
