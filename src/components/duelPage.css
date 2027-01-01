@@ -190,12 +190,6 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
 }
 
 /* выбор темы — один выпадающий список (владелец, 16.12.2026) */
-.duel-pick { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--tchelet-deep); background: var(--plain, #fff); cursor: pointer; }
-.duel-pick:focus-within { box-shadow: 0 0 0 3px var(--tchelet-soft); }
-.duel-pick-i { font-size: 1.4rem; line-height: 1; flex: none; }
-.duel-pick select { flex: 1; min-width: 0; min-height: 50px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 600; padding-inline-end: 24px; cursor: pointer; text-overflow: ellipsis; }
-.duel-pick select:focus { outline: none; }
-.duel-pick-arrow { position: absolute; inset-inline-end: 14px; pointer-events: none; color: var(--tchelet-deep); }
 .duel-levels { display: flex; gap: 8px; margin-top: 8px; }
 .duel-levels button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--plain, #fff); color: inherit; font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
 .duel-levels button[aria-pressed='true'] { background: var(--tchelet-deep); border-color: var(--tchelet-deep); color: #fff; }
@@ -426,8 +420,7 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 /* the start page: the same family — paper, shadows instead of lines */
 .duel.tf .duel-home h1 { font-size: 30px; color: var(--dg-ink); }
 .duel.tf .duel-he { color: var(--dg-gold); font-size: 22px; }
-.duel.tf .duel-way, .duel.tf .duel-pick { border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
-.duel.tf .duel-pick { box-shadow: var(--dg-shadow-s), 0 0 0 1.5px var(--dg-ink); }
+.duel.tf .duel-way { border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
 .duel.tf .duel-way:hover:not(:disabled), .duel.tf .duel-way.open { box-shadow: var(--dg-shadow), 0 0 0 2px var(--dg-ink); }
 
 @media (prefers-reduced-motion: reduce) {
