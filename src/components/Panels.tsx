@@ -414,11 +414,12 @@ export function Panels() {
             </>
           ))}
           {/* «Курсы Академии» — the academy's own courses (owner, 27.10.2026): «Тайна Коэлета» so far */}
-          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/chochma', '#/psukim'), (
+          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/moshe', '#/chochma', '#/psukim'), (
             <>
               {chochmaShown() && link('#/chochma', num('ח', true), t('menu.chochma'), t('menu.chochmaSub'))}
               {link('#/psukim', num('י״ב', true), t('ps.title'), t('ps.menuSub'))}
               {link('#/books', num('ס', true), t('lib.title'), t('lib.menuSub'))}
+              {link('#/moshe', num('מ', true), t('courses.moshe'), t('lm.menuSub'))}
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}

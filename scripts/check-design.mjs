@@ -25,6 +25,12 @@ const ROUTES = [
   ['#/books', 'kids', { 'niflaot:library-tab': 'learn' }],
   ['#/books/2', 'adults', {}],
   ['#/cheder', 'kids', {}],
+  // «От Моше до Моше» — курс о цепочке передачи Торы
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'learn' }],
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'shelves' }],
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'train' }],
+  ['#/moshe', 'kids', { 'niflaot:library-tab': 'learn' }],
+  ['#/moshe/3', 'adults', {}],
   ['#/psukim', 'adults', {}],
   ['#/psukim', 'kids', {}],
   ['#/psukim/1', 'adults', {}],

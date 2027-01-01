@@ -12,9 +12,12 @@ import { celebrate, feedback } from '../core/fx';
 import { setOtherPage } from '../core/assistant';
 import { dayNo } from '../core/lashonStore';
 import { JEWISH } from '../library/jewish';
+import { MOSHE } from '../library/moshe';
 import {
   BLITZ_SEC,
   EXAM_COIN,
+  blitzBest,
+  setBlitz,
   EXAM_EARLY,
   EXAM_PASS,
   LIB_KEY,
@@ -58,7 +61,6 @@ import {
   shelfBooks,
   shelfOpen,
   whenLabel,
-  libLang,
   type Ctx,
   type Fact,
   type Lang,
@@ -68,9 +70,9 @@ import {
   type Question,
 } from '../core/library';
 import { LibraryTree } from './LibraryTree';
+import { MosheChain, PersonCard } from './MosheChain';
+import { useLib, type LibT as T } from './useLib';
 import './libraryPage.css';
-
-type T = ReturnType<typeof useI18n>['t'];
 
 function readStore(): LibStore {
   try {
@@ -96,10 +98,19 @@ type Run = { kind: 'lesson'; shelf: number; idx: number } | { kind: 'exam'; shel
  * путь «Хочу выучить» — карточки и уроки-игры полки, потом экзамен; путь «Я знаю» — сразу экзамен любой полки.
  */
 export function LibraryPage({ view }: { view?: string }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  return <Course lib={JEWISH} view={view} />;
+}
+
+/** `#/moshe[/<часть 1–5>]` — «От Моше до Моше»: 52 звена передачи Торы (src/library/moshe), тот же движок и те же уроки */
+export function MoshePage({ view }: { view?: string }) {
+  return <Course lib={MOSHE} view={view} />;
+}
+
+const baseOf = (lib: Library) => (lib.people ? '#/moshe' : '#/books');
+
+function Course({ lib, view }: { lib: Library; view?: string }) {
+  const { t, lang } = useLib(lib);
   const kids = useMode() === 'kids';
-  const lib = JEWISH;
   // всё, что выучено до повторения выученного (13.12.2026), — в повторение
   const [store, setStore] = useState<LibStore>(() => {
     const s0 = readStore();
@@ -132,8 +143,12 @@ export function LibraryPage({ view }: { view?: string }) {
       kind: 'academy',
       context: () =>
         [
-          `Course «${lib.title.en}» (an Academy course on the books of the Jewish library): ${p.learned} of ${p.books} books learned, ${p.passed} of ${p.shelves} shelves passed.`,
-          ...(shelf !== null ? shelfBooks(lib, shelf, kids) : lib.books).map((b) => `- ${b.t.en} (${b.he}) — ${b.af.en}; ${b.dn.en}; ${b.pl.en}. ${b.s.en}.`),
+          lib.people
+            ? `Course «${lib.title.en}» (an Academy course on the 52 links of the transmission of the Torah, by the Rambam’s introduction to Mishneh Torah; the game «Chain» has the same list): ${p.learned} of ${p.books} sages learned, ${p.passed} of ${p.shelves} parts passed.`
+            : `Course «${lib.title.en}» (an Academy course on the books of the Jewish library): ${p.learned} of ${p.books} books learned, ${p.passed} of ${p.shelves} shelves passed.`,
+          ...(shelf !== null ? shelfBooks(lib, shelf, kids) : lib.books).map((b) =>
+            lib.people ? `- ${b.seq}. ${b.t.en} (${b.he}) — received the Torah: ${b.af.en} ${b.dn.en}; ${b.pl.en}. ${b.s.en}.` : `- ${b.t.en} (${b.he}) — ${b.af.en}; ${b.dn.en}; ${b.pl.en}. ${b.s.en}.`,
+          ),
         ].join('\n'),
     });
     return () => setOtherPage(null);
@@ -228,8 +243,7 @@ function runLabel(lib: Library, run: Run, kids: boolean, t: T, lang: Lang): stri
 }
 
 function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library; store: LibStore; kids: boolean; due: number; onRun: (r: Run) => void; onCheck: () => void; onStore: (s: LibStore) => void }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const p = progressOf(lib, store, kids);
   const started = p.learned > 0 || Object.keys(store.l).some((k) => k.startsWith(lib.id + ':')) || Object.keys(store.L ?? {}).some((k) => k.startsWith(lib.id + ':')) || p.exams.some(Boolean) || Object.keys(store.p ?? {}).length > 0;
   const knows = p.passed > 0 || lib.shelves.some((_, i) => placed(store, lib, i, kids));
@@ -260,7 +274,7 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
       </header>
 
       <section className="lib-hero" aria-label={t('lib.progH')}>
-        <a className="lib-prog" href="#/academy/f/library" title={t('lib.progMore')}>
+        <a className="lib-prog" href={`#/academy/f/${lib.people ? 'moshe' : 'library'}`} title={t('lib.progMore')}>
           <p className="lib-prog-top">
             <b>{t('lib.progH')}</b>
             <span>
@@ -306,7 +320,7 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
             {t('lib.know')} →
           </button>
         </div>
-        <AddCourse course="library" />
+        <AddCourse course={lib.people ? 'moshe' : 'library'} />
       </section>
 
       <nav className="lib-tabs" aria-label={lib.title[lang]}>
@@ -347,14 +361,14 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
 
       {tab === 'shelves' && (
         <div className="lib-pane">
-          <LibraryTree lib={lib} store={store} card={card} folded />
+          {lib.people ? <MosheChain lib={lib} store={store} kids={kids} /> : <LibraryTree lib={lib} store={store} card={card} folded />}
           <ol className="lib-shelves">
             {lib.shelves.map((s, i) => (
               <Fragment key={i}>
                 {s.section && (
                   <li className="lib-section">
                     <small>{t('lib.section')}</small>
-                    <b>{s.section[libLang(ui, locale)]}</b>
+                    <b>{s.section[lang]}</b>
                   </li>
                 )}
                 <ShelfCard lib={lib} shelf={i} store={store} kids={kids} onRun={onRun} open={i === cur} />
@@ -371,13 +385,21 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
           <button type="button" className={`lib-train-btn${knows ? ' main' : ' off'}`} onClick={() => knows && onRun({ kind: 'blitz' })} aria-disabled={!knows}>
             <span aria-hidden="true">⚡</span>
             <b>{t('lib.blitzT', { sec: BLITZ_SEC })}</b>
-            <small>{knows ? (store.bz ? t('lib.blitzP', { best: store.bz }) : t('lib.blitzP0')) : t('lib.blitzLocked')}</small>
+            <small>{knows ? (blitzBest(store, lib) ? t('lib.blitzP', { best: blitzBest(store, lib) }) : t('lib.blitzP0')) : t('lib.blitzLocked')}</small>
           </button>
-          <a className="lib-train-btn" href="#/book-groups">
-            <span aria-hidden="true">📚</span>
-            <b>{t('lib.bgT')}</b>
-            <small>{t('lib.bgP')}</small>
-          </a>
+          {lib.people ? (
+            <a className="lib-train-btn" href="#/chain/moshe">
+              <span aria-hidden="true">🔗</span>
+              <b>{t('lm.gameT')}</b>
+              <small>{t('lm.gameP')}</small>
+            </a>
+          ) : (
+            <a className="lib-train-btn" href="#/book-groups">
+              <span aria-hidden="true">📚</span>
+              <b>{t('lib.bgT')}</b>
+              <small>{t('lib.bgP')}</small>
+            </a>
+          )}
           {due > 0 && (
             <button type="button" className="lib-train-btn" onClick={() => onRun({ kind: 'review' })}>
               <span aria-hidden="true">↻</span>
@@ -390,11 +412,13 @@ function Home({ lib, store, kids, due, onRun, onCheck, onStore }: { lib: Library
             <b>{t('lib.trainExams')}</b>
             <small>{t('lib.knowSub')}</small>
           </button>
-          <a className="lib-train-btn" href="#/books/quartets">
-            <span aria-hidden="true">🖨</span>
-            <b>{t('lib.qtT')}</b>
-            <small>{t('lib.qtP')}</small>
-          </a>
+          {!lib.people && (
+            <a className="lib-train-btn" href="#/books/quartets">
+              <span aria-hidden="true">🖨</span>
+              <b>{t('lib.qtT')}</b>
+              <small>{t('lib.qtP')}</small>
+            </a>
+          )}
         </div>
       )}
     </>
@@ -422,8 +446,7 @@ function LevelLine({ store, onStore }: { store: LibStore; onStore: (s: LibStore)
 
 /** «Книга дня»: one book a day, the same for all; clues one by one — the era, the place, the time, what it is about, the author */
 function BookOfDay({ lib, store, kids, onStore }: { lib: Library; store: LibStore; kids: boolean; onStore: (s: LibStore) => void }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const today = dayNo();
   const { b, opts } = useMemo(() => bookOfDay(lib, kids, today), [lib, kids, today]);
   const done = store.bd?.[`${lib.id}:${today}${kids ? 'k' : ''}`];
@@ -468,7 +491,7 @@ function BookOfDay({ lib, store, kids, onStore }: { lib: Library; store: LibStor
           <span className="he" lang="he">
             {b.he}
           </span>{' '}
-          — {b.a[lang]}, {whenLabel(b, lang, kids)}
+          — {authorLine(b, t, lang)}, {whenLabel(b, lang, kids)}
         </p>
       ) : (
         open && (
@@ -526,8 +549,7 @@ function currentShelf(lib: Library, store: LibStore, kids: boolean) {
 
 /** A shelf: the head with the state in words (always seen); the books in a row of horizontal titles, the lessons and the exam — when opened */
 function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void; open?: boolean }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const s = lib.shelves[shelf];
   const books = shelfBooks(lib, shelf, kids);
   const open = shelfOpen(store, lib, shelf, kids);
@@ -624,7 +646,7 @@ function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { li
                   <button type="button" className={`lib-book${on ? ' on' : ''}`} onClick={() => setCard(b)}>
                     <span className="lib-book-t">
                       <b>{b.t[lang]}</b>
-                      <small>{b.a[lang]}</small>
+                      <small>{authorLine(b, t, lang)}</small>
                     </span>
                     <span className="he" lang="he">
                       {b.he}
@@ -636,7 +658,12 @@ function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { li
             })}
           </ul>
           </details>
-          <a className="lib-all-cards" href={`#/books/${shelf + 1}`}>
+          {lib.people && (
+            <a className="lib-all-cards" href={`#/chain/moshe/${shelf + 1}`}>
+              🔗 {t('lm.gamePart')} →
+            </a>
+          )}
+          <a className="lib-all-cards" href={`${baseOf(lib)}/${shelf + 1}`}>
             {t('lib.cardsOf', { shelf: s.t[lang] })} →
           </a>
         </div>
@@ -650,14 +677,13 @@ function ShelfCard({ lib, shelf, store, kids, onRun, open: open0 = false }: { li
 
 /** `#/books/<n>` — all the cards of a shelf, to read and come back to at any time */
 function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: number; store: LibStore; kids: boolean; onRun: (r: Run) => void }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const s = lib.shelves[shelf];
   const books = shelfBooks(lib, shelf, kids);
   return (
     <>
       <p>
-        <a className="my-back" href="#/books">
+        <a className="my-back" href={baseOf(lib)}>
           ← {lib.title[lang]}
         </a>
       </p>
@@ -677,6 +703,11 @@ function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
             {t('lib.exam')}
             {examBest(store, lib, shelf, kids) > 0 && ` · ${examBest(store, lib, shelf, kids)}%`}
           </button>
+          {lib.people && (
+            <a className="btn ghost" href={`#/chain/moshe/${shelf + 1}`}>
+              🔗 {t('lm.gamePart')}
+            </a>
+          )}
         </div>
       </header>
       <ul className="lib-cards">
@@ -688,7 +719,7 @@ function ShelfView({ lib, shelf, store, kids, onRun }: { lib: Library; shelf: nu
       </ul>
       {shelf + 1 < lib.shelves.length && (
         <p className="lib-next-shelf">
-          <a href={`#/books/${shelf + 2}`}>
+          <a href={`${baseOf(lib)}/${shelf + 2}`}>
             {lib.shelves[shelf + 1].t[lang]} →
           </a>
         </p>
@@ -704,8 +735,8 @@ const nextInShelf = (lib: Library, store: LibStore, kids: boolean, shelf: number
 
 /** The card of a book: the spine with the Hebrew title, the name and what it means, the author, when, where, what it is about. */
 function BookCard({ lib, b, kids, learned, compact }: { lib: Library; b: LibBook; kids: boolean; learned?: boolean; compact?: boolean }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
+  if (lib.people) return <PersonCard lib={lib} b={b} kids={kids} learned={learned} compact={compact} />;
   return (
     <article className={`lib-card ${tone(lib, b.shelf)}${compact ? ' compact' : ''}`}>
       <div className="lib-card-spine" aria-hidden="true">
@@ -795,9 +826,8 @@ function firstQuestions(run: Run, ctx: Ctx, store: LibStore, today: number): Que
 }
 
 function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx: Ctx; store: LibStore; onStore: (s: LibStore) => void; onClose: () => void; onNext: (r: Run) => void }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
   const { lib, kids } = ctx;
+  const { t, lang } = useLib(lib);
   const exam = run.kind === 'exam';
   const review = run.kind === 'review';
   const placement = run.kind === 'placement';
@@ -912,8 +942,8 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
       s = finishPlacement(s, lib, kids, results, today);
       earn('answer', `bp:${lib.id}${kids ? 'k' : ''}`);
     } else if (run.kind === 'blitz') {
-      best = right > (s.bz ?? 0);
-      if (best) s = { ...s, bz: right };
+      best = right > blitzBest(s, lib);
+      if (best) s = setBlitz(s, lib, right);
       if (right >= 5) earn('answer', `bz:${lib.id}:${today}`);
     } else if (run.kind === 'review') earn('answer', `br:${lib.id}:${today}`);
     if (run.kind !== 'placement' && run.kind !== 'blitz') s = nextLevel(s, asked, right);
@@ -1031,7 +1061,7 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
                   const b = book(lib, id);
                   return (
                     <li key={id}>
-                      <b>{b.t[lang]}</b> — {b.a[lang]}, {whenLabel(b, lang, kids)}
+                      <b>{b.t[lang]}</b> — {authorLine(b, t, lang)}, {whenLabel(b, lang, kids)}
                     </li>
                   );
                 })}
@@ -1151,8 +1181,7 @@ function Session({ run, ctx, store, onStore, onClose, onNext }: { run: Run; ctx:
 
 /** «Впишите автора» — the hard level */
 function TypeAuthor({ lib, q, typed, setTyped, state, onEnter }: { lib: Library; q: Extract<Question, { t: 'type' }>; typed: string; setTyped: (s: string) => void; state: State; onEnter: () => void }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const b = book(lib, q.b);
   return (
     <>
@@ -1173,12 +1202,14 @@ function TypeAuthor({ lib, q, typed, setTyped, state, onEnter }: { lib: Library;
   );
 }
 
-const quoteT = (b: LibBook, lang: Lang) => `«${b.t[lang]}»`;
+/** a book — in quotes, a person — not */
+const quoteT = (b: LibBook, lang: Lang) => (b.seq ? b.t[lang] : `«${b.t[lang]}»`);
+/** the author of a book; of a sage — «учитель: …» (nobody, when the chain has no teacher for him) */
+const authorLine = (b: LibBook, t: T, lang: Lang) => (b.seq ? `${t('lib.f.author')}: ${b.a[lang]}` : b.a[lang]);
 
 /** a question with options: the prompt and the buttons */
 function Ask({ lib, q, kids, sel, state, onPick, easy }: { lib: Library; q: Exclude<Question, { t: 'card' } | { t: 'pairs' } | { t: 'order' } | { t: 'type' }>; kids: boolean; sel: string | null; state: State; onPick: (v: string) => void; easy?: boolean }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const right = answerOf(q, lib);
   const cls = (v: string) => `ln-opt lib-opt${sel === v ? ' sel' : ''}${state !== 'answer' && v === right ? ' right' : ''}${state === 'wrong' && sel === v && v !== right ? ' wrong' : ''}`;
   const btn = (v: string, label: ReactNode) => (
@@ -1272,8 +1303,7 @@ function Ask({ lib, q, kids, sel, state, onPick, easy }: { lib: Library; q: Excl
 
 /** «Собери хронологию»: tap the books from the earliest */
 function Order({ lib, q, kids, order, setOrder, state }: { lib: Library; q: Extract<Question, { t: 'order' }>; kids: boolean; order: string[]; setOrder: (o: string[]) => void; state: State }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const truth = byTime(lib, q.ids);
   return (
     <>
@@ -1311,8 +1341,7 @@ function Order({ lib, q, kids, order, setOrder, state }: { lib: Library; q: Extr
 
 /** «Собери пару»: a title, then its author */
 function Pairs({ lib, q, onDone, done }: { lib: Library; q: Extract<Question, { t: 'pairs' }>; onDone: (miss: number) => void; done: boolean }) {
-  const { t, locale, ui } = useI18n();
-  const lang = libLang(ui, locale);
+  const { t, lang } = useLib(lib);
   const [right] = useState(() => [...q.ids].sort((a, b) => book(lib, a).a[lang].localeCompare(book(lib, b).a[lang])));
   const [pick, setPick] = useState<string | null>(null);
   const [paired, setPaired] = useState<string[]>([]);
@@ -1374,7 +1403,7 @@ function Explain({ lib, q, kids, t, lang }: { lib: Library; q: Question; kids: b
   return (
     <span className="ln-sol">
       {q.t === 'fix' && <>{t('lib.fixIs', { what: t(q.wrong === 'a' ? 'lib.f.author' : q.wrong === 'd' ? 'lib.f.when' : 'lib.f.about') })} </>}
-      <b>{quoteT(b, lang)}</b> — {b.a[lang]} · {whenLabel(b, lang, kids)}
+      <b>{quoteT(b, lang)}</b> — {authorLine(b, t, lang)} · {whenLabel(b, lang, kids)}
       <br />
       {b.s[lang]}
     </span>

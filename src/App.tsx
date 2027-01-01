@@ -124,6 +124,7 @@ const MeltPage = page(() => import('./components/MeltPage'), 'MeltPage');
 const ChainPage = page(() => import('./components/ChainPage'), 'ChainPage');
 const ChochmaPage = page(() => import('./components/ChochmaPage'), 'ChochmaPage');
 const LibraryPage = page(() => import('./components/LibraryPage'), 'LibraryPage');
+const MoshePage = page(() => import('./components/LibraryPage'), 'MoshePage');
 const CalcPage = page(() => import('./components/CalcPage'), 'CalcPage');
 const GamesPage = page(() => import('./components/GamesPage'), 'GamesPage');
 const DuelPage = page(() => import('./components/DuelPage'), 'DuelPage');
@@ -426,6 +427,8 @@ function Site() {
             <LibraryQuartets />
           ) : slug === 'books' ? (
             <LibraryPage key={route} view={view || undefined} />
+          ) : slug === 'moshe' && !variant ? (
+            <MoshePage key={route} view={view || undefined} />
           ) : slug === 'chain' ? (
             <ChainPage key={route} id={view || undefined} part={variant} />
           ) : slug === 'my' && !variant ? (

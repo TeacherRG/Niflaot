@@ -218,6 +218,12 @@ function ChainHome() {
           <p className="duel-pick-note">
             <span className="he" lang="he">{l?.he}</span> · {t('cd.links', { n: size })}
             {got > 0 && <> · {t('cd.progress', { n: got, of: size })}</>}
+            {l?.id === 'moshe' && (
+              <>
+                <br />
+                <a href={`#/moshe/${part + 1}`}>{t('lm.learn1')} →</a>
+              </>
+            )}
           </p>
         )}
       </section>

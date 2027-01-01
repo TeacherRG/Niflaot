@@ -117,3 +117,6 @@
   html[data-theme="dark"] .ch.chg .ch-hint { color: var(--cg-gold2); }
   html[data-theme="dark"] .ch.chg .ml-tile { background: color-mix(in srgb, #fff 9%, var(--cg-card)); }
 }
+/* «От Моше до Моше»: биография мудреца в раскрытом звене (ChainBio.tsx) */
+.ch-bio { display: grid; gap: 6px; font-size: 15px; line-height: 1.5; text-align: start; }
+.ch-bio p { margin: 0; }
