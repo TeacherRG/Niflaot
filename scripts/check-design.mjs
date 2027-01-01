@@ -142,8 +142,10 @@ const routes = only.length
   ? only.flatMap((a) => { const [r, m] = a.split('@'); const known = ROUTES.filter(([x, mode]) => x === r && (!m || mode === m)); return known.length ? known : [[r, m || 'adults', {}]]; })
   : ROUTES;
 
-const kid = spawn('npx', ['vite', '--port', String(SITE), '--strictPort'], { stdio: 'ignore', detached: true });
-const stop = () => { try { process.kill(-kid.pid, 'SIGTERM'); } catch {} };
+// vite already runs on this port (several checks at once share one: vite allows one server per project) — use it
+const up = await fetch(ORIGIN + '/').then(() => true, () => false);
+const kid = up ? null : spawn('npx', ['vite', '--port', String(SITE), '--strictPort'], { stdio: 'ignore', detached: true });
+const stop = () => { if (kid) try { process.kill(-kid.pid, 'SIGTERM'); } catch {} };
 process.on('exit', stop);
 for (let i = 0; ; i++) {
   try { await fetch(ORIGIN + '/'); break; } catch {}
