@@ -15,7 +15,7 @@ import { LESSONS } from '../src/lessons';
 import { makeRound, torahWords, torahWordsCertificates } from '../src/core/torahWords';
 import { readHebrew } from '../src/core/translit';
 import { DAILY_KNOWN, dueWords, MERGED, todaysReview, WORDS_ALL, wordsCertificates, type WordStore } from '../src/core/words';
-import { apart, makePicRound, PIC_WORDS } from '../src/core/picWords';
+import { apart, makePicRound, PIC_KNOWN, PIC_WORDS } from '../src/core/picWords';
 
 type Lang = 'ru' | 'en' | 'de';
 const errors: string[] = [];
@@ -284,6 +284,14 @@ for (const lang of ['ru', 'en', 'de'] as Lang[]) {
       if (q.options.length !== 4 || !q.options.includes(q.id)) err(`«Слово — картинка»: вопрос ${q.id} — не 4 варианта`);
       for (const a of q.options) for (const b of q.options) if (a < b && !apart(a, b)) err(`«Слово — картинка»: ${a} и ${b} в одном вопросе`);
     }
+  // a player who answers everything right gets known words in a few games and, in the end, all of them
+  const sc: Record<string, number> = {};
+  const after = (games: number) => {
+    for (let g = 0; g < games; g++) for (const q of makePicRound(PIC_WORDS, sc, 10, rnd)) sc[q.id] = (sc[q.id] ?? 0) + 1;
+    return PIC_WORDS.filter((id) => sc[id] >= PIC_KNOWN).length;
+  };
+  if (after(4) < 6) err('«Слово — картинка»: за 4 игры без ошибок выучено меньше 6 слов');
+  if (after(Math.ceil((PIC_WORDS.length * PIC_KNOWN) / 10) + 2) !== PIC_WORDS.length) err('«Слово — картинка»: выучиваются не все слова');
 }
 if (errors.length) {
   console.error(`✗ Слова отрывка: ${errors.length} ошибок\n  ${errors.slice(0, 40).join('\n  ')}`);

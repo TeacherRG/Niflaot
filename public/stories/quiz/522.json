@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что Яаков подарил сыну Йосефу?",
+   "en": "What did Yaakov give his son Yosef?",
+   "de": "Was schenkte Jaakow seinem Sohn Josef?",
+   "uk": "Що Яаков подарував синові Йосефу?"
+  },
+  "o": [
+   {
+    "ru": "Красивую рубашку",
+    "en": "A beautiful coat",
+    "de": "Einen schönen Rock",
+    "uk": "Гарну сорочку"
+   },
+   {
+    "ru": "Золотой пояс",
+    "en": "A golden belt",
+    "de": "Einen goldenen Gürtel",
+    "uk": "Золотий пояс"
+   },
+   {
+    "ru": "Лук и острые стрелы",
+    "en": "A bow and arrows",
+    "de": "Pfeil und Bogen",
+    "uk": "Лук і стріли"
+   },
+   {
+    "ru": "Белого верблюда",
+    "en": "A white camel",
+    "de": "Ein weißes Kamel",
+    "uk": "Білого верблюда"
+   }
+  ],
+  "e": {
+   "ru": "Братья стали завидовать. Мудрецы учат: не выделяй одного сына среди других.",
+   "en": "His brothers grew jealous. Our Sages teach: never favor one child over the others.",
+   "de": "Die Brüder wurden neidisch. Unsere Weisen lehren: Bevorzuge kein Kind vor den anderen.",
+   "uk": "Брати почали заздрити. Мудреці вчать: не виділяй одного сина серед інших."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кто из братьев хотел спасти Йосефа и вернуть его отцу?",
+   "en": "Which of the brothers wanted to save Yosef and return him to their father?",
+   "de": "Welcher Bruder wollte Josef retten und zum Vater zurückbringen?",
+   "uk": "Хто з братів хотів урятувати Йосефа й повернути його батькові?"
+  },
+  "o": [
+   {
+    "ru": "Реувен",
+    "en": "Reuven",
+    "de": "Reuwen",
+    "uk": "Реувен"
+   },
+   {
+    "ru": "Шимон",
+    "en": "Shimon",
+    "de": "Schimon",
+    "uk": "Шимон"
+   },
+   {
+    "ru": "Леви",
+    "en": "Levi",
+    "de": "Levi",
+    "uk": "Леві"
+   },
+   {
+    "ru": "Биньямин",
+    "en": "Binyamin",
+    "de": "Binjamin",
+    "uk": "Біньямін"
+   }
+  ],
+  "e": {
+   "ru": "Он уговорил братьев не убивать Йосефа, а бросить в яму, чтобы потом его вытащить.",
+   "en": "He talked them into throwing Yosef into a pit instead of killing him, so as to pull him out later.",
+   "de": "Er überredete die Brüder, Josef nicht zu töten, sondern in eine Grube zu werfen. Später wollte er ihn herausholen.",
+   "uk": "Він умовив братів не вбивати Йосефа, а кинути в яму, щоб потім його витягти."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Что было в яме, куда бросили Йосефа, по словам мудрецов?",
+   "en": "What was in the pit that Yosef was thrown into, according to our Sages?",
+   "de": "Was war nach unseren Weisen in der Grube, in die man Josef warf?",
+   "uk": "Що було в ямі, куди кинули Йосефа, за словами мудреців?"
+  },
+  "o": [
+   {
+    "ru": "Змеи и скорпионы",
+    "en": "Snakes and scorpions",
+    "de": "Schlangen und Skorpione",
+    "uk": "Змії та скорпіони"
+   },
+   {
+    "ru": "Глубокая вода",
+    "en": "Deep water",
+    "de": "Tiefes Wasser",
+    "uk": "Глибока вода"
+   },
+   {
+    "ru": "Старые кувшины",
+    "en": "Old jugs",
+    "de": "Alte Krüge",
+    "uk": "Старі глеки"
+   },
+   {
+    "ru": "Другие пленники",
+    "en": "Other prisoners",
+    "de": "Andere Gefangene",
+    "uk": "Інші полонені"
+   }
+  ],
+  "e": {
+   "ru": "Тора говорит: «воды в ней нет». Воды не было, а змеи были. Но они его не тронули.",
+   "en": "The Torah says, “there was no water in it.” No water, but there were snakes. Yet they didn’t touch him.",
+   "de": "Die Tora sagt: „kein Wasser war darin“. Kein Wasser, aber Schlangen. Doch sie rührten ihn nicht an.",
+   "uk": "Тора каже: «води в ній немає». Води не було, а змії були. Але вони його не торкнулися."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему караван, который увёз Йосефа, вёз душистые травы, а не вонючую смолу?",
+   "en": "Why was the caravan that took Yosef carrying sweet spices and not smelly tar?",
+   "de": "Warum trug die Karawane mit Josef duftende Gewürze statt stinkendem Teer?",
+   "uk": "Чому караван, який віз Йосефа, віз запашні трави, а не смердючу смолу?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы праведник не страдал от запаха",
+    "en": "To spare the righteous Yosef a bad smell",
+    "de": "Damit der Gerechte nicht unter dem Gestank leidet",
+    "uk": "Щоб праведник не страждав від запаху"
+   },
+   {
+    "ru": "Чтобы отогнать волков",
+    "en": "To keep the wolves away",
+    "de": "Um Wölfe zu vertreiben",
+    "uk": "Щоб відігнати вовків"
+   },
+   {
+    "ru": "Их заказал фараон для праздника",
+    "en": "Pharaoh had ordered them for a feast",
+    "de": "Der Pharao hatte sie für ein Fest bestellt",
+    "uk": "Їх замовив фараон для свята"
+   },
+   {
+    "ru": "Смола в тот год кончилась",
+    "en": "There was no tar left that year",
+    "de": "Es gab in jenem Jahr keinen Teer",
+    "uk": "Смола того року скінчилася"
+   }
+  ],
+  "e": {
+   "ru": "Раши: это знак, что Всевышний заботится о Йосефе даже в беде.",
+   "en": "Rashi: it was a sign that G-d was caring for Yosef even in his trouble.",
+   "de": "Raschi: Das war ein Zeichen, dass G-tt sich sogar im Unglück um Josef kümmert.",
+   "uk": "Раші: це знак, що Всевишній дбає про Йосефа навіть у біді."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что Йосеф спросил утром у двух заключённых в тюрьме?",
+   "en": "What did Yosef ask two prisoners one morning in prison?",
+   "de": "Was fragte Josef eines Morgens zwei Gefangene?",
+   "uk": "Що Йосеф спитав уранці у двох в’язнів?"
+  },
+  "o": [
+   {
+    "ru": "Почему вы сегодня грустные",
+    "en": "Why do you look so sad today",
+    "de": "Warum seid ihr heute so traurig",
+    "uk": "Чому ви сьогодні сумні"
+   },
+   {
+    "ru": "Где ключ от двери",
+    "en": "Where is the key to the door",
+    "de": "Wo ist der Schlüssel zur Tür",
+    "uk": "Де ключ від дверей"
+   },
+   {
+    "ru": "Сколько сейчас времени",
+    "en": "What time is it now",
+    "de": "Wie spät ist es",
+    "uk": "Котра зараз година"
+   },
+   {
+    "ru": "Кто съел мой хлеб",
+    "en": "Who ate my bread",
+    "de": "Wer hat mein Brot gegessen",
+    "uk": "Хто з’їв мій хліб"
+   }
+  ],
+  "e": {
+   "ru": "Он заметил чужую печаль, объяснил их сны, и с этого началось его спасение.",
+   "en": "He noticed that others were sad and explained their dreams. That was the beginning of his rescue.",
+   "de": "Er merkte, dass andere traurig waren, und erklärte ihre Träume. So begann seine Rettung.",
+   "uk": "Він помітив чужий смуток, пояснив їхні сни, і так почався його порятунок."
+  }
+ }
+]

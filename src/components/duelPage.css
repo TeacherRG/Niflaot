@@ -440,7 +440,7 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 .dg-art.framed img { inset: -14% -6%; width: 112%; height: 128%; object-position: 50% 45%; }
 .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.dg-countdown) > .dg-countdown { flex: 1 1 auto; display: grid; place-content: center; max-height: 640px; }
 /* two on one phone: the sound on the dividing line, over nobody's buttons */
-.duel.tf .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+.duel.tf .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; box-shadow: var(--dg-shadow-s); }
 .duel.tf .duel-board.two .duel-half:last-of-type .dg-hud { padding-inline-end: 0; }
 @media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.tf .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
 .duel.tf .dg-stats { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }

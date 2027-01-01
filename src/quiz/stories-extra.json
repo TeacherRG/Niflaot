@@ -1,0 +1,3213 @@
+{
+ "501": [
+  {
+   "p": 2,
+   "q": {
+    "ru": "Куда фараон приказал бросать новорождённых мальчиков?",
+    "en": "Where did Pharaoh order the newborn boys to be thrown?",
+    "de": "Wohin sollten die neugeborenen Jungen auf Befehl des Pharaos geworfen werden?",
+    "uk": "Куди фараон наказав кидати новонароджених хлопчиків?"
+   },
+   "o": [
+    {
+     "ru": "В реку Нил",
+     "en": "Into the river Nile",
+     "de": "In den Nil",
+     "uk": "У річку Ніл"
+    },
+    {
+     "ru": "В море",
+     "en": "Into the sea",
+     "de": "Ins Meer",
+     "uk": "У море"
+    },
+    {
+     "ru": "В глубокий колодец",
+     "en": "Into a deep well",
+     "de": "In einen tiefen Brunnen",
+     "uk": "У глибокий колодязь"
+    },
+    {
+     "ru": "В пустыню, к змеям",
+     "en": "Into the desert, among the snakes",
+     "de": "In die Wüste, zu den Schlangen",
+     "uk": "У пустелю, до змій"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Фараон приказал Шифре и Пуе не оставлять мальчиков в живых. Что они сделали?",
+    "en": "Pharaoh ordered Shifrah and Puah not to let the boys live. What did they do?",
+    "de": "Der Pharao befahl Schifra und Pua, die Jungen nicht am Leben zu lassen. Was taten sie?",
+    "uk": "Фараон наказав Шифрі й Пуї не залишати хлопчиків живими. Що вони зробили?"
+   },
+   "o": [
+    {
+     "ru": "Не послушались: приносили малышам воду и еду",
+     "en": "They disobeyed: they brought the babies food and water",
+     "de": "Sie gehorchten nicht: Sie brachten den Babys Wasser und Essen",
+     "uk": "Не послухалися: приносили малюкам воду і їжу"
+    },
+    {
+     "ru": "Убежали из Египта",
+     "en": "They fled from Egypt",
+     "de": "Sie flohen aus Ägypten",
+     "uk": "Втекли з Єгипту"
+    },
+    {
+     "ru": "Попросили у фараона награду",
+     "en": "They asked Pharaoh for a reward",
+     "de": "Sie baten den Pharao um eine Belohnung",
+     "uk": "Попросили у фараона нагороду"
+    },
+    {
+     "ru": "Рассказали о приказе всему свету",
+     "en": "They told the whole world about the order",
+     "de": "Sie erzählten der ganzen Welt von dem Befehl",
+     "uk": "Розповіли про наказ усьому світові"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Сколько месяцев маленького Моше прятали дома?",
+    "en": "For how many months was baby Moshe hidden at home?",
+    "de": "Wie viele Monate wurde der kleine Mosche zu Hause versteckt?",
+    "uk": "Скільки місяців маленького Моше ховали вдома?"
+   },
+   "o": [
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei",
+     "uk": "Три"
+    },
+    {
+     "ru": "Один",
+     "en": "One",
+     "de": "Einen",
+     "uk": "Один"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf",
+     "uk": "Дванадцять"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Из чего была корзинка, в которой маленького Моше оставили у реки?",
+    "en": "What was the basket made of, in which baby Moshe was left by the river?",
+    "de": "Woraus war das Körbchen, in dem der kleine Mosche am Fluss lag?",
+    "uk": "З чого був кошик, у якому маленького Моше залишили біля річки?"
+   },
+   "o": [
+    {
+     "ru": "Из тростника, обмазанного смолой и глиной",
+     "en": "Of reeds, sealed with tar and clay",
+     "de": "Aus Schilf, mit Pech und Lehm abgedichtet",
+     "uk": "З очерету, обмазаного смолою й глиною"
+    },
+    {
+     "ru": "Из кедрового дерева",
+     "en": "Of cedar wood",
+     "de": "Aus Zedernholz",
+     "uk": "З кедрового дерева"
+    },
+    {
+     "ru": "Из овечьей кожи",
+     "en": "Of sheepskin",
+     "de": "Aus Schafsleder",
+     "uk": "З овечої шкіри"
+    },
+    {
+     "ru": "Из меди",
+     "en": "Of copper",
+     "de": "Aus Kupfer",
+     "uk": "З міді"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Кто нашёл корзинку с маленьким Моше в камышах?",
+    "en": "Who found the basket with baby Moshe among the reeds?",
+    "de": "Wer fand das Körbchen mit dem kleinen Mosche im Schilf?",
+    "uk": "Хто знайшов кошик із маленьким Моше в комишах?"
+   },
+   "o": [
+    {
+     "ru": "Дочь фараона",
+     "en": "Pharaoh’s daughter",
+     "de": "Die Tochter des Pharaos",
+     "uk": "Донька фараона"
+    },
+    {
+     "ru": "Рыбак",
+     "en": "A fisherman",
+     "de": "Ein Fischer",
+     "uk": "Рибалка"
+    },
+    {
+     "ru": "Жена фараона",
+     "en": "Pharaoh’s wife",
+     "de": "Die Frau des Pharaos",
+     "uk": "Дружина фараона"
+    },
+    {
+     "ru": "Стражник у реки",
+     "en": "A guard by the river",
+     "de": "Ein Wächter am Fluss",
+     "uk": "Вартовий біля річки"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "q": {
+    "ru": "Почему дочь фараона назвала мальчика Моше?",
+    "en": "Why did Pharaoh’s daughter name the boy Moshe?",
+    "de": "Warum nannte die Tochter des Pharaos den Jungen Mosche?",
+    "uk": "Чому донька фараона назвала хлопчика Моше?"
+   },
+   "o": [
+    {
+     "ru": "Потому что вытащила его из воды",
+     "en": "Because she drew him out of the water",
+     "de": "Weil sie ihn aus dem Wasser gezogen hatte",
+     "uk": "Бо витягла його з води"
+    },
+    {
+     "ru": "Потому что он громко плакал",
+     "en": "Because he was crying loudly",
+     "de": "Weil er laut weinte",
+     "uk": "Бо він голосно плакав"
+    },
+    {
+     "ru": "Потому что так звали её отца",
+     "en": "Because that was her father’s name",
+     "de": "Weil ihr Vater so hieß",
+     "uk": "Бо так звали її батька"
+    },
+    {
+     "ru": "Потому что он родился ночью",
+     "en": "Because he was born at night",
+     "de": "Weil er in der Nacht geboren wurde",
+     "uk": "Бо він народився вночі"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "q": {
+    "ru": "Дочь фараона отдала младенца Моше кормилице. Что она ей пообещала?",
+    "en": "Pharaoh’s daughter gave baby Moshe to a nurse. What did she promise her?",
+    "de": "Die Tochter des Pharaos gab den kleinen Mosche einer Amme. Was versprach sie ihr?",
+    "uk": "Донька фараона віддала немовля Моше годувальниці. Що вона їй пообіцяла?"
+   },
+   "o": [
+    {
+     "ru": "Заплатить",
+     "en": "To pay her",
+     "de": "Sie zu bezahlen",
+     "uk": "Заплатити"
+    },
+    {
+     "ru": "Отпустить её на свободу",
+     "en": "To set her free",
+     "de": "Sie freizulassen",
+     "uk": "Відпустити її на волю"
+    },
+    {
+     "ru": "Дать ей дом во дворце",
+     "en": "To give her a home in the palace",
+     "de": "Ihr ein Zuhause im Palast zu geben",
+     "uk": "Дати їй дім у палаці"
+    },
+    {
+     "ru": "Отменить приказ фараона",
+     "en": "To cancel Pharaoh’s order",
+     "de": "Den Befehl des Pharaos aufzuheben",
+     "uk": "Скасувати наказ фараона"
+    }
+   ]
+  }
+ ],
+ "514": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Что появилось в мире раньше человека, чтобы он не зазнавался?",
+    "en": "What came into the world before the human being, so that he would not be too proud?",
+    "de": "Was kam vor dem Menschen in die Welt, damit er nicht zu stolz wird?",
+    "uk": "Що з’явилося у світі раніше за людину, щоб вона не зазнавалася?"
+   },
+   "o": [
+    {
+     "ru": "Комар",
+     "en": "The mosquito",
+     "de": "Die Mücke",
+     "uk": "Комар"
+    },
+    {
+     "ru": "Дворец",
+     "en": "The palace",
+     "de": "Der Palast",
+     "uk": "Палац"
+    },
+    {
+     "ru": "Корабль",
+     "en": "The ship",
+     "de": "Das Schiff",
+     "uk": "Корабель"
+    },
+    {
+     "ru": "Книга",
+     "en": "The book",
+     "de": "Das Buch",
+     "uk": "Книга"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Что было сотворено в первый день?",
+    "en": "What was created on the first day?",
+    "de": "Was wurde am ersten Tag erschaffen?",
+    "uk": "Що було створено першого дня?"
+   },
+   "o": [
+    {
+     "ru": "Свет",
+     "en": "Light",
+     "de": "Das Licht",
+     "uk": "Світло"
+    },
+    {
+     "ru": "Рыбы",
+     "en": "Fish",
+     "de": "Die Fische",
+     "uk": "Риби"
+    },
+    {
+     "ru": "Трава",
+     "en": "Grass",
+     "de": "Das Gras",
+     "uk": "Трава"
+    },
+    {
+     "ru": "Луна",
+     "en": "The moon",
+     "de": "Der Mond",
+     "uk": "Місяць"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кто дал имена всем животным?",
+    "en": "Who gave all the animals their names?",
+    "de": "Wer gab allen Tieren ihre Namen?",
+    "uk": "Хто дав імена всім тваринам?"
+   },
+   "o": [
+    {
+     "ru": "Адам",
+     "en": "Adam",
+     "de": "Adam",
+     "uk": "Адам"
+    },
+    {
+     "ru": "Ангелы",
+     "en": "The angels",
+     "de": "Die Engel",
+     "uk": "Ангели"
+    },
+    {
+     "ru": "Ноах",
+     "en": "Noach",
+     "de": "Noach",
+     "uk": "Ноах"
+    },
+    {
+     "ru": "Змей",
+     "en": "The snake",
+     "de": "Die Schlange",
+     "uk": "Змій"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Что значит имя Хава?",
+    "en": "What does the name Chavah mean?",
+    "de": "Was bedeutet der Name Chawa?",
+    "uk": "Що означає ім’я Хава?"
+   },
+   "o": [
+    {
+     "ru": "Мать всех живущих",
+     "en": "Mother of all the living",
+     "de": "Mutter aller Lebenden",
+     "uk": "Мати всіх живих"
+    },
+    {
+     "ru": "Первая красавица",
+     "en": "The first beauty",
+     "de": "Die erste Schönheit",
+     "uk": "Перша красуня"
+    },
+    {
+     "ru": "Хозяйка сада",
+     "en": "Lady of the garden",
+     "de": "Herrin des Gartens",
+     "uk": "Хазяйка саду"
+    },
+    {
+     "ru": "Та, что ошиблась",
+     "en": "The one who was wrong",
+     "de": "Die sich geirrt hat",
+     "uk": "Та, що помилилася"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Из чего Адам и Хава сделали себе первую одежду?",
+    "en": "What did Adam and Chavah make their first clothes from?",
+    "de": "Woraus machten sich Adam und Chawa ihre ersten Kleider?",
+    "uk": "З чого Адам і Хава зробили собі перший одяг?"
+   },
+   "o": [
+    {
+     "ru": "Из листьев инжира",
+     "en": "Fig leaves",
+     "de": "Aus Feigenblättern",
+     "uk": "З листя інжиру"
+    },
+    {
+     "ru": "Из овечьей шерсти",
+     "en": "Sheep’s wool",
+     "de": "Aus Schafwolle",
+     "uk": "З овечої вовни"
+    },
+    {
+     "ru": "Из перьев птиц",
+     "en": "Birds’ feathers",
+     "de": "Aus Vogelfedern",
+     "uk": "З пташиного пір’я"
+    },
+    {
+     "ru": "Из коры дуба",
+     "en": "Oak bark",
+     "de": "Aus Eichenrinde",
+     "uk": "З кори дуба"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Почему на исходе Шабата зажигают свечу?",
+    "en": "Why do we light a candle when Shabbat ends?",
+    "de": "Warum zündet man am Ende des Schabbats eine Kerze an?",
+    "uk": "Чому наприкінці Шабату запалюють свічку?"
+   },
+   "o": [
+    {
+     "ru": "В память о первом огне Адама",
+     "en": "In memory of Adam’s first fire",
+     "de": "Zur Erinnerung an Adams erstes Feuer",
+     "uk": "На згадку про перший вогонь Адама"
+    },
+    {
+     "ru": "Чтобы прогнать змею",
+     "en": "To chase away snakes",
+     "de": "Um Schlangen zu vertreiben",
+     "uk": "Щоб прогнати змію"
+    },
+    {
+     "ru": "Потому что так светлее ужинать",
+     "en": "To have more light for supper",
+     "de": "Damit es beim Abendessen heller ist",
+     "uk": "Бо так світліше вечеряти"
+    },
+    {
+     "ru": "В память о солнце в саду Эден",
+     "en": "In memory of the sun in the Garden of Eden",
+     "de": "Zur Erinnerung an die Sonne im Garten Eden",
+     "uk": "На згадку про сонце в саду Еден"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что сделал Адам, когда увидел, что дни снова становятся длиннее?",
+    "en": "What did Adam do when he saw the days growing longer again?",
+    "de": "Was tat Adam, als er sah, dass die Tage wieder länger wurden?",
+    "uk": "Що зробив Адам, коли побачив, що дні знову довшають?"
+   },
+   "o": [
+    {
+     "ru": "Праздновал восемь дней",
+     "en": "He celebrated for eight days",
+     "de": "Er feierte acht Tage",
+     "uk": "Святкував вісім днів"
+    },
+    {
+     "ru": "Лёг спать до весны",
+     "en": "He slept until spring",
+     "de": "Er schlief bis zum Frühling",
+     "uk": "Ліг спати до весни"
+    },
+    {
+     "ru": "Посадил новый сад",
+     "en": "He planted a new garden",
+     "de": "Er pflanzte einen neuen Garten",
+     "uk": "Посадив новий сад"
+    },
+    {
+     "ru": "Построил дом",
+     "en": "He built a house",
+     "de": "Er baute ein Haus",
+     "uk": "Побудував дім"
+    }
+   ]
+  }
+ ],
+ "515": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Что отвечали люди Ноаху, когда он говорил о потопе?",
+    "en": "What did people do when Noach told them about the flood?",
+    "de": "Was taten die Leute, als Noach von der Flut sprach?",
+    "uk": "Що робили люди, коли Ноах говорив про потоп?"
+   },
+   "o": [
+    {
+     "ru": "Смеялись над ним",
+     "en": "They laughed at him",
+     "de": "Sie lachten über ihn",
+     "uk": "Сміялися з нього"
+    },
+    {
+     "ru": "Просились в ковчег",
+     "en": "They asked to come into the ark",
+     "de": "Sie baten um einen Platz in der Arche",
+     "uk": "Просилися в ковчег"
+    },
+    {
+     "ru": "Помогали строить",
+     "en": "They helped him build",
+     "de": "Sie halfen beim Bauen",
+     "uk": "Допомагали будувати"
+    },
+    {
+     "ru": "Плакали",
+     "en": "They wept",
+     "de": "Sie weinten",
+     "uk": "Плакали"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Сколько этажей было в ковчеге Ноаха?",
+    "en": "How many floors did Noach’s ark have?",
+    "de": "Wie viele Stockwerke hatte Noachs Arche?",
+    "uk": "Скільки поверхів було в ковчезі Ноаха?"
+   },
+   "o": [
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei",
+     "uk": "Три"
+    },
+    {
+     "ru": "Один",
+     "en": "One",
+     "de": "Eins",
+     "uk": "Один"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf",
+     "uk": "Дванадцять"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Сколько дней и ночей лил дождь во время потопа?",
+    "en": "How many days and nights did the rain fall during the flood?",
+    "de": "Wie viele Tage und Nächte regnete es bei der Flut?",
+    "uk": "Скільки днів і ночей лив дощ під час потопу?"
+   },
+   "o": [
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig",
+     "uk": "Сорок"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn",
+     "uk": "Десять"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Из какого плода выпал червячок, которого съел голодный зверёк в ковчеге?",
+    "en": "Which fruit did the worm fall out of, the one the hungry little creature in the ark ate?",
+    "de": "Aus welcher Frucht fiel das Würmchen, das das hungrige kleine Tier in der Arche fraß?",
+    "uk": "З якого плоду випав черв’ячок, якого з’їло голодне звірятко в ковчезі?"
+   },
+   "o": [
+    {
+     "ru": "Из граната",
+     "en": "A pomegranate",
+     "de": "Aus einem Granatapfel",
+     "uk": "З граната"
+    },
+    {
+     "ru": "Из яблока",
+     "en": "An apple",
+     "de": "Aus einem Apfel",
+     "uk": "З яблука"
+    },
+    {
+     "ru": "Из финика",
+     "en": "A date",
+     "de": "Aus einer Dattel",
+     "uk": "З фініка"
+    },
+    {
+     "ru": "Из арбуза",
+     "en": "A watermelon",
+     "de": "Aus einer Melone",
+     "uk": "З кавуна"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Какой зверь поранил Ноаха, когда тот опоздал с едой?",
+    "en": "Which animal hurt Noach when he was late with its food?",
+    "de": "Welches Tier verletzte Noach, als er zu spät mit dem Futter kam?",
+    "uk": "Який звір поранив Ноаха, коли той запізнився з їжею?"
+   },
+   "o": [
+    {
+     "ru": "Лев",
+     "en": "The lion",
+     "de": "Der Löwe",
+     "uk": "Лев"
+    },
+    {
+     "ru": "Слон",
+     "en": "The elephant",
+     "de": "Der Elefant",
+     "uk": "Слон"
+    },
+    {
+     "ru": "Медведь",
+     "en": "The bear",
+     "de": "Der Bär",
+     "uk": "Ведмідь"
+    },
+    {
+     "ru": "Верблюд",
+     "en": "The camel",
+     "de": "Das Kamel",
+     "uk": "Верблюд"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Какую птицу Ноах послал из ковчега первой?",
+    "en": "Which bird did Noach send out of the ark first?",
+    "de": "Welchen Vogel schickte Noach zuerst aus der Arche?",
+    "uk": "Якого птаха Ноах послав із ковчега першим?"
+   },
+   "o": [
+    {
+     "ru": "Ворона",
+     "en": "The raven",
+     "de": "Den Raben",
+     "uk": "Ворона"
+    },
+    {
+     "ru": "Голубку",
+     "en": "The dove",
+     "de": "Die Taube",
+     "uk": "Голубку"
+    },
+    {
+     "ru": "Орла",
+     "en": "The eagle",
+     "de": "Den Adler",
+     "uk": "Орла"
+    },
+    {
+     "ru": "Ласточку",
+     "en": "The swallow",
+     "de": "Die Schwalbe",
+     "uk": "Ластівку"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Когда Ноах вышел из ковчега?",
+    "en": "When did Noach leave the ark?",
+    "de": "Wann verließ Noach die Arche?",
+    "uk": "Коли Ноах вийшов із ковчега?"
+   },
+   "o": [
+    {
+     "ru": "Когда ему велел Всевышний",
+     "en": "When G-d told him to",
+     "de": "Als G-tt es ihm sagte",
+     "uk": "Коли йому звелів Всевишній"
+    },
+    {
+     "ru": "Как только кончился дождь",
+     "en": "As soon as the rain stopped",
+     "de": "Sobald der Regen aufhörte",
+     "uk": "Щойно скінчився дощ"
+    },
+    {
+     "ru": "Когда вернулся ворон",
+     "en": "When the raven came back",
+     "de": "Als der Rabe zurückkam",
+     "uk": "Коли повернувся ворон"
+    },
+    {
+     "ru": "Когда проголодался",
+     "en": "When he got hungry",
+     "de": "Als er Hunger bekam",
+     "uk": "Коли зголоднів"
+    }
+   ]
+  }
+ ],
+ "516": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Кому Авраґам вложил в руку палку, когда разбил идолов отца?",
+    "en": "Into whose hand did Avraham put the stick after smashing his father’s idols?",
+    "de": "Wem steckte Awraham den Stock in die Hand, nachdem er die Götzen zerschlagen hatte?",
+    "uk": "Кому Аврагам уклав у руку палицю, коли розбив ідолів батька?"
+   },
+   "o": [
+    {
+     "ru": "Самому большому идолу",
+     "en": "The biggest idol’s",
+     "de": "Der größten Figur",
+     "uk": "Найбільшому ідолові"
+    },
+    {
+     "ru": "Своему отцу",
+     "en": "His father’s",
+     "de": "Seinem Vater",
+     "uk": "Своєму батькові"
+    },
+    {
+     "ru": "Покупателю",
+     "en": "A customer’s",
+     "de": "Einem Kunden",
+     "uk": "Покупцеві"
+    },
+    {
+     "ru": "Лоту",
+     "en": "Lot’s",
+     "de": "Lot",
+     "uk": "Лотові"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Сколько лет было Авраґаму, когда он отправился в неизвестную землю?",
+    "en": "How old was Avraham when he set out for an unknown land?",
+    "de": "Wie alt war Awraham, als er in das unbekannte Land aufbrach?",
+    "uk": "Скільки років було Аврагамові, коли він вирушив до невідомої землі?"
+   },
+   "o": [
+    {
+     "ru": "Семьдесят пять",
+     "en": "Seventy-five",
+     "de": "Fünfundsiebzig",
+     "uk": "Сімдесят п’ять"
+    },
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig",
+     "uk": "Двадцять"
+    },
+    {
+     "ru": "Тринадцать",
+     "en": "Thirteen",
+     "de": "Dreizehn",
+     "uk": "Тринадцять"
+    },
+    {
+     "ru": "Сто двадцать",
+     "en": "A hundred and twenty",
+     "de": "Hundertzwanzig",
+     "uk": "Сто двадцять"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кем Лот приходился Авраґаму?",
+    "en": "How was Lot related to Avraham?",
+    "de": "Wie war Lot mit Awraham verwandt?",
+    "uk": "Ким Лот доводився Аврагамові?"
+   },
+   "o": [
+    {
+     "ru": "Племянником",
+     "en": "He was his nephew",
+     "de": "Er war sein Neffe",
+     "uk": "Племінником"
+    },
+    {
+     "ru": "Братом",
+     "en": "He was his brother",
+     "de": "Er war sein Bruder",
+     "uk": "Братом"
+    },
+    {
+     "ru": "Сыном",
+     "en": "He was his son",
+     "de": "Er war sein Sohn",
+     "uk": "Сином"
+    },
+    {
+     "ru": "Соседом",
+     "en": "He was his neighbor",
+     "de": "Er war nur ein Nachbar",
+     "uk": "Сусідом"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Как Авраґам закончил ссору пастухов?",
+    "en": "How did Avraham end the shepherds’ quarrel?",
+    "de": "Wie beendete Awraham den Streit der Hirten?",
+    "uk": "Як Аврагам закінчив сварку пастухів?"
+   },
+   "o": [
+    {
+     "ru": "Дал Лоту выбрать землю первым",
+     "en": "He let Lot choose his land first",
+     "de": "Er ließ Lot zuerst wählen",
+     "uk": "Дав Лотові обрати землю першим"
+    },
+    {
+     "ru": "Прогнал всех пастухов",
+     "en": "He sent all the shepherds away",
+     "de": "Er jagte alle Hirten fort",
+     "uk": "Прогнав усіх пастухів"
+    },
+    {
+     "ru": "Позвал судью",
+     "en": "He called a judge",
+     "de": "Er rief einen Richter",
+     "uk": "Покликав суддю"
+    },
+    {
+     "ru": "Забрал себе лучшую землю",
+     "en": "He took the best land for himself",
+     "de": "Er nahm sich das beste Land",
+     "uk": "Забрав собі найкращу землю"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Возле какого города поселился Лот?",
+    "en": "Near which city did Lot settle?",
+    "de": "Bei welcher Stadt ließ sich Lot nieder?",
+    "uk": "Біля якого міста оселився Лот?"
+   },
+   "o": [
+    {
+     "ru": "Возле Сдома",
+     "en": "Sodom",
+     "de": "Bei Sedom",
+     "uk": "Біля Сдома"
+    },
+    {
+     "ru": "Возле Йерихо",
+     "en": "Jericho",
+     "de": "Bei Jericho",
+     "uk": "Біля Єріхо"
+    },
+    {
+     "ru": "Возле Вавилона",
+     "en": "Babylon",
+     "de": "Bei Babylon",
+     "uk": "Біля Вавилона"
+    },
+    {
+     "ru": "Возле Хеврона",
+     "en": "Hebron",
+     "de": "Bei Chewron",
+     "uk": "Біля Хеврона"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Во что превращалась солома, которую бросали люди Авраґама в бою, по словам мудрецов?",
+    "en": "What did the straw thrown by Avraham’s men in battle turn into, according to our Sages?",
+    "de": "Worin verwandelte sich nach den Worten unserer Weisen das Stroh, das Awrahams Leute im Kampf warfen?",
+    "uk": "На що перетворювалася солома, яку кидали люди Аврагама в бою, за словами мудреців?"
+   },
+   "o": [
+    {
+     "ru": "В стрелы",
+     "en": "Arrows",
+     "de": "In Pfeile",
+     "uk": "На стріли"
+    },
+    {
+     "ru": "В огонь",
+     "en": "Fire",
+     "de": "In Feuer",
+     "uk": "На вогонь"
+    },
+    {
+     "ru": "В лошадей",
+     "en": "Horses",
+     "de": "In Pferde",
+     "uk": "На коней"
+    },
+    {
+     "ru": "В туман",
+     "en": "Fog",
+     "de": "In Nebel",
+     "uk": "На туман"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Зачем Авраґам погнался за войском четырёх царей?",
+    "en": "Why did Avraham chase the army of the four kings?",
+    "de": "Warum jagte Awraham dem Heer der vier Könige nach?",
+    "uk": "Навіщо Аврагам погнався за військом чотирьох царів?"
+   },
+   "o": [
+    {
+     "ru": "Спасти Лота из плена",
+     "en": "To rescue Lot",
+     "de": "Um Lot zu befreien",
+     "uk": "Урятувати Лота з полону"
+    },
+    {
+     "ru": "Отомстить царю Сдома",
+     "en": "To punish the king of Sodom",
+     "de": "Um den König von Sedom zu bestrafen",
+     "uk": "Помститися цареві Сдома"
+    },
+    {
+     "ru": "Вернуть своих верблюдов",
+     "en": "To get his camels back",
+     "de": "Um seine Kamele zu holen",
+     "uk": "Повернути своїх верблюдів"
+    },
+    {
+     "ru": "Захватить новый город",
+     "en": "To capture a new city",
+     "de": "Um eine Stadt zu erobern",
+     "uk": "Захопити нове місто"
+    }
+   ]
+  }
+ ],
+ "517": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Кем на самом деле были три путника, которые пришли к Авраґаму?",
+    "en": "Who were the three travelers who came to Avraham really?",
+    "de": "Wer waren die drei Reisenden, die zu Awraham kamen, in Wirklichkeit?",
+    "uk": "Ким насправді були троє подорожніх, які прийшли до Аврагама?"
+   },
+   "o": [
+    {
+     "ru": "Ангелами",
+     "en": "Angels",
+     "de": "Engel",
+     "uk": "Ангелами"
+    },
+    {
+     "ru": "Царями",
+     "en": "Kings",
+     "de": "Könige",
+     "uk": "Царями"
+    },
+    {
+     "ru": "Купцами",
+     "en": "Merchants",
+     "de": "Händler",
+     "uk": "Купцями"
+    },
+    {
+     "ru": "Пастухами",
+     "en": "Shepherds",
+     "de": "Hirten",
+     "uk": "Пастухами"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Где Авраґам предложил путникам отдохнуть?",
+    "en": "Where did Avraham invite the travelers to rest?",
+    "de": "Wo sollten sich Awrahams Gäste ausruhen?",
+    "uk": "Де Аврагам запропонував подорожнім відпочити?"
+   },
+   "o": [
+    {
+     "ru": "Под деревом",
+     "en": "Under the tree",
+     "de": "Unter dem Baum",
+     "uk": "Під деревом"
+    },
+    {
+     "ru": "У реки",
+     "en": "By the river",
+     "de": "Am Fluss",
+     "uk": "Біля річки"
+    },
+    {
+     "ru": "В пещере",
+     "en": "In a cave",
+     "de": "In einer Höhle",
+     "uk": "У печері"
+    },
+    {
+     "ru": "На верблюдах",
+     "en": "On the camels",
+     "de": "Auf den Kamelen",
+     "uk": "На верблюдах"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кого Авраґам позвал помогать, чтобы научить его принимать гостей?",
+    "en": "Whom did Avraham call to help, to teach him how to welcome guests?",
+    "de": "Wen rief Awraham zum Helfen, damit er lernt, Gäste zu empfangen?",
+    "uk": "Кого Аврагам покликав допомагати, щоб навчити його приймати гостей?"
+   },
+   "o": [
+    {
+     "ru": "Сына Ишмаэля",
+     "en": "His son Yishmael",
+     "de": "Seinen Sohn Jischmael",
+     "uk": "Сина Ішмаеля"
+    },
+    {
+     "ru": "Племянника Лота",
+     "en": "His nephew Lot",
+     "de": "Seinen Neffen Lot",
+     "uk": "Племінника Лота"
+    },
+    {
+     "ru": "Соседа",
+     "en": "A neighbor",
+     "de": "Einen Nachbarn",
+     "uk": "Сусіда"
+    },
+    {
+     "ru": "Царя Сдома",
+     "en": "The king of Sodom",
+     "de": "Den König von Sedom",
+     "uk": "Царя Сдома"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Почему Сара засмеялась, когда услышала, что у неё родится сын?",
+    "en": "Why did Sarah laugh when she heard that she would have a son?",
+    "de": "Warum lachte Sara, als sie hörte, dass sie einen Sohn bekommt?",
+    "uk": "Чому Сара засміялася, коли почула, що в неї народиться син?"
+   },
+   "o": [
+    {
+     "ru": "Она была уже очень старой",
+     "en": "She was already very old",
+     "de": "Sie war schon sehr alt",
+     "uk": "Вона була вже дуже старою"
+    },
+    {
+     "ru": "Гость смешно говорил",
+     "en": "The guest had a funny voice",
+     "de": "Der Gast sprach so komisch",
+     "uk": "Гість смішно говорив"
+    },
+    {
+     "ru": "У неё было много сыновей",
+     "en": "She had many sons already",
+     "de": "Sie hatte schon viele Söhne",
+     "uk": "У неї було багато синів"
+    },
+    {
+     "ru": "Она не любила детей",
+     "en": "She didn’t like children",
+     "de": "Sie mochte keine Kinder",
+     "uk": "Вона не любила дітей"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Как в городе Сдом относились к чужим путникам?",
+    "en": "How did they treat strangers in the city of Sodom?",
+    "de": "Wie ging man in der Stadt Sedom mit Fremden um?",
+    "uk": "Як у місті Сдом ставилися до чужих подорожніх?"
+   },
+   "o": [
+    {
+     "ru": "Обижали их",
+     "en": "They were cruel to them",
+     "de": "Man quälte sie",
+     "uk": "Кривдили їх"
+    },
+    {
+     "ru": "Кормили бесплатно",
+     "en": "They fed them for free",
+     "de": "Man gab ihnen Essen",
+     "uk": "Годували безкоштовно"
+    },
+    {
+     "ru": "Дарили подарки",
+     "en": "They gave them presents",
+     "de": "Man schenkte ihnen etwas",
+     "uk": "Дарували подарунки"
+    },
+    {
+     "ru": "Провожали до дома",
+     "en": "They walked them home",
+     "de": "Man brachte sie nach Hause",
+     "uk": "Проводжали додому"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Кто в Сдоме пустил путников к себе в дом?",
+    "en": "Who in Sodom took the travelers into his house?",
+    "de": "Wer nahm in Sedom die Reisenden in sein Haus auf?",
+    "uk": "Хто в Сдомі пустив подорожніх до свого дому?"
+   },
+   "o": [
+    {
+     "ru": "Лот",
+     "en": "Lot",
+     "de": "Lot",
+     "uk": "Лот"
+    },
+    {
+     "ru": "Царь города",
+     "en": "The king of the city",
+     "de": "Der König der Stadt",
+     "uk": "Цар міста"
+    },
+    {
+     "ru": "Терах",
+     "en": "Terach",
+     "de": "Terach",
+     "uk": "Терах"
+    },
+    {
+     "ru": "Никто",
+     "en": "Nobody",
+     "de": "Niemand",
+     "uk": "Ніхто"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что произошло в день рождения Ицхака, по словам мидраша?",
+    "en": "What happened on the day Yitzchak was born, according to the Midrash?",
+    "de": "Was geschah nach dem Midrasch am Tag, als Jizchak geboren wurde?",
+    "uk": "Що сталося в день народження Іцхака, за словами мідрашу?"
+   },
+   "o": [
+    {
+     "ru": "Многие больные выздоровели",
+     "en": "Many sick people got well",
+     "de": "Viele Kranke wurden gesund",
+     "uk": "Багато хворих одужали"
+    },
+    {
+     "ru": "Погасло солнце",
+     "en": "The sun went out",
+     "de": "Die Sonne erlosch",
+     "uk": "Згасло сонце"
+    },
+    {
+     "ru": "Пошёл снег",
+     "en": "It snowed",
+     "de": "Es schneite",
+     "uk": "Пішов сніг"
+    },
+    {
+     "ru": "Высохли все реки",
+     "en": "All the rivers dried up",
+     "de": "Alle Flüsse trockneten aus",
+     "uk": "Висохли всі річки"
+    }
+   ]
+  }
+ ],
+ "518": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Сколько лет прожила Сара?",
+    "en": "How many years did Sarah live?",
+    "de": "Wie viele Jahre lebte Sara?",
+    "uk": "Скільки років прожила Сара?"
+   },
+   "o": [
+    {
+     "ru": "Сто двадцать семь",
+     "en": "A hundred and twenty-seven",
+     "de": "Hundertsiebenundzwanzig",
+     "uk": "Сто двадцять сім"
+    },
+    {
+     "ru": "Девяносто",
+     "en": "Ninety",
+     "de": "Neunzig",
+     "uk": "Дев’яносто"
+    },
+    {
+     "ru": "Семьдесят пять",
+     "en": "Seventy-five",
+     "de": "Fünfundsiebzig",
+     "uk": "Сімдесят п’ять"
+    },
+    {
+     "ru": "Двести",
+     "en": "Two hundred",
+     "de": "Zweihundert",
+     "uk": "Двісті"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Как Авраґам получил пещеру Махпела в Хевроне?",
+    "en": "How did Avraham get the Cave of Machpelah in Hebron?",
+    "de": "Wie bekam Awraham die Höhle Machpela in Chewron?",
+    "uk": "Як Аврагам отримав печеру Махпела в Хевроні?"
+   },
+   "o": [
+    {
+     "ru": "Купил за полную цену",
+     "en": "He paid the full price for it",
+     "de": "Er bezahlte den vollen Preis",
+     "uk": "Купив за повну ціну"
+    },
+    {
+     "ru": "Взял даром",
+     "en": "He took it for free",
+     "de": "Er nahm sie umsonst",
+     "uk": "Узяв задарма"
+    },
+    {
+     "ru": "Выиграл в споре",
+     "en": "He won it in a bet",
+     "de": "Er gewann sie in einer Wette",
+     "uk": "Виграв у суперечці"
+    },
+    {
+     "ru": "Нашёл в пустыне",
+     "en": "He found it in the desert",
+     "de": "Er fand sie in der Wüste",
+     "uk": "Знайшов у пустелі"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Сколько верблюдов взял с собой Элиэзер?",
+    "en": "How many camels did Eliezer take with him?",
+    "de": "Wie viele Kamele nahm Elieser mit?",
+    "uk": "Скільки верблюдів узяв із собою Еліезер?"
+   },
+   "o": [
+    {
+     "ru": "Десять",
+     "en": "Ten",
+     "de": "Zehn",
+     "uk": "Десять"
+    },
+    {
+     "ru": "Два",
+     "en": "Two",
+     "de": "Zwei",
+     "uk": "Два"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Что Ривка несла на плече, когда пришла к источнику?",
+    "en": "What was Rivkah carrying on her shoulder when she came to the spring?",
+    "de": "Was trug Riwka auf der Schulter, als sie zur Quelle kam?",
+    "uk": "Що Рівка несла на плечі, коли прийшла до джерела?"
+   },
+   "o": [
+    {
+     "ru": "Кувшин",
+     "en": "A jug",
+     "de": "Einen Krug",
+     "uk": "Глек"
+    },
+    {
+     "ru": "Ягнёнка",
+     "en": "A lamb",
+     "de": "Ein Lamm",
+     "uk": "Ягня"
+    },
+    {
+     "ru": "Корзину с хлебом",
+     "en": "A basket of bread",
+     "de": "Einen Korb mit Brot",
+     "uk": "Кошик із хлібом"
+    },
+    {
+     "ru": "Вязанку дров",
+     "en": "A bundle of wood",
+     "de": "Ein Bündel Holz",
+     "uk": "В’язку дров"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Что Элиэзер подарил Ривке у колодца?",
+    "en": "What did Eliezer give Rivkah by the well?",
+    "de": "Was schenkte Elieser Riwka am Brunnen?",
+    "uk": "Що Еліезер подарував Рівці біля криниці?"
+   },
+   "o": [
+    {
+     "ru": "Кольцо и браслеты",
+     "en": "A ring and bracelets",
+     "de": "Einen Ring und Armbänder",
+     "uk": "Каблучку й браслети"
+    },
+    {
+     "ru": "Верблюда",
+     "en": "A camel",
+     "de": "Ein Kamel",
+     "uk": "Верблюда"
+    },
+    {
+     "ru": "Новый кувшин",
+     "en": "A new jug",
+     "de": "Einen neuen Krug",
+     "uk": "Новий глек"
+    },
+    {
+     "ru": "Свечу",
+     "en": "A lamp",
+     "de": "Eine Kerze",
+     "uk": "Свічку"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что делал Ицхак в поле, когда Ривка увидела его впервые?",
+    "en": "What was Yitzchak doing in the field when Rivkah first saw him?",
+    "de": "Was tat Jizchak auf dem Feld, als Riwka ihn zum ersten Mal sah?",
+    "uk": "Що робив Іцхак у полі, коли Рівка побачила його вперше?"
+   },
+   "o": [
+    {
+     "ru": "Молился",
+     "en": "Praying",
+     "de": "Er betete",
+     "uk": "Молився"
+    },
+    {
+     "ru": "Копал колодец",
+     "en": "Digging a well",
+     "de": "Er grub einen Brunnen",
+     "uk": "Копав криницю"
+    },
+    {
+     "ru": "Пас овец",
+     "en": "Herding sheep",
+     "de": "Er hütete Schafe",
+     "uk": "Пас овець"
+    },
+    {
+     "ru": "Спал под деревом",
+     "en": "Sleeping under a tree",
+     "de": "Er schlief unter einem Baum",
+     "uk": "Спав під деревом"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что вернулось в шатёр Сары, когда туда вошла Ривка?",
+    "en": "What came back to Sarah’s tent when Rivkah entered it?",
+    "de": "Was kam in Saras Zelt zurück, als Riwka eintrat?",
+    "uk": "Що повернулося в шатро Сари, коли туди увійшла Рівка?"
+   },
+   "o": [
+    {
+     "ru": "Свет свечи на всю неделю",
+     "en": "The lamp that burned all week",
+     "de": "Das Licht, das die ganze Woche brannte",
+     "uk": "Світло свічки на весь тиждень"
+    },
+    {
+     "ru": "Старые друзья",
+     "en": "Old friends",
+     "de": "Alte Freunde",
+     "uk": "Старі друзі"
+    },
+    {
+     "ru": "Потерянные верблюды",
+     "en": "Lost camels",
+     "de": "Verlorene Kamele",
+     "uk": "Загублені верблюди"
+    },
+    {
+     "ru": "Золотая посуда",
+     "en": "Golden dishes",
+     "de": "Goldenes Geschirr",
+     "uk": "Золотий посуд"
+    }
+   ]
+  }
+ ],
+ "519": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Сколько лет Ицхак и Ривка ждали детей?",
+    "en": "How many years did Yitzchak and Rivkah wait for children?",
+    "de": "Wie viele Jahre warteten Jizchak und Riwka auf Kinder?",
+    "uk": "Скільки років Іцхак і Рівка чекали на дітей?"
+   },
+   "o": [
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig",
+     "uk": "Двадцять"
+    },
+    {
+     "ru": "Один год",
+     "en": "One year",
+     "de": "Ein Jahr",
+     "uk": "Один рік"
+    },
+    {
+     "ru": "Пять",
+     "en": "Five",
+     "de": "Fünf",
+     "uk": "П’ять"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig",
+     "uk": "Сорок"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "С чем мидраш сравнивает Яакова и Эсава, когда они росли вместе?",
+    "en": "To what does the Midrash compare Yaakov and Esav growing up together?",
+    "de": "Womit vergleicht der Midrasch Jaakow und Esaw, als sie zusammen aufwuchsen?",
+    "uk": "З чим мідраш порівнює Яакова й Есава, коли вони росли разом?"
+   },
+   "o": [
+    {
+     "ru": "С миртом и колючим кустом",
+     "en": "A myrtle and a thorn bush",
+     "de": "Mit einer Myrte und einem Dornbusch",
+     "uk": "З миртом і колючим кущем"
+    },
+    {
+     "ru": "С солнцем и луной",
+     "en": "The sun and the moon",
+     "de": "Mit Sonne und Mond",
+     "uk": "Із сонцем і місяцем"
+    },
+    {
+     "ru": "С двумя колодцами",
+     "en": "Two wells",
+     "de": "Mit zwei Brunnen",
+     "uk": "З двома криницями"
+    },
+    {
+     "ru": "Со львом и ягнёнком",
+     "en": "A lion and a lamb",
+     "de": "Mit Löwe und Lamm",
+     "uk": "З левом і ягням"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Почему скорбящим дают чечевицу?",
+    "en": "Why are mourners given lentils to eat?",
+    "de": "Warum gibt man Trauernden Linsen zu essen?",
+    "uk": "Чому тим, хто в жалобі, дають сочевицю?"
+   },
+   "o": [
+    {
+     "ru": "Она круглая, как колесо",
+     "en": "They are round like a wheel",
+     "de": "Sie sind rund wie ein Rad",
+     "uk": "Вона кругла, як колесо"
+    },
+    {
+     "ru": "Она самая дешёвая",
+     "en": "They are the cheapest food",
+     "de": "Sie sind am billigsten",
+     "uk": "Вона найдешевша"
+    },
+    {
+     "ru": "Она быстро варится",
+     "en": "They cook quickly",
+     "de": "Sie sind schnell gekocht",
+     "uk": "Вона швидко вариться"
+    },
+    {
+     "ru": "Она красного цвета",
+     "en": "They are red",
+     "de": "Sie sind rot",
+     "uk": "Вона червоного кольору"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Чем занимался Эсав, когда вырос?",
+    "en": "What did Esav do when he grew up?",
+    "de": "Was tat Esaw, als er groß war?",
+    "uk": "Чим займався Есав, коли виріс?"
+   },
+   "o": [
+    {
+     "ru": "Охотой",
+     "en": "He hunted",
+     "de": "Er ging auf die Jagd",
+     "uk": "Полюванням"
+    },
+    {
+     "ru": "Строительством",
+     "en": "He built houses",
+     "de": "Er baute Häuser",
+     "uk": "Будівництвом"
+    },
+    {
+     "ru": "Торговлей",
+     "en": "He traded",
+     "de": "Er trieb Handel",
+     "uk": "Торгівлею"
+    },
+    {
+     "ru": "Музыкой",
+     "en": "He played music",
+     "de": "Er machte Musik",
+     "uk": "Музикою"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Что Ривка положила на руки Яакова, чтобы он был похож на брата?",
+    "en": "What did Rivkah put on Yaakov’s hands to make him seem like his brother?",
+    "de": "Was legte Riwka auf Jaakows Hände, damit er sich wie sein Bruder anfühlte?",
+    "uk": "Що Рівка поклала на руки Яакова, щоб він був схожий на брата?"
+   },
+   "o": [
+    {
+     "ru": "Козьи шкурки",
+     "en": "Goatskins",
+     "de": "Ziegenfelle",
+     "uk": "Козячі шкурки"
+    },
+    {
+     "ru": "Овечью шерсть",
+     "en": "Sheep’s wool",
+     "de": "Schafwolle",
+     "uk": "Овечу вовну"
+    },
+    {
+     "ru": "Перчатки из льна",
+     "en": "Linen gloves",
+     "de": "Handschuhe aus Leinen",
+     "uk": "Рукавички з льону"
+    },
+    {
+     "ru": "Красную краску",
+     "en": "Red paint",
+     "de": "Rote Farbe",
+     "uk": "Червону фарбу"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Какой запах, по словам мидраша, вошёл к Ицхаку вместе с Яаковом?",
+    "en": "What scent came in to Yitzchak together with Yaakov, according to the Midrash?",
+    "de": "Welcher Duft kam nach dem Midrasch zusammen mit Jaakow zu Jizchak herein?",
+    "uk": "Який аромат, за словами мідрашу, увійшов до Іцхака разом із Яаковом?"
+   },
+   "o": [
+    {
+     "ru": "Запах сада Эден",
+     "en": "The scent of the Garden of Eden",
+     "de": "Der Duft des Gartens Eden",
+     "uk": "Аромат саду Еден"
+    },
+    {
+     "ru": "Запах дождя",
+     "en": "The scent of rain",
+     "de": "Der Duft von Regen",
+     "uk": "Аромат дощу"
+    },
+    {
+     "ru": "Запах чечевицы",
+     "en": "The smell of lentils",
+     "de": "Der Duft von Linsen",
+     "uk": "Аромат сочевиці"
+    },
+    {
+     "ru": "Запах моря",
+     "en": "The smell of the sea",
+     "de": "Der Duft des Meeres",
+     "uk": "Аромат моря"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что сделал Ицхак, когда Эсав заплакал и попросил благословения?",
+    "en": "What did Yitzchak do when Esav wept and asked for a blessing?",
+    "de": "Was tat Jizchak, als Esaw weinte und um einen Segen bat?",
+    "uk": "Що зробив Іцхак, коли Есав заплакав і попросив благословення?"
+   },
+   "o": [
+    {
+     "ru": "Благословил и его",
+     "en": "He blessed him too",
+     "de": "Er segnete auch ihn",
+     "uk": "Благословив і його"
+    },
+    {
+     "ru": "Прогнал его",
+     "en": "He sent him away",
+     "de": "Er jagte ihn fort",
+     "uk": "Прогнав його"
+    },
+    {
+     "ru": "Забрал всё у Яакова",
+     "en": "He took everything back from Yaakov",
+     "de": "Er nahm Jaakow alles wieder weg",
+     "uk": "Забрав усе в Яакова"
+    },
+    {
+     "ru": "Промолчал",
+     "en": "He said nothing",
+     "de": "Er schwieg",
+     "uk": "Промовчав"
+    }
+   ]
+  }
+ ],
+ "520": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "От кого бежал Яаков, когда ночевал на камнях?",
+    "en": "From whom was Yaakov running away when he slept on the stones?",
+    "de": "Vor wem floh Jaakow, als er auf den Steinen schlief?",
+    "uk": "Від кого тікав Яаков, коли ночував на каменях?"
+   },
+   "o": [
+    {
+     "ru": "От брата Эсава",
+     "en": "His brother Esav",
+     "de": "Vor seinem Bruder Esaw",
+     "uk": "Від брата Есава"
+    },
+    {
+     "ru": "От Лавана",
+     "en": "Lavan",
+     "de": "Vor Lawan",
+     "uk": "Від Лавана"
+    },
+    {
+     "ru": "От фараона",
+     "en": "Pharaoh",
+     "de": "Vor dem Pharao",
+     "uk": "Від фараона"
+    },
+    {
+     "ru": "От льва",
+     "en": "A lion",
+     "de": "Vor einem Löwen",
+     "uk": "Від лева"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кто поднимался и спускался по лестнице во сне Яакова?",
+    "en": "Who was going up and down the ladder in Yaakov’s dream?",
+    "de": "Wer stieg in Jaakows Traum die Leiter hinauf und herab?",
+    "uk": "Хто піднімався і спускався драбиною уві сні Яакова?"
+   },
+   "o": [
+    {
+     "ru": "Ангелы",
+     "en": "Angels",
+     "de": "Engel",
+     "uk": "Ангели"
+    },
+    {
+     "ru": "Пастухи",
+     "en": "Shepherds",
+     "de": "Hirten",
+     "uk": "Пастухи"
+    },
+    {
+     "ru": "Его братья",
+     "en": "His brothers",
+     "de": "Seine Brüder",
+     "uk": "Його брати"
+    },
+    {
+     "ru": "Птицы",
+     "en": "Birds",
+     "de": "Vögel",
+     "uk": "Птахи"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Как Яаков назвал место, где видел лестницу?",
+    "en": "What did Yaakov call the place where he saw the ladder?",
+    "de": "Wie nannte Jaakow den Ort, an dem er die Leiter sah?",
+    "uk": "Як Яаков назвав місце, де бачив драбину?"
+   },
+   "o": [
+    {
+     "ru": "Бейт-Эль",
+     "en": "Beit El",
+     "de": "Bejt El",
+     "uk": "Бейт-Ель"
+    },
+    {
+     "ru": "Реховот",
+     "en": "Rechovot",
+     "de": "Rechowot",
+     "uk": "Реховот"
+    },
+    {
+     "ru": "Хеврон",
+     "en": "Hebron",
+     "de": "Chewron",
+     "uk": "Хеврон"
+    },
+    {
+     "ru": "Сдом",
+     "en": "Sodom",
+     "de": "Sedom",
+     "uk": "Сдом"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Почему Яаков заплакал, когда встретил Рахель у колодца?",
+    "en": "Why did Yaakov weep when he met Rachel by the well?",
+    "de": "Warum weinte Jaakow, als er Rachel am Brunnen traf?",
+    "uk": "Чому Яаков заплакав, коли зустрів Рахель біля криниці?"
+   },
+   "o": [
+    {
+     "ru": "У него не было для неё подарков",
+     "en": "He had no gifts for her",
+     "de": "Er hatte keine Geschenke für sie",
+     "uk": "У нього не було для неї подарунків"
+    },
+    {
+     "ru": "Он ушиб руку",
+     "en": "He had hurt his hand",
+     "de": "Er hatte sich die Hand verletzt",
+     "uk": "Він забив руку"
+    },
+    {
+     "ru": "Ему стало страшно",
+     "en": "He was scared",
+     "de": "Er hatte Angst",
+     "uk": "Йому стало страшно"
+    },
+    {
+     "ru": "Он не хотел жениться",
+     "en": "He didn’t want to marry",
+     "de": "Er wollte nicht heiraten",
+     "uk": "Він не хотів одружуватися"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Сколько лет Яаков обещал работать, чтобы жениться на Рахели?",
+    "en": "How many years did Yaakov promise to work in order to marry Rachel?",
+    "de": "Wie viele Jahre wollte Jaakow arbeiten, um Rachel zu heiraten?",
+    "uk": "Скільки років Яаков обіцяв працювати, щоб одружитися з Рахеллю?"
+   },
+   "o": [
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Один",
+     "en": "One",
+     "de": "Eins",
+     "uk": "Один"
+    },
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei",
+     "uk": "Три"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf",
+     "uk": "Дванадцять"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Кого Лаван привёл на свадьбу вместо Рахели?",
+    "en": "Whom did Lavan bring to the wedding instead of Rachel?",
+    "de": "Wen führte Lawan statt Rachel zur Hochzeit?",
+    "uk": "Кого Лаван привів на весілля замість Рахелі?"
+   },
+   "o": [
+    {
+     "ru": "Лею",
+     "en": "Leah",
+     "de": "Lea",
+     "uk": "Лею"
+    },
+    {
+     "ru": "Ривку",
+     "en": "Rivkah",
+     "de": "Riwka",
+     "uk": "Рівку"
+    },
+    {
+     "ru": "Дину",
+     "en": "Dinah",
+     "de": "Dina",
+     "uk": "Діну"
+    },
+    {
+     "ru": "Служанку",
+     "en": "A servant girl",
+     "de": "Eine Dienerin",
+     "uk": "Служницю"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Как звали дочь Яакова и Леи?",
+    "en": "What was the name of Yaakov and Leah’s daughter?",
+    "de": "Wie hieß die Tochter von Jaakow und Lea?",
+    "uk": "Як звали доньку Яакова й Леї?"
+   },
+   "o": [
+    {
+     "ru": "Дина",
+     "en": "Dinah",
+     "de": "Dina",
+     "uk": "Діна"
+    },
+    {
+     "ru": "Мирьям",
+     "en": "Miriam",
+     "de": "Mirjam",
+     "uk": "Мір’ям"
+    },
+    {
+     "ru": "Сара",
+     "en": "Sarah",
+     "de": "Sara",
+     "uk": "Сара"
+    },
+    {
+     "ru": "Ривка",
+     "en": "Rivkah",
+     "de": "Riwka",
+     "uk": "Рівка"
+    }
+   ]
+  }
+ ],
+ "521": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Что Яаков послал Эсаву впереди себя?",
+    "en": "What did Yaakov send ahead of him to Esav?",
+    "de": "Was schickte Jaakow vor sich her zu Esaw?",
+    "uk": "Що Яаков послав Есавові поперед себе?"
+   },
+   "o": [
+    {
+     "ru": "Стада в подарок",
+     "en": "Herds as a gift",
+     "de": "Herden als Geschenk",
+     "uk": "Отари в подарунок"
+    },
+    {
+     "ru": "Войско",
+     "en": "An army",
+     "de": "Ein Heer",
+     "uk": "Військо"
+    },
+    {
+     "ru": "Письмо с угрозой",
+     "en": "A threatening letter",
+     "de": "Einen drohenden Brief",
+     "uk": "Лист із погрозою"
+    },
+    {
+     "ru": "Мешки с зерном",
+     "en": "Sacks of grain",
+     "de": "Säcke mit Korn",
+     "uk": "Мішки із зерном"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Сколько лет Яаков не видел брата Эсава?",
+    "en": "For how many years had Yaakov not seen his brother Esav?",
+    "de": "Wie viele Jahre hatte Jaakow seinen Bruder Esaw nicht gesehen?",
+    "uk": "Скільки років Яаков не бачив брата Есава?"
+   },
+   "o": [
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig",
+     "uk": "Двадцять"
+    },
+    {
+     "ru": "Два",
+     "en": "Two",
+     "de": "Zwei",
+     "uk": "Два"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Что случилось с Яаковом во время борьбы с ангелом?",
+    "en": "What happened to Yaakov while he wrestled with the angel?",
+    "de": "Was geschah mit Jaakow beim Kampf mit dem Engel?",
+    "uk": "Що сталося з Яаковом під час боротьби з ангелом?"
+   },
+   "o": [
+    {
+     "ru": "Он захромал",
+     "en": "He began to limp",
+     "de": "Er hinkte danach",
+     "uk": "Він закульгав"
+    },
+    {
+     "ru": "Он ослеп",
+     "en": "He went blind",
+     "de": "Er wurde blind",
+     "uk": "Він осліп"
+    },
+    {
+     "ru": "Он потерял голос",
+     "en": "He lost his voice",
+     "de": "Er verlor die Stimme",
+     "uk": "Він утратив голос"
+    },
+    {
+     "ru": "Он уснул",
+     "en": "He fell asleep",
+     "de": "Er schlief ein",
+     "uk": "Він заснув"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Чего Яаков потребовал от ангела на рассвете?",
+    "en": "What did Yaakov demand of the angel at dawn?",
+    "de": "Was verlangte Jaakow im Morgengrauen von dem Engel?",
+    "uk": "Чого Яаков вимагав від ангела на світанку?"
+   },
+   "o": [
+    {
+     "ru": "Благословения",
+     "en": "A blessing",
+     "de": "Einen Segen",
+     "uk": "Благословення"
+    },
+    {
+     "ru": "Золота",
+     "en": "Gold",
+     "de": "Gold",
+     "uk": "Золота"
+    },
+    {
+     "ru": "Нового посоха",
+     "en": "A new staff",
+     "de": "Einen neuen Stab",
+     "uk": "Нової палиці"
+    },
+    {
+     "ru": "Коня",
+     "en": "A horse",
+     "de": "Ein Pferd",
+     "uk": "Коня"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Сколько раз Яаков поклонился брату Эсаву?",
+    "en": "How many times did Yaakov bow to his brother Esav?",
+    "de": "Wie oft verbeugte sich Jaakow vor seinem Bruder Esaw?",
+    "uk": "Скільки разів Яаков уклонився братові Есаву?"
+   },
+   "o": [
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Siebenmal",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Один",
+     "en": "Once",
+     "de": "Einmal",
+     "uk": "Один"
+    },
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Dreimal",
+     "uk": "Три"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzigmal",
+     "uk": "Сорок"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Что сделал Эсав, когда увидел Яакова после долгой разлуки?",
+    "en": "What did Esav do when he saw Yaakov after so many years?",
+    "de": "Was tat Esaw, als er Jaakow nach so langer Zeit wiedersah?",
+    "uk": "Що зробив Есав, коли побачив Яакова після довгої розлуки?"
+   },
+   "o": [
+    {
+     "ru": "Обнял его и заплакал",
+     "en": "He hugged him and wept",
+     "de": "Er umarmte ihn und weinte",
+     "uk": "Обійняв його й заплакав"
+    },
+    {
+     "ru": "Приказал схватить его",
+     "en": "He ordered him to be seized",
+     "de": "Er ließ ihn festnehmen",
+     "uk": "Наказав схопити його"
+    },
+    {
+     "ru": "Отвернулся",
+     "en": "He turned away",
+     "de": "Er drehte sich weg",
+     "uk": "Відвернувся"
+    },
+    {
+     "ru": "Не узнал его",
+     "en": "He didn’t recognize him",
+     "de": "Er erkannte ihn nicht",
+     "uk": "Не впізнав його"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Как звали младшего сына Яакова, который родился по дороге домой?",
+    "en": "What was the name of Yaakov’s youngest son, who was born on the way home?",
+    "de": "Wie hieß Jaakows jüngster Sohn, der auf dem Heimweg geboren wurde?",
+    "uk": "Як звали наймолодшого сина Яакова, який народився дорогою додому?"
+   },
+   "o": [
+    {
+     "ru": "Биньямин",
+     "en": "Binyamin",
+     "de": "Binjamin",
+     "uk": "Біньямін"
+    },
+    {
+     "ru": "Йосеф",
+     "en": "Yosef",
+     "de": "Josef",
+     "uk": "Йосеф"
+    },
+    {
+     "ru": "Йеґуда",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуда"
+    },
+    {
+     "ru": "Реувен",
+     "en": "Reuven",
+     "de": "Reuwen",
+     "uk": "Реувен"
+    }
+   ]
+  }
+ ],
+ "522": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Что во сне Йосефа кланялось его снопу?",
+    "en": "What bowed down to Yosef’s sheaf in his dream?",
+    "de": "Was verbeugte sich in Josefs Traum vor seiner Garbe?",
+    "uk": "Що уві сні Йосефа кланялося його снопові?"
+   },
+   "o": [
+    {
+     "ru": "Снопы братьев",
+     "en": "His brothers’ sheaves",
+     "de": "Die Garben der Brüder",
+     "uk": "Снопи братів"
+    },
+    {
+     "ru": "Деревья",
+     "en": "Trees",
+     "de": "Bäume",
+     "uk": "Дерева"
+    },
+    {
+     "ru": "Овцы",
+     "en": "Sheep",
+     "de": "Schafe",
+     "uk": "Вівці"
+    },
+    {
+     "ru": "Горы",
+     "en": "Mountains",
+     "de": "Berge",
+     "uk": "Гори"
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "q": {
+    "ru": "Сколько звёзд кланялось Йосефу во сне?",
+    "en": "How many stars bowed down to Yosef in his dream?",
+    "de": "Wie viele Sterne verbeugten sich im Traum vor Josef?",
+    "uk": "Скільки зірок кланялося Йосефові уві сні?"
+   },
+   "o": [
+    {
+     "ru": "Одиннадцать",
+     "en": "Eleven",
+     "de": "Elf",
+     "uk": "Одинадцять"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei",
+     "uk": "Три"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Что ответил Йосеф, когда отец послал его к братьям?",
+    "en": "What did Yosef answer when his father sent him to his brothers?",
+    "de": "Was antwortete Josef, als der Vater ihn zu den Brüdern schickte?",
+    "uk": "Що відповів Йосеф, коли батько послав його до братів?"
+   },
+   "o": [
+    {
+     "ru": "«Вот я!»",
+     "en": "“Here I am!”",
+     "de": "„Hier bin ich!“",
+     "uk": "«Ось я!»"
+    },
+    {
+     "ru": "«Я боюсь»",
+     "en": "“I am afraid”",
+     "de": "„Ich habe Angst“",
+     "uk": "«Я боюся»"
+    },
+    {
+     "ru": "«Пусть идёт Биньямин»",
+     "en": "“Let Binyamin go”",
+     "de": "„Binjamin soll gehen“",
+     "uk": "«Хай іде Біньямін»"
+    },
+    {
+     "ru": "«Завтра»",
+     "en": "“Tomorrow”",
+     "de": "„Morgen“",
+     "uk": "«Завтра»"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кто показал Йосефу дорогу, когда он заблудился в поле?",
+    "en": "Who showed Yosef the way when he was lost in the fields?",
+    "de": "Wer zeigte Josef den Weg, als er sich auf dem Feld verirrte?",
+    "uk": "Хто показав Йосефові дорогу, коли він заблукав у полі?"
+   },
+   "o": [
+    {
+     "ru": "Ангел",
+     "en": "An angel",
+     "de": "Ein Engel",
+     "uk": "Ангел"
+    },
+    {
+     "ru": "Реувен",
+     "en": "Reuven",
+     "de": "Reuwen",
+     "uk": "Реувен"
+    },
+    {
+     "ru": "Пастух Лавана",
+     "en": "Lavan’s shepherd",
+     "de": "Ein Hirte von Lawan",
+     "uk": "Пастух Лавана"
+    },
+    {
+     "ru": "Купец",
+     "en": "A merchant",
+     "de": "Ein Händler",
+     "uk": "Купець"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "За сколько серебряных монет братья продали Йосефа?",
+    "en": "For how many pieces of silver did the brothers sell Yosef?",
+    "de": "Für wie viele Silberstücke verkauften die Brüder Josef?",
+    "uk": "За скільки срібних монет брати продали Йосефа?"
+   },
+   "o": [
+    {
+     "ru": "За двадцать",
+     "en": "Twenty",
+     "de": "Für zwanzig",
+     "uk": "За двадцять"
+    },
+    {
+     "ru": "За две",
+     "en": "Two",
+     "de": "Für zwei",
+     "uk": "За дві"
+    },
+    {
+     "ru": "За сто",
+     "en": "A hundred",
+     "de": "Für hundert",
+     "uk": "За сто"
+    },
+    {
+     "ru": "За тысячу",
+     "en": "A thousand",
+     "de": "Für tausend",
+     "uk": "За тисячу"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "В какую страну увезли Йосефа?",
+    "en": "To which country was Yosef taken?",
+    "de": "In welches Land wurde Josef gebracht?",
+    "uk": "До якої країни повезли Йосефа?"
+   },
+   "o": [
+    {
+     "ru": "В Египет",
+     "en": "Egypt",
+     "de": "Nach Ägypten",
+     "uk": "До Єгипту"
+    },
+    {
+     "ru": "В Вавилон",
+     "en": "Babylon",
+     "de": "Nach Babylon",
+     "uk": "До Вавилона"
+    },
+    {
+     "ru": "В Персию",
+     "en": "Persia",
+     "de": "Nach Persien",
+     "uk": "До Персії"
+    },
+    {
+     "ru": "В Харан",
+     "en": "Charan",
+     "de": "Nach Charan",
+     "uk": "До Харана"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Кому Йосеф служил в Египте, пока не попал в тюрьму?",
+    "en": "Whom did Yosef serve in Egypt before he was put in prison?",
+    "de": "Wem diente Josef in Ägypten, bevor er ins Gefängnis kam?",
+    "uk": "Кому Йосеф служив у Єгипті, доки не потрапив до в’язниці?"
+   },
+   "o": [
+    {
+     "ru": "Потифару",
+     "en": "Potiphar",
+     "de": "Potifar",
+     "uk": "Потіфарові"
+    },
+    {
+     "ru": "Фараону",
+     "en": "Pharaoh",
+     "de": "Dem Pharao",
+     "uk": "Фараонові"
+    },
+    {
+     "ru": "Лавану",
+     "en": "Lavan",
+     "de": "Lawan",
+     "uk": "Лаванові"
+    },
+    {
+     "ru": "Пекарю",
+     "en": "The baker",
+     "de": "Dem Bäcker",
+     "uk": "Пекареві"
+    }
+   ]
+  }
+ ],
+ "523": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Кто рассказал фараону о Йосефе?",
+    "en": "Who told Pharaoh about Yosef?",
+    "de": "Wer erzählte dem Pharao von Josef?",
+    "uk": "Хто розповів фараонові про Йосефа?"
+   },
+   "o": [
+    {
+     "ru": "Виночерпий",
+     "en": "The cupbearer",
+     "de": "Der Mundschenk",
+     "uk": "Чашник"
+    },
+    {
+     "ru": "Пекарь",
+     "en": "The baker",
+     "de": "Der Bäcker",
+     "uk": "Пекар"
+    },
+    {
+     "ru": "Потифар",
+     "en": "Potiphar",
+     "de": "Potifar",
+     "uk": "Потіфар"
+    },
+    {
+     "ru": "Йеґуда",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуда"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Что Йосеф посоветовал делать в сытые годы?",
+    "en": "What did Yosef advise doing in the years of plenty?",
+    "de": "Was sollte man nach Josefs Rat in den satten Jahren tun?",
+    "uk": "Що Йосеф порадив робити в ситі роки?"
+   },
+   "o": [
+    {
+     "ru": "Откладывать зерно",
+     "en": "Storing grain",
+     "de": "Korn zurücklegen",
+     "uk": "Відкладати зерно"
+    },
+    {
+     "ru": "Устраивать пиры",
+     "en": "Holding feasts",
+     "de": "Feste feiern",
+     "uk": "Влаштовувати бенкети"
+    },
+    {
+     "ru": "Строить корабли",
+     "en": "Building ships",
+     "de": "Schiffe bauen",
+     "uk": "Будувати кораблі"
+    },
+    {
+     "ru": "Продавать весь хлеб",
+     "en": "Selling all the bread",
+     "de": "Alles Brot verkaufen",
+     "uk": "Продавати весь хліб"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Сколько лет было Йосефу, когда он стал правителем Египта?",
+    "en": "How old was Yosef when he became ruler of Egypt?",
+    "de": "Wie alt war Josef, als er Herrscher über Ägypten wurde?",
+    "uk": "Скільки років було Йосефові, коли він став правителем Єгипту?"
+   },
+   "o": [
+    {
+     "ru": "Тридцать",
+     "en": "Thirty",
+     "de": "Dreißig",
+     "uk": "Тридцять"
+    },
+    {
+     "ru": "Семнадцать",
+     "en": "Seventeen",
+     "de": "Siebzehn",
+     "uk": "Сімнадцять"
+    },
+    {
+     "ru": "Пятьдесят",
+     "en": "Fifty",
+     "de": "Fünfzig",
+     "uk": "П’ятдесят"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Зачем сыновья Яакова пришли в Египет?",
+    "en": "Why did Yaakov’s sons come to Egypt?",
+    "de": "Warum kamen Jaakows Söhne nach Ägypten?",
+    "uk": "Навіщо сини Яакова прийшли до Єгипту?"
+   },
+   "o": [
+    {
+     "ru": "Купить хлеба",
+     "en": "To buy food",
+     "de": "Um Brot zu kaufen",
+     "uk": "Купити хліба"
+    },
+    {
+     "ru": "Посмотреть на пирамиды",
+     "en": "To see the pyramids",
+     "de": "Um die Pyramiden zu sehen",
+     "uk": "Подивитися на піраміди"
+    },
+    {
+     "ru": "Продать овец",
+     "en": "To sell sheep",
+     "de": "Um Schafe zu verkaufen",
+     "uk": "Продати овець"
+    },
+    {
+     "ru": "Наняться в войско",
+     "en": "To join the army",
+     "de": "Um Soldaten zu werden",
+     "uk": "Найнятися у військо"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Кого Яаков не пустил в Египет в первый раз?",
+    "en": "Whom did Yaakov not let go to Egypt the first time?",
+    "de": "Wen ließ Jaakow beim ersten Mal nicht nach Ägypten gehen?",
+    "uk": "Кого Яаков не пустив до Єгипту першого разу?"
+   },
+   "o": [
+    {
+     "ru": "Биньямина",
+     "en": "Binyamin",
+     "de": "Binjamin",
+     "uk": "Біньяміна"
+    },
+    {
+     "ru": "Реувена",
+     "en": "Reuven",
+     "de": "Reuwen",
+     "uk": "Реувена"
+    },
+    {
+     "ru": "Йеґуду",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуду"
+    },
+    {
+     "ru": "Шимона",
+     "en": "Shimon",
+     "de": "Schimon",
+     "uk": "Шимона"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Что братья нашли дома в своих мешках вместе с зерном?",
+    "en": "What did the brothers find in their sacks together with the grain?",
+    "de": "Was fanden die Brüder in ihren Säcken außer dem Korn?",
+    "uk": "Що брати знайшли у своїх мішках разом із зерном?"
+   },
+   "o": [
+    {
+     "ru": "Свои деньги",
+     "en": "Their own money",
+     "de": "Ihr eigenes Geld",
+     "uk": "Свої гроші"
+    },
+    {
+     "ru": "Серебряный кубок",
+     "en": "A silver cup",
+     "de": "Einen silbernen Becher",
+     "uk": "Срібний кубок"
+    },
+    {
+     "ru": "Письмо от Йосефа",
+     "en": "A letter from Yosef",
+     "de": "Einen Brief von Josef",
+     "uk": "Лист від Йосефа"
+    },
+    {
+     "ru": "Змею",
+     "en": "A snake",
+     "de": "Eine Schlange",
+     "uk": "Змію"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Кто пообещал Яакову отвечать за Биньямина?",
+    "en": "Who promised Yaakov to be responsible for Binyamin?",
+    "de": "Wer bürgte bei Jaakow für Binjamin?",
+    "uk": "Хто пообіцяв Яакову відповідати за Біньяміна?"
+   },
+   "o": [
+    {
+     "ru": "Йеґуда",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуда"
+    },
+    {
+     "ru": "Леви",
+     "en": "Levi",
+     "de": "Levi",
+     "uk": "Леві"
+    },
+    {
+     "ru": "Йосеф",
+     "en": "Yosef",
+     "de": "Josef",
+     "uk": "Йосеф"
+    },
+    {
+     "ru": "Шимон",
+     "en": "Shimon",
+     "de": "Schimon",
+     "uk": "Шимон"
+    }
+   ]
+  }
+ ],
+ "524": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Кто из братьев заступился за Биньямина перед правителем Египта?",
+    "en": "Which of the brothers spoke up for Binyamin before the ruler of Egypt?",
+    "de": "Welcher Bruder trat vor dem Herrscher Ägyptens für Binjamin ein?",
+    "uk": "Хто з братів заступився за Біньяміна перед правителем Єгипту?"
+   },
+   "o": [
+    {
+     "ru": "Йеґуда",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуда"
+    },
+    {
+     "ru": "Реувен",
+     "en": "Reuven",
+     "de": "Reuwen",
+     "uk": "Реувен"
+    },
+    {
+     "ru": "Шимон",
+     "en": "Shimon",
+     "de": "Schimon",
+     "uk": "Шимон"
+    },
+    {
+     "ru": "Леви",
+     "en": "Levi",
+     "de": "Levi",
+     "uk": "Леві"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "О ком Йосеф спросил сразу после слов «Я Йосеф»?",
+    "en": "About whom did Yosef ask right after saying “I am Yosef”?",
+    "de": "Nach wem fragte Josef gleich nach den Worten „Ich bin Josef“?",
+    "uk": "Про кого Йосеф спитав одразу після слів «Я Йосеф»?"
+   },
+   "o": [
+    {
+     "ru": "Об отце",
+     "en": "His father",
+     "de": "Nach seinem Vater",
+     "uk": "Про батька"
+    },
+    {
+     "ru": "О фараоне",
+     "en": "Pharaoh",
+     "de": "Nach dem Pharao",
+     "uk": "Про фараона"
+    },
+    {
+     "ru": "О виночерпии",
+     "en": "The cupbearer",
+     "de": "Nach dem Mundschenk",
+     "uk": "Про чашника"
+    },
+    {
+     "ru": "О Лаване",
+     "en": "Lavan",
+     "de": "Nach Lawan",
+     "uk": "Про Лавана"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Зачем Всевышний послал Йосефа в Египет раньше братьев, по его словам?",
+    "en": "Why did G-d send Yosef to Egypt ahead of his brothers, in Yosef’s own words?",
+    "de": "Warum schickte G-tt Josef vor seinen Brüdern nach Ägypten, wie Josef selbst sagte?",
+    "uk": "Навіщо Всевишній послав Йосефа до Єгипту раніше за братів, за його словами?"
+   },
+   "o": [
+    {
+     "ru": "Чтобы спасти семью от голода",
+     "en": "To save the family from famine",
+     "de": "Um die Familie vor dem Hunger zu retten",
+     "uk": "Щоб урятувати родину від голоду"
+    },
+    {
+     "ru": "Чтобы наказать братьев",
+     "en": "To punish the brothers",
+     "de": "Um die Brüder zu bestrafen",
+     "uk": "Щоб покарати братів"
+    },
+    {
+     "ru": "Чтобы он разбогател",
+     "en": "To make him rich",
+     "de": "Damit er reich wird",
+     "uk": "Щоб він розбагатів"
+    },
+    {
+     "ru": "Чтобы он научился строить",
+     "en": "To teach him to build",
+     "de": "Damit er bauen lernt",
+     "uk": "Щоб він навчився будувати"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "На чём Йосеф велел привезти отца и детей в Египет?",
+    "en": "How were Yosef’s father and the children to be brought to Egypt?",
+    "de": "Womit sollten Josefs Vater und die Kinder nach Ägypten kommen?",
+    "uk": "На чому Йосеф звелів привезти батька й дітей до Єгипту?"
+   },
+   "o": [
+    {
+     "ru": "На повозках",
+     "en": "In wagons",
+     "de": "Mit Wagen",
+     "uk": "На візках"
+    },
+    {
+     "ru": "На кораблях",
+     "en": "In ships",
+     "de": "Mit Schiffen",
+     "uk": "На кораблях"
+    },
+    {
+     "ru": "На ослах",
+     "en": "On donkeys",
+     "de": "Auf Eseln",
+     "uk": "На ослах"
+    },
+    {
+     "ru": "На верблюдах",
+     "en": "On camels",
+     "de": "Auf Kamelen",
+     "uk": "На верблюдах"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Как Яаков сначала принял весть, что Йосеф жив?",
+    "en": "How did Yaakov at first take the news that Yosef was alive?",
+    "de": "Wie nahm Jaakow zuerst die Nachricht auf, dass Josef lebt?",
+    "uk": "Як Яаков спершу сприйняв звістку, що Йосеф живий?"
+   },
+   "o": [
+    {
+     "ru": "Не поверил",
+     "en": "He didn’t believe it",
+     "de": "Er glaubte es nicht",
+     "uk": "Не повірив"
+    },
+    {
+     "ru": "Засмеялся",
+     "en": "He laughed",
+     "de": "Er lachte",
+     "uk": "Засміявся"
+    },
+    {
+     "ru": "Рассердился",
+     "en": "He got angry",
+     "de": "Er wurde böse",
+     "uk": "Розсердився"
+    },
+    {
+     "ru": "Запел",
+     "en": "He began to sing",
+     "de": "Er sang",
+     "uk": "Заспівав"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Что Йеґуда должен был приготовить в Египте до приезда отца?",
+    "en": "What was Yehudah to prepare in Egypt before his father arrived?",
+    "de": "Was sollte Jehuda in Ägypten vorbereiten, bevor der Vater kam?",
+    "uk": "Що Єгуда мав приготувати в Єгипті до приїзду батька?"
+   },
+   "o": [
+    {
+     "ru": "Место для учёбы Торы",
+     "en": "A place to learn Torah",
+     "de": "Einen Ort zum Toralernen",
+     "uk": "Місце для вивчення Тори"
+    },
+    {
+     "ru": "Царский дворец",
+     "en": "A royal palace",
+     "de": "Einen Königspalast",
+     "uk": "Царський палац"
+    },
+    {
+     "ru": "Загон для овец",
+     "en": "A pen for the sheep",
+     "de": "Einen Stall für die Schafe",
+     "uk": "Загін для овець"
+    },
+    {
+     "ru": "Корабль",
+     "en": "A ship",
+     "de": "Ein Schiff",
+     "uk": "Корабель"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "q": {
+    "ru": "Сколько лет Йосеф не виделся с отцом?",
+    "en": "For how many years had Yosef not seen his father?",
+    "de": "Wie viele Jahre hatte Josef seinen Vater nicht gesehen?",
+    "uk": "Скільки років Йосеф не бачився з батьком?"
+   },
+   "o": [
+    {
+     "ru": "Двадцать два",
+     "en": "Twenty-two",
+     "de": "Zweiundzwanzig",
+     "uk": "Двадцять два"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben",
+     "uk": "Сім"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    },
+    {
+     "ru": "Два",
+     "en": "Two",
+     "de": "Zwei",
+     "uk": "Два"
+    }
+   ]
+  }
+ ],
+ "525": [
+  {
+   "p": 1,
+   "q": {
+    "ru": "Сколько лет Яаков прожил в Египте?",
+    "en": "How many years did Yaakov live in Egypt?",
+    "de": "Wie viele Jahre lebte Jaakow in Ägypten?",
+    "uk": "Скільки років Яаков прожив у Єгипті?"
+   },
+   "o": [
+    {
+     "ru": "Семнадцать",
+     "en": "Seventeen",
+     "de": "Siebzehn",
+     "uk": "Сімнадцять"
+    },
+    {
+     "ru": "Два",
+     "en": "Two",
+     "de": "Zwei",
+     "uk": "Два"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig",
+     "uk": "Сорок"
+    },
+    {
+     "ru": "Сто",
+     "en": "A hundred",
+     "de": "Hundert",
+     "uk": "Сто"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Как звали сыновей Йосефа?",
+    "en": "What were the names of Yosef’s sons?",
+    "de": "Wie hießen die Söhne von Josef?",
+    "uk": "Як звали синів Йосефа?"
+   },
+   "o": [
+    {
+     "ru": "Менаше и Эфраим",
+     "en": "Menashe and Ephraim",
+     "de": "Menasche und Efrajim",
+     "uk": "Менаше й Ефраїм"
+    },
+    {
+     "ru": "Шимон и Леви",
+     "en": "Shimon and Levi",
+     "de": "Schimon und Levi",
+     "uk": "Шимон і Леві"
+    },
+    {
+     "ru": "Яаков и Эсав",
+     "en": "Yaakov and Esav",
+     "de": "Jaakow und Esaw",
+     "uk": "Яаков і Есав"
+    },
+    {
+     "ru": "Гершом и Элиэзер",
+     "en": "Gershom and Eliezer",
+     "de": "Gerschom und Elieser",
+     "uk": "Ґершом і Еліезер"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Кто из двух сыновей Йосефа был старшим?",
+    "en": "Which of Yosef’s two sons was the older?",
+    "de": "Welcher der beiden Söhne von Josef war der ältere?",
+    "uk": "Хто з двох синів Йосефа був старшим?"
+   },
+   "o": [
+    {
+     "ru": "Менаше",
+     "en": "Menashe",
+     "de": "Menasche",
+     "uk": "Менаше"
+    },
+    {
+     "ru": "Эфраим",
+     "en": "Ephraim",
+     "de": "Efrajim",
+     "uk": "Ефраїм"
+    },
+    {
+     "ru": "Биньямин",
+     "en": "Binyamin",
+     "de": "Binjamin",
+     "uk": "Біньямін"
+    },
+    {
+     "ru": "Йеґуда",
+     "en": "Yehudah",
+     "de": "Jehuda",
+     "uk": "Єгуда"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "q": {
+    "ru": "Как кто родители благословляют сыновей быть до сих пор?",
+    "en": "Like whom do parents bless their sons to be, to this day?",
+    "de": "Wie wer sollen die Söhne werden, wenn Eltern sie bis heute segnen?",
+    "uk": "Як хто батьки благословляють синів бути й досі?"
+   },
+   "o": [
+    {
+     "ru": "Как Эфраим и Менаше",
+     "en": "Like Ephraim and Menashe",
+     "de": "Wie Efrajim und Menasche",
+     "uk": "Як Ефраїм і Менаше"
+    },
+    {
+     "ru": "Как Яаков и Эсав",
+     "en": "Like Yaakov and Esav",
+     "de": "Wie Jaakow und Esaw",
+     "uk": "Як Яаков і Есав"
+    },
+    {
+     "ru": "Как Реувен и Шимон",
+     "en": "Like Reuven and Shimon",
+     "de": "Wie Reuwen und Schimon",
+     "uk": "Як Реувен і Шимон"
+    },
+    {
+     "ru": "Как Лот",
+     "en": "Like Lot",
+     "de": "Wie Lot",
+     "uk": "Як Лот"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "С каким зверем Яаков сравнил Йеґуду, когда благословлял его?",
+    "en": "To which animal did Yaakov compare Yehudah when he blessed him?",
+    "de": "Mit welchem Tier verglich Jaakow Jehuda, als er ihn segnete?",
+    "uk": "З яким звіром Яаков порівняв Єгуду, коли благословляв його?"
+   },
+   "o": [
+    {
+     "ru": "Со львом",
+     "en": "A lion",
+     "de": "Mit einem Löwen",
+     "uk": "З левом"
+    },
+    {
+     "ru": "С медведем",
+     "en": "A bear",
+     "de": "Mit einem Bären",
+     "uk": "З ведмедем"
+    },
+    {
+     "ru": "С верблюдом",
+     "en": "A camel",
+     "de": "Mit einem Kamel",
+     "uk": "З верблюдом"
+    },
+    {
+     "ru": "С лисой",
+     "en": "A fox",
+     "de": "Mit einem Fuchs",
+     "uk": "З лисицею"
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "q": {
+    "ru": "Что Яаков хотел открыть сыновьям перед смертью?",
+    "en": "What did Yaakov want to tell his sons before he died?",
+    "de": "Was wollte Jaakow seinen Söhnen vor seinem Tod sagen?",
+    "uk": "Що Яаков хотів відкрити синам перед смертю?"
+   },
+   "o": [
+    {
+     "ru": "Когда придёт Избавление",
+     "en": "When the Redemption would come",
+     "de": "Wann die Erlösung kommt",
+     "uk": "Коли прийде Визволення"
+    },
+    {
+     "ru": "Где спрятано золото",
+     "en": "Where gold was hidden",
+     "de": "Wo Gold versteckt ist",
+     "uk": "Де сховане золото"
+    },
+    {
+     "ru": "Кто продал Йосефа",
+     "en": "Who had sold Yosef",
+     "de": "Wer Josef verkauft hat",
+     "uk": "Хто продав Йосефа"
+    },
+    {
+     "ru": "Как понимать сны",
+     "en": "How to understand dreams",
+     "de": "Wie man Träume versteht",
+     "uk": "Як розуміти сни"
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "q": {
+    "ru": "Где похоронили Яакова?",
+    "en": "Where was Yaakov buried?",
+    "de": "Wo wurde Jaakow begraben?",
+    "uk": "Де поховали Яакова?"
+   },
+   "o": [
+    {
+     "ru": "В Хевроне",
+     "en": "In Hebron",
+     "de": "In Chewron",
+     "uk": "У Хевроні"
+    },
+    {
+     "ru": "В Египте",
+     "en": "In Egypt",
+     "de": "In Ägypten",
+     "uk": "У Єгипті"
+    },
+    {
+     "ru": "В Бейт-Лехеме",
+     "en": "In Bethlehem",
+     "de": "In Betlechem",
+     "uk": "У Бейт-Лехемі"
+    },
+    {
+     "ru": "В Харане",
+     "en": "In Charan",
+     "de": "In Charan",
+     "uk": "У Харані"
+    }
+   ]
+  }
+ ]
+}

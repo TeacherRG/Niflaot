@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Почему Авраґам грустил в самый жаркий день, когда болел?",
+   "en": "Why was Avraham sad on the hottest day, when he was sick?",
+   "de": "Warum war Awraham am heißesten Tag traurig, als er krank war?",
+   "uk": "Чому Аврагам сумував найспекотнішого дня, коли хворів?"
+  },
+  "o": [
+   {
+    "ru": "К нему никто не шёл в гости",
+    "en": "Nobody was coming to visit",
+    "de": "Niemand kam zu Besuch",
+    "uk": "До нього ніхто не йшов у гості"
+   },
+   {
+    "ru": "У него кончилась вода",
+    "en": "He had run out of water",
+    "de": "Er hatte kein Wasser mehr",
+    "uk": "У нього скінчилася вода"
+   },
+   {
+    "ru": "От него ушли пастухи",
+    "en": "His shepherds had left him",
+    "de": "Seine Hirten waren weggelaufen",
+    "uk": "Від нього пішли пастухи"
+   },
+   {
+    "ru": "Он потерял дорогу к шатру",
+    "en": "He had lost the way to his tent",
+    "de": "Er fand den Weg zum Zelt nicht",
+    "uk": "Він загубив дорогу до шатра"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний послал жару, чтобы больной отдохнул, но Авраґам без гостей не мог.",
+   "en": "G-d sent the heat so that the sick man could rest, but Avraham couldn’t be without guests.",
+   "de": "G-tt schickte die Hitze, damit der Kranke sich ausruht. Aber ohne Gäste hielt Awraham es nicht aus.",
+   "uk": "Всевишній послав спеку, щоб хворий відпочив, але Аврагам не міг без гостей."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Авраґам пообещал трём путникам кусочек хлеба. Что он им подал?",
+   "en": "Avraham promised three travelers a little piece of bread. What did he serve them?",
+   "de": "Awraham versprach drei Reisenden ein Stückchen Brot. Was gab er ihnen?",
+   "uk": "Аврагам пообіцяв трьом подорожнім шматочок хліба. Що він їм подав?"
+  },
+  "o": [
+   {
+    "ru": "Богатый обед с мясом и лепёшками",
+    "en": "A rich meal with meat and cakes",
+    "de": "Ein reiches Essen mit Fleisch und Fladen",
+    "uk": "Багатий обід із м’ясом і коржами"
+   },
+   {
+    "ru": "Только холодную воду",
+    "en": "Only cold water",
+    "de": "Nur kaltes Wasser",
+    "uk": "Лише холодну воду"
+   },
+   {
+    "ru": "Один сухарь на троих",
+    "en": "One dry crust for all three of them",
+    "de": "Einen trockenen Zwieback für alle drei zusammen",
+    "uk": "Один сухар на трьох"
+   },
+   {
+    "ru": "Финики из своего сада",
+    "en": "Dates from his garden",
+    "de": "Datteln aus seinem Garten",
+    "uk": "Фініки зі свого саду"
+   }
+  ],
+  "e": {
+   "ru": "Праведники говорят мало, а делают много.",
+   "en": "The righteous say little and do much.",
+   "de": "Die Gerechten sagen wenig und tun viel.",
+   "uk": "Праведники говорять мало, а роблять багато."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Какие слова Сары Всевышний не передал Авраґаму, чтобы не обидеть его?",
+   "en": "Which words of Sarah’s did G-d not repeat to Avraham, so as not to hurt him?",
+   "de": "Welche Worte von Sara sagte G-tt Awraham nicht weiter, um ihn nicht zu kränken?",
+   "uk": "Які слова Сари Всевишній не передав Аврагамові, щоб не образити його?"
+  },
+  "o": [
+   {
+    "ru": "«Муж мой старый»",
+    "en": "“My husband is old”",
+    "de": "„Mein Mann ist alt“",
+    "uk": "«Чоловік мій старий»"
+   },
+   {
+    "ru": "«Я устала готовить»",
+    "en": "“I am tired of cooking”",
+    "de": "„Ich mag nicht mehr kochen“",
+    "uk": "«Я втомилася готувати»"
+   },
+   {
+    "ru": "«Не хочу гостей»",
+    "en": "“I don’t want any guests”",
+    "de": "„Ich will keine Gäste“",
+    "uk": "«Не хочу гостей»"
+   },
+   {
+    "ru": "«В шатре тесно»",
+    "en": "“The tent is too small”",
+    "de": "„Das Zelt ist zu eng“",
+    "uk": "«У шатрі тісно»"
+   }
+  ],
+  "e": {
+   "ru": "Мир в доме так важен, что ради него Всевышний немного изменил слова.",
+   "en": "Peace at home is so precious that G-d changed the words a little for its sake.",
+   "de": "Der Frieden zu Hause ist so wichtig, dass G-tt dafür die Worte ein wenig änderte.",
+   "uk": "Мир у домі такий важливий, що заради нього Всевишній трохи змінив слова."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Авраґам просил за город Сдом. На каком числе хороших людей он остановился?",
+   "en": "Avraham pleaded for the city of Sodom. At what number of good people did he stop?",
+   "de": "Awraham bat für die Stadt Sedom. Bei welcher Zahl guter Menschen hörte er auf?",
+   "uk": "Аврагам просив за місто Сдом. На якому числі добрих людей він зупинився?"
+  },
+  "o": [
+   {
+    "ru": "Десять",
+    "en": "Ten",
+    "de": "Zehn",
+    "uk": "Десять"
+   },
+   {
+    "ru": "Пятьдесят",
+    "en": "Fifty",
+    "de": "Fünfzig",
+    "uk": "П’ятдесят"
+   },
+   {
+    "ru": "Сто",
+    "en": "A hundred",
+    "de": "Hundert",
+    "uk": "Сто"
+   },
+   {
+    "ru": "Три",
+    "en": "Three",
+    "de": "Drei",
+    "uk": "Три"
+   }
+  ],
+  "e": {
+   "ru": "Он начал с пятидесяти и дошёл до десяти. Но в Сдоме не нашлось и десяти.",
+   "en": "He began with fifty and came down to ten. But there were not even ten in Sodom.",
+   "de": "Er begann mit fünfzig und kam bis zehn. Aber in Sedom gab es nicht einmal zehn.",
+   "uk": "Він почав із п’ятдесяти й дійшов до десяти. Але в Сдомі не знайшлося й десяти."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Что значит имя Ицхак?",
+   "en": "What does the name Yitzchak mean?",
+   "de": "Was bedeutet der Name Jizchak?",
+   "uk": "Що означає ім’я Іцхак?"
+  },
+  "o": [
+   {
+    "ru": "Будет смеяться",
+    "en": "He will laugh",
+    "de": "Er wird lachen",
+    "uk": "Сміятиметься"
+   },
+   {
+    "ru": "Сын пустыни",
+    "en": "Son of the desert",
+    "de": "Sohn der Wüste",
+    "uk": "Син пустелі"
+   },
+   {
+    "ru": "Долгожданный гость",
+    "en": "A long-awaited guest",
+    "de": "Lang erwarteter Gast",
+    "uk": "Довгоочікуваний гість"
+   },
+   {
+    "ru": "Хозяин шатра",
+    "en": "Master of the tent",
+    "de": "Herr des Zeltes",
+    "uk": "Господар шатра"
+   }
+  ],
+  "e": {
+   "ru": "Сара сказала: каждый, кто услышит о его рождении, порадуется вместе со мной.",
+   "en": "Sarah said that everyone who heard about his birth would be happy with her.",
+   "de": "Sara sagte: Jeder, der von seiner Geburt hört, wird sich mit mir freuen.",
+   "uk": "Сара сказала: кожен, хто почує про його народження, порадіє разом зі мною."
+  }
+ }
+]

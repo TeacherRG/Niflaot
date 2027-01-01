@@ -59,6 +59,12 @@ const POOL = CHAIN_LISTS.flatMap((l) => l.parts.flatMap((p) => p.items.map((x) =
  * `#/chain[/<list>[/<part>]]` — «Цепочка» (src/core/chain.ts): a list learned in order, link by link — the weekly portions, the books
  * of Tanakh, the sons of Yaakov, the kings, the blessings of the Amidah, the months, the plagues, the sefirot (src/core/chainLists.ts).
  */
+/** «От Моше до Моше» and other chains of names: the transliteration is off at first, whatever the shared setting says (owner, 31.12.2026) */
+const TR_KEY = 'niflaot:chain-tr:';
+const ownTr = (id: string) => {
+  try { return localStorage.getItem(TR_KEY + id) === '1'; } catch { return false; }
+};
+
 export function ChainPage({ id, part }: { id?: string; part?: string }) {
   const { t, locale } = useI18n();
   const lang = locale as ChainLang;
@@ -186,12 +192,17 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
   const he = useMemo(() => part.items.map((x) => x[0]), [part]);
   // the way to answer is the chain's own (owner, 09.12.2026: «изначально — выбирать из списка слов; печатать — более сложный уровень»):
   // «Первые буквы», chosen in «Тающий стих», does not switch the chain to typing
-  const [view, setViewState] = useState<MeltView>(() => (family ? { ...loadView(), input: 'tiles', tr: false, trans: false, nikud: true } : { ...loadView(), input: chainInput() }));
+  const [view, setViewState] = useState<MeltView>(() => (family ? { ...loadView(), input: 'tiles', tr: false, trans: false, nikud: true } : { ...loadView(), input: chainInput(), ...(list.noTr ? { tr: ownTr(list.id) } : {}) }));
   const setView = (v: Partial<MeltView>) =>
     setViewState((x) => {
       const nv = { ...x, ...v };
       if (v.input) saveChainInput(v.input);
       const { input: _input, ...rest } = v;
+      // a chain of names keeps its own «транслит» (off until the player turns it on), apart from the shared setting
+      if (list.noTr && 'tr' in rest) {
+        try { localStorage.setItem(TR_KEY + list.id, rest.tr ? '1' : '0'); } catch { /* private mode */ }
+        delete rest.tr;
+      }
       if (Object.keys(rest).length) saveView({ ...loadView(), ...rest });
       return nv;
     });
@@ -233,6 +244,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
 
   const letters = !family && (trial || view.input === 'letters');
   const hintKinds: HintKind[] = family ? ['first'] : letters ? ['tr', 'read'] : ['tr', 'first'];
+  const showTr = view.tr;
   const tiles = useMemo(() => (family ? familyTiles(he, step, round + 1) : chainTiles(he, step, POOL, `${unit}:${step}:${round}`)), [he, step, unit, round, family]);
   /** the text of a link: Hebrew — right to left; a family name — as it was typed */
   const word = family ? { className: 'ch-name', dir: 'auto' as const } : { className: 'he', lang: 'he', dir: 'rtl' as const };
@@ -410,7 +422,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               <span {...word} className={`ch-he ${word.className}`}>
                 {show(x[0])}
               </span>
-              {view.tr && (
+              {showTr && (
                 <small className="ml-tr" lang={trLang}>
                   {read(x[0])}
                 </small>
@@ -647,7 +659,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
               <p {...word} className={`ch-new-he ${word.className}`}>
                 {show(item[0])}
               </p>
-              {view.tr && (
+              {showTr && (
                 <p className="ml-tr ch-new-tr" lang={trLang}>
                   {read(item[0])}
                 </p>
@@ -742,7 +754,7 @@ function Game({ list, p, store: shared, setStore: setShared, family }: { list: C
                   {tiles.map((w, i) => (
                     <button key={i} type="button" {...word} className={`ml-tile ${word.className}${bad === `t${i}` ? ' bad' : ''}`} disabled={used.has(i) || busy} onClick={() => press(i)}>
                       {show(w)}
-                      {view.tr && (
+                      {showTr && (
                         <small className="ml-tr" lang={trLang} dir="ltr">
                           {read(w)}
                         </small>
