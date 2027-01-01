@@ -156,10 +156,6 @@ function updateGameHUD() {
     document.getElementById('game-hud-streak').textContent = `Streak: ${gameState.streak}`;
     document.getElementById('game-hud-timer').textContent = Math.max(0, gameState.timeLeft);
     document.getElementById('game-hud-lives').innerHTML = iconHtml('heartFull').repeat(Math.max(0, gameState.lives)) + iconHtml('heartEmpty').repeat(Math.max(0, 3 - gameState.lives));
-    const sl = document.getElementById('snake-lives');
-    if (sl) sl.innerHTML = document.getElementById('game-hud-lives').innerHTML;
-    const ss = document.getElementById('snake-score');
-    if (ss) ss.textContent = gameState.score;
 }
 
 function finishMiniGame() {
@@ -646,6 +642,37 @@ function snakeFull(on) {
     // клавиши — этому окну: змейка могла открыться со страницы сайта, без нажатия внутри приложения
     if (on) window.focus();
     try { if (window.parent !== window) window.parent.postMessage({ shoresh: 'full', on }, location.origin); } catch (e) {}
+    if (on) snakeRealFull();
+    else snakeLeaveFull();
+}
+
+/* На весь экран по-настоящему — без адреса и кнопок браузера (владелец, 01.01.2027: «игра змейка на весь экран: только поле и элементы
+ * управления, элементы слов»). Только телефон и планшет; браузер разрешает это лишь после нажатия, поэтому пробуем сразу и, если не
+ * вышло, при первом касании. Игрок сам вышел из полного экрана — второй раз за игру не просим. iPhone так не умеет — остаётся окно сайта. */
+let snakeFullDoc = null;
+function snakeRealFull() {
+    if (snakeFullDoc || !matchMedia('(pointer: coarse)').matches) return;
+    let doc = document;
+    try { if (window.parent !== window) doc = window.parent.document; } catch (e) {}
+    if (!doc.documentElement.requestFullscreen || doc.fullscreenElement) return;
+    const ask = () => {
+        if (snakeFullDoc || !document.documentElement.classList.contains('snk-on')) return;
+        doc.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+            // пока браузер отвечал, игру закрыли
+            if (!document.documentElement.classList.contains('snk-on')) { doc.exitFullscreen().catch(() => {}); return; }
+            snakeFullDoc = doc;
+            document.removeEventListener('touchend', ask);
+        }).catch(() => {});
+    };
+    document.addEventListener('touchend', ask, { passive: true });
+    snakeRealFull.off = () => document.removeEventListener('touchend', ask);
+    ask();
+}
+function snakeLeaveFull() {
+    if (snakeRealFull.off) snakeRealFull.off();
+    const doc = snakeFullDoc;
+    snakeFullDoc = null;
+    if (doc && doc.fullscreenElement) doc.exitFullscreen().catch(() => {});
 }
 
 function closeSnakeScreen() {
@@ -653,7 +680,7 @@ function closeSnakeScreen() {
     if (!el) return;
     el.remove();
     document.documentElement.classList.remove('snk-on');
-    window.removeEventListener('resize', fitSnakeBoard);
+    window.removeEventListener('resize', resizeSnakeBoard);
     document.removeEventListener('visibilitychange', snakeVisibility);
     clearTimeout(gameState.snakeMsgId);
     snakeFull(false);
@@ -677,25 +704,47 @@ function initSnakeGame() {
     gameState.snakeDir = { x: -1, y: 0 };
     gameState.snakeNextDir = { x: -1, y: 0 };
     setupSnakeWordTarget(true);
-    // Клетка — по свободному месту: на телефоне ~10 × 12, на компьютере до 16 × 12
-    const area = document.getElementById('snake-board');
-    const w = area.clientWidth, h = area.clientHeight;
-    // Поле — во всё свободное место (владелец, 17.12.2026: «сделай поле максимально большим»): по короткой стороне 9 клеток,
-    // по длинной — сколько поместится, клетка 32–56 px
-    // 17.12.2026: «поле побольше, можно прямоугольным» — по короткой стороне 11 клеток (клетка 28–52 px), по длинной — сколько влезет
-    const cell = Math.max(28, Math.min(52, Math.floor(Math.min(w, h) / 11)));
-    gameState.snakeCols = Math.max(8, Math.min(26, Math.floor(w / cell)));
-    gameState.snakeRows = Math.max(8, Math.min(26, Math.floor(h / cell)));
+    layoutSnakeBoard();
+    document.addEventListener('keydown', handleSnakeKeydown);
+}
 
-    const cx = Math.floor(gameState.snakeCols / 2), cy = Math.floor(gameState.snakeRows / 2);
+/** Поле — во всё свободное место, прямоугольное (владелец, 17.12.2026, 01.01.2027): по короткой стороне ~11 клеток (28–64 px), по длинной — сколько влезет */
+function snakeGrid(w, h) {
+    const cell = Math.max(28, Math.min(64, Math.floor(Math.min(w, h) / 11)));
+    return { cols: Math.max(8, Math.min(40, Math.floor(w / cell))), rows: Math.max(8, Math.min(40, Math.floor(h / cell))) };
+}
+
+/** Раскладка поля до первого хода: змейка в середине, части — заново */
+function layoutSnakeBoard() {
+    const area = document.getElementById('snake-board');
+    const { cols, rows } = snakeGrid(area.clientWidth, area.clientHeight);
+    gameState.snakeCols = cols; gameState.snakeRows = rows;
+    gameState.snakeBase = { cols, rows };
+    const cx = Math.floor(cols / 2), cy = Math.floor(rows / 2);
     gameState.snakeBody = [
         { x: cx, y: cy, label: 'שׁ', type: 'head' },
         { x: cx + 1, y: cy, label: '·', type: 'tail' }
     ];
     spawnSnakeMorphemes();
-
-    document.addEventListener('keydown', handleSnakeKeydown);
     fitSnakeBoard();
+}
+
+/** Экран изменился: игра ещё не началась — поле раскладывается заново, иначе к нему добавляются клетки там, где есть место */
+function resizeSnakeBoard() {
+    const area = document.getElementById('snake-board');
+    if (!area) return;
+    if (!gameState.snakeStarted && !gameState.snakeHistory.length && !gameState.snakeEaten.length) return layoutSnakeBoard();
+    const grown = snakeGrow(area, gameState.snakeCols, gameState.snakeRows, gameState.snakeBase);
+    gameState.snakeCols = grown.cols; gameState.snakeRows = grown.rows;
+    fitSnakeBoard();
+}
+
+/** …но не больше чем на пятую часть от начального: вернулся прежний экран — клетки не мельчают */
+function snakeGrow(area, cols, rows, base) {
+    const w = area.clientWidth, h = area.clientHeight;
+    const cell = Math.floor(Math.min(w / cols, h / rows));
+    if (cell < 26) return { cols, rows };
+    return { cols: Math.max(cols, Math.min(Math.ceil(base.cols * 1.2), Math.floor(w / cell))), rows: Math.max(rows, Math.min(Math.ceil(base.rows * 1.2), Math.floor(h / cell))) };
 }
 
 function snakeLoop() {
@@ -737,8 +786,6 @@ function toggleSnakePause(force) {
     const panel = document.getElementById('snake-words');
     if (on) renderSnakeWords();
     if (panel) panel.hidden = !on;
-    const words = document.getElementById('snake-words-btn');
-    if (words) words.setAttribute('aria-expanded', String(on));
     if (!on && gameState.snakeStarted && !gameState.snakeLoopId) snakeLoop();
 }
 
@@ -770,23 +817,32 @@ function renderSnakeWords() {
     const list = gameState.snakeHistory;
     const last = list[list.length - 1];
     panel.innerHTML = `
-        <div class="snw-head"><b>Pause</b><span>Words built: ${list.length}</span></div>
+        <div class="snw-head"><b>Pause</b><span class="snk-lives" aria-label="Lives">${snakeHearts()}</span><span>Score: <b>${gameState.score}</b></span></div>
+        <p class="snw-label">Words built: ${list.length}</p>
         ${last ? `<p class="snw-label">Last word</p>${snakeWordCard(last, true)}`
                : '<p class="snw-empty">No words yet. Collect all parts of the word in the task, and it will appear here.</p>'}
         ${list.length > 1 ? `<details class="snw-all"><summary>All words built ▾</summary>
             ${list.slice(0, -1).reverse().map(h => snakeWordCard(h, false)).join('')}</details>` : ''}
         <div class="snw-legend"><span class="snw-p">prefix</span><span class="snw-r">root</span><span class="snw-i">infix</span><span class="snw-s">suffix</span></div>
-        <button onclick="toggleSnakePause(false)" class="snw-go">▶ Continue</button>`;
+        <div class="snw-foot">
+            <button onclick="exitMiniGame()" class="snk-exit">← Exit</button>
+            <button onclick="shoreshShare()" class="snk-share" title="Share" aria-label="Share">📤</button>
+            <button onclick="toggleSnakePause(false)" class="snw-go">▶ Continue</button>
+        </div>`;
 }
 
-/** Сообщение под заданием — вместо всплывающих окон, которые закрывали кнопки */
+function snakeHearts() {
+    return '♥'.repeat(Math.max(0, gameState.lives)) + '♡'.repeat(Math.max(0, 3 - gameState.lives));
+}
+
+/** Сообщение игры: на экране — только об ошибке (коротко поверх поля, с оставшимися жизнями), остальное — для читающих с экрана */
 function snakeSay(text, type = 'info') {
     const el = document.getElementById('snake-msg');
     if (!el) return;
     el.className = `snk-msg ${type}`;
-    el.textContent = text;
+    el.textContent = type === 'error' ? `${text} ${snakeHearts()}` : text;
     clearTimeout(gameState.snakeMsgId);
-    gameState.snakeMsgId = setTimeout(() => { el.textContent = ''; el.className = 'snk-msg'; }, 4000);
+    gameState.snakeMsgId = setTimeout(() => { el.textContent = ''; el.className = 'snk-msg'; }, 2800);
 }
 
 function snakeVisibility() {
@@ -799,24 +855,16 @@ function openSnakeScreen() {
     el.id = 'snake-screen';
     el.className = 'snk';
     el.innerHTML = `
-        <div class="snk-top">
-            <button onclick="exitMiniGame()" class="snk-exit">← Exit</button>
-            <span id="snake-lives" class="snk-lives" aria-label="Lives"></span>
-            <span class="snk-score">Score: <b id="snake-score">0</b></span>
-            <button id="snake-words-btn" onclick="toggleSnakePause()" class="snk-words-btn" aria-expanded="false" title="Words built">📜 <b id="snake-built">0</b> ▾</button>
-            <button onclick="shoreshShare()" class="snk-share" title="Share" aria-label="Share">📤</button>
-            <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause">❚❚</button>
+        <div class="snk-word">
+            <div id="snake-task" class="snk-task"></div>
+            <div id="snake-checklist" class="snk-list" dir="rtl"></div>
+            <button id="snake-pause" onclick="toggleSnakePause()" class="snk-pause" title="Pause" aria-label="Pause">❚❚</button>
         </div>
-        <div id="snake-task" class="snk-task"></div>
-        <div id="snake-checklist" class="snk-list" dir="rtl"></div>
-        <div id="snake-msg" class="snk-msg" role="status" aria-live="polite"></div>
-        <div class="snk-shell">
-            <div id="snake-board" class="snk-board">
-                <canvas id="snake-canvas"></canvas>
-                <div id="snake-words" class="snk-words" hidden></div>
-                <div id="snake-wait" class="snk-wait">Press an arrow or swipe — the snake will start crawling</div>
-            </div>
-            <div class="snk-progress"><i id="snake-progress"></i></div>
+        <div id="snake-board" class="snk-board">
+            <canvas id="snake-canvas"></canvas>
+            <div id="snake-msg" class="snk-msg" role="status" aria-live="polite"></div>
+            <div id="snake-words" class="snk-words" hidden></div>
+            <div id="snake-wait" class="snk-wait">Press an arrow or swipe — the snake will start crawling</div>
         </div>
         <div class="snk-pad">
             <button onclick="setSnakeDirection(-1, 0)" class="snk-key l" aria-label="Left">◀</button>
@@ -847,7 +895,7 @@ function openSnakeScreen() {
         else setSnakeDirection(0, dy > 0 ? 1 : -1);
     }, { passive: true });
     board.addEventListener('touchmove', (e) => { if (!inPanel(e)) e.preventDefault(); }, { passive: false });
-    window.addEventListener('resize', fitSnakeBoard);
+    window.addEventListener('resize', resizeSnakeBoard);
     document.addEventListener('visibilitychange', snakeVisibility);
 }
 
@@ -1216,14 +1264,9 @@ function renderSnakeUI() {
     const task = document.getElementById('snake-task');
     if (!task) return;
     task.innerHTML = `
-        <div class="snk-goal">
-            <small>Build the word · words built: ${gameState.snakeWordsBuilt}${(gameState.snakeTargetNew || []).length ? ' · ✦ new morpheme' : ''}</small>
-            <b>${w.meaning}</b>
-        </div>
-        <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Sound hint" aria-label="Listen to the word">${iconHtml('volume', 'w-6 h-6')}</button>
-    `;
-    const built = document.getElementById('snake-built');
-    if (built) built.textContent = gameState.snakeHistory.length;
+        <button onclick="speakHebrew('${w.plain}')" class="snk-goal" title="Listen to the word" aria-label="Listen to the word: ${w.meaning}">
+            ${iconHtml('volume', 'w-5 h-5')}<b>${w.meaning}</b>
+        </button>`;
     if (!gameState.snakeStarted) {
         let wait = document.getElementById('snake-wait');
         if (!wait) {
@@ -1253,17 +1296,9 @@ function renderSnakeChecklist() {
     const next = gameState.snakeNeededPieces.findIndex(p => !p.collected);
     box.style.setProperty('--n', gameState.snakeNeededPieces.length);
     box.innerHTML = gameState.snakeNeededPieces.map((p, i) => `
-        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}${i === next ? ' active' : ''}${p.fresh ? ' fresh' : ''}">
-            <small>${p.fresh ? '✦ ' : ''}${p.role}</small>
+        <span class="snk-piece ${p.type}${p.collected ? ' done' : ''}${i === next ? ' active' : ''}${p.fresh ? ' fresh' : ''}" title="${p.role}">
             <span class="snk-piece-he">${p.text}</span>
         </span>`).join('');
-    const got = gameState.snakeNeededPieces.filter(p => p.collected).length;
-    const bar = document.getElementById('snake-progress');
-    if (bar) bar.style.width = (gameState.snakeNeededPieces.length ? got / gameState.snakeNeededPieces.length * 100 : 0) + '%';
-    const lives = document.getElementById('snake-lives');
-    if (lives) lives.textContent = '♥'.repeat(Math.max(0, gameState.lives)) + '♡'.repeat(Math.max(0, 3 - gameState.lives));
-    const score = document.getElementById('snake-score');
-    if (score) score.textContent = gameState.score;
 }
 
 function drawSnakeCanvas() {

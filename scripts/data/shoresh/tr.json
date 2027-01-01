@@ -383,10 +383,6 @@
   "de": "· gebaut",
   "en": "· built"
  },
- "· ✦ новая морфема": {
-  "en": "· ✦ new morpheme",
-  "de": "· ✦ neues Morphem"
- },
  "» в вст.1": {
   "de": "» in Einf.1",
   "en": "» in ins.1"
@@ -3443,10 +3439,6 @@
   "de": "Tipp für schwache Wurzeln (חפ״ן / ע״ו / ל״ה): Klick auf den Wurzelbuchstaben im Rahmen, wenn er wegfällt",
   "en": "Hint for weak roots (חפ״ן / ע״ו / ל״ה): click a root letter in the frame if it drops out"
  },
- "Подсказка звука": {
-  "de": "Hörhinweis",
-  "en": "Sound hint"
- },
  "Подсказка значения: «": {
   "de": "Hinweis zur Bedeutung: „",
   "en": "Meaning hint: “"
@@ -3602,6 +3594,10 @@
  "Послушать слово": {
   "de": "Wort anhören",
   "en": "Listen to the word"
+ },
+ "Послушать слово:": {
+  "en": "Listen to the word:",
+  "de": "Wort anhören:"
  },
  "Посмотри на ядро корня справа: в нём теперь **4 согласные буквы**: **ת-ר-ג-ם** («перевод»)! Четырёхбуквенные корни (Мерубаим) всегда спрягаются в биньяне Пиэль без внутренних вставок.": {
   "de": "Schau auf den Wurzelkern rechts: Er hat jetzt **4 Konsonanten**: **ת-ר-ג-ם** („Übersetzung“)! Vier-Buchstaben-Wurzeln (Meruba’im) werden immer im Binjan Pi’el konjugiert, ohne innere Einschübe.",
@@ -4731,10 +4727,6 @@
   "de": "Sinken, niedrig, Höhe (gering)",
   "en": "Descending, low, height (low)"
  },
- "Собери слово · собрано слов:": {
-  "en": "Build the word · words built:",
-  "de": "Bau das Wort · Wörter gebaut:"
- },
  "Собери:": {
   "de": "Baue:",
   "en": "Build:"
@@ -4762,10 +4754,6 @@
  "Собранная словоформа:": {
   "de": "Gebaute Wortform:",
   "en": "Assembled word form:"
- },
- "Собранные слова": {
-  "de": "Gebaute Wörter",
-  "en": "Words built"
  },
  "Собранные слова:": {
   "de": "Gebaute Wörter:",
@@ -7890,10 +7878,6 @@
  "слов корня": {
   "de": "Wörter der Wurzel",
   "en": "words of the root"
- },
- "слова": {
-  "en": "words",
-  "de": "Wörter"
  },
  "словоформ": {
   "de": "Wortformen",

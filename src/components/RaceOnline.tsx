@@ -284,6 +284,8 @@ function SnakeFrame({ seat, send, relay }: { seat: number; send: Send; relay: Re
     return () => {
       relay.current = () => {};
       removeEventListener('message', on);
+      // the snake opens the browser's full screen itself (phones); the game is over — give it back
+      if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
     };
   }, [send, relay]);
   return (

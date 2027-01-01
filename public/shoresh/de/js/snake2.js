@@ -179,7 +179,7 @@ function startSnake2() {
     if (NET2 === 1) {
         // второй экран ждёт поле первого: «я здесь» — пока оно не пришло
         snake2Show();
-        const hello = () => { if (S2 && !S2.G.words.length) { snake2Post({ hello: 1 }); S2.timer = setTimeout(hello, 700); } };
+        const hello = () => { if (S2 && !S2.G.words.length) { const b = snake2El('board'); snake2Post({ hello: [b.clientWidth, b.clientHeight] }); S2.timer = setTimeout(hello, 700); } };
         hello();
         return;
     }
@@ -243,7 +243,11 @@ window.addEventListener('message', (e) => {
     if (NET2 === null || e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.shoresh !== 's2' || !S2) return;
     const m = e.data.m || {};
     if (NET2 === 1) { if (m.b) snake2Receive(m.b); return; }
-    if (m.hello) { if (S2.phase === 'wait') snake2Count(3); else snake2Send(); }
+    if (m.hello) {
+        // поле — по обоим экранам сразу
+        if (S2.phase === 'wait' && Array.isArray(m.hello)) { S2.peer = m.hello.map(Number); snake2Lay(); }
+        if (S2.phase === 'wait') snake2Count(3); else snake2Send();
+    }
     else if (Array.isArray(m.turn)) { const [x, y] = m.turn; if (Math.abs(x) + Math.abs(y) === 1) snake2Turn(S2.G, 1, x, y); }
     else if (m.pause) snake2Pause(m.pause === 2);
 });
@@ -264,11 +268,13 @@ function snake2Exit() {
 function snake2Lay() {
     const board = snake2El('board');
     const w = board.clientWidth, h = board.clientHeight;
-    // два экрана разного размера — поле одно: по экрану первого, но не больше 13 × 13
-    const max = NET2 === null ? 30 : 13;
-    const cell = Math.max(26, Math.min(52, Math.floor(Math.min(w, h) / 11)));
+    const cell = Math.max(26, Math.min(64, Math.floor(Math.min(w, h) / 11)));
+    // два экрана разного размера — поле одно: клетка и на втором экране не мельче 26 px (его размер ещё не известен — не больше 13 × 13)
+    const [pw, ph] = NET2 === null ? [Infinity, Infinity] : S2.peer || [13 * 26, 13 * 26];
+    const fit = (own, peer) => Math.max(9, Math.min(40, Math.floor(own / cell), Math.floor((peer || 0) / 26)));
     const words = S2.G.words;
-    S2.G = snake2New(Math.max(9, Math.min(max, Math.floor(w / cell))), Math.max(9, Math.min(max, 26, Math.floor(h / cell))));
+    S2.G = snake2New(fit(w, pw), fit(h, ph));
+    S2.base = { cols: S2.G.cols, rows: S2.G.rows };
     S2.G.words = words;
     snake2Fill(S2.G, SNAKE2_DECOYS);
     snake2Fit();
@@ -277,7 +283,12 @@ function snake2Lay() {
 // страница сайта разворачивает приложение на весь экран не сразу — до первого шага поле раскладывается заново
 function snake2Resize() {
     if (S2 && NET2 !== 1 && S2.n === 0 && !S2.begun) snake2Lay();
-    else snake2Fit();
+    else {
+        // полный экран открылся уже в игре — к полю добавляются клетки там, где есть место (на двух экранах поле общее — не меняется)
+        const board = snake2El('board');
+        if (S2 && NET2 === null && board) Object.assign(S2.G, snakeGrow(board, S2.G.cols, S2.G.rows, S2.base));
+        snake2Fit();
+    }
 }
 
 function stopSnake2() {
@@ -294,37 +305,32 @@ function stopSnake2() {
 }
 
 function openSnake2Screen() {
+    const score = (k) => `<span class="s2-score p${k}" aria-label="${k ? 'Lila Schlange' : 'Grüne Schlange'}"><i></i><b id="s2-score${k}">0</b></span>`;
+    const pause = (c) => `<button id="s2-pause" onclick="snake2Pause()" class="${c}" title="Pause" aria-label="Pause">❚❚</button>`;
+    // счёт — в пустых углах стрелок: на экране только поле, слова и управление (владелец, 01.01.2027)
     const pad = (k) => `
         <div class="snk-pad s2-pad p${k}" role="group" aria-label="${k ? 'Rechter Spieler' : 'Linker Spieler'}">
             <button data-k="${k}" data-d="-1,0" class="snk-key l" aria-label="Links">◀</button>
             <button data-k="${k}" data-d="0,-1" class="snk-key u" aria-label="Hoch">▲</button>
             <button data-k="${k}" data-d="0,1" class="snk-key d" aria-label="Runter">▼</button>
             <button data-k="${k}" data-d="1,0" class="snk-key r" aria-label="Rechts">▶</button>
+            ${NET2 === null ? score(k) : `<span class="s2-scores">${score(0)}${score(1)}</span>${pause('snk-key p')}`}
         </div>`;
     const el = document.createElement('div');
     el.id = 'snake2-screen';
     el.className = 'snk s2' + (NET2 === null ? '' : ' net');
     el.innerHTML = `
-        <div class="snk-top">
-            <button onclick="snake2Exit()" class="snk-exit">← Beenden</button>
-            <span class="s2-score p0" aria-label="Grüne Schlange"><i></i><b id="s2-score0">0</b></span>
-            <span id="s2-n" class="s2-count"></span>
-            <span class="s2-score p1" aria-label="Lila Schlange"><b id="s2-score1">0</b><i></i></span>
-            <button id="s2-pause" onclick="snake2Pause()" class="s2-pause" title="Pause" aria-label="Pause">❚❚</button>
-        </div>
         <div id="s2-list" class="s2-list"></div>
-        <div class="snk-shell">
-            <div id="s2-board" class="snk-board">
-                <canvas id="s2-canvas"></canvas>
-                <div id="s2-over" class="s2-over" role="status" aria-live="polite" hidden></div>
-            </div>
+        <div id="s2-board" class="snk-board">
+            <canvas id="s2-canvas"></canvas>
+            <div id="s2-over" class="s2-over" role="status" aria-live="polite" hidden></div>
         </div>
-        <div class="s2-pads">${NET2 === null ? pad(0) + pad(1) : pad(NET2)}</div>`;
+        <div class="s2-pads">${NET2 === null ? pad(0) + pause('s2-pause') + pad(1) : pad(NET2)}</div>`;
     document.body.appendChild(el);
     document.documentElement.classList.add('snk-on');
     snakeFull(true);
     // pointerdown: два пальца сразу — второму касанию телефон не даёт click
-    el.querySelectorAll('.s2-pad button').forEach(b => {
+    el.querySelectorAll('.s2-pad [data-d]').forEach(b => {
         const turn = () => {
             const [x, y] = b.dataset.d.split(',').map(Number);
             snake2Press(Number(b.dataset.k), x, y);
@@ -399,13 +405,12 @@ function snake2Pick() {
 function snake2List() {
     const { words, snakes } = S2.G;
     snake2El('list').innerHTML = words.map(w => `
-        <button onclick="speakHebrew('${w.word.plain}')" class="s2-word${w.by === undefined ? '' : ' p' + w.by}${w.done ? ' done' : ''}" title="Anhören">
+        <button onclick="speakHebrew('${w.word.plain}')" class="s2-word${w.by === undefined ? '' : ' p' + w.by}${w.done ? ' done' : ''}" title="${w.word.meaning}">
             <span class="s2-mean">${w.by === undefined ? '' : '<i></i>'}${w.word.meaning}</span>
             ${w.done ? `<span class="snw-he s2-ready" dir="rtl" lang="he">✓ ${snakeWordHtml(w.word)}</span>`
                 : `<span class="s2-parts" dir="rtl" lang="he">${w.pieces.map(p => `<span class="s2-part ${p.type}${p.got ? ' got' : ''}">${p.text}</span>`).join('')}</span>`}
         </button>`).join('');
     snakes.forEach((s, k) => { snake2El('score' + k).textContent = s.score; });
-    snake2El('n').innerHTML = `<small>Wörter</small>${S2.n} / ${WORDS_2}`;
 }
 
 function snake2Over(html) {
@@ -428,7 +433,7 @@ function snake2Count(n) {
 
 /** окно над полем — по состоянию игры (одинаково на обоих экранах) */
 function snake2Show() {
-    if (S2.phase === 'wait') return snake2Over('<b class="s2-t">Wir warten auf den anderen Spieler…</b>');
+    if (S2.phase === 'wait') return snake2Over('<b class="s2-t">Wir warten auf den anderen Spieler…</b><button onclick="snake2Exit()" class="snk-exit">← Beenden</button>');
     if (S2.phase === 'count') {
         const who = NET2 === null
             ? `<p class="s2-who"><span class="p0"><i></i> Grün — die Pfeile links oder W A S D</span><span class="p1"><i></i> Lila — die Pfeile rechts oder ← ↑ ↓ →</span></p>`
@@ -437,7 +442,7 @@ function snake2Show() {
         <p>Auf dem Feld sind drei Wörter. Friss einen Teil eines freien Wortes, dann gehört es dir: Sammle es ganz, jeder Teil ist ein Punkt. Ein fremder Teil oder ein Zusammenstoß kostet einen Punkt.</p>` : ''}`);
     }
     if (S2.phase === 'pause')
-        return snake2Over(`<b class="s2-t">Pause</b><button onclick="snake2Pause()" class="snw-go">▶ Weiter</button>`);
+        return snake2Over(`<b class="s2-t">Pause</b><p>Gebaute Wörter: ${S2.n} von ${WORDS_2}</p><button onclick="snake2Pause()" class="snw-go">▶ Weiter</button><button onclick="snake2Exit()" class="snk-exit">← Beenden</button>`);
     snake2Over('');
 }
 
@@ -497,5 +502,6 @@ function snake2Final() {
         <b class="s2-t ${a === b ? '' : a > b ? 'p0' : 'p1'}">${title}</b>
         <b class="s2-sum">${a} : ${b}</b>
         <button onclick="startMiniGame('snake2')" class="snw-go">Noch einmal</button>
+        <button onclick="snake2Exit()" class="snk-exit">← Beenden</button>
         <div class="s2-words">${gameState.snakeHistory.map(h => `<div class="s2-by p${h.by}">${snakeWordCard(h, false)}</div>`).join('')}</div>`);
 }
