@@ -676,14 +676,27 @@ html.snk-on #toast-container { display: none; }
 .s2-score.p0, .s2-t.p0 { color: var(--p0); } .s2-score.p1, .s2-t.p1 { color: var(--p1); }
 .s2 .p0 > i { background: linear-gradient(135deg, #26B982, #08714C); } .s2 .p1 > i { background: linear-gradient(135deg, #A779E8, #5A2FA8); }
 .s2-score.p0 { margin-inline-start: auto; } .s2-score.p1 { margin-inline-end: auto; }
-.s2-colon { font-size: 22px; font-weight: 800; color: #7B8794; }
+.s2-count { font-size: 15px; font-weight: 800; line-height: 1.1; text-align: center; color: #5B6672; white-space: nowrap; }
+.s2-count small { display: block; font-size: 12px; font-weight: 700; }
 .s2-score.up { animation: s2-up .4s ease-out; } .s2-score.down { animation: s2-down .4s ease-out; }
 @keyframes s2-up { 40% { transform: scale(1.5); } }
 @keyframes s2-down { 25% { transform: translateX(-5px); } 60% { transform: translateX(5px); } }
 .s2-pause { min-width: 44px; min-height: 44px; border-radius: 14px; background: var(--snk-white); border: 1px solid var(--snk-line); font-weight: 800; }
-.s2 .snk-piece.got0 { border-color: var(--p0); background: #E5F6EE; } .s2 .snk-piece.got1 { border-color: var(--p1); background: #F0E9FB; }
-.s2 .snk-piece { position: relative; } .s2 .snk-piece small { white-space: nowrap; }
-.s2 .snk-piece.got0::after, .s2 .snk-piece.got1::after { content: "✓"; position: absolute; right: 6px; bottom: 4px; font-size: 14px; font-weight: 900; color: var(--p0); } .s2 .snk-piece.got1::after { color: var(--p1); }
+/* три слова над полем: значение и части; взятое змейкой — её цвета */
+.s2-list { display: grid; gap: 4px; }
+.s2-word { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; width: 100%; padding: 3px 6px 3px 10px; text-align: start;
+  background: var(--snk-white); border: 1px solid var(--snk-line); border-inline-start-width: 5px; border-radius: 12px; color: var(--snk-ink); }
+.s2-word.p0 { border-color: var(--p0); background: #E5F6EE; } .s2-word.p1 { border-color: var(--p1); background: #F0E9FB; }
+.s2-mean { min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.s2-mean i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 5px; }
+.s2-word.p0 i { background: var(--p0); } .s2-word.p1 i { background: var(--p1); }
+.s2-parts { display: flex; gap: 3px; flex: none; }
+.s2-part { min-width: 30px; height: 32px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #DAD5C8; background: #fff;
+  font-family: Arial, 'Frank Ruhl Libre', sans-serif; font-size: 19px; font-weight: 800; line-height: 1; }
+.s2-part.prefix { color: #9A6710; } .s2-part.infix { color: #3567C9; } .s2-part.suffix { color: #C04A2C; }
+.s2-part.got { opacity: .45; text-decoration: line-through; text-decoration-thickness: 2px; }
+.s2-ready.snw-he { flex: none; font-size: 24px; line-height: 1.3; }
+.s2-by { border-radius: 14px; border-inline-start: 5px solid var(--p0); } .s2-by.p1 { border-color: var(--p1); }
 .s2-over { position: absolute; inset: 0; z-index: 2; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; padding: 12px; text-align: center;
   background: #F8F6F1D9; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--snk-ink); }
 .s2-over[hidden] { display: none; }
@@ -707,9 +720,9 @@ html.snk-on #toast-container { display: none; }
   .s2-pads { display: contents; }
   .s2 .snk-pad { grid-row: 2; align-self: end; margin-bottom: 8px; grid-template-columns: repeat(3, 52px); }
   .s2 .snk-pad.p0 { grid-column: 1; } .s2 .snk-pad.p1 { grid-column: 3; }
-  .s2 .snk-task { grid-column: 1; grid-row: 2; align-self: start; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .s2 .snk-goal small { letter-spacing: 0; } .s2 .snk-goal b { font-size: 18px; overflow-wrap: anywhere; }
-  .s2 .snk-list { grid-column: 3; grid-row: 2; align-self: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s2-list { grid-column: 1; grid-row: 2; align-self: start; }
+  .s2-word { flex-wrap: wrap; gap: 2px 6px; padding: 3px 6px; }
+  .s2-mean { font-size: 13px; } .s2-part { height: 24px; min-width: 26px; font-size: 16px; } .s2-ready.snw-he { font-size: 20px; line-height: 1.2; }
 }
 @media (prefers-reduced-motion: reduce) { .s2-score.up, .s2-score.down { animation: none; } }
 /* змейки на двух экранах: крестовина одна, своя, — крупнее и посередине */

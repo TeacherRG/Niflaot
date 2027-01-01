@@ -2535,6 +2535,10 @@
   "de": "Sich waschen, Baden",
   "en": "Washing, bathing"
  },
+ "На поле — три слова. Съели часть свободного слова — оно ваше, соберите его до конца: каждая часть — очко. Чужая часть и столкновение — минус очко.": {
+  "en": "Three words are on the board. Eat a part of a free word and it is yours: collect all of it, each part is a point. A part of another word or a crash costs a point.",
+  "de": "Auf dem Feld sind drei Wörter. Friss einen Teil eines freien Wortes, dann gehört es dir: Sammle es ganz, jeder Teil ist ein Punkt. Ein fremder Teil oder ein Zusammenstoß kostet einen Punkt."
+ },
  "На современном письме корневая א часто опускается после ל.": {
   "de": "In moderner Schreibweise fällt das Wurzel-א nach ל oft weg.",
   "en": "In modern writing the root letter א is often dropped after ל."
@@ -4734,10 +4738,6 @@
  "Собери:": {
   "de": "Baue:",
   "en": "Build:"
- },
- "Соберите больше частей слова, чем соперник. Чужая часть и столкновение — минус очко.": {
-  "en": "Collect more parts of the word than your rival. A wrong part or a crash costs a point.",
-  "de": "Sammelt mehr Wortteile als der andere. Ein falscher Teil oder ein Zusammenstoß kostet einen Punkt."
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
@@ -7890,6 +7890,10 @@
  "слов корня": {
   "de": "Wörter der Wurzel",
   "en": "words of the root"
+ },
+ "слова": {
+  "en": "words",
+  "de": "Wörter"
  },
  "словоформ": {
   "de": "Wortformen",
