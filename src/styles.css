@@ -11,8 +11,8 @@ img{max-width:100%}
 
 /* Layout: porcelain page, one reading column framed like a bound sefer — gold double-rule hero, riddle "folios", indigo colophon with credits and donation */
 :root{
-  --paper:#F4F5F8; --surface:#FFFFFF; --ink:#141A33; --ink-2:#232B4D; --muted:#5D6482; --line:#E3E5EE;
-  --gold:#A47C2F; --gold-2:#D8B565; --gold-soft:#F7F0E1; --gold-line:#E7D6AE;
+  --paper:#F4F5F8; --surface:#FFFFFF; --ink:#141A33; --ink-2:#232B4D; --muted:#5D6482; --line:#D0D5E4;
+  --gold:#A47C2F; --gold-2:#D8B565; --gold-soft:#F7F0E1; --gold-line:#DCC68F;
   --fire:#B4461B; --fire-soft:#FBEDE4; --tchelet:#2B4F95; --tchelet-soft:#EAF0FA;
   --ok:#2A7448; --ok-soft:#E5F3EA; --bad:#AE2A21; --bad-soft:#FBE8E6;
   /* dark blocks (buttons, «Гематрия дня», the score) — dark in both themes; text on gold buttons */
@@ -22,13 +22,17 @@ img{max-width:100%}
   /* the bars on top and at the bottom: the page colour, a little transparent */
   --glass:rgba(244,245,248,.88); --glass-2:rgba(255,255,255,.96);
   /* the children's home (warm) and the adults' home (plain) */
-  --warm:#FBF7EF; --warm-soft:#F3ECDD; --warm-line:#EDE3CC; --warm-ink:#4A3510; --warm-text:#85631F; --cover:#2A2F4A;
-  --plain:#FFFFFF; --line-soft:#ECEEF4; --ring:#B9BFD2; --ink-3:#3D4466; --muted-2:#8A90A8; --tchelet-bg:#F2F5FB; --tchelet-line:#DDE4F1;
+  --warm:#FBF7EF; --warm-soft:#F3ECDD; --warm-line:#E0D1AE; --warm-ink:#4A3510; --warm-text:#85631F; --cover:#2A2F4A;
+  --plain:#FFFFFF; --line-soft:#ECEEF4; --ring:#B9BFD2; --ink-3:#3D4466; --muted-2:#8A90A8; --tchelet-bg:#F2F5FB; --tchelet-line:#C3CEE5;
   --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --f-he:"Frank Ruhl Libre","Times New Roman",serif;
   --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --shadow:0 1px 2px rgba(20,26,51,.04),0 8px 28px -12px rgba(20,26,51,.14);
+  --shadow:0 1px 2px rgba(20,26,51,.06),0 8px 28px -12px rgba(20,26,51,.18);
+  /* a card or a tile: --card — its fill, --card-line — its edge, --card-shadow — its shadow. --plain and --paper are PAGE
+     backgrounds: with «Сепия», «Белый», «Кремовый» or the dark theme a card painted with them merges with the page
+     (owner, 01.01.2027, «плитки визуально не выделены»). Checked by npm run check:design in every look. */
+  --card:var(--surface); --card-line:var(--line); --card-shadow:0 1px 2px rgba(20,26,51,.07),0 5px 14px -6px rgba(20,26,51,.18);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -997,7 +1001,7 @@ p.calc .he{font-family:var(--f-he);font-size:1.2em;font-weight:700;color:var(--i
 @media (max-width:640px){.rq-seg.cols{column-gap:12px}.rq-seg.cols>.rq-tr{padding-inline-end:12px;margin-inline-end:-12px}.read-quote{padding:8px 10px}.read-les{padding:12px 10px 14px}}
 @media (max-width:420px){.rq-seg.cols>.rq-he{font-size:17px;line-height:1.6}.rq-seg.cols>.rq-tr{font-size:14px;line-height:1.5}}
 .rq-fix{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
-.read-calcs{margin:6px 24px 14px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.read-calcs{background:var(--card);margin:6px 24px 14px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 .read-calcs summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .read-calcs .eqs{margin-top:10px;display:grid;gap:6px}
 .read-calcs .steps{margin-top:8px}
@@ -1642,7 +1646,7 @@ a.tk-step:hover{background:var(--tchelet-soft)}
 .tk-words-bar{display:block;height:8px;border-radius:99px;background:var(--tchelet-soft);overflow:hidden}
 .tk-words-bar span{display:block;height:100%;border-radius:99px;background:var(--tchelet-deep);transition:width .3s}
 .tk-words-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.tk-words-list li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"he tr" "meta meta" "ex ex" "btn btn";align-items:center;gap:4px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.tk-words-list li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"he tr" "meta meta" "ex ex" "btn btn";align-items:center;gap:4px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .tk-words-list li.on{border-color:var(--ok);background:var(--ok-soft)}
 .tk-w-he{grid-area:he;font-family:var(--f-he);font-size:26px;line-height:1.3}
 .tk-w-tr{grid-area:tr;font-size:15px;font-weight:600}
@@ -2182,7 +2186,7 @@ p.ln-hint .he{font-family:var(--f-he);font-size:18px;color:var(--ink)}
 .qz-text{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font-size:17px;font-weight:600;line-height:1.4}
 .qz-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-size:13px}
 .qz-opts{display:grid;gap:8px}
-.qz-opt{text-align:start;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15.5px;line-height:1.4;transition:border-color .15s,background .15s}
+.qz-opt{text-align:start;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15.5px;line-height:1.4;transition:border-color .15s,background .15s}
 .qz-opt:hover:not(:disabled){border-color:var(--gold);background:var(--gold-soft)}
 .qz-opt:disabled{cursor:default;opacity:.65}
 .qz-opt.ok{opacity:1;border-color:var(--ok);background:var(--ok-soft);font-weight:600}
@@ -2372,7 +2376,7 @@ h2.mode-q{margin-top:22px}
 .sw-light-auto{background:linear-gradient(135deg,#FBF7EF 50%,#F4F5F8 50%)}.sw-light-white{background:#fff}.sw-light-cream{background:#FBF7EF}.sw-light-sepia{background:#F1E7D2}
 .sw-dark-auto{background:#0E1222}.sw-dark-black{background:#000}
 .acc-look-note{margin:0;font-size:13px;color:var(--muted)}
-.bp-all{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.bp-all{background:var(--card);margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 .bp-all>summary{cursor:pointer;font-weight:600;color:var(--tchelet)}
 .bp-all[open]>summary{margin-bottom:8px}
 .hs-about{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--tchelet);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -2582,7 +2586,7 @@ body:has(.a-home){background:var(--plain)}
 .a-zip{background:linear-gradient(150deg,var(--ok-deep),var(--tchelet-deep))}
 .a-zip-s{font-size:13px;font-weight:600;opacity:.92;margin-top:2px}
 /* «Гематрии»: the lessons' equalities running slowly upwards in a closed loop (GematriaTicker in Catalog.tsx) */
-.a-tick{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 20px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--line-soft);box-shadow:var(--shadow)}
+.a-tick{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:16px 20px 8px;border-radius:16px;background:var(--surface);border:1px solid var(--card-line);box-shadow:var(--shadow)}
 .a-tick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line-soft)}
 .a-tick h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.15}
 .a-tick-pause{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:12px;cursor:pointer}
@@ -2647,7 +2651,7 @@ html:has(.a-home) .colophon{flex:none;margin-top:0}
    reader chose instead of each page's own (light: white, cream, sepia; dark: black); html[data-size] — larger text */
 @media screen{
   html[data-theme="dark"]{
-    --paper:#0E1222; --surface:#171C30; --ink:#E7E9F2; --ink-2:#C9CEE0; --muted:#A3AAC4; --line:#2B3250;
+    --paper:#0E1222; --surface:#1A2038; --ink:#E7E9F2; --ink-2:#C9CEE0; --muted:#A3AAC4; --line:#3D476F;
     --gold:#D9B66A; --gold-2:#E4C47E; --gold-soft:#2A2416; --gold-line:#4D4126;
     --fire:#F0936B; --fire-soft:#3A2218; --tchelet:#86A5EC; --tchelet-soft:#1C2744;
     --ok:#6BCB94; --ok-soft:#15301F; --bad:#F2867D; --bad-soft:#3A1C1A;
@@ -2656,15 +2660,16 @@ html:has(.a-home) .colophon{flex:none;margin-top:0}
     --warm:#15130F; --warm-soft:#29231A; --warm-line:#3A3324; --warm-ink:#EBD9B4; --warm-text:#D9B66A; --cover:#262E4F;
     --plain:#0E1222; --line-soft:#232A45; --ring:#5A6283; --ink-3:#C9CEE0; --muted-2:#9AA1BD; --tchelet-bg:#1A2340; --tchelet-line:#2C3A63;
     --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 28px -12px rgba(0,0,0,.7);
+    --card-shadow:0 1px 2px rgba(0,0,0,.4),0 5px 14px -6px rgba(0,0,0,.6);
     color-scheme:dark;
   }
   html[data-theme="dark"] body{background-image:none}
   /* pictures and paper-like things stay as they are; a little softer on a dark page */
   html[data-theme="dark"] img:not(.k-cover){filter:brightness(.92)}
-  html[data-bg="white"]{--paper:#FFFFFF;--warm:#FFFFFF;--plain:#FFFFFF;--glass:rgba(255,255,255,.9)}
-  html[data-bg="cream"]{--paper:#FBF7EF;--warm:#FBF7EF;--plain:#FBF7EF;--glass:rgba(251,247,239,.9)}
-  html[data-bg="sepia"]{--paper:#F1E7D2;--surface:#FBF5E8;--warm:#F1E7D2;--plain:#F1E7D2;--line:#E2D5BA;--line-soft:#E6DAC2;--glass:rgba(241,231,210,.9);--glass-2:rgba(251,245,232,.96)}
-  html[data-theme="dark"][data-bg="black"]{--paper:#000;--surface:#10131F;--warm:#000;--plain:#000;--line:#232838;--line-soft:#1A1E2C;--glass:rgba(0,0,0,.9);--glass-2:rgba(16,19,31,.96)}
+  html[data-bg="white"]{--line:#CDD3E2;--paper:#FFFFFF;--warm:#FFFFFF;--plain:#FFFFFF;--glass:rgba(255,255,255,.9)}
+  html[data-bg="cream"]{--line:#E0D2B4;--line-soft:#EDE3CC;--paper:#FBF7EF;--warm:#FBF7EF;--plain:#FBF7EF;--glass:rgba(251,247,239,.9)}
+  html[data-bg="sepia"]{--paper:#F1E7D2;--surface:#FFFBF3;--warm:#F1E7D2;--plain:#F1E7D2;--line:#D3C199;--line-soft:#E3D5B8;--gold-soft:#FBF0D6;--gold-line:#D2B878;--tchelet-bg:#F8F6F0;--tchelet-line:#C3C8D0;--card-shadow:0 1px 2px rgba(74,53,16,.10),0 5px 14px -6px rgba(74,53,16,.28);--shadow:0 1px 2px rgba(74,53,16,.08),0 8px 28px -12px rgba(74,53,16,.26);--glass:rgba(241,231,210,.9);--glass-2:rgba(251,245,232,.96)}
+  html[data-theme="dark"][data-bg="black"]{--paper:#000;--surface:#161A29;--warm:#000;--plain:#000;--line:#373E57;--line-soft:#1A1E2C;--glass:rgba(0,0,0,.9);--glass-2:rgba(16,19,31,.96)}
   html[data-bg] body{background-image:none}
   /* larger text: the whole page grows (the layout is in px), the phone layout still fits from 300 px */
   html[data-size="2"] body{zoom:1.1}
@@ -3436,7 +3441,7 @@ html[dir=rtl] .sd-song{direction:rtl}
 .free-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2)}
 .free-badges{display:inline-block;margin:12px 0 4px;padding:6px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok-deep);font-size:13px;font-weight:700}
 .free-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.free-card{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--line-soft);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.free-card{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--card-line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
 .free-card:hover{border-color:var(--tchelet-line)}
 .free-card b{font-size:17px;padding-inline-end:70px}
 .free-card span:not(.free-he){font-size:14.5px;line-height:1.5;color:var(--ink-2)}
@@ -4655,7 +4660,7 @@ html.rm-focus .rm-book .rm-slides{scroll-margin-top:0}
 @media (prefers-reduced-motion:reduce){.sd-minyan-arrow::before{transition:none}}
 
 /* «Святой язык» → «Чтение»: какое произношение учит курс и чем оно отличается от ашкеназского в Теґилим и сидуре */
-.ln-pron{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper,transparent)}
+.ln-pron{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .ln-pron summary{cursor:pointer;font-weight:700}
 .ln-pron p{margin:8px 0}
 .ln-pron table{border-collapse:collapse;width:100%;max-width:520px;font-size:15px}
@@ -5389,7 +5394,7 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-preview{touch-action:pan-y}
 .ml-pr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .ml-pr-ref{font-weight:600;color:var(--muted)}
-.ml-pr-arrow{min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--plain,#fff);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
+.ml-pr-arrow{min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
 .ml-pr-arrow:disabled{opacity:.35;cursor:default}
 .ml-pr-done{border-color:var(--ok,#2e7d32);color:var(--ok,#2e7d32)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}
@@ -6002,7 +6007,7 @@ html.tabbed .sec-bar{bottom:calc(72px + var(--sab, 0px))}
 .cm-hero span{font-size:15px;color:var(--muted);margin-top:4px}
 .cm-tiles:has(> :nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm-tiles:not(:has(> :nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
-.mode-my{margin:20px 0 0;padding:14px 16px;border:1px solid var(--line-soft);border-radius:16px;background:var(--surface);text-align:center}
+.mode-my{margin:20px 0 0;padding:14px 16px;border:1px solid var(--card-line);border-radius:16px;background:var(--surface);text-align:center}
 .mode-my h2{margin:0 0 4px;font:700 17px/1.25 var(--f-display);color:var(--ink)}
 .mode-my p{margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--muted)}
 .mode-my .btn{min-height:44px}
@@ -6698,7 +6703,7 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
 .ml-card-state{overflow-wrap:anywhere;min-width:0}
 /* «Мои цепочки» — список своих цепочек семьи */
 .ch-my-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}
-.ch-my-item{border:1px solid var(--line-soft,#e7e0d0);border-radius:14px;padding:12px 14px;background:var(--plain,#fff);min-width:0}
+.ch-my-item{border:1px solid var(--card-line);border-radius:14px;padding:12px 14px;box-shadow:var(--card-shadow);background:var(--card);min-width:0}
 .ch-my-play{display:block;color:inherit;text-decoration:none;min-width:0}
 .ch-my-play b{display:block;font-size:17px}
 .ch-my-play span{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
@@ -6717,8 +6722,8 @@ html.tabbed .page-listen{bottom:calc(72px + var(--sab, 0px))}
   --dg-paper: color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff));
   --dg-ink: var(--tchelet-deep);
   --dg-card: var(--plain, #fff);
-  --dg-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .09);
-  --dg-shadow-s: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06);
+  --dg-shadow: 0 0 0 1px var(--card-line), 0 10px 28px -8px rgb(20 26 51 / .2);
+  --dg-shadow-s: 0 0 0 1px var(--card-line), var(--card-shadow);
 }
 html:not([data-bg]):has(:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, .ch-play)) body { background: linear-gradient(180deg, color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff)), var(--plain, #fff) 75%); }
 
@@ -6776,8 +6781,8 @@ html:not([data-bg]):has(:is(.wd-play, .grp-play, .wl-play, .zip-play, .ml-play, 
 .memo-g {
   --dg-ink: var(--tchelet-deep);
   --dg-card: var(--plain, #fff);
-  --dg-shadow: 0 1px 2px rgb(20 26 51 / .07), 0 10px 28px rgb(20 26 51 / .09);
-  --dg-shadow-s: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06);
+  --dg-shadow: 0 0 0 1px var(--card-line), 0 10px 28px -8px rgb(20 26 51 / .2);
+  --dg-shadow-s: 0 0 0 1px var(--card-line), var(--card-shadow);
 }
 html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff)), var(--plain, #fff) 75%); }
 .memo-g .memo-page-head h1 { color: var(--dg-ink); }
@@ -6802,7 +6807,7 @@ html:not([data-bg]):has(.memo-g) body { background: linear-gradient(180deg, colo
 }
 
 /* «← Все игры» над названием игры (владелец, 22.12.2026) и 🎲 в шапке одноэкранной игры */
-.all-games{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:10px 0 0;padding:6px 14px;border-radius:999px;background:var(--plain,#fff);color:var(--tchelet-deep);font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 1px 2px rgb(20 26 51 / .06),0 4px 12px rgb(20 26 51 / .06);position:relative}
+.all-games{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:10px 0 0;padding:6px 14px;border-radius:999px;background:var(--card);color:var(--tchelet);font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 0 0 1px var(--card-line),var(--card-shadow);position:relative}
 .all-games::before{content:'';position:absolute;inset:-4px 0}
 .all-games:hover{color:var(--tchelet)}
 .all-games + h1, .all-games + .memo-page-head, .all-games + header{margin-top:6px}

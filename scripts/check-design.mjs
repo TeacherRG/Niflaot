@@ -69,6 +69,9 @@ const ROUTES = [
   ['#/account', 'adults', {}],
   // «Кто быстрее»: выбор игры и половины экрана
   ['#/race', 'adults', {}],
+  ['#/duel', 'adults', {}],
+  ['#/count', 'adults', {}],
+  ['#/chain', 'adults', {}],
   ['#/race/pics', 'adults', {}],
   ['#/race/pics/local', 'adults', {}],
   ['#/race/ladder/local', 'kids', {}],
@@ -92,6 +95,47 @@ const ROUTES = [
 const WIDTHS = [360, 375, 390, 412, 430];
 /** buttons that sit inside a line of text or on a keyboard: 44 px would cover the neighbours — the codex allows 32 */
 const INLINE = '.tk-beacon, .wd-key';
+/** the looks of the account («Вид», src/core/look.ts): a tile painted with the page's own colour disappears in some of them */
+const LOOKS = [['как задумано', '', ''], ['белый', '', 'white'], ['кремовый', '', 'cream'], ['сепия', '', 'sepia'], ['тёмная', 'dark', ''], ['чёрный', 'dark', 'black']];
+/** in the page: links, buttons and folds that look like tiles but merge with what is behind them */
+const merged = async ([name, theme, bg]) => {
+  const html = document.documentElement;
+  const set = (k, v) => (v ? html.setAttribute(k, v) : html.removeAttribute(k));
+  set('data-theme', theme);
+  set('data-bg', bg);
+  await new Promise((r) => setTimeout(r, 300)); // the colours change with a transition
+  const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
+  const lum = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // the solid colour seen at an element; a gradient or a picture on the way — null, not judged
+  const seen = (el) => {
+    const layers = [];
+    for (let e = el; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.backgroundImage !== 'none' && e !== document.body) return null;
+      const c = rgba(s.backgroundColor);
+      if (c[3]) layers.push(c);
+      if (c[3] === 255) break;
+    }
+    return layers.reverse().reduce((o, c) => o.map((v, i) => v + (c[i] - v) * (c[3] / 255)), [255, 255, 255]);
+  };
+  const out = new Set();
+  for (const el of (document.querySelector('.wrap') || document.querySelector('main') || document.body).querySelectorAll('a, button, details')) {
+    const b = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    if (b.width < 90 || b.height < 44 || s.visibility === 'hidden' || parseFloat(s.borderTopLeftRadius) < 8 || el.closest('nav, .seg, .tk-mode, [inert]')) continue;
+    const ring = s.boxShadow.match(/^((?:rgba?|color)\([^)]*\)) 0px 0px 0px [1-9]/)?.[1];
+    const edge = parseFloat(s.borderTopWidth) ? s.borderTopColor : ring;
+    const shadow = s.boxShadow !== 'none';
+    if (!edge && !shadow) continue; // not a tile
+    const [me, back] = [seen(el), seen(el.parentElement)];
+    if (!me || !back || ratio(me, back) >= 1.04) continue;
+    const line = edge ? ratio(rgba(edge), back) : 1;
+    if (line < (shadow ? 1.2 : 1.3)) out.add(`плитка сливается с фоном (${name}): «${(el.getAttribute('aria-label') || el.textContent || el.className).replace(/\s+/g, ' ').trim().slice(0, 40)}»`);
+  }
+  return [...out];
+};
 const only = process.argv.slice(2);
 // a route that is not in ROUTES is checked as it is: `#/neviim` (adults) or `#/neviim@kids`
 const routes = only.length
@@ -164,6 +208,10 @@ for (const [route, mode, extra] of routes) {
       }
       return out;
     }, INLINE);
+    // a tile stands out from the page in every look (owner, 01.01.2027): by its fill, its edge or its shadow
+    if (w === 390) for (const [name, theme, bg] of LOOKS) {
+      r.push(...(await page.evaluate(merged, [name, theme, bg])));
+    }
     for (const e of errors) r.push('ошибка JS: ' + e);
     for (const x of r) found.push([tag, w, x]);
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${route.replace(/\W+/g, '_')}-${mode}-${extra['niflaot:library-tab'] ?? ''}-${w}.png`, fullPage: true });
