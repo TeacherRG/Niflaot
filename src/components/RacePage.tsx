@@ -17,6 +17,7 @@ import { createRace, raceOnline } from '../core/liveRace';
 import { press, type Side } from '../core/raceKeys';
 import { Board, Countdown, GAMES, Half, Learn, ReadyGate, WordLine, makeTask, useRaceBase, warmPics, type Task } from './RaceBoards';
 import { RaceOnline } from './RaceOnline';
+import { TilePicker } from './TilePicker';
 import './duelPage.css';
 import './racePage.css';
 
@@ -141,23 +142,22 @@ function Choose({ game }: { game: RoomGame }) {
           </div>
         )}
         {game === 'melt' && (
-          <label className="rc-verse">
-            {t('race.verse')}
-            <select
+          <div className="rc-verse">
+            <TilePicker
+              label={t('race.verse')}
+              icon="🫧"
+              title={RACE_VERSES.find((v) => v.id === verse)?.title[lang] ?? t('race.verseAny')}
+              groups={[
+                { id: 'any', tiles: [{ id: '', title: t('race.verseAny'), icon: '🎲' }] },
+                { id: 'verses', tiles: RACE_VERSES.map((v) => ({ id: v.id, title: v.title[lang], he: `${v.words.slice(0, 3).join(' ')}…` })) },
+              ]}
               value={verse}
-              onChange={(e) => {
-                setVerse(e.target.value);
-                saveRaceSet({ verse: e.target.value });
+              onPick={(id) => {
+                setVerse(id);
+                saveRaceSet({ verse: id });
               }}
-            >
-              <option value="">{t('race.verseAny')}</option>
-              {RACE_VERSES.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.title[lang]} · {v.words.slice(0, 3).join(' ')}…
-                </option>
-              ))}
-            </select>
-          </label>
+            />
+          </div>
         )}
         <a className="btn ghost" href={game === 'snake' ? '#/lashon/snake2' : `#/race/${game}/local`}>
           {t('race.localGo')}

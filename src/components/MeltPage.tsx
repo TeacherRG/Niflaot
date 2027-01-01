@@ -13,6 +13,7 @@ import { celebrate, feedback } from '../core/fx';
 import { MemorySettings as Settings } from './MemorySettings';
 import { FocusGame } from '../core/gameFocus';
 import { Sheet } from './ui';
+import { TilePicker } from './TilePicker';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
@@ -336,17 +337,14 @@ function TextsBox({ store }: { store: MeltStore }) {
       <h2>{t('ml.textsH')}</h2>
       <p className="ml-pr-lead">{t('ml.textsS', { n: MELT_TEXTS.length })}{learnedTexts > 0 && <> · <Learned>{t('ch.got', { n: learnedTexts })}</Learned></>}</p>
       <div className="ml-pick">
-        <label>
-          {t('ml.textPick')}{' '}
-          <select value={i} onChange={(e) => setI(Number(e.target.value))}>
-            {MELT_TEXTS.map((y, k) => (
-              <option key={y.id} value={k}>
-                {doneOf(y) === y.units.length ? '🏆 ' : ''}
-                {y.title[lang]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <TilePicker
+          label={t('ml.textPick').replace(/:$/, '')}
+          icon="🫧"
+          title={x.title[lang]}
+          groups={[{ id: 'texts', tiles: MELT_TEXTS.map((y, k) => ({ id: String(k), title: y.title[lang], he: `${y.units[0].he.split(' ').slice(0, 3).join(' ')}…`, badge: doneOf(y) === y.units.length ? '🏆' : undefined })) }]}
+          value={String(i)}
+          onPick={(id) => setI(Number(id))}
+        />
       </div>
       <div
         className="ml-pr-preview"
@@ -455,36 +453,22 @@ function BookBox({ book, store, setStore }: { book: 'pr' | 'ps'; store: MeltStor
       </h2>
       <p className="ml-pr-lead">{t(b.p)}</p>
       <div className="ml-pick">
-        <label>
-          {t('ml.psPick')}{' '}
-          <select
-            value={c}
-            onChange={(e) => {
-              setC(Number(e.target.value));
-            }}
-          >
-            {b.verses.map((_, i) => (
-              <option key={i} value={i + 1}>
-                {i + 1}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t('ml.prPickV')}{' '}
-          <select
-            value={verse}
-            onChange={(e) => {
-              setV(Number(e.target.value));
-            }}
-          >
-            {[...Array(max).keys()].map((i) => (
-              <option key={i} value={i + 1}>
-                {i + 1}
-              </option>
-            ))}
-          </select>
-        </label>
+        <TilePicker
+          small
+          label={t('ml.psPick')}
+          title={c}
+          groups={[{ id: 'n', dense: true, tiles: Array.from({ length: b.verses.length }, (_, k) => ({ id: String(k + 1), title: String(k + 1) })) }]}
+          value={String(c)}
+          onPick={(id) => setC(Number(id))}
+        />
+        <TilePicker
+          small
+          label={t('ml.prPickV')}
+          title={verse}
+          groups={[{ id: 'n', dense: true, tiles: Array.from({ length: max }, (_, k) => ({ id: String(k + 1), title: String(k + 1) })) }]}
+          value={String(verse)}
+          onPick={(id) => setV(Number(id))}
+        />
       </div>
       {failed ? (
         <p className="zip-how">{t('ml.notFound')}</p>

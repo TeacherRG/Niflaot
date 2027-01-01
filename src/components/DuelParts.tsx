@@ -9,6 +9,10 @@ import { setSound, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
 import type { DeckInfo, DeckKind, TorahLevel } from '../core/quizDecks';
 import { Sheet } from './ui';
+import { TilePicker, type PickTile } from './TilePicker';
+import { PARSHIOT } from '../lessons/parshiot';
+import { PARSHA_START } from '../core/torahPlace';
+import { chainList } from '../core/chainLists';
 import { HebrewRuns } from './Hebrew';
 import { REACTIONS } from '../core/duel';
 
@@ -45,7 +49,12 @@ export function torahChapters(decks: DeckInfo[], lang: string): { parsha: string
     decks: ds.sort((x, y) => order.indexOf(x.level!) - order.indexOf(y.level!)),
   }));
 }
-/** «Правда или ложь»: the theme — one dropdown (owner, 16.12.2026); under a portion of the Torah — its levels (01.01.2027) */
+/** the name of a portion in Hebrew — on its tile */
+const PARSHA_HE = new Map(Object.values(PARSHA_START).flat().map(([id], k) => [id, chainList('parshiot')!.parts.flatMap((p) => p.items)[k]?.[0]]));
+export const parshaHe = (id: string): string | undefined => PARSHA_HE.get(id) ?? (PARSHIOT as Record<string, { he: string } | undefined>)[id]?.he;
+const WORDS_ICON: Record<string, string> = { 'words-1': '🌱', 'words-2': '🌿', 'words-3': '🌳' };
+export const deckIcon = (d: DeckInfo) => WORDS_ICON[d.id] ?? THEME_ICON[d.kind];
+/** «Правда или ложь»: the theme — a window with tiles (owner, 01.01.2027): theme → portion or deck; under a portion of the Torah — its levels */
 export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: string; onPick: (id: string) => void }) {
   const { t, ui } = useI18n();
   const lang = deckLang(ui);
@@ -57,25 +66,26 @@ export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: str
     // the same level in another portion, if it has one
     onPick(c ? (c.decks.find((d) => d.level === now?.level) ?? c.decks[0]).id : v);
   };
+  const name = (d: DeckInfo) => shortTitle(d.title[lang as 'ru'] ?? d.title.en);
+  const tiles: PickTile[] = DECK_KINDS.flatMap((k): PickTile[] => {
+    const of = sortDecks(decks, k);
+    if (!of.length) return [];
+    const head = { title: t(`lq.group.${k}`), sub: t(`duel.th.${k}`), icon: THEME_ICON[k] };
+    if (k === 'torah' && chapters.length)
+      return [{ id: 'th:torah', ...head, next: [{ id: 'torah', tiles: chapters.map((c) => ({ id: `parsha:${c.parsha}`, title: c.name, he: parshaHe(c.parsha) })) }] }];
+    return of.length === 1 ? [{ id: of[0].id, ...head }] : [{ id: `th:${k}`, ...head, next: [{ id: k, tiles: of.map((d) => ({ id: d.id, title: name(d), icon: k === 'words' ? deckIcon(d) : undefined })) }] }];
+  });
   return (
     <>
-      <label className="duel-pick">
-        <span className="duel-pick-i" aria-hidden="true">{now ? THEME_ICON[now.kind] : ''}</span>
-        <select value={now?.parsha ? `parsha:${now.parsha}` : deck} onChange={(e) => choose(e.target.value)} aria-label={t('duel.theme')}>
-          {DECK_KINDS.map((k) => ({ k, of: k === 'torah' ? [] : sortDecks(decks, k) })).map(({ k, of }) =>
-            k === 'torah' && chapters.length ? (
-              <optgroup key={k} label={t('lq.group.torah')}>
-                {chapters.map((c) => <option key={c.parsha} value={`parsha:${c.parsha}`}>{c.name}</option>)}
-              </optgroup>
-            ) : of.length ? (
-              <optgroup key={k} label={t(`lq.group.${k}`)}>
-                {of.map((d) => <option key={d.id} value={d.id}>{shortTitle(d.title[lang as 'ru'] ?? d.title.en)}</option>)}
-              </optgroup>
-            ) : null,
-          )}
-        </select>
-        <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-      </label>
+      <TilePicker
+        label={now ? t(`lq.group.${now.kind}`) : t('duel.theme')}
+        heading={t('duel.theme')}
+        title={now ? (chapters.find((c) => c.parsha === now.parsha)?.name ?? name(now)) : '…'}
+        icon={now && THEME_ICON[now.kind]}
+        groups={[{ id: 'themes', tiles }]}
+        value={now?.parsha ? `parsha:${now.parsha}` : deck}
+        onPick={choose}
+      />
       {levels.length > 0 && (
         <div className="duel-levels" role="group" aria-label={t('lq.level')}>
           {levels.map((d) => (
