@@ -1,5 +1,5 @@
 /* Окно выбора с плитками — src/components/TilePicker.tsx (владелец, 01.01.2027) */
-.tp-open { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 1.5px solid var(--tchelet-deep); border-radius: 16px; background: var(--plain, #fff); color: inherit; font: inherit; text-align: start; cursor: pointer; transition: box-shadow .15s, transform .12s; }
+.tp-open { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 1.5px solid var(--tchelet-deep); border-radius: 16px; background: var(--card); color: inherit; font: inherit; text-align: start; cursor: pointer; transition: box-shadow .15s, transform .12s; }
 .tp-open:hover { box-shadow: 0 6px 18px rgb(20 26 51 / .1); }
 .tp-open:active { transform: scale(.985); }
 .tp-open:focus-visible, .tp-tile:focus-visible, .tp-back:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -22,7 +22,7 @@
 .tp-group h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
 .tp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
 .tp-grid > li { display: grid; }
-.tp-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 84px; padding: 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--plain, #fff); color: inherit; font: inherit; text-align: start; line-height: 1.25; cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .12s; }
+.tp-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 84px; padding: 12px; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 16px; background: var(--card); color: inherit; font: inherit; text-align: start; line-height: 1.25; cursor: pointer; overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .12s; }
 .tp-tile:hover:not(:disabled) { border-color: var(--tchelet-deep); box-shadow: 0 6px 18px rgb(20 26 51 / .1); }
 .tp-tile:active:not(:disabled) { transform: scale(.97); }
 .tp-tile.on { border-color: var(--tchelet-deep); background: var(--tchelet-soft); box-shadow: inset 0 0 0 1px var(--tchelet-deep); }
