@@ -1,7 +1,7 @@
 /**
  * «Слово — картинка» (`#/pics`): the most frequent words of the Prophets and Writings that can be drawn — four pictures and a word
  * in Hebrew, tap the right picture (or the other way: a picture and four words). The pictures — public/lashon/pics/<Strong>.webp
- * (flat linocut style, 512×512; the prompt and the list of all 50 words — docs/PIC-WORDS.md); a word is in the game only if its
+ * (flat linocut style, 512×512; the prompt and the list — docs/PIC-WORDS.md; 44 of them are drawn by code — scripts/pic-words-draw.mjs); a word is in the game only if its
  * picture is in PIC_WORDS. The answers go into «Святой язык — уроки» and «Мои слова», as in «Слова Торы».
  */
 import { root } from './tanakh';
@@ -16,26 +16,60 @@ export const PIC_WORDS = [
   '702', '3627', '639', '5795', '4264', '6780', '8384', '5175', '738', '6083',
   '3123', '1709', '7134', '591', '1503', '3394', '3556', '1653', '5929', '6975',
   '4294', '875', '4196', '4609',
+  // drawn by code — scripts/pic-words-draw.mjs
+  '3899', '7651', '4057', '517', '241', '8337', '1242', '6235', '168', '3678',
+  '5483', '2346', '2205', '5104', '3196', '8121', '7393', '899', '3671', '5178',
+  '8083', '8081', '1817', '7892', '6529', '3754', '7198', '352', '269', '7782',
+  '730', '6697', '1270', '7676', '4043', '3206', '6153', '2543', '7979', '4026',
+  '8127', '3658', '5775', '1706',
 ];
 
 /**
- * Pictures that are easy to mix up are never shown together in one question: man / father / son / kohen / woman / daughter / «voice» (one bearded man on all
- * of them), face / head / eye, sky / day / night / moon / star / rain, water / sea / boat / vessel, land / field, silver / gold,
- * the numbers (pomegranates), tree / fig tree / stump, sprouts / leaf, fire / altar (fire on stones), staff / youth (with a staff).
+ * Pictures that are easy to mix up are never shown together in one question: people, parts of the face,
+ * the sky and the time of day, water and vessels, metals, the numbers (pomegranates), trees, walls and houses, hoofed animals…
  * A word may be in more than one group.
  */
 export const PIC_GROUPS: string[][] = [
-  ['1121', '1', '376', '3548', '251', '5288', '1323', '802', '6963'],
-  ['6440', '7218', '5869', '6310', '639'],
-  ['3117', '8064', '3915', '3394', '3556', '1653'],
-  ['4325', '3220', '591', '3627'],
+  // people
+  ['1121', '1', '376', '3548', '251', '5288', '1323', '802', '6963', '517', '269', '3206', '2205', '5650', '5971', '4428'],
+  ['7892', '3206', '1121', '1', '251', '5288', '6963', '269'],
+  ['7892', '3658', '6963'],
+  ['4428', '3678'],
+  // the face
+  ['6440', '7218', '5869', '6310', '639', '241'],
+  ['6310', '8127'],
+  // the sky and the time of day
+  ['3117', '8064', '3915', '3394', '3556', '1653', '8121', '1242', '6153'],
+  ['3117', '8121', '4057', '1242'],
+  // water, vessels, drink
+  ['4325', '3220', '591', '3627', '5104'],
+  ['5104', '1870', '776'],
+  ['3627', '3196', '8081', '5178', '1706', '4325', '5650', '875'],
   ['776', '7704'],
-  ['3701', '2091'],
-  ['259', '8147', '7969', '702', '2568', '7651'],
-  ['6086', '8384', '1503'],
-  ['6780', '5929', '7704'],
-  ['784', '4196'],
-  ['4294', '5288'],
+  // metals
+  ['3701', '2091', '5178', '1270'],
+  ['1270', '1503', '2719'],
+  ['4043', '2091', '5178'],
+  // numbers
+  ['259', '8147', '7969', '702', '2568', '7651', '8337', '6235', '8083'],
+  // plants
+  ['6086', '8384', '1503', '730', '6529', '8081'],
+  ['6780', '5929', '7704', '3754'],
+  ['6025', '3754', '3196', '6529'],
+  // stones, walls, houses
+  ['2022', '6697', '68'],
+  ['2346', '8179', '5892', '4026', '1004', '1817'],
+  ['4264', '168'],
+  ['4196', '4609', '3678'],
+  // animals
+  ['1241', '6629', '352', '5795', '5483', '2543', '7393', '1419', '5288'],
+  ['352', '7782'],
+  ['3123', '5775', '3671', '1242'],
+  // bread, light, fire
+  ['3899', '7676'],
+  ['784', '4196', '7676'],
+  ['7676', '7979'],
+  ['4294', '5288', '2205'],
 ];
 
 export const picSrc = (id: string) => `${root()}lashon/pics/${id}.webp`;
