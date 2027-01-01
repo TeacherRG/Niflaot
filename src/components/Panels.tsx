@@ -392,7 +392,7 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/race', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
+          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/race', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/tribe-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
@@ -404,6 +404,7 @@ export function Panels() {
               {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
               {link('#/groups', num('ד', true), t('grp.title'), t('grp.menuSub'))}
               {link('#/book-groups', num('ס', true), t('bg.title'), t('bg.menuSub'))}
+              {link('#/tribe-groups', num('י״ב', true), t('tg.title'), t('tg.menuSub'))}
               {link('#/ladder', num('ג', true), t('wl.title'), t('wl.menuSub'))}
               {link('#/melt', num('פ', true), t('ml.title'), t('ml.menuSub'))}
               {/* «Профессиональная притча» — только среди игр, не в «Хасидуте» (владелец, 24.12.2026: «не надо смешивать»); как плитка «Игр» — взрослым и пока по-русски */}

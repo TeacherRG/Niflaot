@@ -79,6 +79,8 @@ const ROUTES = [
   // «Четвёрки»: книги — второй вид той же игры (переключатель «Слова · Книги»)
   ['#/book-groups', 'adults', {}],
   ['#/book-groups', 'kids', {}],
+  ['#/tribe-groups', 'adults', {}],
+  ['#/tribe-groups', 'kids', {}],
   ['#/ladder', 'adults', {}],
   ['#/ladder', 'kids', { 'niflaot:hebrew': 'none' }],
   ['#/zip', 'adults', {}],

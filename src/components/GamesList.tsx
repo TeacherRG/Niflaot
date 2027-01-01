@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n';
-import { BOOK_GROUPS_TILE_KEY, GROUPS_TILE_KEY, groupsTile, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, MASHAL_TILE_KEY, mashalTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
+import { BOOK_GROUPS_TILE_KEY, TRIBE_GROUPS_TILE_KEY, GROUPS_TILE_KEY, groupsTile, LADDER_TILE_KEY, MELT_TILE_KEY, meltTile, CHAIN_TILE_KEY, chainTile, MASHAL_TILE_KEY, mashalTile, PATCHES_KEY, WORD_DAY_TILE_KEY, ZIP_KEY, dayGameTile, ladderTile, patchesTile, zipTile } from '../core/zipReminder';
 import { todayIso } from '../core/habit';
 import { chanukahNow } from '../core/chanukah';
 import { gameStreak, STREAK_GAMES, type GameStreak } from '../core/gameStreak';
@@ -29,10 +29,10 @@ export function useGames(): GameItem[] {
   const z = zipTile(read(ZIP_KEY), today);
   const p = patchesTile(read(PATCHES_KEY), today);
   const wd = dayGameTile(read(WORD_DAY_TILE_KEY), today);
-  // «Четвёрки» — одна игра, два вида: слова Танаха и книги; плитка одна (groupsTile), вид меняется на странице игры (GroupsModes)
-  const grp = groupsTile(read(GROUPS_TILE_KEY), read(BOOK_GROUPS_TILE_KEY), today, noLetters);
+  // «Четвёрки» — одна игра, три вида: слова Танаха, книги и колена; плитка одна (groupsTile), вид меняется на странице игры (GroupsModes)
+  const grp = groupsTile(read(GROUPS_TILE_KEY), read(BOOK_GROUPS_TILE_KEY), read(TRIBE_GROUPS_TILE_KEY), today, noLetters);
   const grState = (x: { today: boolean; won: boolean }) => t(!x.today ? 'home.grpSt.new' : x.won ? 'home.grpSt.won' : 'home.grpSt.lost');
-  const grSub = !grp.words.today && !grp.books.today ? t('home.grpNew') : grp.words.won && grp.books.won ? t('home.grpAll') : t('home.grpMix', { w: grState(grp.words), b: grState(grp.books) });
+  const grSub = !grp.words.today && !grp.books.today && !grp.tribes.today ? t('home.grpNew') : grp.words.won && grp.books.won && grp.tribes.won ? t('home.grpAll') : t('home.grpMix', { w: grState(grp.words), b: grState(grp.books), k: grState(grp.tribes) });
   const wl = ladderTile(read(LADDER_TILE_KEY), today);
   const ml = meltTile(read(MELT_TILE_KEY), today);
   const chn = chainTile(read(CHAIN_TILE_KEY), today);
@@ -96,17 +96,17 @@ export function useGames(): GameItem[] {
   ];
   // серия по каждой игре (src/core/gameStreak.ts); у дрейдла — нет
   return items.map((g) => {
-    // оба вида «Четвёрок» — одна игра и одна серия
-    const id = g.href === '#/book-groups' ? 'groups' : g.href.slice(2);
+    // все виды «Четвёрок» — одна игра и одна серия
+    const id = g.href === '#/book-groups' || g.href === '#/tribe-groups' ? 'groups' : g.href.slice(2);
     return { ...g, streak: STREAK_GAMES.includes(id) ? gameStreak(id, today) : null };
   });
 }
 
 /**
- * «Слова · Книги» — два вида одной игры «Четвёрки» (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в „Четвёрки“»):
+ * «Слова · Книги · Колена» — три вида одной игры «Четвёрки» (владелец, 24.12.2026: «соедини плитку „Четвёрки: книги“ в „Четвёрки“»):
  * на «Играх» у них одна плитка, вид меняется здесь, на странице игры. ✓ — этот вид сегодня уже сыгран.
  */
-export function GroupsModes({ now }: { now: 'words' | 'books' }) {
+export function GroupsModes({ now }: { now: 'words' | 'books' | 'tribes' }) {
   const { t } = useI18n();
   const today = todayIso();
   const played = (k: string) => {
@@ -119,6 +119,7 @@ export function GroupsModes({ now }: { now: 'words' | 'books' }) {
   const modes = [
     { id: 'words', href: '#/groups', done: played(GROUPS_TILE_KEY) },
     { id: 'books', href: '#/book-groups', done: played(BOOK_GROUPS_TILE_KEY) },
+    { id: 'tribes', href: '#/tribe-groups', done: played(TRIBE_GROUPS_TILE_KEY) },
   ] as const;
   return (
     <nav className="seg grp-modes" aria-label={t('grp.modes')}>
