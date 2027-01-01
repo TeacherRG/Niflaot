@@ -13,7 +13,7 @@ import { REACTIONS, SIZES, validCode, type MemoDuelView, type SeatView } from '.
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { memoOnline, useLocalMemo, useMemoRoom, type MemoMsg } from '../core/liveMemo';
 import { Bubble, Clock, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, SoundToggle, useNow } from './DuelParts';
-import { TilePicker } from './TilePicker';
+import { groupTiles, TilePicker } from './TilePicker';
 import './duelPage.css';
 import './memoDuelPage.css';
 
@@ -249,7 +249,12 @@ function NextMemo({ v, onPick }: { v: MemoDuelView; onPick: (m: { slug: string; 
         label={t('memo.title')}
         title={pick(lesson.texts).value.title}
         icon="🃏"
-        groups={[{ id: 'memo', tiles: MEMO_LESSONS.map((l) => ({ id: l.slug, title: pick(l.texts).value.title, img: memoImages(l)[0] })) }]}
+        groups={groupTiles(
+          MEMO_LESSONS,
+          (l) => (l.slug.startsWith('baal-haturim') ? 'turim' : l.slug.startsWith('rebbe') ? 'rebbe' : 'other'),
+          (g) => (g === 'other' ? undefined : t(`lq.level.${g}` as 'lq.level.turim')),
+          (l) => ({ id: l.slug, title: pick(l.texts).value.title, img: memoImages(l)[0] }),
+        )}
         value={lesson.slug}
         onPick={setSlug}
       />

@@ -9,9 +9,9 @@ import { setSound, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
 import type { DeckInfo, DeckKind, TorahLevel } from '../core/quizDecks';
 import { Sheet } from './ui';
-import { TilePicker, type PickTile } from './TilePicker';
+import { groupTiles, TilePicker, type PickTile } from './TilePicker';
 import { PARSHIOT } from '../lessons/parshiot';
-import { PARSHA_START } from '../core/torahPlace';
+import { bookOfParshaId, PARSHA_START } from '../core/torahPlace';
 import { chainList } from '../core/chainLists';
 import { HebrewRuns } from './Hebrew';
 import { REACTIONS } from '../core/duel';
@@ -54,6 +54,15 @@ const PARSHA_HE = new Map(Object.values(PARSHA_START).flat().map(([id], k) => [i
 export const parshaHe = (id: string): string | undefined => PARSHA_HE.get(id) ?? (PARSHIOT as Record<string, { he: string } | undefined>)[id]?.he;
 const WORDS_ICON: Record<string, string> = { 'words-1': '🌱', 'words-2': '🌿', 'words-3': '🌳' };
 export const deckIcon = (d: DeckInfo) => WORDS_ICON[d.id] ?? THEME_ICON[d.kind];
+type T = ReturnType<typeof useI18n>['t'];
+type Chapter = ReturnType<typeof torahChapters>[number];
+/** the portions under the five books (owner, 01.01.2027: «сгруппированы по темам?») */
+export const torahGroups = (chapters: Chapter[], t: T, tile: (c: Chapter) => PickTile) =>
+  groupTiles(chapters, (c) => bookOfParshaId(c.parsha)?.toLowerCase() ?? '', (b) => (b ? t(`shn.book.${b}` as MessageKey) : undefined), tile);
+const KETUVIM = /^stories-(tehillim|wisdom|scrolls|exile)/;
+/** «Рассказы Танаха» — the Prophets and the Writings; the other themes have one group */
+export const deckGroups = (decks: DeckInfo[], t: T, tile: (d: DeckInfo) => PickTile) =>
+  groupTiles(decks, (d) => (d.kind !== 'stories' ? 'all' : KETUVIM.test(d.id) ? 'ketuvim' : 'neviim'), (g) => (g === 'all' ? undefined : t(`rep.col.${g}` as MessageKey)), tile);
 /** «Правда или ложь»: the theme — a window with tiles (owner, 01.01.2027): theme → portion or deck; under a portion of the Torah — its levels */
 export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: string; onPick: (id: string) => void }) {
   const { t, ui } = useI18n();
@@ -72,8 +81,8 @@ export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: str
     if (!of.length) return [];
     const head = { title: t(`lq.group.${k}`), sub: t(`duel.th.${k}`), icon: THEME_ICON[k] };
     if (k === 'torah' && chapters.length)
-      return [{ id: 'th:torah', ...head, next: [{ id: 'torah', tiles: chapters.map((c) => ({ id: `parsha:${c.parsha}`, title: c.name, he: parshaHe(c.parsha) })) }] }];
-    return of.length === 1 ? [{ id: of[0].id, ...head }] : [{ id: `th:${k}`, ...head, next: [{ id: k, tiles: of.map((d) => ({ id: d.id, title: name(d), icon: k === 'words' ? deckIcon(d) : undefined })) }] }];
+      return [{ id: 'th:torah', ...head, next: torahGroups(chapters, t, (c) => ({ id: `parsha:${c.parsha}`, title: c.name, he: parshaHe(c.parsha) })) }];
+    return of.length === 1 ? [{ id: of[0].id, ...head }] : [{ id: `th:${k}`, ...head, next: deckGroups(of, t, (d) => ({ id: d.id, title: name(d), icon: k === 'words' ? deckIcon(d) : undefined })) }];
   });
   return (
     <>

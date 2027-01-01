@@ -33,6 +33,13 @@ export interface PickGroup {
   tiles: PickTile[];
 }
 
+/** Tiles under headings by `key`, the groups in the order they first come; one group alone needs no heading. */
+export function groupTiles<T>(items: T[], key: (x: T) => string, label: (key: string) => string | undefined, tile: (x: T) => PickTile): PickGroup[] {
+  const by = new Map<string, PickTile[]>();
+  for (const x of items) by.set(key(x), [...(by.get(key(x)) ?? []), tile(x)]);
+  return [...by].map(([id, tiles]) => ({ id, label: by.size > 1 ? label(id) : undefined, tiles }));
+}
+
 const has = (x: PickTile, id: string): boolean => x.id === id || !!x.next?.some((g) => g.tiles.some((y) => has(y, id)));
 
 export function TileGrid({ groups, value, onTap }: { groups: PickGroup[]; value?: string; onTap: (x: PickTile) => void }) {

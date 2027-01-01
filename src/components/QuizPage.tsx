@@ -16,7 +16,7 @@ import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, sfx, still } from '../core/fx';
 import { TileGrid, TileSheet, type PickTile } from './TilePicker';
-import { Clock, DECK_KINDS, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, useNow, useRunning } from './DuelParts';
+import { Clock, DECK_KINDS, deckGroups, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, torahGroups, useNow, useRunning } from './DuelParts';
 import './duelPage.css';
 import './quizPage.css';
 
@@ -112,14 +112,14 @@ function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
     icon: THEME_ICON[k],
     next:
       k === 'torah'
-        ? [{ id: k, tiles: torahChapters(ds, lang).map((c) => ({
+        ? torahGroups(torahChapters(ds, lang), t, (c) => ({
             id: `parsha:${c.parsha}`,
             title: c.name,
             he: parshaHe(c.parsha),
             next: c.decks.map((d) => ({ id: d.id, label: t(`lq.level.${d.level!}`), tiles: partCount(d.n) === 1 ? [part(d, 1, t(`lq.level.${d.level!}`))] : parts(d) })),
-          })) }]
+          }))
         : // the only deck of its theme: its parts at once
-          [{ id: k, tiles: ds.length === 1 ? parts(ds[0]) : ds.map(deckTile) }],
+          ds.length === 1 ? [{ id: k, tiles: parts(ds[0]) }] : deckGroups(ds, t, deckTile),
   }));
   return (
     <div className="tp-page">

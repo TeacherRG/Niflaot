@@ -13,7 +13,7 @@ import { celebrate, feedback } from '../core/fx';
 import { MemorySettings as Settings } from './MemorySettings';
 import { FocusGame } from '../core/gameFocus';
 import { Sheet } from './ui';
-import { TilePicker } from './TilePicker';
+import { groupTiles, TilePicker } from './TilePicker';
 import { keyLetter } from '../core/wordDay';
 import { letterName } from '../core/letterNames';
 import { useHebrewLevel } from '../core/hebrewLevel';
@@ -21,7 +21,7 @@ import { translitToken, type TrLang } from '../core/tehillimTranslit';
 import { loadChapter, root } from '../core/reading';
 import { useCanSayMelt, useSayMelt } from '../core/meltSpeech';
 import BOOKS from '../tanakh/books.json';
-import { MELT_TEXTS, meltText, type MeltLang, type MeltText } from '../core/meltTexts';
+import { MELT_SOURCE_LABEL, MELT_TEXTS, meltSource, meltText, type MeltSource, type MeltLang, type MeltText } from '../core/meltTexts';
 import {
   INTERVALS,
   LEVELS,
@@ -341,7 +341,7 @@ function TextsBox({ store }: { store: MeltStore }) {
           label={t('ml.textPick').replace(/:$/, '')}
           icon="🫧"
           title={x.title[lang]}
-          groups={[{ id: 'texts', tiles: MELT_TEXTS.map((y, k) => ({ id: String(k), title: y.title[lang], he: `${y.units[0].he.split(' ').slice(0, 3).join(' ')}…`, badge: doneOf(y) === y.units.length ? '🏆' : undefined })) }]}
+          groups={groupTiles(MELT_TEXTS, meltSource, (g) => t(MELT_SOURCE_LABEL[g as MeltSource]), (y) => ({ id: String(MELT_TEXTS.indexOf(y)), title: y.title[lang], he: `${y.units[0].he.split(' ').slice(0, 3).join(' ')}…`, badge: doneOf(y) === y.units.length ? '🏆' : undefined }))}
           value={String(i)}
           onPick={(id) => setI(Number(id))}
         />
