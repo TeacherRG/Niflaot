@@ -2,8 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
-import { Sheet } from './ui';
-import { HebrewRuns } from './Hebrew';
 import { useMode } from '../core/mode';
 import { useAccount } from '../core/account';
 import { markStudied } from '../core/habit';
@@ -15,9 +13,9 @@ import type { QuizDeck } from '../core/quizGame';
 import { LESSON_GROUPS, weekParsha } from '../lessons';
 import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
-import type { DeckInfo, DeckKind } from '../core/quizDecks';
+import type { DeckInfo } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { DeckPick, torahChapters, initial, Source, Text, Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -54,40 +52,27 @@ export function DuelPage({ view, variant }: { view?: string; variant?: string })
 }
 
 
-/** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
-const THEMES: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
-const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
-/** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
-const short = (title: string) => {
-  const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
-  const s = m ? m[1] : title;
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
 /** the share of right answers that earns Pelecoin: 8 of 10 */
 const WIN_SHARE = 0.8;
-const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
 /** The pictures of a Torah deck: the lessons' heroes and the colour Memo sets of the portion — a picture per statement
  *  (the redesign, owner 22.12.2026: «историческая иллюстрация»); other themes — none. */
 function deckArt(deck?: string): { src: string; framed?: boolean }[] {
-  // each deck — its own teacher's pictures: Memo pictures of the Baal HaTurim never stand by the Rebbe's questions
-  const m = /^(torah|rebbe)-(.+)$/.exec(deck ?? '');
-  const g = m ? LESSON_GROUPS.find((x) => x.id === m[2]) : undefined;
-  if (!g || !m) return [];
-  const ls = m[1] === 'rebbe' ? g.rebbe : g.lessons;
+  const m = /^torah-(.+?)(?:-(turim|rebbe))?$/.exec(deck ?? '');
+  const g = m && LESSON_GROUPS.find((x) => x.id === m[1]);
+  if (!g) return [];
+  const ls = m[2] === 'turim' ? g.lessons : m[2] === 'rebbe' ? g.rebbe : [...g.lessons, ...g.rebbe];
   const pics: { src: string; framed?: boolean }[] = ls.flatMap((l) => lessonArt(l, 'hero') ?? []).map((src) => ({ src }));
   // Memo pictures carry a white frame with captions (portion, number, ©) — the card shows the picture inside it
   for (const l of ls) if (memoHasColor(l)) pics.push(...memoImages(l).map((src) => ({ src, framed: true })));
   return pics;
 }
-/** a deck of a portion: which reading, which portion (`-plus` — the adults' set of the stories' questions) */
-const VIEWS = ['pshat', 'torah', 'rebbe'] as const;
-type TorahView = (typeof VIEWS)[number];
-const torahDeck = (id: string) => {
-  const m = /^(pshat|torah|rebbe)-(.+?)(?:-plus)?$/.exec(id);
-  return m ? { view: m[1] as TorahView, parsha: m[2] } : undefined;
-};
+/** the last chosen deck, else the portion of this week — its first level */
+function firstDeck(decks: DeckInfo[], cur: string): string {
+  if (decks.some((d) => d.id === cur)) return cur;
+  const chapters = torahChapters(decks, 'ru');
+  return (chapters.find((c) => c.parsha === weekParsha()) ?? chapters[0])?.decks[0].id ?? decks[0]?.id ?? '';
+}
 type Mark = 'ok' | 'bad' | 'late';
-const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
 
 /* ───────── the start page: questions and the way to play ───────── */
 
@@ -105,33 +90,14 @@ function DuelHome() {
     loadDuelDecks(adults).then(
       (d) => {
         setDecks(d);
-        // the first time — the portion of the week, by the plain meaning when it is there
-        const week = d.filter((x) => torahDeck(x.id)?.parsha === weekParsha()).sort((a, b) => VIEWS.indexOf(torahDeck(a.id)!.view) - VIEWS.indexOf(torahDeck(b.id)!.view));
-        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (week[0] ?? d.find((x) => x.kind === 'torah') ?? d[0])?.id ?? ''));
+        setDeck((cur) => firstDeck(d, cur));
       },
       () => setNote(t('duel.failed')),
     );
   }, [adults, t]);
-  const groups = useMemo(() => {
-    return THEMES.map((k) => {
-      const of = (decks ?? []).filter((d) => d.kind === k);
-      // the list comes newest first; the stories go in the order of the Tanakh
-      return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
-    }).filter((g) => g.decks.length);
-  }, [decks]);
   const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
-  // the Torah: a portion is chosen in the list, the reading — by the three buttons under it (owner, 31.12.2026)
-  const now = torahDeck(deck);
-  const of = (parsha: string, view: TorahView) => decks?.find((d) => torahDeck(d.id)?.parsha === parsha && torahDeck(d.id)?.view === view)?.id;
-  const portions = [...new Set((decks ?? []).flatMap((d) => torahDeck(d.id)?.parsha ?? []))];
-  const portionName = (parsha: string) => {
-    const title = decks!.find((d) => torahDeck(d.id)?.parsha === parsha)!.title;
-    return (title[lang as 'ru'] ?? title.en).split(': ').slice(1).join(': ').replace(/^./, (c) => c.toUpperCase());
-  };
-  const pick = (value: string) => {
-    const parsha = value.startsWith('portion:') ? value.slice(8) : '';
-    const id = parsha ? ((now && of(parsha, now.view)) ?? of(parsha, 'pshat') ?? of(parsha, 'torah') ?? of(parsha, 'rebbe'))! : value;
+  const pick = (id: string) => {
     setDeck(id);
     saveDuelSet({ deck: id });
   };
@@ -163,46 +129,10 @@ function DuelHome() {
       <section className="duel-step">
         <h2>{t('duel.theme')}</h2>
         {!decks && !note && <p className="duel-note">…</p>}
-        {/* one dropdown: theme groups, and inside each — its decks (words — by level); owner, 16.12.2026 */}
-        {decks && (
-          <label className="duel-pick">
-            <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
-            <select value={now ? `portion:${now.parsha}` : deck} onChange={(e) => pick(e.target.value)} aria-label={t('duel.theme')}>
-              {groups.map((g) => (
-                <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
-                  {g.k === 'torah'
-                    ? portions.map((p) => (
-                        <option key={p} value={`portion:${p}`}>
-                          {portionName(p)}
-                        </option>
-                      ))
-                    : g.decks.map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {short(d.title[lang as 'ru'] ?? d.title.en)}
-                        </option>
-                      ))}
-                </optgroup>
-              ))}
-            </select>
-            <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-          </label>
-        )}
-        {now && (
-          <div className="duel-views" role="radiogroup" aria-label={t('duel.tv.h')}>
-            {VIEWS.map((v) => {
-              const id = of(now.parsha, v);
-              return (
-                <button key={v} type="button" role="radio" aria-checked={now.view === v} className={now.view === v ? 'on' : undefined} disabled={!id} onClick={() => id && pick(id)}>
-                  {t(`duel.tv.${v}`)}
-                  {!id && <small>{t('duel.tv.none')}</small>}
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {decks && <DeckPick decks={decks} deck={deck} onPick={pick} />}
         {theme && (
           <p className="duel-pick-note">
-            <b>{t(now ? `duel.tv.${now.view}` : `lq.group.${theme}`)}</b> · {t(now ? `duel.tv.${now.view}.p` : `duel.th.${theme}`)}
+            <b>{t(`lq.group.${theme}`)}</b> · {t(`duel.th.${theme}`)}
           </p>
         )}
       </section>
@@ -465,47 +395,6 @@ function Half({ v, offset, act, local, flip, sound = true, keys, hold }: HalfPro
   );
 }
 
-/**
- * «ⓘ» — откуда вопрос: урок и загадка (стих, книга, отрывок) и ссылка на это место (владелец, 27.12.2026: «эти слова — в
- * кнопку i, и там ссылка»). Ссылка — в новой вкладке: игра одному живёт в памяти страницы и иначе началась бы заново.
- */
-function Source({ q, right, ex, at, hold }: { q: string; right: string; ex?: string; at?: string; hold?: (on: boolean) => void }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    hold?.(true);
-    history.pushState({ duelSrc: 1 }, '');
-    const back = () => setOpen(false);
-    addEventListener('popstate', back);
-    return () => {
-      hold?.(false);
-      removeEventListener('popstate', back);
-      if (history.state?.duelSrc) history.back();
-    };
-  }, [open, hold]);
-  if (!ex && !at) return null;
-  return (
-    <>
-      <button type="button" className="dg-info" aria-label={t('duel.source')} title={t('duel.source')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <span aria-hidden="true">i</span>
-      </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={t('duel.source')} closeLabel={t('ct.whyClose')}>
-        <div className="dg-src">
-          <p className="dg-src-q"><Text s={q} /></p>
-          <p className="dg-src-a"><Text s={right} /></p>
-          {ex && <p className="dg-src-ex"><Text s={ex} /></p>}
-          {at && (
-            <a className="btn" href={`#/${at}`} target="_blank" rel="noopener">
-              {t('duel.sourceOpen')} ↗
-            </a>
-          )}
-        </div>
-      </Sheet>
-    </>
-  );
-}
-
 function Reveal({ v, act, me, hold }: { v: DuelView; act: HalfProps['act']; me: SeatView; hold?: HalfProps['hold'] }) {
   const { t } = useI18n();
   const r = v.reveal!;
@@ -701,9 +590,8 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
 
 /** «Продолжить»: the host picks the theme of the next game of the same room (the themes — as on the start page). */
 function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => void }) {
-  const { t, ui } = useI18n();
+  const { t } = useI18n();
   const adults = useMode() === 'adults';
-  const lang = deckLang(ui);
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState(now ?? '');
   const [failed, setFailed] = useState(false);
@@ -712,42 +600,23 @@ function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => voi
     loadDuelDecks(adults).then(
       (d) => {
         setDecks(d);
-        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d[0]?.id ?? '')));
+        setDeck((cur) => firstDeck(d, cur));
       },
       () => setFailed(true),
     );
   }, [adults]);
-  const groups = THEMES.map((k) => {
-    const of = (decks ?? []).filter((d) => d.kind === k);
-    return { k, decks: k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of };
-  }).filter((g) => g.decks.length);
-  const theme = decks?.find((d) => d.id === deck)?.kind;
   return (
     <section className="duel-goon">
       <p>{failed ? t('duel.failed') : t('duel.goOnHint')}</p>
       {decks && (
-        <label className="duel-pick">
-          <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
-          <select
-            value={deck}
-            onChange={(e) => {
-              setDeck(e.target.value);
-              setSent(false);
-            }}
-            aria-label={t('duel.theme')}
-          >
-            {groups.map((g) => (
-              <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
-                {g.decks.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {short(d.title[lang as 'ru'] ?? d.title.en)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-        </label>
+        <DeckPick
+          decks={decks}
+          deck={deck}
+          onPick={(id) => {
+            setDeck(id);
+            setSent(false);
+          }}
+        />
       )}
       <button
         type="button"

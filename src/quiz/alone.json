@@ -110,7 +110,7 @@
   },
   "1.1": {
    "q": {
-    "ru": "Авраам и Лот разошлись мирно. Бааль ґа-Турим: этот мир обещан и потомкам Лота — Израилю запрещено воевать с ними. Какой народ произошёл от Лота?",
+    "ru": "Авраґам и Лот разошлись мирно. Бааль ґа-Турим: этот мир обещан и потомкам Лота — Израилю запрещено воевать с ними. Какой народ произошёл от Лота?",
     "en": "Avraham and Lot parted in peace. The Baal HaTurim: this peace was promised to Lot’s descendants too — Israel may not make war on them. Which nation came from Lot?",
     "de": "Awraham und Lot trennten sich in Frieden. Der Baal HaTurim: Dieser Frieden gilt auch für Lots Nachkommen — Israel darf keinen Krieg gegen sie führen. Welches Volk stammt von Lot ab?",
     "uk": "Аврагам і Лот розійшлися мирно. Бааль га-Турім: цей мир обіцяний і нащадкам Лота — Ізраїлю заборонено воювати з ними. Який народ походить від Лота?"
@@ -1081,12 +1081,150 @@
    }
   }
  },
+ "rebbe-vaera": {
+  "0.0": {
+   "q": {
+    "ru": "Моше и Аарон пришли к фараону. Чего он от них потребует, чтобы поверить?",
+    "en": "Moshe and Aharon come to Pharaoh. What will he demand from them as proof?",
+    "de": "Mosche und Aharon kommen zu Pharao. Was wird er als Beweis von ihnen verlangen?",
+    "uk": "Моше й Агарон прийшли до фараона. Чого він від них зажадає, щоб повірити?"
+   }
+  },
+  "0.1": {
+   "q": {
+    "ru": "Аарон бросил свой посох перед фараоном. Во что превратился посох?",
+    "en": "Aharon threw his staff down before Pharaoh. What did the staff turn into?",
+    "de": "Aharon warf seinen Stab vor Pharao hin. Wozu wurde der Stab?",
+    "uk": "Агарон кинув свій посох перед фараоном. На що перетворився посох?"
+   }
+  },
+  "0.2": {
+   "q": {
+    "ru": "Мудрецы Египта тоже бросили свои посохи перед фараоном. Кто их проглотил — как сказано в самом стихе?",
+    "en": "The wise men of Egypt also threw down their staffs before Pharaoh. Who swallowed them, in the words of the verse itself?",
+    "de": "Auch die Weisen Ägyptens warfen ihre Stäbe vor Pharao hin. Wer verschlang sie — nach den Worten des Verses?",
+    "uk": "Мудреці Єгипту теж кинули свої посохи перед фараоном. Хто їх проковтнув — як сказано в самому вірші?"
+   }
+  },
+  "0.3": {
+   "q": {
+    "ru": "«И проглотил посох Аарона их посохи». Что, по Раши, произошло перед этим со змеем Аарона?",
+    "en": "“And Aharon’s staff swallowed their staffs.” According to Rashi, what happened to Aharon’s serpent before this?",
+    "de": "„Und Aharons Stab verschlang ihre Stäbe.“ Was geschah nach Raschi vorher mit Aharons Schlange?",
+    "uk": "«І проковтнув посох Агарона їхні посохи». Що, за Раші, сталося перед цим зі змієм Агарона?"
+   }
+  },
+  "0.4": {
+   "q": {
+    "ru": "Раши говорит: змей Аарона сначала снова стал посохом и только потом проглотил остальных. Откуда он это знает?",
+    "en": "Rashi says: Aharon’s serpent first became a staff again and only then swallowed the others. How does he know?",
+    "de": "Raschi sagt: Aharons Schlange wurde erst wieder ein Stab und verschlang dann die anderen. Woher weiß er das?",
+    "uk": "Раші каже: змій Агарона спершу знову став посохом і лише потім проковтнув інших. Звідки він це знає?"
+   }
+  },
+  "1.0": {
+   "q": {
+    "ru": "Седьмая казнь Египта — град, но необычный. Что горело внутри него?",
+    "en": "The seventh plague of Egypt was hail, but no ordinary hail. What burned inside it?",
+    "de": "Die siebte Plage Ägyptens war Hagel, aber kein gewöhnlicher. Was brannte in ihm?",
+    "uk": "Сьома кара Єгипту — град, але незвичайний. Що горіло всередині нього?"
+   }
+  },
+  "1.1": {
+   "q": {
+    "ru": "В египетском граде огонь и вода были вместе. Как это называет Раши?",
+    "en": "In the hail of Egypt, fire and water were together. What does Rashi call this?",
+    "de": "Im Hagel in Ägypten waren Feuer und Wasser zusammen. Wie nennt Raschi das?",
+    "uk": "У єгипетському граді вогонь і вода були разом. Як це називає Раші?"
+   }
+  },
+  "1.3": {
+   "q": {
+    "ru": "У фараона посох Аарона стал змеем. Как, по простому смыслу стиха, он снова стал посохом?",
+    "en": "Before Pharaoh, Aharon’s staff became a serpent. How, in the plain meaning of the verse, did it become a staff again?",
+    "de": "Vor Pharao wurde Aharons Stab zu einer Schlange. Wie wurde sie nach dem einfachen Sinn des Verses wieder ein Stab?",
+    "uk": "У фараона посох Агарона став змієм. Як, за простим змістом вірша, він знову став посохом?"
+   }
+  },
+  "1.4": {
+   "q": {
+    "ru": "Одни чудеса отменяет новое чудо, другие кончаются сами. Какое чудо кончилось само?",
+    "en": "Some miracles are undone by a new miracle, others end by themselves. Which miracle ended by itself?",
+    "de": "Manche Wunder hebt ein neues Wunder auf, andere enden von selbst. Welches Wunder endete von selbst?",
+    "uk": "Одні чудеса скасовує нове чудо, інші закінчуються самі. Яке чудо закінчилося само?"
+   }
+  },
+  "2.0": {
+   "q": {
+    "ru": "Перед встречей с фараоном Аарону сказали: «Возьми твой посох и…» Что нужно было с ним сделать?",
+    "en": "Before meeting Pharaoh, Aharon was told: “Take your staff and…” What was he to do with it?",
+    "de": "Vor dem Treffen mit Pharao hieß es zu Aharon: „Nimm deinen Stab und…“ Was sollte er mit ihm tun?",
+    "uk": "Перед зустріччю з фараоном Агарону сказали: «Візьми твій посох і…» Що потрібно було з ним зробити?"
+   }
+  },
+  "2.1": {
+   "q": {
+    "ru": "Всевышний велел Аарону бросить посох перед фараоном — и он станет змеем. О чём Он при этом не сказал ничего?",
+    "en": "G-d told Aharon to throw down his staff before Pharaoh, and it would become a serpent. What did He say nothing about?",
+    "de": "Der Allmächtige sagte, Aharon soll seinen Stab vor Pharao hinwerfen, und er wird zu einer Schlange. Wovon sagte Er dabei nichts?",
+    "uk": "Всевишній звелів Агарону кинути посох перед фараоном — і він стане змієм. Про що Він при цьому не сказав нічого?"
+   }
+  },
+  "2.2": {
+   "q": {
+    "ru": "Посох Аарона стал перед фараоном змеем. Зачем, по Раши, было нужно это чудо?",
+    "en": "Aharon’s staff became a serpent before Pharaoh. What, according to Rashi, was this wonder for?",
+    "de": "Aharons Stab wurde vor Pharao zu einer Schlange. Wozu war dieses Wunder nach Raschi da?",
+    "uk": "Посох Агарона став перед фараоном змієм. Навіщо, за Раші, було потрібне це чудо?"
+   }
+  },
+  "2.4": {
+   "q": {
+    "ru": "Гемара говорит о посохе Аарона у фараона: «чудо внутри чуда». Почему Раши к Торе этого не пишет?",
+    "en": "The Gemara says of Aharon’s staff before Pharaoh: “a miracle within a miracle.” Why doesn’t Rashi on the Torah write this?",
+    "de": "Die Gemara sagt über Aharons Stab vor Pharao: „ein Wunder in einem Wunder“. Warum schreibt Raschi zur Tora das nicht?",
+    "uk": "Гемара каже про посох Агарона у фараона: «чудо всередині чуда». Чому Раші до Тори цього не пише?"
+   }
+  },
+  "3.1": {
+   "q": {
+    "ru": "Ещё до казней посох Аарона проглотил посохи египетских мудрецов. Чем был этот знак для казней?",
+    "en": "Even before the plagues, Aharon’s staff swallowed the staffs of Egypt’s wise men. What was this sign for the plagues?",
+    "de": "Schon vor den Plagen verschlang Aharons Stab die Stäbe der ägyptischen Weisen. Was war dieses Zeichen für die Plagen?",
+    "uk": "Ще до кар посох Агарона проковтнув посохи єгипетських мудреців. Чим був цей знак для кар?"
+   }
+  },
+  "3.2": {
+   "q": {
+    "ru": "Мудрецы советуют: «Будь из учеников Аарона». Каким человеком был Аарон?",
+    "en": "Our Sages advise: “Be of the disciples of Aharon.” What kind of person was Aharon?",
+    "de": "Unsere Weisen raten: „Sei von den Schülern Aharons.“ Was für ein Mensch war Aharon?",
+    "uk": "Мудреці радять: «Будь із учнів Агарона». Якою людиною був Агарон?"
+   }
+  },
+  "3.3": {
+   "q": {
+    "ru": "Ребе учит: строгое слово должно быть «посохом», а не «змеем». Чем посох отличается от змея?",
+    "en": "The Rebbe teaches: a strict word must be “a staff,” not “a serpent.” How is a staff different from a serpent?",
+    "de": "Der Rebbe lehrt: Ein strenges Wort soll ein „Stab“ sein und keine „Schlange“. Was ist an einem Stab anders?",
+    "uk": "Ребе вчить: суворе слово має бути «посохом», а не «змієм». Чим посох відрізняється від змія?"
+   }
+  },
+  "3.4": {
+   "q": {
+    "ru": "Посох Аарона проглотил посохи всех мудрецов Египта. Что, по мидрашу, стало с ним после этого?",
+    "en": "Aharon’s staff swallowed the staffs of all the wise men of Egypt. According to the Midrash, what happened to it afterward?",
+    "de": "Aharons Stab verschlang die Stäbe aller Weisen Ägyptens. Was geschah nach dem Midrasch danach mit ihm?",
+    "uk": "Посох Агарона проковтнув посохи всіх мудреців Єгипту. Що, за мідрашем, сталося з ним після цього?"
+   }
+  }
+ },
  "2026-10-12": {
   "n2": {
    "q": {
     "ru": "Кто из колен Реувена, Гада и половины Менаше оставался на восточном берегу Ярдена?",
     "en": "Who from the tribes of Reuben, Gad and half of Manasseh stayed east of the Jordan?",
-    "de": "Wer aus den Stämmen Reuwen, Gad und halb Menasche blieb östlich des Jordan?",
+    "de": "Wer aus den Stämmen Reuwen, Gad und halb Menasche blieb östlich des Jarden?",
     "uk": "Хто з колін Реувена, Ґада й половини Менаше залишався на східному березі Ярдену?"
    }
   }

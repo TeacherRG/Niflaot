@@ -1,0 +1,148 @@
+/* «Викторина» — src/components/QuizPage.tsx. Общий вид игр (HUD, карточка, итог) — duelPage.css; здесь — содержание,
+   варианты ответа, большой экран ведущего и раскладка «всё на одном экране». */
+
+/* ─── the contents: everything folded ─── */
+.qg-h { margin: 16px 0 8px; font-size: 18px; }
+.qg-toc { display: grid; gap: 8px; }
+.qg-more { margin-top: 20px; }
+.qg-fold { border-radius: 16px; background: var(--plain, #fff); box-shadow: 0 1px 2px rgb(20 26 51 / .06), 0 4px 12px rgb(20 26 51 / .06); overflow: hidden; }
+.qg-fold > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px; cursor: pointer; list-style: none; }
+.qg-fold > summary::-webkit-details-marker { display: none; }
+.qg-i { flex: none; width: 28px; text-align: center; font-size: 20px; }
+.qg-t { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.qg-t small { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qg-arrow { flex: none; margin-inline-start: auto; color: var(--tchelet-deep); transition: transform .2s; }
+details[open] > summary > .qg-arrow { transform: rotate(180deg); }
+.qg-fold[open] > summary { background: var(--tchelet-soft); }
+.qg-fold ul { list-style: none; margin: 0; padding: 0; }
+.qg-fold > ul > li { border-top: 1px solid var(--line-soft, #e8e2d4); }
+.qg-more .duel-code { margin: 0; padding: 8px 14px 14px; }
+.qg-more .duel-code input { width: 100%; min-width: 0; }
+.qg-how { padding: 4px 16px 12px; line-height: 1.5; }
+.qg-how ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.duel.qg-ways { padding: 0; }
+.qg-ways-p { margin: 0 0 12px; color: var(--muted); }
+
+/* ─── the game: exactly the screen ─── */
+html:has(.qg-board:not(.lobby)) .duel.qg { max-width: none; padding: 0; background: linear-gradient(180deg, var(--dg-paper), var(--plain, #fff) 70%); }
+html:has(.qg-board:not(.lobby)):not(:has(.qg-board.solo .duel-final, .qg-board.online .duel-final)) :is(body, #root) { height: 100svh; min-height: 0; overflow: hidden; }
+html:has(.qg-board:not(.lobby)):not(:has(.qg-board.solo .duel-final, .qg-board.online .duel-final)) #root { display: flex; flex-direction: column; }
+html:has(.qg-board:not(.lobby)):not(:has(.qg-board.solo .duel-final, .qg-board.online .duel-final)) .duel.qg { flex: 1 1 0; width: 100%; min-height: 0; display: flex; flex-direction: column; }
+.qg-board { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.qg-board .duel-half { flex: 1 1 0; min-height: 0; overflow-y: auto; gap: 10px; padding: 8px 16px 12px; }
+.qg-board .duel-half > * { flex-shrink: 0; }
+.qg-board:is(.solo, .online):not(.lobby) .duel-half { width: 100%; max-width: 720px; margin: 0 auto; }
+.qg-board:is(.solo, .online) .dg-hud { padding-inline-end: 48px; }
+.duel.tf .qg-board .qg-card { padding: 16px 18px; border-radius: 20px; overflow: visible; }
+.duel.tf .qg-board .qg-card::before { margin: -16px 22% 14px; }
+.qg-board:is(.solo, .online) .qg-card { flex: 1 0 auto; max-height: 300px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.duel.tf .qg-board:is(.solo, .online) .qg-card::before { position: absolute; inset: 0 22% auto; margin: 0; }
+/* the result — an ordinary page */
+.qg-board:is(.solo, .online) .duel-half:has(.duel-final) { flex: none; overflow: visible; }
+.dg-final a.btn { text-decoration: none; }
+.qg-q { margin: 0; font-size: clamp(18px, 5vw, 23px); font-weight: 700; line-height: 1.4; color: var(--dg-ink); text-align: center; }
+.qg-card.long .qg-q { font-size: 16px; }
+.qg-opts { display: grid; gap: 8px; }
+.qg-opt { --c: var(--tchelet-deep); min-height: 52px; padding: 8px 14px 8px 10px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 16px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.3; text-align: start; cursor: pointer; transition: opacity .2s, transform .1s; }
+[dir="rtl"] .qg-opt { padding: 8px 10px 8px 14px; }
+div.qg-opt { cursor: default; }
+.qg-opt:disabled { cursor: default; }
+button.qg-opt:active:not(:disabled) { transform: scale(.98); }
+@media (hover: hover) { button.qg-opt:hover:not(:disabled) { box-shadow: var(--dg-shadow), 0 0 0 2px var(--c); } }
+.qg-opt.c0 { --c: #b4461b; } .qg-opt.c1 { --c: #2b4f95; } .qg-opt.c2 { --c: #8a6420; } .qg-opt.c3 { --c: #2a7448; }
+.qg-letter { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--c); }
+.qg-opt-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.qg-opt.chosen { box-shadow: 0 0 0 3px var(--gold, #c9a227); }
+.qg-opt.dim { opacity: .5; }
+.qg-opt.correct { --c: var(--ok-deep, #2a7448); font-weight: 700; box-shadow: 0 0 0 3px var(--c); background: color-mix(in srgb, var(--c) 10%, var(--dg-card)); }
+.qg-opt.wrong { --c: var(--bad-deep, #b23b2e); box-shadow: 0 0 0 2px var(--c); }
+.qg-wait { margin: 0; text-align: center; color: var(--muted); font-size: 15px; }
+.qg-end { align-self: center; min-height: 44px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.qg-review { width: 100%; text-align: start; }
+.qg-review .dg-log { padding: 10px; }
+.qg-goon { width: 100%; }
+.qg-goon .qg-toc { text-align: start; }
+.qg-places { margin-inline: auto; }
+
+/* the lobby on a phone — an ordinary page */
+.qg-board.lobby { gap: 12px; }
+.qg-eyebrow { margin: 0; text-align: center; font-weight: 700; color: var(--dg-gold); }
+
+/* two on one device: half each, the options two by two */
+.qg-board.two .duel-half { flex: 1 1 0; justify-content: safe center; gap: 6px; padding: 5px 12px; }
+.qg-board.two .duel-half + .duel-half { border-top: 3px dashed var(--gold); }
+.qg-board.two .duel-half.flip { transform: rotate(180deg); }
+.qg-board.two .dg-hud { min-height: 36px; gap: 8px; }
+.qg-board.two .dg-ava { width: 28px; height: 28px; font-size: 14px; }
+.qg-board.two .dg-score, .qg-board.two .dg-count { font-size: 16px; }
+.qg-board.two .dg-clock, .qg-board.two .dg-clock .duel-clock { width: 38px; height: 38px; }
+.qg-board.two .dg-progress li { height: 4px; }
+.duel.tf .qg-board.two .qg-card { padding: 8px 12px; border-radius: 14px; }
+.duel.tf .qg-board.two .qg-card::before { display: none; }
+.qg-board.two .qg-q { font-size: 16px; line-height: 1.3; }
+.qg-board.two .qg-card.long .qg-q { font-size: 13px; }
+.qg-board.two .qg-opts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.qg-board.two .qg-opt { min-height: 46px; padding: 4px 8px; gap: 8px; border-radius: 12px; font-size: 13.5px; line-height: 1.2; }
+.qg-board.two .qg-letter { width: 24px; height: 24px; font-size: 13px; }
+.duel.tf .qg-board.two .qg-reveal { display: flex; align-items: center; gap: 10px; padding: 4px 10px; }
+.qg-board.two .dg-verdict { flex: 1; flex-wrap: nowrap; font-size: 15px; }
+.qg-board.two .dg-v-i { display: none; }
+.duel.tf .qg-board.two .qg-reveal > .btn { width: auto; flex: none; min-height: 44px; margin: 0; padding: 6px 14px; }
+.qg-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); }
+.qg-board.two .duel-final { gap: 6px; }
+.qg-board.two .dg-hero { padding: 8px 12px; }
+.qg-board.two .dg-hero-sub, .qg-board.two .duel-cup { display: none; }
+.qg-board.two .duel-table { gap: 4px; }
+.qg-board.two .duel-table li { padding: 4px 12px; }
+.qg-board.two .dg-stats li { padding: 4px; }
+.duel.tf .qg-board.two .duel-final-btns { flex-wrap: nowrap; gap: 6px; }
+.duel.tf .qg-board.two .duel-final-btns .btn { padding: 8px 10px; font-size: 14px; }
+@media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) {
+  .qg-board.two { flex-direction: row; }
+  .qg-board.two .duel-half + .duel-half { border-top: 0; border-inline-start: 3px dashed var(--gold); }
+  .qg-board.two .duel-half.flip { transform: none; }
+  .qg-board.two > .duel-sound { top: 6px; transform: translateX(-50%); }
+}
+/* a phone on its side: the question on the left, the options on the right */
+@media (orientation: landscape) and (max-height: 560px) {
+  .qg-board:is(.solo, .online) .duel-half:not(:has(.duel-final)) { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, auto) minmax(0, 1fr); gap: 6px 14px; padding-block: 4px 6px; }
+  .qg-board:is(.solo, .online) .duel-half > :is(.dg-hud, .dg-progress) { grid-column: 1 / -1; }
+  .qg-board:is(.solo, .online) .dg-hud { min-height: 38px; }
+  .qg-board:is(.solo, .online) .dg-level { display: none; }
+  .duel.tf .qg-board:is(.solo, .online) .qg-card { grid-column: 1; grid-row: 3; padding: 10px 14px; max-height: none; }
+  .qg-board:is(.solo, .online) .qg-card .qg-q { font-size: 17px; }
+  .qg-board:is(.solo, .online) .qg-card.long .qg-q { font-size: 14px; }
+  .qg-board:is(.solo, .online) .qg-opts { grid-column: 2; grid-row: 3 / span 2; align-content: start; }
+  .qg-board:is(.solo, .online) .qg-opt { min-height: 44px; padding-block: 4px; font-size: 15px; }
+  .qg-board:is(.solo, .online) .duel-half > :is(.qg-reveal, .qg-wait) { grid-column: 1; grid-row: 4; align-self: start; }
+  .duel.tf .qg-board:is(.solo, .online) .qg-reveal { display: flex; align-items: center; padding: 4px 10px; }
+  .duel.tf .qg-board:is(.solo, .online) .qg-reveal > .btn { width: auto; min-height: 44px; margin: 0; }
+  .qg-board .qg-end { display: none; }
+}
+
+/* ─── the big screen of the class ─── */
+.duel.qg-big { max-width: 1100px; }
+.qg-screen { display: grid; gap: 16px; }
+.qg-join { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.qg-join .qr { background: #fff; padding: 8px; border-radius: 8px; }
+.qg-join p { margin: 0 0 6px; }
+.qg-code { font-size: clamp(40px, 9vw, 72px); font-weight: 700; letter-spacing: .12em; color: var(--dg-ink); }
+.qg-qhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-weight: 600; }
+.qg-timer { min-width: 2ch; text-align: center; font-size: 40px; font-weight: 800; color: var(--dg-ink); }
+.qg-timer.low { color: var(--dg-bad); }
+.qg-bigq { margin: 0; text-align: center; font-size: clamp(22px, 3.4vw, 38px); line-height: 1.25; color: var(--dg-ink); }
+.qg-big .qg-opts { gap: 14px; }
+.qg-big .qg-opt { min-height: 64px; font-size: clamp(17px, 2.2vw, 26px); }
+@media (min-width: 640px) { .qg-big .qg-opts { grid-template-columns: 1fr 1fr; } .qg-big .qg-opt { min-height: 90px; } }
+.qg-ex { margin: 0; text-align: center; color: var(--muted); }
+.qg-big .duel-table { width: min(100%, 520px); }
+@media (prefers-reduced-motion: reduce) { .qg-arrow, .qg-opt { transition: none; } }
+@media (max-width: 640px) and (max-height: 760px) { .qg-board.two .qg-q { font-size: 15px; line-height: 1.25; } .qg-board.two .duel-half { gap: 4px; padding-block: 3px; } }
+/* two at a computer: there is room — larger letters */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) {
+  .qg-board.two .duel-half { gap: 14px; padding-inline: 24px; }
+  .duel.tf .qg-board.two .qg-card { padding: 22px; }
+  .qg-board.two .qg-q, .qg-board.two .qg-card.long .qg-q { font-size: 21px; }
+  .qg-board.two .qg-opts { gap: 12px; }
+  .qg-board.two .qg-opt { min-height: 64px; font-size: 18px; padding: 8px 14px; }
+}

@@ -4,7 +4,8 @@
  * Ход игры и очки считает только комната; правильный ответ уходит на экраны после вопроса. Через ROOM_TTL комната
  * закрывает соединения и стирает всё — имена игроков нигде не остаются.
  *
- * POST /quiz/new {deck, lang, n} → {code, key}: колода берётся с сайта (`SITE_URL/quiz/<lang>/<deck>.json`),
+ * POST /quiz/new {deck, lang, part, today} → {code, key} (старая страница — без `part`, `n` вопросов из всей колоды);
+ * колода берётся с сайта (`SITE_URL/quiz/<lang>/<deck>.json`),
  * а не из запроса — чужие тексты в комнату не попадут. GET /quiz/ws/<CODE>?role=host&key=… | ?role=player&pid=…
  */
 import { DurableObject } from 'cloudflare:workers';
@@ -17,15 +18,19 @@ import {
   opened,
   join,
   newRoom,
+  deckPart,
+  nextQuiz,
   pickQuestions,
   answer,
   tick,
   validCode,
   validDeck,
   validDeckId,
+  validPart,
   validPid,
   view,
   ROOM_TTL,
+  type QuizDeck,
   type Room,
 } from '../../src/core/quizGame';
 
@@ -60,6 +65,24 @@ function tooFast(ws: WebSocket, now: number): boolean {
   if (times.length <= SOCKET_BURST) return false;
   try { ws.close(4008, 'too many messages'); } catch {}
   return true;
+}
+
+/** A part of a deck of the site, only the days that have begun at the host's; null — no such deck or part. */
+async function fetchPart(env: QuizEnv, lang: string, id: unknown, part: unknown, today: unknown, n?: unknown): Promise<QuizDeck | null> {
+  if (!validDeckId(id)) return null;
+  const res = await fetch(`${(env.SITE_URL ?? 'https://niflaot.app').replace(/\/$/, '')}/quiz/${LANGS.includes(lang) ? lang : 'ru'}/${id}.json`, { cf: { cacheTtl: 300 } } as RequestInit).catch(() => null);
+  const deck = res?.ok ? validDeck(await res.json().catch(() => null)) : null;
+  if (!deck) return null;
+  const day = hostToday(today, Date.now());
+  if (part === undefined) {
+    // a page of the site from before the parts: `n` questions of the whole deck
+    const all = opened(deck.questions, day).map((q, k) => ({ ...q, k }));
+    return all.length ? { ...deck, questions: pickQuestions(all, GAME_SIZES.includes(n as 6) ? (n as number) : 12) } : null;
+  }
+  if (!validPart(deck.questions.length, part)) return null;
+  const p = deckPart(deck, part);
+  p.questions = opened(p.questions, day);
+  return p.questions.length ? p : null;
 }
 
 export class QuizRoom extends DurableObject<QuizEnv> {
@@ -107,10 +130,10 @@ export class QuizRoom extends DurableObject<QuizEnv> {
       const r = await this.load();
       if (r && !expired(r, now)) return new Response('busy', { status: 409 });
       if (r) await this.wipe();
-      const { code, key, lang, deck } = (await req.json()) as { code: string; key: string; lang: string; deck: unknown };
+      const { code, key, lang, deck, part } = (await req.json()) as { code: string; key: string; lang: string; deck: unknown; part?: number };
       const d = validDeck(deck);
       if (!d) return new Response('bad deck', { status: 400 });
-      this.room = newRoom(code, key, lang, d, now);
+      this.room = newRoom(code, key, lang, d, now, part);
       await this.save();
       return new Response('ok');
     }
@@ -137,7 +160,7 @@ export class QuizRoom extends DurableObject<QuizEnv> {
     if (!r || typeof msg !== 'string' || msg.length > 512) return;
     if (tooFast(ws, Date.now())) return;
     const tag = ws.deserializeAttachment() as Tag | null;
-    let m: { t?: string; name?: unknown; i?: unknown; c?: unknown; cmd?: unknown };
+    let m: { t?: string; name?: unknown; i?: unknown; c?: unknown; cmd?: unknown; deck?: unknown; part?: unknown; today?: unknown };
     try {
       m = JSON.parse(msg);
     } catch {
@@ -146,6 +169,10 @@ export class QuizRoom extends DurableObject<QuizEnv> {
     const now = Date.now();
     let changed = false;
     if (tag?.role === 'host' && m.t === 'cmd') changed = hostCommand(r, m.cmd, now);
+    else if (tag?.role === 'host' && m.t === 'deck' && r.phase === 'final') {
+      const d = await fetchPart(this.env, r.lang, m.deck, m.part ?? 1, m.today);
+      changed = !!d && nextQuiz(r, d, (m.part as number) ?? 1);
+    }
     else if (tag?.role === 'player' && tag.pid) {
       if (m.t === 'hello') {
         const res = join(r, tag.pid, m.name);
@@ -186,7 +213,7 @@ export async function quizRoute(req: Request, env: QuizEnv, path: string): Promi
   if (path !== '/new' || req.method !== 'POST') return new Response('Not found', { status: 404 });
   const raw = await req.text().catch(() => '');
   if (raw.length > 512) return new Response('Too large', { status: 413 });
-  let body: { deck?: unknown; lang?: unknown; n?: unknown; today?: unknown };
+  let body: { deck?: unknown; lang?: unknown; n?: unknown; part?: unknown; today?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -194,20 +221,14 @@ export async function quizRoute(req: Request, env: QuizEnv, path: string): Promi
   }
   const lang = LANGS.includes(body.lang as string) ? (body.lang as string) : 'ru';
   if (!validDeckId(body.deck)) return new Response('Bad deck', { status: 400 });
-  const res = await fetch(`${(env.SITE_URL ?? 'https://niflaot.app').replace(/\/$/, '')}/quiz/${lang}/${body.deck}.json`, {
-    cf: { cacheTtl: 300 },
-  } as RequestInit);
-  const deck = res.ok ? validDeck(await res.json().catch(() => null)) : null;
-  if (deck) deck.questions = opened(deck.questions, hostToday(body.today, Date.now()));
-  if (!deck?.questions.length) return new Response('No such deck', { status: 404 });
-  const n = GAME_SIZES.includes(body.n as 6) ? (body.n as number) : 12;
-  deck.questions = pickQuestions(deck.questions.map((q, k) => ({ ...q, k })), n);
+  const deck = await fetchPart(env, lang, body.deck, body.part, body.today, body.n);
+  if (!deck) return new Response('No such deck', { status: 404 });
   const key = randomString(24, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
   for (let k = 0; k < 6; k++) {
     const code = randomString(5, CODE_CHARS);
     const r = await env.QUIZ.get(env.QUIZ.idFromName(code)).fetch('https://quiz/init', {
       method: 'POST',
-      body: JSON.stringify({ code, key, lang, deck }),
+      body: JSON.stringify({ code, key, lang, deck, part: body.part }),
     });
     if (r.ok) return new Response(JSON.stringify({ code, key }), { headers: { 'Content-Type': 'application/json' } });
     if (r.status !== 409) return new Response('Error', { status: 500 });

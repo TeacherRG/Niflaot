@@ -159,7 +159,7 @@ html:has(.cd .duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0
 .duel.cd .duel-board.two .cd-slots li { min-height: 32px; padding: 1px 6px; }
 .duel.cd .duel-board.two .cd-tile { min-height: 46px; border-radius: 14px; }
 .duel.cd .duel-board.two .cd-tile .he { font-size: 17px; }
-.duel.cd .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+.duel.cd .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; box-shadow: var(--dg-shadow-s); }
 .duel.cd .duel-board.two .dg-hud { padding-inline-end: 0; }
 @media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.cd .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
 @media (max-width: 480px) { .duel.cd .duel-key { display: none; } }

@@ -1,6 +1,7 @@
 import { setGame, useGame } from '../core/coins';
 import { useGameBalance } from '../core/gameBalance';
 import { startTour } from '../core/tour';
+import { PromoVideo } from './PromoVideo';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Html, useI18n, uiLang } from '../i18n';
 import { MODES, savedMode, setMode, useMode } from '../core/mode';
@@ -403,6 +404,7 @@ function ModeCard() {
       <button className="btn ghost tour-replay" onClick={startTour}>
         {t('tour.replay')}
       </button>
+      <PromoVideo />
     </section>
   );
 }

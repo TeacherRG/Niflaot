@@ -4,8 +4,6 @@ import { useHebrewOnlyOk } from '../core/hebrewOnly';
 import { Fragment, Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { READING_TEXTS } from '../core/readingTexts';
 import { Html, useI18n } from '../i18n';
-import { uiLang } from '../i18n/uiLang';
-import { jewishHomeUrl } from '../core/site';
 import { LESSON_GROUPS, findLesson, weekParsha, type Lesson } from '../lessons';
 import { teacherOf } from '../lessons/teachers';
 import { useMode } from '../core/mode';
@@ -394,12 +392,13 @@ export function Panels() {
           ))}
           {admin && link('#/nigun', <Icon name="music" />, t('nigun.title'), t('nigun.menuSub'))}
           {/* «Игры» — own section of the main menu (owner, 15.12.2026: «игры должны быть в главном меню», было в «Разном») */}
-          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
+          {group(<Icon name="grid" />, t('menu.games'), '', starts('#/games', '#/duel', '#/chain-duel', '#/count', '#/race', '#/quiz', '#/daily', '#/zip', '#/patches', '#/groups', '#/book-groups', '#/word-day', '#/ladder', '#/melt', '#/chain', '#/dreidel', '#/mashal'), (
             <>
               {link('#/games', <Icon name="grid" />, t('games.all'), t('games.allSub'))}
               {link('#/duel', num('✓✗'), t('duel.title'), t('duel.menuSub'))}
               {link('#/chain', <Icon name="link" />, t('cd.title'), t('cd.menuSub'))}
               {link('#/count', <Icon name="calc" />, t('ct.title'), t('ct.menuSub'))}
+              {link('#/race', num('1:2'), t('race.title'), t('race.menuSub'))}
               {link('#/zip', num('ז', true), t('zip.title'), t('zip.menuSub'))}
               {link('#/patches', num('י״ב', true), t('patches.title'), t('patches.menuSub'))}
               {link('#/word-day', num('א', true), t('wd.title'), t('wd.menuSub'))}
@@ -415,11 +414,12 @@ export function Panels() {
             </>
           ))}
           {/* «Курсы Академии» — the academy's own courses (owner, 27.10.2026): «Тайна Коэлета» so far */}
-          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/chochma', '#/psukim'), (
+          {group(<Icon name="award" />, t('menu.courses'), t('menu.coursesSub'), starts('#/koelet', '#/books', '#/moshe', '#/chochma', '#/psukim'), (
             <>
               {chochmaShown() && link('#/chochma', num('ח', true), t('menu.chochma'), t('menu.chochmaSub'))}
               {link('#/psukim', num('י״ב', true), t('ps.title'), t('ps.menuSub'))}
               {link('#/books', num('ס', true), t('lib.title'), t('lib.menuSub'))}
+              {link('#/moshe', num('מ', true), t('courses.moshe'), t('lm.menuSub'))}
               {link('#/koelet', num('ק', true), t('koelet.title'), t('koelet.menuSub'))}
             </>
           ))}
@@ -471,14 +471,9 @@ export function Panels() {
               </>
             ))}
           {link('#/academy', <Icon name="award" />, t('academy.title'), t('academy.menuSub'))}
-          {/* «Мой еврейский дом» — инструмент: учёт своих мезуз и тфилин, своя страница `/home/`. Пункт главного меню, не «Ґалаха»
+          {/* «Мой еврейский дом» — инструмент: учёт своих мезуз и тфилин, `#/my-home`. Пункт главного меню, не «Ґалаха»
               (владелец, 31.12.2026: «это не просто ґалаха, это инструмент») */}
-          <a className="menu-item" href={jewishHomeUrl(uiLang(locale))} onClick={close}>
-            <Icon name="pin" />
-            <span>
-              {t('mjh.title')}<small>{t('mjh.menuSub')}</small>
-            </span>
-          </a>
+          {link('#/my-home', <Icon name="pin" />, t('mjh.title'), t('mjh.menuSub'))}
           <div className="menu-sep" />
           {installable && (
             <button

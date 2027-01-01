@@ -7,6 +7,13 @@ import { QrCode } from './QrCode';
 import { track } from '../core/analytics';
 import { setSound, soundOn, still } from '../core/fx';
 import type { Ref } from '../core/site';
+import type { DeckInfo, DeckKind, TorahLevel } from '../core/quizDecks';
+import { Sheet } from './ui';
+import { groupTiles, TilePicker, type PickTile } from './TilePicker';
+import { PARSHIOT } from '../lessons/parshiot';
+import { bookOfParshaId, PARSHA_START } from '../core/torahPlace';
+import { chainList } from '../core/chainLists';
+import { HebrewRuns } from './Hebrew';
 import { REACTIONS } from '../core/duel';
 
 /** Общее для игр вдвоём — «Правда или ложь» (DuelPage.tsx) и «Цепочка вдвоём» (ChainDuelPage.tsx). */
@@ -15,6 +22,135 @@ import { REACTIONS } from '../core/duel';
 export const deckLang = (ui: string) => (['ru', 'en', 'de', 'uk'].includes(ui) ? ui : 'en');
 // the content language: Ukrainian — Russian, Hebrew — English (as everywhere on the site)
 export const contentLang = (locale: string) => (['ru', 'en', 'de'].includes(locale) ? locale : locale === 'uk' ? 'ru' : 'en');
+/* ───────── the themes of the questions («Правда или ложь», «Викторина») ───────── */
+
+/** the themes in their order on the start page (owner, 15.12.2026: «выбор темы — чтобы знали, о чём будет речь») */
+export const DECK_KINDS: DeckKind[] = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'];
+export const THEME_ICON: Partial<Record<DeckKind, string>> = { torah: '📜', stories: '📗', words: '🔤', gematria: '🔢', books: '📚', kings: '👑', tanakh: '📖', hs: '🕯️' };
+/** the deck title without its theme — the theme is the group's label: «Слова Танаха: лёгкие (1–300)» → «Лёгкие (1–300)» */
+export const shortTitle = (title: string) => {
+  const m = /^[^:·]+?(?::| ·) (.+)$/.exec(title);
+  const s = m ? m[1] : title;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+/** decks of a theme: the list comes newest first; the stories go in the order of the Tanakh, the words — by level */
+export function sortDecks(decks: DeckInfo[], k: DeckKind): DeckInfo[] {
+  const of = decks.filter((d) => d.kind === k);
+  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of;
+}
+/** the Torah decks by portion, the newest first; in a portion — its levels: stories, Baal HaTurim, the Rebbe's talk */
+export function torahChapters(decks: DeckInfo[], lang: string): { parsha: string; name: string; decks: DeckInfo[] }[] {
+  const order: TorahLevel[] = ['stories', 'turim', 'rebbe'];
+  const by = new Map<string, DeckInfo[]>();
+  for (const d of decks) if (d.parsha && d.level) by.set(d.parsha, [...(by.get(d.parsha) ?? []), d]);
+  return [...by].map(([parsha, ds]) => ({
+    parsha,
+    name: shortTitle(ds[0].title[lang as 'ru'] ?? ds[0].title.en).split(' · ')[0],
+    decks: ds.sort((x, y) => order.indexOf(x.level!) - order.indexOf(y.level!)),
+  }));
+}
+/** the name of a portion in Hebrew — on its tile */
+const PARSHA_HE = new Map(Object.values(PARSHA_START).flat().map(([id], k) => [id, chainList('parshiot')!.parts.flatMap((p) => p.items)[k]?.[0]]));
+export const parshaHe = (id: string): string | undefined => PARSHA_HE.get(id) ?? (PARSHIOT as Record<string, { he: string } | undefined>)[id]?.he;
+const WORDS_ICON: Record<string, string> = { 'words-1': '🌱', 'words-2': '🌿', 'words-3': '🌳' };
+export const deckIcon = (d: DeckInfo) => WORDS_ICON[d.id] ?? THEME_ICON[d.kind];
+type T = ReturnType<typeof useI18n>['t'];
+type Chapter = ReturnType<typeof torahChapters>[number];
+/** the portions under the five books (owner, 01.01.2027: «сгруппированы по темам?») */
+export const torahGroups = (chapters: Chapter[], t: T, tile: (c: Chapter) => PickTile) =>
+  groupTiles(chapters, (c) => bookOfParshaId(c.parsha)?.toLowerCase() ?? '', (b) => (b ? t(`shn.book.${b}` as MessageKey) : undefined), tile);
+const KETUVIM = /^stories-(tehillim|wisdom|scrolls|exile)/;
+/** «Рассказы Танаха» — the Prophets and the Writings; the other themes have one group */
+export const deckGroups = (decks: DeckInfo[], t: T, tile: (d: DeckInfo) => PickTile) =>
+  groupTiles(decks, (d) => (d.kind !== 'stories' ? 'all' : KETUVIM.test(d.id) ? 'ketuvim' : 'neviim'), (g) => (g === 'all' ? undefined : t(`rep.col.${g}` as MessageKey)), tile);
+/** «Правда или ложь»: the theme — a window with tiles (owner, 01.01.2027): theme → portion or deck; under a portion of the Torah — its levels */
+export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: string; onPick: (id: string) => void }) {
+  const { t, ui } = useI18n();
+  const lang = deckLang(ui);
+  const now = decks.find((d) => d.id === deck);
+  const chapters = torahChapters(decks, lang);
+  const levels = chapters.find((c) => c.parsha === now?.parsha)?.decks ?? [];
+  const choose = (v: string) => {
+    const c = v.startsWith('parsha:') && chapters.find((x) => x.parsha === v.slice(7));
+    // the same level in another portion, if it has one
+    onPick(c ? (c.decks.find((d) => d.level === now?.level) ?? c.decks[0]).id : v);
+  };
+  const name = (d: DeckInfo) => shortTitle(d.title[lang as 'ru'] ?? d.title.en);
+  const tiles: PickTile[] = DECK_KINDS.flatMap((k): PickTile[] => {
+    const of = sortDecks(decks, k);
+    if (!of.length) return [];
+    const head = { title: t(`lq.group.${k}`), sub: t(`duel.th.${k}`), icon: THEME_ICON[k] };
+    if (k === 'torah' && chapters.length)
+      return [{ id: 'th:torah', ...head, next: torahGroups(chapters, t, (c) => ({ id: `parsha:${c.parsha}`, title: c.name, he: parshaHe(c.parsha) })) }];
+    return of.length === 1 ? [{ id: of[0].id, ...head }] : [{ id: `th:${k}`, ...head, next: deckGroups(of, t, (d) => ({ id: d.id, title: name(d), icon: k === 'words' ? deckIcon(d) : undefined })) }];
+  });
+  return (
+    <>
+      <TilePicker
+        label={now ? t(`lq.group.${now.kind}`) : t('duel.theme')}
+        heading={t('duel.theme')}
+        title={now ? (chapters.find((c) => c.parsha === now.parsha)?.name ?? name(now)) : '…'}
+        icon={now && THEME_ICON[now.kind]}
+        groups={[{ id: 'themes', tiles }]}
+        value={now?.parsha ? `parsha:${now.parsha}` : deck}
+        onPick={choose}
+      />
+      {levels.length > 0 && (
+        <div className="duel-levels" role="group" aria-label={t('lq.level')}>
+          {levels.map((d) => (
+            <button key={d.id} type="button" aria-pressed={d.id === deck} onClick={() => onPick(d.id)}>
+              {t(`lq.level.${d.level!}`)}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+export const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
+export const initial = (name: string) => [...name.trim()][0]?.toUpperCase() ?? '?';
+
+/**
+ * «ⓘ» — откуда вопрос: урок и загадка (стих, книга, отрывок) и ссылка на это место (владелец, 27.12.2026: «эти слова — в
+ * кнопку i, и там ссылка»). Ссылка — в новой вкладке: игра одному живёт в памяти страницы и иначе началась бы заново.
+ */
+export function Source({ q, right, ex, at, hold }: { q: string; right: string; ex?: string; at?: string; hold?: (on: boolean) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    hold?.(true);
+    history.pushState({ duelSrc: 1 }, '');
+    const back = () => setOpen(false);
+    addEventListener('popstate', back);
+    return () => {
+      hold?.(false);
+      removeEventListener('popstate', back);
+      if (history.state?.duelSrc) history.back();
+    };
+  }, [open, hold]);
+  if (!ex && !at) return null;
+  return (
+    <>
+      <button type="button" className="dg-info" aria-label={t('duel.source')} title={t('duel.source')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <span aria-hidden="true">i</span>
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t('duel.source')} closeLabel={t('ct.whyClose')}>
+        <div className="dg-src">
+          <p className="dg-src-q"><Text s={q} /></p>
+          <p className="dg-src-a"><Text s={right} /></p>
+          {ex && <p className="dg-src-ex"><Text s={ex} /></p>}
+          {at && (
+            <a className="btn" href={`#/${at}`} target="_blank" rel="noopener">
+              {t('duel.sourceOpen')} ↗
+            </a>
+          )}
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
 /* ───────── the clock ───────── */
 
 export function useNow(on: boolean) {

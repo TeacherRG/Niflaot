@@ -70,7 +70,11 @@ export function useGames(): GameItem[] {
   const items: Omit<GameItem, 'streak'>[] = [
     // «Правда или ложь» — хеврута вдвоём (владелец, 15.12.2026: «добавь и на главную»); игры дня у неё нет — «сыграно» не бывает
     { href: '#/duel', name: t('duel.title'), he: 'אֱמֶת אוֹ שֶׁקֶר', icon: '✓✗', sub: t('duel.tileSub'), done: false, menorah: null, need: 'none' },
+    // «Викторина» — плиткой среди игр (владелец, 31.12.2026: «вынеси её в страницу игры»)
+    { href: '#/quiz', name: t('lq.title'), he: 'חִידוֹן', icon: '📱', sub: t('lq.tileSub'), done: false, menorah: null, need: 'none' },
     { href: '#/count', name: t('ct.title'), he: 'מִי יְחַשֵּׁב מַהֵר', icon: '⏱', sub: t('ct.tileSub'), done: false, menorah: null, need: 'letters' },
+    // «Кто быстрее» — вдвоём на одном экране: слово, лестница, стих, картинки и змейка (владелец, 31.12.2026)
+    { href: '#/race', name: t('race.title'), he: 'מִי מַהֵר יוֹתֵר', icon: '👥', sub: t('race.tileSub'), done: false, menorah: null, need: 'letters' },
     { href: '#/dreidel', name: t('dr.title'), he: 'סְבִיבוֹן', icon: '🕎', sub: drSub, done: !ch, menorah: ch ? candles : null, need: 'none' },
     { href: '#/zip', name: 'Zip', he: 'פָּסוּק', icon: '🧩', sub: t(z.today ? 'home.zipDone' : 'home.zipNew', { n: z.l }), done: z.today, menorah: null, need: 'none' },
     { href: '#/patches', name: t('patches.short'), he: 'טְלָאִים', icon: '🟩', sub: t(p.today ? 'home.patchesDone' : 'home.patchesNew', { n: p.l }), done: p.today, menorah: null, need: 'letters' },

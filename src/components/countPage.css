@@ -139,7 +139,7 @@
 .duel.ct .duel-board.two .ct-pad { gap: 6px; }
 .duel.ct .duel-board.two .ct-pad button { min-height: 44px; font-size: 1.2rem; }
 .duel.ct .duel-board.two .dg-progress li { height: 5px; }
-.duel.ct .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+.duel.ct .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; box-shadow: var(--dg-shadow-s); }
 @media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.ct .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
 
 /* the start page — paper and shadows */

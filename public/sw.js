@@ -130,8 +130,8 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // «Тайна Коэлета» (koelet/) — its own files, music and pictures: not cached, the browser fetches them
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/__niflaot/') || url.pathname.startsWith('/koelet/')) return;
+  // the film about the site (/promo/) and «Тайна Коэлета» (koelet/) — its own files, music and pictures: not cached, the browser fetches them
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/__niflaot/') || url.pathname.startsWith('/koelet/') || url.pathname.startsWith('/promo/')) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)

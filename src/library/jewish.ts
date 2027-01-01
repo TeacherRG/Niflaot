@@ -2113,7 +2113,7 @@ export const JEWISH: Library = {
       dn: {
         ru: 'Записан после 1572 года, в Цфате и Йерушалаиме; первое издание — Корец, 1782',
         en: 'Written down after 1572, in Safed and Jerusalem; first edition — Korets, 1782',
-        de: 'Nach 1572 in Safed und Jerusalem aufgeschrieben; Erstausgabe — Korez, 1782',
+        de: 'Nach 1572 in Safed und Jeruschalajim aufgeschrieben; Erstausgabe — Korez, 1782',
         uk: 'Записана після 1572 року, у Цфаті та Єрушалаїмі; перше видання — Корець, 1782',
       },
       pl: { ru: 'Цфат и Йерушалаим', en: 'Safed and Jerusalem', de: 'Safed und Jerusalem', uk: 'Цфат і Єрушалаїм' },

@@ -22,6 +22,11 @@ export interface MeltText {
   units: MeltUnit[];
 }
 
+/** where a text comes from — the heading of its tiles */
+export type MeltSource = 'torah' | 'tehillim' | 'siddur';
+export const MELT_SOURCE_LABEL = { torah: 'bp.torah', tehillim: 'reading.book', siddur: 'home.siddurT' } as const;
+export const meltSource = (x: MeltText): MeltSource => (x.units[0].src === 'siddur' ? 'siddur' : x.units[0].src.startsWith('Psalms') ? 'tehillim' : 'torah');
+
 const u = (src: string, he: string, ru: string, en: string, de: string): MeltUnit => ({ src, he, tr: { ru, en, de } });
 const tx = (id: string, title: [string, string, string], ref: [string, string, string], units: MeltUnit[]): MeltText => ({
   id,

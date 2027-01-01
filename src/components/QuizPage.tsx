@@ -1,464 +1,736 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAccount } from '../core/account';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
-import { Colophon } from './Colophon';
 import { QrCode } from './QrCode';
-import { HebrewRuns } from './Hebrew';
+import { Sheet } from './ui';
+import { AllGamesLink } from './GamesList';
 import { useMode } from '../core/mode';
 import { routeLink, SITE_HOST } from '../core/site';
-import { GAME_SIZES, localQuizView, validCode, type QuizDeck, type View } from '../core/quizGame';
-import { loadDeck } from '../core/liveDuel';
-import { weekParsha } from '../lessons';
-import { storyDeckFor } from '../core/storyQuiz';
-import { deckLang } from './DuelParts';
-import type { DeckInfo, DeckKind, QuizLang } from '../core/quizDecks';
-import { createRoom, hostKey, loadDecks, playerId, quizAvailable, rememberName, useCountdown, useRoom } from '../core/liveQuiz';
+import { localQuizView, partCount, partRange, QUESTION_MS, validCode, validDeckId, type QuizDeck, type View } from '../core/quizGame';
+import { duelSet, loadDeck, loadDuelDecks, saveDuelSet } from '../core/liveDuel';
+import type { DeckInfo, QuizLang } from '../core/quizDecks';
+import { createRoom, hostKey, loadPart, playerId, QUIZ_PIDS, quizAvailable, quizBest, rememberName, saveQuizBest, useCountdown, useLocalQuiz, useRoom } from '../core/liveQuiz';
 import { markStudied } from '../core/habit';
+import { earn, useGame } from '../core/coins';
+import { localToday } from '../core/tanakh';
+import { celebrate, feedback, sfx, still } from '../core/fx';
+import { TileGrid, TileSheet, type PickTile } from './TilePicker';
+import { Clock, DECK_KINDS, deckGroups, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, torahGroups, useNow, useRunning } from './DuelParts';
+import './duelPage.css';
+import './quizPage.css';
 
 /**
- * «Викторина вместе» (`#/quiz`): ведущий выбирает вопросы (главу Торы; взрослым — и неделю Пророков и Писаний, маамар
- * Хасидута) и создаёт комнату — `#/quiz/host/<код>`: большой экран с QR-кодом, вопросом, таймером и итогами; игроки
- * входят по коду или QR — `#/quiz/<код>`: имя на эту игру и кнопки вариантов. Правила — src/core/quizGame.ts,
- * связь — src/core/liveQuiz.ts, сервер — assistant/src/quiz.ts.
+ * «Викторина» (`#/quiz`; владелец, 31.12.2026: «вынеси её в страницу игры и переделай, как все остальные… не больше 20
+ * вопросов, разбей на части, спрячь всё в выезжающие элементы, сначала — содержание»). Первый экран — содержание: темы ▾ →
+ * колоды ▾ → части до 20 вопросов; часть открывает окно «Как играть»: одному (`#/quiz/solo/<колода>/<часть>`), вдвоём на одном
+ * устройстве (`…/local/…`), с друзьями — ведущий тоже играет (`#/quiz/host/<код>/play`), всем классом — вопросы на большом
+ * экране (`#/quiz/host/<код>`). Игроки входят по ссылке, QR или коду — `#/quiz/<код>`. Правила — src/core/quizGame.ts,
+ * связь и игра на устройстве — src/core/liveQuiz.ts, сервер — assistant/src/quiz.ts.
  */
-export function QuizPage({ code, host }: { code?: string; host?: boolean }) {
+export function QuizPage({ view, a, b }: { view?: string; a?: string; b?: string }) {
   const { t } = useI18n();
   useEffect(() => {
     document.title = `${t('lq.title')} · ${t('app.title')}`;
   }, [t]);
-  const ok = code && validCode(code.toUpperCase());
+  const host = view === 'host';
+  const code = (host ? a : view)?.toUpperCase();
+  const big = host && b !== 'play';
   return (
     <>
       <TopBar title={t('lq.title')} />
-      <main className={`quiz-page${host ? ' quiz-host' : ''}`}>
-        {!quizAvailable() ? (
-          <div className="quiz-off">
-            <h1>{t('lq.title')}</h1>
-            <p className="quiz-note">{t('lq.offline')}</p>
-            <a className="btn" href="#/">
-              {t('notFound.home')}
-            </a>
-          </div>
-        ) : !code ? (
+      <main className={'duel tf qg' + (big ? ' qg-big' : '')}>
+        {!view ? (
           <QuizHome />
-        ) : !ok ? (
-          <p className="quiz-note">{t('lq.closed')}</p>
+        ) : view === 'solo' || view === 'local' ? (
+          <LocalQuiz deckId={a ?? ''} part={Number(b) || 1} solo={view === 'solo'} />
+        ) : !quizAvailable() ? (
+          <p className="duel-note">{t('lq.offline')}</p>
+        ) : !validCode(code) ? (
+          <p className="duel-note">{t('lq.closed')} — <a href="#/quiz">{t('lq.contents')}</a></p>
         ) : host ? (
-          <Host code={code.toUpperCase()} />
+          <HostRoom code={code} play={!big} />
         ) : (
-          <Player code={code.toUpperCase()} />
+          <Player code={code} />
         )}
       </main>
-      <Colophon />
     </>
   );
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+/** «… · 2/4» — the part of the title of a game */
+const partOf = (title: string) => {
+  const m = / · (\d+)\/(\d+)$/.exec(title);
+  return m ? { p: +m[1], of: +m[2] } : { p: 1, of: 1 };
+};
+/** the share of right answers that earns Pelecoin, as in «Правда или ложь» */
+const WIN_SHARE = 0.8;
+const today = () => new Date().toLocaleDateString('sv');
 
-/** Вопрос с Ивритом — справа налево в своих кусочках. */
-const Text = ({ s }: { s: string }) => <HebrewRuns text={s} />;
+/* ───────── the contents: the themes as tiles → a window: decks → parts (TilePicker.tsx) ───────── */
 
-/* ───── pictures of the start page (inline SVG, the colours of the answer buttons) ───── */
-
-const C = ['#B4461B', '#2B4F95', '#A47C2F', '#2A7448'];
-
-/** The big screen: a monitor with the question and the QR code. */
-function ScreenArt() {
-  return (
-    <svg viewBox="0 0 120 90" className="quiz-art" aria-hidden="true">
-      <rect x="6" y="6" width="108" height="64" rx="6" fill="#141A33" />
-      <rect x="12" y="12" width="96" height="52" rx="3" fill="#fff" />
-      <rect x="18" y="18" width="50" height="6" rx="3" fill="#141A33" opacity=".8" />
-      {C.map((c, k) => (
-        <rect key={k} x={18 + (k % 2) * 26} y={30 + Math.floor(k / 2) * 14} width="23" height="10" rx="2" fill={c} />
-      ))}
-      <rect x="76" y="20" width="26" height="26" rx="2" fill="#fff" stroke="#141A33" strokeWidth="2" />
-      <path d="M80 24h6v6h-6zM92 24h6v6h-6zM80 36h6v6h-6zM90 34h3v3h-3zM95 39h3v3h-3zM90 40h3v2h-3z" fill="#141A33" />
-      <rect x="52" y="70" width="16" height="10" fill="#141A33" />
-      <rect x="36" y="80" width="48" height="5" rx="2.5" fill="#141A33" />
-    </svg>
-  );
-}
-
-/** A phone with the four answer buttons. */
-function PhoneArt() {
-  return (
-    <svg viewBox="0 0 120 90" className="quiz-art" aria-hidden="true">
-      <rect x="40" y="2" width="40" height="86" rx="7" fill="#141A33" />
-      <rect x="44" y="10" width="32" height="70" rx="3" fill="#fff" />
-      <rect x="48" y="15" width="24" height="4" rx="2" fill="#141A33" opacity=".7" />
-      {C.map((c, k) => (
-        <rect key={k} x="48" y={24 + k * 13} width="24" height="10" rx="2" fill={c} />
-      ))}
-      <circle cx="18" cy="30" r="4" fill={C[2]} />
-      <circle cx="102" cy="50" r="4" fill={C[1]} />
-      <path d="M14 56l6-3M100 24l6-3M98 70l7 2" stroke={C[0]} strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/** The results: a cup and the places. */
-function CupArt() {
-  return (
-    <svg viewBox="0 0 120 90" className="quiz-art" aria-hidden="true">
-      <rect x="22" y="58" width="24" height="26" rx="2" fill={C[1]} />
-      <rect x="48" y="44" width="24" height="40" rx="2" fill={C[2]} />
-      <rect x="74" y="66" width="24" height="18" rx="2" fill={C[0]} />
-      <text x="34" y="76" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">2</text>
-      <text x="60" y="68" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff">1</text>
-      <text x="86" y="80" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">3</text>
-      <path d="M50 8h20v10a10 10 0 01-20 0z" fill="#D8B565" stroke="#A47C2F" strokeWidth="2" />
-      <path d="M50 11h-5a5 5 0 005 7M70 11h5a5 5 0 01-5 7" fill="none" stroke="#A47C2F" strokeWidth="2" />
-      <rect x="57" y="28" width="6" height="6" fill="#A47C2F" />
-      <rect x="52" y="34" width="16" height="4" rx="2" fill="#A47C2F" />
-    </svg>
-  );
-}
-
-/** The kind of a deck: a Torah scroll, an open book, a flame. */
-function KindIcon({ k }: { k: DeckKind }) {
-  return (
-    <svg viewBox="0 0 32 32" className={`quiz-kind k-${k}`} aria-hidden="true">
-      {k === 'torah' ? (
-        <>
-          <rect x="4" y="5" width="5" height="22" rx="2.5" fill="currentColor" />
-          <rect x="23" y="5" width="5" height="22" rx="2.5" fill="currentColor" />
-          <rect x="9" y="8" width="14" height="16" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M12 12h8M12 15h8M12 18h6" stroke="currentColor" strokeWidth="1.3" />
-        </>
-      ) : k === 'books' ? (
-        <>
-          <rect x="4" y="6" width="6" height="21" rx="1" fill="currentColor" />
-          <rect x="12" y="9" width="6" height="18" rx="1" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="20" y="5" width="7" height="22" rx="1" fill="currentColor" transform="rotate(8 23 16)" />
-        </>
-      ) : k === 'tanakh' || k === 'stories' ? (
-        <>
-          <path d="M3 8c4-2 9-2 13 1v17c-4-3-9-3-13-1z" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M29 8c-4-2-9-2-13 1v17c4-3 9-3 13-1z" fill="currentColor" />
-        </>
-      ) : (
-        <path d="M16 3c1 6 8 8 8 15a8 8 0 01-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 1-12z" fill="currentColor" />
-      )}
-    </svg>
-  );
-}
-
-/** A game takes about 45 s a question: 30 to answer and the answer with the places. */
-const minutes = (n: number) => Math.round((n * 45) / 60);
-
-function QuizHome() {
+function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
   const { t, ui } = useI18n();
   const adults = useMode() === 'adults';
+  const lang = deckLang(ui) as QuizLang;
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
-  const [deck, setDeck] = useState('');
-  const [n, setN] = useState<number>(12);
+  const [failed, setFailed] = useState(false);
+  /** the theme whose window is open */
+  const [theme, setTheme] = useState<string | null>(null);
+  useEffect(() => {
+    loadDuelDecks(adults).then(setDecks, () => setFailed(true));
+  }, [adults]);
+  const groups = useMemo(() => DECK_KINDS.map((k) => ({ k, decks: sortDecks(decks ?? [], k) })).filter((g) => g.decks.length), [decks]);
+  const best = quizBest();
+  if (failed) return <p className="duel-note">{t('lq.failed')}</p>;
+  if (!decks) return <p className="duel-note">{t('lq.loading')}</p>;
+  const part = (d: DeckInfo, p: number, title: string, icon?: string): PickTile => {
+    const [from, to] = partRange(d.n, p);
+    const opens = d.open?.[p - 1];
+    const closed = !!opens && opens > today();
+    const pct = best[`${d.id}:${p}`];
+    return {
+      id: `${d.id}|${p}`,
+      title,
+      icon,
+      off: closed,
+      sub: closed ? t('lq.opens', { d: `${opens.slice(8)}.${opens.slice(5, 7)}` }) : partCount(d.n) > 1 ? t('lq.partRange', { a: from + 1, b: to }) : t('lq.count', { n: d.n }),
+      badge: pct !== undefined ? `✓ ${pct}%` : undefined,
+    };
+  };
+  const parts = (d: DeckInfo) => Array.from({ length: partCount(d.n) }, (_, k) => part(d, k + 1, t('lq.part', { n: k + 1 })));
+  const deckTile = (d: DeckInfo): PickTile => {
+    const name = shortTitle(d.title[lang] ?? d.title.ru);
+    const icon = d.kind === 'words' ? deckIcon(d) : undefined;
+    return partCount(d.n) === 1 ? part(d, 1, name, icon) : { id: d.id, title: name, icon, sub: t('lq.parts', { n: partCount(d.n) }), next: [{ id: d.id, tiles: parts(d) }] };
+  };
+  const themes = groups.map(({ k, decks: ds }): PickTile => ({
+    id: `th:${k}`,
+    title: t(`lq.group.${k}`),
+    sub: t(`duel.th.${k}`),
+    icon: THEME_ICON[k],
+    next:
+      k === 'torah'
+        ? torahGroups(torahChapters(ds, lang), t, (c) => ({
+            id: `parsha:${c.parsha}`,
+            title: c.name,
+            he: parshaHe(c.parsha),
+            next: c.decks.map((d) => ({ id: d.id, label: t(`lq.level.${d.level!}`), tiles: partCount(d.n) === 1 ? [part(d, 1, t(`lq.level.${d.level!}`))] : parts(d) })),
+          }))
+        : // the only deck of its theme: its parts at once
+          ds.length === 1 ? [{ id: k, tiles: parts(ds[0]) }] : deckGroups(ds, t, deckTile),
+  }));
+  return (
+    <div className="tp-page">
+      <TileGrid groups={[{ id: 'themes', tiles: themes }]} onTap={(x) => setTheme(x.id)} />
+      <TileSheet
+        open={!!theme}
+        start={theme ?? undefined}
+        onClose={() => setTheme(null)}
+        title={t('lq.contents')}
+        groups={[{ id: 'themes', tiles: themes }]}
+        onPick={(id) => {
+          const [deck, p] = id.split('|');
+          const d = decks.find((y) => y.id === deck);
+          if (d) onPick(d, Number(p));
+        }}
+      />
+    </div>
+  );
+}
+
+function QuizHome() {
+  const { t } = useI18n();
+  const [pick, setPick] = useState<{ d: DeckInfo; p: number } | null>(null);
+  const [code, setCode] = useState('');
+  const typed = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  return (
+    <div className="duel-home">
+      <AllGamesLink />
+      <h1>{t('lq.title')}</h1>
+      <p className="duel-he he" lang="he">חִידוֹן</p>
+      <h2 className="qg-h">{t('lq.contents')}</h2>
+      <Contents onPick={(d, p) => setPick({ d, p })} />
+      <div className="qg-toc qg-more">
+        {quizAvailable() && (
+          <details className="qg-fold">
+            <summary>
+              <span className="qg-i" aria-hidden="true">🔑</span>
+              <span className="qg-t"><b>{t('duel.haveCode')}</b></span>
+              <span className="qg-arrow" aria-hidden="true">▾</span>
+            </summary>
+            <form
+              className="duel-code"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (validCode(typed)) location.hash = `#/quiz/${typed}`;
+              }}
+            >
+              <label>
+                {t('lq.code')}
+                <input value={code} onChange={(e) => setCode(e.target.value)} maxLength={5} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABC23" />
+              </label>
+              <button type="submit" className="btn ghost" disabled={!validCode(typed)}>{t('duel.join')}</button>
+            </form>
+          </details>
+        )}
+        <details className="qg-fold">
+          <summary>
+            <span className="qg-i" aria-hidden="true">❔</span>
+            <span className="qg-t"><b>{t('lq.howH')}</b></span>
+            <span className="qg-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div className="qg-how">
+            <p>{t('lq.rules')}</p>
+            <ol>
+              {[1, 2, 3].map((k) => (
+                <li key={k}>
+                  <b>{t(`lq.how${k}` as 'lq.how1')}</b> — {t(`lq.how${k}s` as 'lq.how1s')}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </details>
+      </div>
+      <Ways pick={pick} onClose={() => setPick(null)} />
+    </div>
+  );
+}
+
+/** A part is chosen — «Как играть» slides in: alone, two on one device, with friends, the class. */
+function Ways({ pick, onClose }: { pick: { d: DeckInfo; p: number } | null; onClose: () => void }) {
+  const { t, ui } = useI18n();
+  const lang = deckLang(ui) as QuizLang;
+  const [names, setNames] = useState<[string, string]>(duelSet().names ?? ['', '']);
+  const [two, setTwo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
-  const [join, setJoin] = useState('');
-  const [hosting, setHosting] = useState(false);
-  const setup = useRef<HTMLElement>(null);
-  const lang = deckLang(ui) as QuizLang;
-
   useEffect(() => {
-    loadDecks().then(
-      (all) => {
-        // the children — the Torah and the stories of the Tanakh; a week's deck once the week has begun; the newest chapter / week first
-        const today = new Date().toLocaleDateString('sv');
-        // «Еврейская библиотека»: детям — своя колода, взрослым — две свои
-        const books = (d: DeckInfo) => d.kind !== 'books' || (d.id === 'books-kids') === !adults;
-        const shown = all.filter((d) => (adults || d.kind === 'torah' || d.kind === 'stories' || d.kind === 'books') && books(d) && storyDeckFor(d, adults) && (!d.from || d.from <= today)).reverse();
-        setDecks(shown);
-        setDeck((shown.find((d) => d.id === `torah-${weekParsha()}`) ?? shown.find((d) => d.kind === 'torah') ?? shown[0])?.id ?? '');
-      },
-      () => setNote(t('lq.failed')),
-    );
-  }, [adults, t]);
-
-  // «Я веду игру»: the setup opens below — bring it into view
-  useEffect(() => {
-    if (hosting) setup.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [hosting]);
-
-  const groups = useMemo(() => {
-    const kinds: DeckKind[] = ['torah', 'stories', 'books', 'tanakh', 'hs'];
-    return kinds.map((k) => ({ k, decks: k === 'stories' ? (decks ?? []).filter((d) => d.kind === k).reverse() : (decks ?? []).filter((d) => d.kind === k) })).filter((g) => g.decks.length);
-  }, [decks]);
-
-  const create = async () => {
+    setTwo(false);
+    setNote('');
+  }, [pick]);
+  if (!pick) return null;
+  const { d, p } = pick;
+  const [from, to] = partRange(d.n, p);
+  const at = `${d.id}/${p}`;
+  const online = async (play: boolean) => {
     setBusy(true);
     setNote('');
     try {
-      const c = await createRoom(deck, lang, n);
-      location.hash = `#/quiz/host/${c}`;
+      const c = await createRoom(d.id, lang, p);
+      location.hash = `#/quiz/host/${c}${play ? '/play' : ''}`;
     } catch {
       setNote(t('lq.failed'));
-    } finally {
       setBusy(false);
     }
   };
-  const code = join.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const chosen = decks?.find((d) => d.id === deck);
-
   return (
-    <>
-      <header className="quiz-hero">
-        <h1>{t('lq.title')}</h1>
-        <p className="quiz-lead">{t('lq.lead')}</p>
-      </header>
-
-      <section className="quiz-how" aria-labelledby="quiz-how-h">
-        <h2 id="quiz-how-h">{t('lq.howH')}</h2>
-        <ol>
-          {[<ScreenArt key="s" />, <PhoneArt key="p" />, <CupArt key="c" />].map((art, k) => (
-            <li key={k}>
-              {art}
-              <span className="quiz-step num">{k + 1}</span>
-              <b>{t(`lq.how${k + 1}` as 'lq.how1')}</b>
-              <span>{t(`lq.how${k + 1}s` as 'lq.how1s')}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <h2 className="quiz-choose">{t('lq.chooseH')}</h2>
-      <div className="quiz-roles">
-        <section className="quiz-role play">
-          <PhoneArt />
-          <h3>{t('lq.playH')}</h3>
-          <p>{t('lq.playSub')}</p>
-          <form
-            className="quiz-join-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (validCode(code)) location.hash = `#/quiz/${code}`;
-            }}
-          >
-            <label className="quiz-code-lbl">
-              {t('lq.code')}
-              <input className="quiz-code-in" value={join} onChange={(e) => setJoin(e.target.value)} maxLength={5} placeholder="ABC23" autoCapitalize="characters" autoComplete="off" spellCheck={false} />
-            </label>
-            <button className="btn quiz-go" disabled={!validCode(code)}>
-              {t('lq.go')} →
-            </button>
-          </form>
-          <p className="quiz-note">{t('lq.playNote')}</p>
-        </section>
-        <section className={`quiz-role host${hosting ? ' on' : ''}`}>
-          <ScreenArt />
-          <h3>{t('lq.hostH')}</h3>
-          <p>{t('lq.hostSub')}</p>
-          <button className="btn quiz-go" aria-expanded={hosting} onClick={() => setHosting(true)}>
-            {t('lq.hostGo')} ↓
+    <Sheet open onClose={onClose} title={shortTitle(d.title[lang] ?? d.title.ru)} closeLabel={t('ct.whyClose')}>
+      <div className="duel tf qg-ways">
+        <p className="qg-ways-p">
+          {partCount(d.n) > 1 && <>{t('lq.part', { n: p })} · </>}
+          {t('lq.count', { n: to - from })}
+        </p>
+        <div className="duel-ways">
+          <a className="duel-way" href={`#/quiz/solo/${at}`}>
+            <span className="duel-way-i" aria-hidden="true">🙋</span>
+            <b>{t('duel.solo')}</b>
+            <small>{t('lq.soloP')}</small>
+          </a>
+          <button type="button" className={'duel-way' + (two ? ' open' : '')} aria-expanded={two} onClick={() => setTwo((x) => !x)}>
+            <span className="duel-way-i" aria-hidden="true">👥</span>
+            <b>{t('duel.local')} ▾</b>
+            <small>{t('lq.localP')}</small>
           </button>
-          <p className="quiz-note">{t('lq.hostWhere')}</p>
-        </section>
-      </div>
-
-      {hosting && (
-        <section className="quiz-setup" ref={setup} aria-labelledby="quiz-setup-h">
-          <h2 id="quiz-setup-h">{t('lq.setupH')}</h2>
-          <div className="quiz-setup-step">
-            <h3>
-              <span className="quiz-step num">1</span> {t('lq.step1')}
-            </h3>
-            {!decks ? (
-              <p className="quiz-note">{note || t('lq.loading')}</p>
-            ) : (
-              groups.map((g) => (
-                <fieldset key={g.k} className="quiz-decks">
-                  <legend>
-                    <KindIcon k={g.k} /> {t(`lq.group.${g.k}`)}
-                  </legend>
-                  <div className="quiz-deck-grid">
-                    {g.decks.map((d) => (
-                      <label key={d.id} className={`quiz-deck k-${g.k}${deck === d.id ? ' on' : ''}`}>
-                        <input type="radio" name="deck" checked={deck === d.id} onChange={() => setDeck(d.id)} />
-                        {/* under the group's heading — without the group's name: «глава Лех леха», «18.10–23.10.2026» */}
-                        <span>{(d.title[lang] ?? d.title.ru).split(' · ').slice(1).join(' · ') || (d.title[lang] ?? d.title.ru)}</span>
-                        <small>{t('lq.count', { n: d.n })}</small>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              ))
-            )}
-          </div>
-          <div className="quiz-setup-step">
-            <h3>
-              <span className="quiz-step num">2</span> {t('lq.step2')}
-            </h3>
-            <div className="quiz-sizes" role="radiogroup" aria-label={t('lq.step2')}>
-              {GAME_SIZES.map((k) => (
-                <button key={k} role="radio" aria-checked={n === k} className={`quiz-size${n === k ? ' on' : ''}`} onClick={() => setN(k)}>
-                  <b className="num">{k}</b>
-                  <small>{t('lq.minutes', { n: minutes(Math.min(k, chosen?.n ?? k)) })}</small>
-                </button>
+          {two && (
+            <form
+              className="duel-names"
+              onSubmit={(e) => {
+                e.preventDefault();
+                saveDuelSet({ names });
+                location.hash = `#/quiz/local/${at}`;
+              }}
+            >
+              {[0, 1].map((k) => (
+                <label key={k}>
+                  {t('duel.player', { n: k + 1 })}
+                  <input value={names[k]} maxLength={20} placeholder={t('duel.player', { n: k + 1 })} onChange={(e) => setNames((n) => (k ? [n[0], e.target.value] : [e.target.value, n[1]]))} />
+                </label>
               ))}
-            </div>
-          </div>
-          <div className="quiz-setup-step">
-            <h3>
-              <span className="quiz-step num">3</span> {t('lq.step3')}
-            </h3>
-            <button className="btn quiz-go quiz-create" disabled={busy || !deck} onClick={create}>
-              {t('lq.create')}
-            </button>
-            <p className="quiz-note">{t('lq.hostNote')}</p>
-            {note && (
-              <p className="quiz-note" role="status">
-                {note}
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-    </>
+              <button type="submit" className="btn">{t('duel.start')}</button>
+            </form>
+          )}
+          {quizAvailable() && (
+            <>
+              <button type="button" className="duel-way" disabled={busy} onClick={() => online(true)}>
+                <span className="duel-way-i" aria-hidden="true">🌐</span>
+                <b>{t('duel.online')}</b>
+                <small>{t('lq.onlineP')}</small>
+              </button>
+              <button type="button" className="duel-way" disabled={busy} onClick={() => online(false)}>
+                <span className="duel-way-i" aria-hidden="true">🖥️</span>
+                <b>{t('lq.class')}</b>
+                <small>{t('lq.classP')}</small>
+              </button>
+            </>
+          )}
+        </div>
+        {note && <p className="duel-note" role="status">{note}</p>}
+      </div>
+    </Sheet>
   );
 }
 
-function Connection({ status, error }: { status: string; error?: string }) {
-  const { t } = useI18n();
-  if (status === 'closed') return <p className="quiz-note">{t('lq.closed')}</p>;
-  if (status !== 'open')
-    return (
-      <p className="quiz-status" role="status">
-        {t(status === 'lost' ? 'lq.lost' : 'lq.connecting')}
-      </p>
-    );
-  return error ? (
-    <p className="quiz-status" role="status">
-      {t(`lq.err.${error as 'full' | 'started' | 'name'}`)}
-    </p>
-  ) : null;
-}
+/* ───────── the question and its options ───────── */
 
-/** Таблица мест (после вопроса и в конце). */
-function Board({ v, me }: { v: View; me?: string }) {
-  return (
-    <ol className="quiz-board">
-      {v.top.map((p, k) => (
-        <li key={k} className={p.name === me ? 'me' : undefined}>
-          <span className="num">{k + 1}</span>
-          <span className="quiz-board-name">{p.name}</span>
-          <b className="num">{p.score}</b>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Options({ v, pick, onPick, big }: { v: View; pick?: number; onPick?: (k: number) => void; big?: boolean }) {
+function Options({ v, pick, onPick }: { v: View; pick?: number; onPick?: (k: number) => void }) {
   const a = v.reveal?.a;
   return (
-    <div className={`quiz-opts${big ? ' big' : ''}`}>
+    <div className="qg-opts" role="group">
       {v.q!.o.map((o, k) => {
-        const cls = [`quiz-opt`, `c${k}`, a !== undefined && (k === a ? 'ok' : 'off'), pick === k && 'picked'].filter(Boolean).join(' ');
+        const state = a !== undefined ? (k === a ? ' correct' : pick === k ? ' wrong' : ' dim') : pick === k ? ' chosen' : pick !== undefined ? ' dim' : '';
         const body = (
           <>
-            <span className="quiz-letter" aria-hidden="true">
-              {LETTERS[k]}
-            </span>
-            <span className="quiz-opt-text">
-              <Text s={o} />
-            </span>
-            {v.reveal && <span className="quiz-count num">{v.reveal.counts[k]}</span>}
+            <span className="qg-letter" aria-hidden="true">{a !== undefined && k === a ? '✓' : a !== undefined && pick === k ? '✗' : LETTERS[k]}</span>
+            <span className="qg-opt-t"><Text s={o} /></span>
+            {v.reveal && !v.me && <b className="num">{v.reveal.counts[k]}</b>}
           </>
         );
         return onPick ? (
-          <button key={k} className={cls} disabled={pick !== undefined || !!v.reveal} onClick={() => onPick(k)}>
+          <button key={k} type="button" className={`qg-opt c${k}${state}`} disabled={pick !== undefined || a !== undefined} aria-pressed={pick === k} onClick={() => onPick(k)}>
             {body}
           </button>
         ) : (
-          <div key={k} className={cls}>
-            {body}
-          </div>
+          <div key={k} className={`qg-opt c${k}${state}`}>{body}</div>
         );
       })}
     </div>
   );
 }
 
-function Host({ code }: { code: string }) {
+type Mark = 'ok' | 'bad' | 'late';
+
+interface HalfProps {
+  v: View;
+  offset?: number;
+  answer: (c: number) => void;
+  /** «Дальше»: on this device — anyone, in a room — the host; without it — waiting for the host */
+  next?: () => void;
+  /** two on one device: half the screen */
+  other?: { name: string; score: number };
+  flip?: boolean;
+  sound?: boolean;
+  keysLine?: string;
+  /** a room on the server: its code — for the game balance */
+  room?: string;
+  /** the buttons after the game */
+  after: ReactNode;
+  children?: ReactNode;
+}
+
+/** One player's screen (or a half of it): the HUD, the question, the options, the answer, the result. */
+function Half({ v, offset = 0, answer, next, other, flip, sound = true, keysLine, room, after, children }: HalfProps) {
   const { t } = useI18n();
-  const key = hostKey(code);
-  const { view: v, status, send, offset } = useRoom(code, `role=host&key=${encodeURIComponent(key ?? '')}`);
-  const left = useCountdown(v?.phase === 'question' ? v.q?.deadline : undefined, offset);
-  if (!key) return <p className="quiz-note">{t('lq.notHost')}</p>;
-  const cmd = (c: string) => send({ t: 'cmd', cmd: c });
-  if (!v) return <Connection status={status} />;
-  const link = routeLink(`quiz/${code}`, 'quiz');
+  const me = v.me!;
+  const game = v.game ?? 1;
+  const reveal = v.phase === 'reveal';
+  const now = useNow(v.phase === 'question') + offset;
+  const left = v.phase === 'question' && v.q ? Math.max(0, v.q.deadline - now) : 0;
+  const secs = Math.ceil(left / 1000);
+  const score = useRunning(me.score);
+  const card = useRef<HTMLDivElement>(null);
+  const [marks, setMarks] = useState<Mark[]>([]);
+  const [streak, setStreak] = useState(0);
+  const [best, setBest] = useState(0);
+  // the pick is shown at once, before the room answers
+  const [picked, setPicked] = useState<{ g: number; i: number; c: number } | null>(null);
+  const pick = me.pick ?? (picked?.g === game && picked.i === v.i ? picked.c : undefined);
+  // the connection broke and the answer never reached the room — the options open again
+  useEffect(() => {
+    if (!picked || me.pick !== undefined || v.phase !== 'question') return;
+    const tm = setTimeout(() => setPicked(null), 2500);
+    return () => clearTimeout(tm);
+  }, [picked, me.pick, v.phase, v.i]);
+  useEffect(() => {
+    setMarks([]);
+    setStreak(0);
+    setBest(0);
+  }, [game]);
+  const urgent = useRef(0);
+  useEffect(() => {
+    if (v.phase === 'question' && pick === undefined && secs <= 5 && secs > 0 && secs !== urgent.current) {
+      urgent.current = secs;
+      if (sound) sfx('urgent');
+    }
+  }, [secs, v.phase, pick, sound]);
+  const shown = useRef('');
+  useEffect(() => {
+    const key = `${game}:${v.i}`;
+    if (!reveal || shown.current === key) return;
+    shown.current = key;
+    const right = !!v.reveal && me.pick === v.reveal.a;
+    const run = right ? streak + 1 : 0;
+    setStreak(run);
+    setBest((x) => Math.max(x, run));
+    setMarks((m) => {
+      const x = [...m];
+      x[v.i] = me.pick === undefined ? 'late' : right ? 'ok' : 'bad';
+      return x;
+    });
+    if (me.pick !== undefined && sound) feedback(right ? (run >= 3 ? 'combo' : 'right') : 'wrong', run, card.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reveal, v.i, game]);
+  if (v.phase === 'final')
+    return (
+      <section className={'duel-half' + (flip ? ' flip' : '')}>
+        <Final v={v} marks={marks} best={best} other={other} sound={sound} room={room}>{after}</Final>
+      </section>
+    );
+  if (!v.q) return null;
+  const late = pick === undefined;
+  const right = !late && v.reveal && pick === v.reveal.a;
   return (
-    <div className="quiz-screen" lang={v.lang}>
-      <Connection status={status} />
-      <p className="quiz-eyebrow">{v.title}</p>
-      {v.phase === 'lobby' && (
-        <div className="quiz-lobby">
-          <div className="quiz-join">
-            <QrCode value={link} size={220} title={t('lq.qr')} />
-            <div>
-              <p>{t('lq.scan', { site: `${SITE_HOST}/#/quiz` })}</p>
-              <p className="quiz-big-code num">{code}</p>
-            </div>
-          </div>
-          <h2>{t('lq.players', { n: v.players })}</h2>
-          <ul className="quiz-names">{v.names.length ? v.names.map((nm, k) => <li key={k}>{nm}</li>) : <li className="quiz-note">{t('lq.waitPlayers')}</li>}</ul>
-          <button className="btn quiz-go" disabled={!v.players} onClick={() => cmd('start')}>
-            {t('lq.start')}
-          </button>
+    <section className={'duel-half' + (flip ? ' flip' : '')}>
+      <header className="dg-hud">
+        <span className="dg-ava" aria-hidden="true">{initial(me.name)}</span>
+        <span className="dg-who">
+          <span className="dg-name">{me.name}</span>
+          <b className="num dg-score">★ {score}</b>
+        </span>
+        {streak >= 2 && <span className="dg-streak" key={streak} title={t('duel.streak', { n: streak })}>🔥 <b className="num">{streak}</b></span>}
+        {other && <span className="dg-other">{other.name} <b className="num">{other.score}</b></span>}
+        <span className="dg-count num" aria-label={t('lq.qn', { i: v.i + 1, n: v.n })}>{v.i + 1}<small>/{v.n}</small></span>
+        <span className="dg-clock">{v.phase === 'question' && <Clock left={left} span={QUESTION_MS} />}</span>
+      </header>
+      {!other && <p className="dg-level">{v.title}</p>}
+      <ol className="dg-progress" aria-hidden="true">
+        {Array.from({ length: v.n }, (_, k) => <li key={k} className={marks[k] ?? (k === v.i ? 'now' : '')} />)}
+      </ol>
+      <div ref={card} key={`${game}:${v.i}`} className={'duel-card in dg-card qg-card' + (v.q.q.length > 130 ? ' long' : '')}>
+        <p className="qg-q"><Text s={v.q.q} /></p>
+        {reveal && !!me.got && <span className="duel-fly num">+{me.got}</span>}
+      </div>
+      <Options
+        v={v}
+        pick={pick}
+        onPick={(c) => {
+          setPicked({ g: game, i: v.i, c });
+          if (sound) sfx('lock');
+          markStudied();
+          answer(c);
+        }}
+      />
+      {v.phase === 'question' && pick !== undefined && <p className="qg-wait" role="status">{t('lq.sent')}</p>}
+      {reveal && v.reveal && (
+        <div className={'duel-reveal dg-reveal qg-reveal ' + (late ? 'late' : right ? 'ok' : 'bad')} aria-live="polite">
+          <p className="dg-verdict">
+            <span className="dg-v-i" aria-hidden="true">{late ? '⏱' : right ? '★' : '💡'}</span>
+            <b>{t(late ? 'lq.missed' : right ? 'duel.right' : 'lq.wrong')}</b>
+            {!!me.got && <span className="dg-pts num">+{me.got}</span>}
+            <Source q={v.q.q} right={v.q.o[v.reveal.a]} ex={v.reveal.ex} at={v.reveal.at} />
+          </p>
+          {next ? (
+            <button type="button" className="btn dg-next" onClick={next}>{t(v.i + 1 < v.n ? 'duel.next' : 'lq.finish')} →</button>
+          ) : (
+            <p className="qg-wait">{t('lq.place', { n: me.place })} · {t('lq.waitNext')}</p>
+          )}
         </div>
       )}
-      {(v.phase === 'question' || v.phase === 'reveal') && v.q && (
-        <>
-          <div className="quiz-qhead">
-            <span>{t('lq.qn', { i: v.i + 1, n: v.n })}</span>
-            {v.phase === 'question' ? <span className="quiz-timer num">{left}</span> : null}
-            <span>{t('lq.answered', { a: v.answered, n: v.players })}</span>
-          </div>
-          <h2 className="quiz-q">
-            <Text s={v.q.q} />
-          </h2>
-          <Options v={v} big />
-          {v.reveal?.ex && <p className="quiz-ex">{v.reveal.ex}</p>}
-          {v.phase === 'reveal' && <Board v={v} />}
-          <div className="quiz-row">
-            {v.phase === 'question' ? (
-              <button className="btn" onClick={() => cmd('reveal')}>
-                {t('lq.reveal')}
-              </button>
-            ) : (
-              <button className="btn quiz-go" onClick={() => cmd('next')}>
-                {t(v.i + 1 < v.n ? 'lq.next' : 'lq.finish')}
-              </button>
-            )}
-            <button className="btn ghost" onClick={() => confirm(t('lq.endAsk')) && cmd('end')}>
-              {t('lq.end')}
-            </button>
-          </div>
-        </>
+      {keysLine && <p className="duel-keys">⌨ {keysLine}</p>}
+      {children}
+    </section>
+  );
+}
+
+function Final({ v, marks, best, other, sound, room, children }: { v: View; marks: Mark[]; best: number; other?: { name: string; score: number }; sound: boolean; room?: string; children: ReactNode }) {
+  const { t } = useI18n();
+  const adults = useMode() === 'adults';
+  const me = v.me!;
+  const game = v.game ?? 1;
+  const log = v.log ?? [];
+  const n = log.length || v.n;
+  const rights = v.log ? log.filter((x) => x.pick === x.a).length : marks.filter((m) => m === 'ok').length;
+  const pct = n ? Math.round((rights / n) * 100) : 0;
+  const many = v.top.length > 1;
+  const tie = many && v.top[0].score === v.top[1].score;
+  const good = rights > 0 && rights >= Math.ceil(n * WIN_SHARE);
+  const won = many ? me.score >= v.top[0].score : good;
+  const score = useRunning(me.score);
+  const coins = useGame();
+  const [coin, setCoin] = useState(false);
+  const done = useRef(0);
+  useEffect(() => {
+    if (done.current === game) return;
+    done.current = game;
+    setCoin(false);
+    // two on one device: the lower half keeps the record and the coins
+    if (!other || sound) {
+      // a game the host ended early is not a finished part
+      if (v.deck && n >= v.n) saveQuizBest(v.deck, v.part ?? 1, pct);
+      if (coins && good && n >= v.n) setCoin(earn('answer', `qz:${localToday()}:${v.deck}`));
+    }
+    if (!sound) return;
+    feedback(rights === n ? 'perfect' : 'finish', 0, null);
+    if (!still()) celebrate(won && !tie ? 'grand' : rights >= n / 2 ? 'big' : 'small', adults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game]);
+  const head = !many ? t(rights === n ? 'duel.perfect' : good ? 'duel.great' : rights >= n / 2 ? 'duel.good' : 'duel.keepGoing') : tie ? t('duel.draw') : t('duel.win', { name: v.top[0].name });
+  return (
+    <div className="duel-final dg-final">
+      <div className={'dg-hero' + (won ? ' won' : '')}>
+        <p className={'duel-cup' + (won ? ' won' : '')} aria-hidden="true">{tie ? '🤝' : won ? '🏆' : rights >= n / 2 ? '⭐' : '🌱'}</p>
+        <h2>{head}</h2>
+        {!many && <p className="duel-big num">{score}</p>}
+        <p className="dg-hero-sub">{v.title}</p>
+      </div>
+      {many && <Places v={v} me={me.place} game={room ? game : 1} />}
+      <ul className="dg-stats">
+        <li><b className="num">{pct}%</b><small>{t('duel.accuracy')}</small></li>
+        <li><b className="num">{rights}/{n}</b><small>{t('duel.rightsShort')}</small></li>
+        <li><b className="num">🔥 {best}</b><small>{t('duel.bestStreak')}</small></li>
+        {coin && <li className="won"><b className="num">🪙 +3</b><small>Pelecoin</small></li>}
+      </ul>
+      {!other && <GameBalanceLine game="quiz" room={room} n={game} points={me.score} />}
+      {children}
+      {!other && log.length > 0 && (
+        <details className="qg-fold qg-review">
+          <summary>
+            <span className="qg-t"><b>{t('duel.review')}</b></span>
+            <span className="qg-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <ol className="dg-log">
+            {log.map((x, k) => {
+              const st: Mark = x.pick === undefined ? 'late' : x.pick === x.a ? 'ok' : 'bad';
+              return (
+                <li key={k} className={st}>
+                  <span className="dg-log-n num" aria-label={t(st === 'ok' ? 'duel.right' : st === 'bad' ? 'lq.wrong' : 'lq.missed')}>{st === 'ok' ? '✓' : st === 'bad' ? '✗' : '–'}</span>
+                  <div className="dg-log-b">
+                    <small className="dg-log-q">{k + 1}. <Text s={x.q} /></small>
+                    <b><Text s={x.o[x.a]} /></b>
+                    <span className="dg-log-a">
+                      {st === 'bad' && <span>{t('duel.yourPick')}: <Text s={x.o[x.pick!]} /></span>}
+                      <Source q={x.q} right={x.o[x.a]} ex={x.ex} at={x.at} />
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </details>
       )}
-      {v.phase === 'final' && (
+    </div>
+  );
+}
+
+/** The places by points (up to ten); `me` — my place. */
+function Places({ v, me, game }: { v: View; me?: number; game: number }) {
+  const { t } = useI18n();
+  const tie = v.top.length > 1 && v.top[0].score === v.top[1].score;
+  return (
+    <ol className="duel-table qg-places">
+      {v.top.map((p, k) => (
+        <li key={k} className={(me === k + 1 ? 'mine' : '') + (k === 0 && !tie ? ' top' : '')}>
+          <span className="duel-table-who">
+            {k === 0 && !tie ? '🏆 ' : `${k + 1}. `}
+            {p.name}
+            {me === k + 1 && <small> ({t('duel.you')})</small>}
+          </span>
+          <b className="num">{p.score}</b>
+          <RoomScore game={game} room={p.room ?? p.score} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ───────── on this device: alone or two ───────── */
+
+/** digits of the players at a computer: the left (or upper) half — 1–4, the other — 7–0; Enter / space — next */
+const DIGITS = [
+  ['Digit7', 'Digit8', 'Digit9', 'Digit0'],
+  ['Digit1', 'Digit2', 'Digit3', 'Digit4'],
+];
+
+function LocalQuiz({ deckId, part, solo }: { deckId: string; part: number; solo: boolean }) {
+  const { t, ui } = useI18n();
+  const { me: account } = useAccount();
+  const [deck, setDeck] = useState<QuizDeck | null>(null);
+  const [err, setErr] = useState(false);
+  const lang = deckLang(ui);
+  useEffect(() => {
+    if (!validDeckId(deckId)) return setErr(true);
+    loadPart(deckId, lang, part).then(setDeck, () => setErr(true));
+  }, [deckId, lang, part]);
+  const saved = duelSet().names ?? ['', ''];
+  const names = solo ? [account?.user.nick || t('duel.you')] : [0, 1].map((k) => saved[k].trim() || t('duel.player', { n: k + 1 }));
+  const game = useLocalQuiz(deck, part, names);
+  const live = useRef(game);
+  live.current = game;
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('[role="dialog"]')) return;
+      const g = live.current;
+      const v = g.viewOf('a');
+      if (!v) return;
+      if (e.code === 'Enter' || e.code === 'Space') {
+        // a focused button takes Enter itself
+        if (v.phase !== 'reveal' || (e.target as HTMLElement | null)?.closest?.('button, a, summary')) return;
+        e.preventDefault();
+        return g.act('a', { t: 'next' });
+      }
+      const side = solo ? (DIGITS[1].includes(e.code) ? 0 : -1) : DIGITS.findIndex((d) => d.includes(e.code));
+      if (side < 0) return;
+      g.act(QUIZ_PIDS[side], { t: 'answer', i: v.i, c: DIGITS[solo ? 1 : side].indexOf(e.code) });
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [solo]);
+  if (err) return <p className="duel-note">{t('lq.failed')} — <a href="#/quiz">{t('lq.contents')}</a></p>;
+  if (!game.ready) return <p className="duel-note">…</p>;
+  const a = game.viewOf('a')!;
+  const { p, of } = partOf(a.title);
+  const after = (
+    <div className="duel-final-btns">
+      {p < of ? (
         <>
-          <h2>{t('lq.final')}</h2>
-          {v.top.length ? <Board v={v} /> : <p className="quiz-note">{t('lq.noPlayers')}</p>}
-          <a className="btn" href="#/quiz">
-            {t('lq.again')}
-          </a>
+          <a className="btn" href={`#/quiz/${solo ? 'solo' : 'local'}/${deckId}/${p + 1}`}>{t('lq.nextPart')} →</a>
+          <button type="button" className="btn ghost" onClick={game.again}>{t('duel.again')}</button>
+        </>
+      ) : (
+        <button type="button" className="btn" onClick={game.again}>{t('duel.again')}</button>
+      )}
+      <a className="btn ghost" href="#/quiz">{t('lq.contents')}</a>
+    </div>
+  );
+  const next = () => game.act('a', { t: 'next' });
+  if (solo)
+    return (
+      <div className="qg-board solo">
+        <SoundToggle />
+        <Half v={a} answer={(c) => game.act('a', { t: 'answer', i: a.i, c })} next={next} keysLine="1 · 2 · 3 · 4 · Enter" after={after} />
+      </div>
+    );
+  const b = game.viewOf('b')!;
+  return (
+    <div className="qg-board two">
+      <SoundToggle />
+      <Half v={b} answer={(c) => game.act('b', { t: 'answer', i: b.i, c })} next={next} other={a.me} flip sound={false} keysLine="1 · 2 · 3 · 4" after={null} />
+      <Half v={a} answer={(c) => game.act('a', { t: 'answer', i: a.i, c })} next={next} other={b.me} keysLine="7 · 8 · 9 · 0" after={after} />
+    </div>
+  );
+}
+
+/* ───────── a room: the host's screen and the players' phones ───────── */
+
+function Connection({ status, error }: { status: string; error?: string }) {
+  const { t } = useI18n();
+  if (status === 'closed') return <p className="duel-note">{t('lq.closed')} — <a href="#/quiz">{t('lq.contents')}</a></p>;
+  if (status !== 'open') return <p className="duel-lost" role="status">{t(status === 'lost' ? 'lq.lost' : 'lq.connecting')}</p>;
+  return error ? <p className="duel-lost" role="status">{t(`lq.err.${error as 'full' | 'started' | 'name'}`)}</p> : null;
+}
+
+/** After a game the room goes on: the next part or other questions — the same link, the points are added up. */
+function GoOn({ v, send }: { v: View; send: (m: object) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const { p, of } = partOf(v.title);
+  const go = (deck: string, part: number) => send({ t: 'deck', deck, part, today: today() });
+  return (
+    <div className="qg-goon">
+      <div className="duel-final-btns">
+        {p < of && v.deck && <button type="button" className="btn" onClick={() => go(v.deck!, p + 1)}>{t('lq.nextPart')} →</button>}
+        <button type="button" className={'btn' + (p < of ? ' ghost' : '')} aria-expanded={open} onClick={() => setOpen((x) => !x)}>{t('duel.another')} ▾</button>
+      </div>
+      {open && (
+        <>
+          <p className="duel-note">{t('duel.goOnHint')}</p>
+          <Contents onPick={(d, part) => go(d.id, part)} />
         </>
       )}
     </div>
   );
 }
 
-function Player({ code }: { code: string }) {
+function HostRoom({ code, play }: { code: string; play: boolean }) {
+  const { t, ui } = useI18n();
+  const key = hostKey(code);
+  const { view: raw, status, send, offset } = useRoom(code, `role=host&key=${encodeURIComponent(key ?? '')}`);
+  const left = useCountdown(raw?.phase === 'question' ? raw.q?.deadline : undefined, offset);
+  if (!key) return <p className="duel-note">{t('lq.notHost')}</p>;
+  if (!raw) return <Connection status={status} />;
+  const v = raw;
+  const cmd = (c: string) => send({ t: 'cmd', cmd: c });
+  if (play) return <Player code={code} host={{ v, cmd, send }} />;
+  const link = routeLink(`quiz/${code}`, 'quiz');
+  return (
+    <div className="qg-screen" lang={v.lang || ui}>
+      <Connection status={status} />
+      <p className="qg-eyebrow">{v.title}</p>
+      {v.phase === 'lobby' && (
+        <>
+          <div className="qg-join">
+            <QrCode value={link} size={220} title={t('lq.qr')} />
+            <div>
+              <p>{t('lq.scan', { site: `${SITE_HOST}/#/quiz` })}</p>
+              <p className="qg-code num">{code}</p>
+            </div>
+          </div>
+          <Lobby v={v} onStart={() => cmd('start')} />
+        </>
+      )}
+      {(v.phase === 'question' || v.phase === 'reveal') && v.q && (
+        <>
+          <div className="qg-qhead">
+            <span>{t('lq.qn', { i: v.i + 1, n: v.n })}</span>
+            {v.phase === 'question' && <span className={'qg-timer num' + (left <= 5 ? ' low' : '')}>{left}</span>}
+            <span>{t('lq.answered', { a: v.answered, n: v.players })}</span>
+          </div>
+          <h2 className="qg-bigq"><Text s={v.q.q} /></h2>
+          <Options v={v} />
+          {v.reveal?.ex && <p className="qg-ex"><Text s={v.reveal.ex} /></p>}
+          {v.phase === 'reveal' && <Places v={v} game={v.game ?? 1} />}
+          <div className="duel-final-btns">
+            <button type="button" className="btn" onClick={() => cmd(v.phase === 'question' ? 'reveal' : 'next')}>
+              {t(v.phase === 'question' ? 'lq.reveal' : v.i + 1 < v.n ? 'lq.next' : 'lq.finish')}
+            </button>
+            <button type="button" className="btn ghost" onClick={() => confirm(t('lq.endAsk')) && cmd('end')}>{t('lq.end')}</button>
+          </div>
+        </>
+      )}
+      {v.phase === 'final' && (
+        <>
+          <h2 className="qg-bigq">{t('lq.final')}</h2>
+          {v.top.length ? <Places v={v} game={v.game ?? 1} /> : <p className="duel-note">{t('lq.noPlayers')}</p>}
+          <GoOn v={v} send={send} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Who is in, and «Начать игру» for the host. */
+function Lobby({ v, onStart }: { v: View; onStart?: () => void }) {
+  const { t } = useI18n();
+  return (
+    <section className="duel-lobby" aria-live="polite">
+      <p className="duel-lobby-n">{v.names.length ? t('lq.players', { n: v.players }) : t('lq.waitPlayers')}</p>
+      <ul className="duel-lobby-list">
+        {v.names.map((nm, k) => <li key={k} className={nm === v.me?.name ? 'mine' : ''}>{nm}</li>)}
+      </ul>
+      {onStart ? <button type="button" className="btn" disabled={!v.players} onClick={onStart}>{t('lq.start')}</button> : <p className="duel-note">{t('lq.waiting')}</p>}
+    </section>
+  );
+}
+
+/** A player's phone; `host` — the one who opened the room for friends plays too and moves the game. */
+function Player({ code, host }: { code: string; host?: { v: View; cmd: (c: string) => void; send: (m: object) => void } }) {
   const { t, ui } = useI18n();
   const me = useMemo(() => playerId(code), [code]);
   const { me: account } = useAccount();
   const [name, setName] = useState(me.name || account?.user.nick || '');
   const [joined, setJoined] = useState(false);
-  const { view: raw, status, error, send } = useRoom(code, `role=player&pid=${me.pid}`);
+  const { view: raw, status, error, send, offset } = useRoom(code, `role=player&pid=${me.pid}`);
   // the host's screen may be in another language: on my phone — the question in mine (owner, 16.12.2026)
   const lang = deckLang(ui);
   const [deck, setDeck] = useState<QuizDeck | null>(null);
@@ -473,11 +745,15 @@ function Player({ code }: { code: string }) {
     };
   }, [deckId, lang, other]);
   const v = raw && deck && deck.id === raw.deck ? localQuizView(raw, deck) : raw;
-  const shownLang = raw && deck && v !== raw ? lang : raw?.lang;
-  const inGame = !!v?.me;
+  const hello = (n: string) => {
+    if (!n.trim()) return;
+    rememberName(code, me.pid, n.trim());
+    setJoined(true);
+    send({ t: 'hello', name: n.trim() });
+  };
   // back in the same room (a reload): the server knows the player — say hello again with the same name
   useEffect(() => {
-    if (status === 'open' && (joined || inGame) && name.trim()) send({ t: 'hello', name });
+    if (status === 'open' && (joined || raw?.me) && name.trim()) send({ t: 'hello', name });
   }, [status]); // eslint-disable-line react-hooks/exhaustive-deps
   // with an account — straight in under the nick, no form (owner, 17.12.2026: «зарегистрированному не нужно заполнять имя»)
   const auto = useRef(false);
@@ -485,69 +761,54 @@ function Player({ code }: { code: string }) {
     const nick = account?.user.nick;
     if (auto.current || !nick || status !== 'open' || !raw || raw.me || raw.phase === 'final') return;
     auto.current = true;
-    const n = me.name || nick;
-    rememberName(code, me.pid, n);
-    setJoined(true);
-    send({ t: 'hello', name: n });
+    hello(me.name || nick);
   }, [status, !!raw, account?.user.nick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!v) return <Connection status={status} />;
   if (!v.me)
     return (
-      <div className="quiz-screen">
+      <form
+        className="duel-enter"
+        onSubmit={(e) => {
+          e.preventDefault();
+          hello(name);
+        }}
+      >
         <Connection status={status} error={error} />
-        <p className="quiz-eyebrow">{v.title}</p>
-        <form
-          className="quiz-card"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!name.trim()) return;
-            rememberName(code, me.pid, name.trim());
-            setJoined(true);
-            send({ t: 'hello', name: name.trim() });
-          }}
-        >
-          <label className="quiz-name">
-            {t('lq.name')}
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder={t('lq.namePh')} autoComplete="nickname" />
-          </label>
-          <button className="btn quiz-go" disabled={!name.trim() || v.phase === 'final'}>
-            {t('lq.enter')}
-          </button>
-          <p className="quiz-note">{t('lq.nameNote')}</p>
-        </form>
-      </div>
+        <h1>{t('lq.title')}</h1>
+        <p className="duel-lead">{v.title}</p>
+        <label>
+          {t('lq.name')}
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder={t('lq.namePh')} autoComplete="nickname" />
+        </label>
+        <button type="submit" className="btn" disabled={!name.trim() || v.phase === 'final'}>{t('lq.enter')}</button>
+        <p className="duel-note">{t('lq.nameNote')}</p>
+      </form>
     );
-  const m = v.me;
   return (
-    <div className="quiz-screen" lang={shownLang}>
+    <div className={'qg-board online' + (v.phase === 'lobby' ? ' lobby' : '')}>
       <Connection status={status} error={error} />
-      <p className="quiz-me">
-        <b>{m.name}</b> · {t('lq.score', { n: m.score })}
-      </p>
-      {v.phase === 'lobby' && <p className="quiz-wait">{t('lq.waiting')}</p>}
-      {(v.phase === 'question' || v.phase === 'reveal') && v.q && (
+      {v.phase === 'lobby' ? (
         <>
-          <p className="quiz-eyebrow">{t('lq.qn', { i: v.i + 1, n: v.n })}</p>
-          <h2 className="quiz-q small">
-            <Text s={v.q.q} />
-          </h2>
-          <Options v={v} pick={m.pick} onPick={(c) => (send({ t: 'answer', i: v.i, c }), markStudied())} />
-          {v.phase === 'question' && m.pick !== undefined && <p className="quiz-wait">{t('lq.sent')}</p>}
-          {v.phase === 'reveal' && (
-            <p className={`quiz-result ${m.got ? 'ok' : 'bad'}`}>
-              {m.got ? t('lq.correct', { n: m.got }) : t(m.pick === undefined ? 'lq.missed' : 'lq.wrong')}
-              {' · '}
-              {t('lq.place', { n: m.place })}
-            </p>
-          )}
+          <p className="qg-eyebrow">{v.title}</p>
+          {host && <Invite code={code} path="quiz" msgKey="lq.inviteMsg" title={t('lq.title')} />}
+          <Lobby v={v} onStart={host && (() => host.cmd('start'))} />
         </>
-      )}
-      {v.phase === 'final' && (
+      ) : (
         <>
-          <h2>{t('lq.final')}</h2>
-          <p className="quiz-result ok">{t('lq.place', { n: m.place })}</p>
-          <Board v={v} me={m.name} />
+          <SoundToggle />
+          <Half
+            v={v}
+            offset={offset.current}
+            room={code}
+            answer={(c) => send({ t: 'answer', i: v.i, c })}
+            next={host && (() => host.cmd('next'))}
+            after={host ? <GoOn v={v} send={host.send} /> : <p className="duel-note">{t('lq.waitGoOn')}</p>}
+          >
+            {host && v.phase === 'reveal' && (
+              <button type="button" className="qg-end" onClick={() => confirm(t('lq.endAsk')) && host.cmd('end')}>{t('lq.end')}</button>
+            )}
+          </Half>
         </>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AllGamesLink } from './GamesList';
+import { RaceLink } from './RaceLink';
 import { WinHero } from './GameWin';
 import { useI18n } from '../i18n';
 import { TopBar } from './TopBar';
@@ -85,6 +86,7 @@ export function PicWordsPage() {
             <button type="button" className="btn tw-play" onClick={start}>
               ▶ {t('pic.play', { n: Math.min(10, ids.length) })}
             </button>
+            <RaceLink game="pics" />
             <p className="pw-note">
               ⏱ {t('pic.timerNote')}
               {readPicBest() > 0 && <> · {t('pic.best', { p: readPicBest() })}</>}

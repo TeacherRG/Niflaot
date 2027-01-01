@@ -24,6 +24,7 @@ import { learnedCount } from './psukim';
 import { STORIES_TOTAL, storiesRead } from './stories';
 import { LIB_KEY, emptyStore, normStore, progressOf } from './library';
 import { JEWISH } from '../library/jewish';
+import { MOSHE } from '../library/moshe';
 import { CH_KEY, LEVELS_GAIN, emptyStore as chEmpty, bestGain, normStore as chNorm } from './chochmaStore';
 import type { Course, CourseChoice, Pace } from './courses';
 
@@ -125,13 +126,13 @@ function koelet(): CourseRow {
 }
 
 /** «Еврейская библиотека»: shelves passed of five (the exams); next — books learned (src/core/library.ts) */
-function library(): CourseRow {
+function library(lib = JEWISH, id: 'library' | 'moshe' = 'library', href = '#/books'): CourseRow {
   let store = emptyStore();
   try {
     store = normStore(JSON.parse(localStorage.getItem(LIB_KEY) ?? 'null'));
   } catch {}
-  const p = progressOf(JEWISH, store, currentMode() === 'kids');
-  return { id: 'library', done: p.passed, total: p.shelves, next: `${p.learned}/${p.books}`, finished: p.finished, href: '#/books' };
+  const p = progressOf(lib, store, currentMode() === 'kids');
+  return { id, done: p.passed, total: p.shelves, next: `${p.learned}/${p.books}`, finished: p.finished, href };
 }
 
 /** «Хохма плиа»: продвижение по уровням шести заданий (0 у нетронутого курса); next — занятий пройдено (src/core/chochmaStore.ts) */
@@ -177,6 +178,6 @@ export function myCourses(courses: Course[], choice: CourseChoice, locale: strin
   const lang = langOf(locale);
   const today = localToday();
   return courses.map((c) =>
-    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : c === 'psukim' ? psukim() : c === 'stories' ? stories() : nigun(locale),
+    c === 'neviim' || c === 'ketuvim' ? tanakh(c, choice, lang, today) : c === 'hemshech' ? hemshech(choice.pace, locale, lang, today) : c === 'lashon' ? lashon() : c === 'koelet' ? koelet() : c === 'library' ? library() : c === 'moshe' ? library(MOSHE, 'moshe', '#/moshe') : c === 'chochma' ? chochma() : c === 'rambam' ? rambam(locale, today) : c === 'tanya' ? tanya() : c === 'sofer' ? sofer() : c === 'psukim' ? psukim() : c === 'stories' ? stories() : nigun(locale),
   );
 }

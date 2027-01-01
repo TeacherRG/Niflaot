@@ -136,5 +136,14 @@ class_name = "MemoRoom"
 tag = "v10"
 new_sqlite_classes = ["MemoRoom"]
 
+# «Кто быстрее» с друзьями (src/raceRoom.ts) — комната до 8 мест (змейка — 2) на пять игр.
+[[durable_objects.bindings]]
+name = "RACE"
+class_name = "RaceRoom"
+
+[[migrations]]
+tag = "v11"
+new_sqlite_classes = ["RaceRoom"]
+
 [triggers]
 crons = ["1 * * * *"]

@@ -1,0 +1,177 @@
+/* «Кто быстрее» — вдвоём на одном экране (RacePage.tsx); основа — duelPage.css: `.duel-board.two`, `.duel-half`, `.flip`. */
+.rc-names { grid-template-columns: 1fr 1fr; padding-inline: 0; }
+.rc-names label { min-width: 0; }
+.rc-names input { width: 100%; box-sizing: border-box; }
+.rc-games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 16px; }
+.rc-game { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; align-content: start; padding: 14px; min-height: 44px; border-radius: 16px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); color: var(--ink); text-decoration: none; }
+.rc-game:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.rc-game:hover, .rc-game:focus-visible { border-color: var(--tchelet); }
+.rc-game-i { font-size: 1.6rem; }
+.rc-game small { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.rc-verse { display: grid; gap: 4px; color: var(--muted); font-size: .9rem; }
+.rc-way { display: grid; gap: 10px; margin: 0 0 14px; padding: 16px; border-radius: 18px; background: var(--plain, #fff); border: 1.5px solid var(--line-soft, #dcd6c8); }
+.rc-way h2 { margin: 0; font-size: 1.15rem; }
+.rc-way p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.rc-way .btn { justify-self: start; min-height: 46px; text-decoration: none; }
+
+/* the board: exactly the screen, each half its half; nothing here is selected, zoomed or scrolled by two hands at once */
+html:has(.rc-board) :is(body, #root) { height: 100svh; min-height: 0; overflow: hidden; }
+html:has(.rc-board) #root { display: flex; flex-direction: column; }
+html:has(.rc-board) .duel.rc { flex: 1 1 0; width: 100%; height: auto; min-height: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--gold, #c9a227) 10%, var(--plain, #fff)), var(--plain, #fff) 70%); }
+.rc-board { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.duel-board.two .rc-half.duel-half { position: relative; justify-content: flex-start; gap: 6px; padding: 6px 10px 8px; overflow: hidden; }
+.duel-board.two .rc-half.duel-half > * { flex-shrink: 1; }
+.rc-hud { display: flex; align-items: center; gap: 10px; min-height: 28px; flex: none !important; font-size: 15px; }
+.rc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tchelet-deep); }
+.rc-wins { white-space: nowrap; }
+.rc-time { margin-inline-start: auto; color: var(--muted); }
+.rc-board > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; background: var(--plain, #fff); box-shadow: 0 2px 10px rgb(20 26 51 / .18); }
+.rc-body { flex: 1 1 0 !important; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.rc-note { margin: 0; min-height: 20px; font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted); }
+
+/* the start, or the wait of the one who is out of tries */
+.rc-count { position: absolute; inset: 38px 0 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; background: color-mix(in srgb, var(--plain, #fff) 88%, transparent); backdrop-filter: blur(7px); }
+.rc-count > b { font-size: 64px; line-height: 1; color: var(--tchelet-deep); animation: rc-pop .35s ease-out; }
+.rc-count > span { font-size: 16px; font-weight: 600; max-width: 34ch; }
+.rc-keys { display: none; color: var(--muted); font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .rc-keys { display: block; } .rc-half [data-cur] { outline: 3px solid var(--gold, #c9a227); outline-offset: 1px; } }
+@keyframes rc-pop { from { transform: scale(1.7); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* the letters */
+.rc-kb.wd-keys { flex: none !important; width: 100%; max-width: 520px; margin: 0 auto; gap: 4px; }
+.rc-kb .wd-krow { gap: 4px; }
+.rc-kb .wd-key { min-height: 0; height: clamp(34px, 5.4svh, 48px); font-size: 20px; touch-action: none; }
+.rc-kb .wd-key:active { transform: scale(.94); }
+
+/* «Слово»: six tries in two columns of three */
+.rc-tries { display: grid; grid-template-columns: auto auto; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 5px 14px; justify-content: center; }
+.rc-try { display: flex; gap: 3px; padding: 2px; border-radius: 9px; }
+.rc-try.now { box-shadow: 0 0 0 2px var(--gold, #c9a227); }
+.rc-try .wd-cell { width: clamp(28px, 4.6svh, 44px); height: clamp(28px, 4.6svh, 44px); font-size: 19px; border-radius: 7px; border-width: 1.5px; }
+
+/* «Лестница» */
+.rc-path { margin: 0; min-height: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; font-size: 16px; color: var(--muted); }
+.rc-rung { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 360px; }
+.rc-rung .wl-tile { width: 46px; height: 46px; font-size: 25px; touch-action: none; }
+.rc-rung.goal .wl-tile { width: 34px; height: 34px; margin-inline: 6px; font-size: 20px; border-width: 1.5px; }
+.rc-rung.goal { padding-top: 4px; border-top: 1px dashed var(--gold, #c9a227); }
+.rc-gloss { font-size: 14px; line-height: 1.3; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rc-hint { position: relative; min-height: 28px; padding: 2px 10px; margin-inline-start: 4px; border-radius: 999px; border: 1px solid var(--gold, #c9a227); background: var(--plain, #fff); color: var(--ink); font: inherit; white-space: nowrap; }
+.rc-hint::before { content: ''; position: absolute; inset: -8px; }
+
+/* «Тающий стих» */
+.rc-verse-he { margin: 0; font-size: clamp(20px, 3.4svh, 28px); line-height: 1.5; text-align: center; }
+.rc-verse-tr { margin: 0; font-size: 14px; line-height: 1.35; text-align: center; color: var(--muted); max-width: 46ch; }
+.rc-look .btn { touch-action: none; min-height: 46px; }
+.rc-slots { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; font-size: 18px; line-height: 1.3; }
+.rc-slots span { min-width: 26px; padding: 1px 5px; text-align: center; border-radius: 7px; background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--muted); }
+.rc-slots .got { background: color-mix(in srgb, var(--ok-deep, #2a7448) 14%, transparent); color: var(--ink); }
+.rc-slots .now { box-shadow: 0 0 0 2px var(--gold, #c9a227); }
+.rc-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.rc-tile { min-height: 44px; min-width: 56px; padding: 2px 12px; border-radius: 12px; border: 1.5px solid var(--line-soft, #cfc8b8); background: var(--plain, #fff); color: var(--ink); font-size: 20px; line-height: 1.35; touch-action: none; box-shadow: 0 2px 6px rgb(20 26 51 / .08); }
+.rc-tile:disabled { opacity: .18; box-shadow: none; }
+.rc-tile.bad { border-color: var(--bad-deep, #b23b2e); background: color-mix(in srgb, var(--bad-deep, #b23b2e) 12%, var(--plain, #fff)); }
+
+/* «Слово — картинка»: the word beside a square of four */
+.rc-pics { flex-direction: row; gap: 14px; container-type: size; width: 100%; }
+.rc-pic-word { flex: 1 1 0; min-width: 0; max-width: 220px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.rc-pic-word b { font-size: clamp(26px, 8cqw, 44px); line-height: 1.3; font-weight: 600; }
+.rc-pic-word small { color: var(--muted); font-size: 13px; }
+.rc-pic-tr { min-height: 34px; line-height: 1.3; }
+.rc-bar { width: 100%; height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.rc-bar i { display: block; height: 100%; background: var(--ok-deep, #2a7448); transition: width .25s; }
+.rc-pic-grid { flex: none; width: min(100cqh, 66cqw); aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rc-pic { padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: none; touch-action: none; }
+.rc-pic img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rc-pic.ok { box-shadow: 0 0 0 4px var(--ok-deep, #2a7448); }
+.rc-pic.bad img { opacity: .2; }
+.rc-pic-grid.wait .rc-pic:not(.bad) img { opacity: .6; }
+
+/* the end */
+.rc-end { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.rc-end h2 { margin: 4px 0 0; font-size: 21px; color: var(--tchelet-deep); }
+.rc-learn { flex: 1 1 0; min-height: 0; width: 100%; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 4px; }
+.rc-learn p { margin: 0; font-size: 14px; }
+.rc-line { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 8px; font-size: 14px; }
+.rc-line .he { font-size: 20px; }
+.rc-line small { color: var(--muted); font-size: 13px; }
+.rc-end-btns { flex: none; display: flex; gap: 10px; }
+.rc-end-btns .btn { min-height: 44px; }
+
+@media (max-height: 640px) and (orientation: portrait) {
+  .rc-hud { min-height: 22px; font-size: 13px; }
+  .duel-board.two .rc-half.duel-half { gap: 3px; padding-block: 3px 5px; }
+  .rc-kb .wd-key { height: 32px; }
+  .rc-tries { row-gap: 2px; }
+  .rc-rung .wl-tile { height: 44px; width: 46px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .rc-board > .duel-sound { top: 0; transform: translateX(-50%); }
+  .rc-rung .wl-tile { width: 46px; height: 44px; }
+  .rc-rung.goal .wl-tile { height: 30px; }
+}
+@media (orientation: landscape) and (min-width: 900px) { .rc-board > .duel-sound { top: 4px; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rc-count > b { animation: none; } }
+.rc-kb .wd-key.enter { font-size: 14px; }
+
+/* side by side: 🔊 stands on the dividing line at the top — the names and the clock keep off it */
+@media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) {
+  .rc-half.flip .rc-hud { padding-inline-start: 24px; }
+  .rc-half:not(.flip) .rc-hud { padding-inline-end: 24px; }
+}
+/* a computer: bigger, the letters right under the task */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 561px) {
+  .duel-board.two .rc-half.duel-half { padding: 10px 24px 18px; gap: 14px; }
+  .rc-hud { font-size: 18px; }
+  .rc-body { gap: 14px; }
+  .rc-half:has(.rc-kb) .rc-body { justify-content: flex-end; padding-bottom: 8px; }
+  .rc-kb.wd-keys { gap: 6px; margin-bottom: 8svh; }
+  .rc-kb .wd-krow { gap: 6px; }
+  .rc-kb .wd-key { height: 52px; font-size: 24px; }
+  .rc-kb .wd-key.enter { font-size: 15px; }
+  .rc-try .wd-cell { width: 50px; height: 50px; font-size: 27px; }
+  .rc-rung { max-width: 460px; }
+  .rc-rung .wl-tile { width: 60px; height: 60px; font-size: 32px; }
+  .rc-rung.goal .wl-tile { width: 48px; height: 48px; font-size: 27px; }
+  .rc-gloss, .rc-note, .rc-verse-tr { font-size: 16px; }
+  .rc-path { font-size: 20px; }
+  .rc-verse-he { font-size: 34px; }
+  .rc-slots { font-size: 26px; }
+  .rc-tile { min-height: 58px; padding-inline: 18px; font-size: 27px; }
+  .rc-line { font-size: 16px; }
+}
+
+/* каждый на своём экране: сверху — сколько прошли друзья, ниже — своя доска во всю ширину */
+.rc-board.rc-online.duel-board.two { flex-direction: column; }
+.rc-others { flex: none; list-style: none; margin: 0; padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; border-bottom: 1.5px dashed var(--gold, #c9a227); }
+.rc-others li { position: relative; flex: 1 1 90px; min-width: 0; display: grid; gap: 3px; font-size: 13px; }
+.rc-others .rc-sound { flex: none; }
+.rc-others .duel-sound { position: static; min-width: 44px; min-height: 44px; }
+.rc-other-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-others.many li:not(.rc-sound) { flex-basis: 70px; }
+.rc-online .rc-half.duel-half { width: 100%; max-width: 760px; margin: 0 auto; }
+.rc-online .rc-kb .wd-key { height: clamp(40px, 7svh, 56px); }
+.rc-online .rc-try .wd-cell { width: clamp(32px, 5.4svh, 50px); height: clamp(32px, 5.4svh, 50px); font-size: 24px; }
+@media (orientation: portrait) {
+  .rc-online .rc-pics { flex-direction: column; justify-content: center; }
+  .rc-online .rc-pic-word { flex: none; max-width: none; width: 100%; }
+  .rc-online .rc-pic-word b { font-size: 44px; }
+  .rc-online .rc-pic-grid { width: min(94cqw, 68cqh); }
+  .rc-online .rc-verse-he { font-size: 28px; }
+  .rc-online .rc-tile { min-height: 50px; font-size: 24px; }
+}
+.rc-snake { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; border: 0; background: #f5f3ed; }
+.rc-final { text-align: center; }
+.rc-final .rc-learn { flex: none; margin-top: 18px; }
+.rc-next h2 { font-size: 1.05rem; margin: 14px 0 8px; }
+.rc-next-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rc-next-btns .btn { min-height: 46px; }
+
+/* «Я готов(а)»: the race begins when everybody has pressed (owner, 31.12.2026) */
+.rc-ready { gap: 10px; text-align: center; }
+.rc-ready .rc-game-i { font-size: 36px; }
+.rc-ready-goal { margin: 0; max-width: 34ch; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.rc-ready .btn { min-height: 48px; }
+.rc-ready .duel-lobby-list { margin: 4px 0 0; }
+.rc-ready-wait { margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; line-height: 1.3; }
+.rc-ready-wait b { color: var(--ok-deep, #1c7a4a); font-size: 16px; }

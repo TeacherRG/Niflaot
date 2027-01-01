@@ -285,7 +285,7 @@ const de: LessonText = {
         },
         {
           h: 'Eine Stadt, fest verbunden',
-          b: `<p>Umso mehr die Belagerung Jeruschalajims, „einer Stadt, die fest in sich verbunden ist“,<sup data-src="ps-122-3"></sup> die ganz Israel verbindet: In der Belagerung müssen die Juden auf natürliche Weise zusammen in Jeruschalajim sein — sie und alles, was sie haben.</p><p>Hätte das zu wahrer Einheit geführt, wäre die Heilung wirklich vor dem Schlag gekommen: Der Schlag wäre von Anfang an aufgehoben gewesen, und Nebukadnezar hätte nicht über sie herrschen können. Umso mehr im Vergleich zu dem, was gesagt ist: „Efraim ist mit Götzen verbunden“:<sup data-src="hosea-4-17"></sup> Als sie „verbunden“ waren, obwohl sie Götzen dienten, zogen sie in den Krieg und siegten.</p>`,
+          b: `<p>Umso mehr die Belagerung Jeruschalajims, „einer Stadt, die fest in sich verbunden ist“,<sup data-src="ps-122-3"></sup> die ganz Israel verbindet: In der Belagerung müssen die Juden auf natürliche Weise zusammen in Jeruschalajim sein — sie und alles, was sie haben.</p><p>Hätte das zu wahrer Einheit geführt, wäre die Heilung wirklich vor dem Schlag gekommen: Der Schlag wäre von Anfang an aufgehoben gewesen, und Newuchadnezar hätte nicht über sie herrschen können. Umso mehr im Vergleich zu dem, was gesagt ist: „Efraim ist mit Götzen verbunden“:<sup data-src="hosea-4-17"></sup> Als sie „verbunden“ waren, obwohl sie Götzen dienten, zogen sie in den Krieg und siegten.</p>`,
         },
         {
           h: 'Liebe — ohne Zugeständnisse',

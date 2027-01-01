@@ -190,12 +190,9 @@ html:has(.duel-board) .duel { max-width: none; padding: 0; display: flex; flex-d
 }
 
 /* выбор темы — один выпадающий список (владелец, 16.12.2026) */
-.duel-pick { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--tchelet-deep); background: var(--plain, #fff); cursor: pointer; }
-.duel-pick:focus-within { box-shadow: 0 0 0 3px var(--tchelet-soft); }
-.duel-pick-i { font-size: 1.4rem; line-height: 1; flex: none; }
-.duel-pick select { flex: 1; min-width: 0; min-height: 50px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; font-weight: 600; padding-inline-end: 24px; cursor: pointer; text-overflow: ellipsis; }
-.duel-pick select:focus { outline: none; }
-.duel-pick-arrow { position: absolute; inset-inline-end: 14px; pointer-events: none; color: var(--tchelet-deep); }
+.duel-levels { display: flex; gap: 8px; margin-top: 8px; }
+.duel-levels button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--plain, #fff); color: inherit; font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.duel-levels button[aria-pressed='true'] { background: var(--tchelet-deep); border-color: var(--tchelet-deep); color: #fff; }
 .duel-pick-note { margin: 6px 2px 0; color: var(--muted); font-size: .9rem; }
 .duel-coin { margin: 4px 0 12px; font-size: .95rem; color: var(--muted); }
 .duel-coin.won { color: var(--gold-deep); font-weight: 700; }
@@ -246,7 +243,8 @@ html:has(.duel-board.two) .duel { height: calc(100svh - 56px); min-height: 0; }
 /* the end for two: who, points, right answers — the winner first, «you» marked */
 .duel-table { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 6px; width: min(100%, 360px); }
 .duel-table li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--plain, #f4f6f8); text-align: start; }
-.duel-table li.top { background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); }
+/* `.top` is also the site's top bar — its place, margins and blur are not for this row */
+.duel-table li.top { position: static; margin: 0; padding: 8px 12px; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--gold, #c9a227) 18%, transparent); }
 .duel-table li.mine { outline: 2px solid var(--tchelet-deep); }
 .duel-table-who { font-weight: 600; overflow-wrap: anywhere; }
 .duel-table-who small { font-weight: 400; color: var(--muted); }
@@ -422,8 +420,7 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 /* the start page: the same family — paper, shadows instead of lines */
 .duel.tf .duel-home h1 { font-size: 30px; color: var(--dg-ink); }
 .duel.tf .duel-he { color: var(--dg-gold); font-size: 22px; }
-.duel.tf .duel-way, .duel.tf .duel-pick { border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
-.duel.tf .duel-pick { box-shadow: var(--dg-shadow-s), 0 0 0 1.5px var(--dg-ink); }
+.duel.tf .duel-way { border: 0; border-radius: 18px; background: var(--dg-card); box-shadow: var(--dg-shadow-s); }
 .duel.tf .duel-way:hover:not(:disabled), .duel.tf .duel-way.open { box-shadow: var(--dg-shadow), 0 0 0 2px var(--dg-ink); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,7 +440,7 @@ html:has(:is(.duel.tf, .duel.cd, .duel.ct) .duel-board) :is(.duel.tf, .duel.cd, 
 .dg-art.framed img { inset: -14% -6%; width: 112%; height: 128%; object-position: 50% 45%; }
 .duel.tf .duel-board:is(.solo, .online) .duel-half:has(.dg-countdown) > .dg-countdown { flex: 1 1 auto; display: grid; place-content: center; max-height: 640px; }
 /* two on one phone: the sound on the dividing line, over nobody's buttons */
-.duel.tf .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 40px; min-height: 40px; box-shadow: var(--dg-shadow-s); }
+.duel.tf .duel-board.two > .duel-sound { top: 50%; left: 50%; inset-inline-end: auto; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; box-shadow: var(--dg-shadow-s); }
 .duel.tf .duel-board.two .duel-half:last-of-type .dg-hud { padding-inline-end: 0; }
 @media (orientation: landscape) and (max-height: 560px), (orientation: landscape) and (min-width: 900px) { .duel.tf .duel-board.two > .duel-sound { top: 6px; transform: translateX(-50%); } }
 .duel.tf .dg-stats { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
@@ -580,10 +577,3 @@ html:has(.duel.tf .duel-board.two) .duel.tf { flex: 1 1 0; width: 100%; height: 
 .duel-balance b { font-size: 1.15em; }
 .duel-balance-plus { color: var(--ok, #2e7d32); font-weight: 700; }
 .duel-balance.guest { font-weight: 400; font-size: 14px; }
-
-/* the Torah by portions: three readings — the plain meaning, the Baal HaTurim, the Rebbe's talk (owner, 31.12.2026) */
-.duel-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.duel-views button { min-height: 52px; padding: 6px; border: 0; border-radius: 14px; background: var(--dg-card, #fff); color: inherit; font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.2; box-shadow: var(--dg-shadow-s); cursor: pointer; }
-.duel-views button.on { background: var(--dg-ink, #1b2a5e); color: #fff; }
-.duel-views button:disabled { opacity: .6; box-shadow: none; cursor: default; }
-.duel-views small { display: block; font-size: .75rem; font-weight: 400; }

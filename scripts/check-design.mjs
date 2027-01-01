@@ -25,6 +25,12 @@ const ROUTES = [
   ['#/books', 'kids', { 'niflaot:library-tab': 'learn' }],
   ['#/books/2', 'adults', {}],
   ['#/cheder', 'kids', {}],
+  // «От Моше до Моше» — курс о цепочке передачи Торы
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'learn' }],
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'shelves' }],
+  ['#/moshe', 'adults', { 'niflaot:library-tab': 'train' }],
+  ['#/moshe', 'kids', { 'niflaot:library-tab': 'learn' }],
+  ['#/moshe/3', 'adults', {}],
   ['#/psukim', 'adults', {}],
   ['#/psukim', 'kids', {}],
   ['#/psukim/1', 'adults', {}],
@@ -56,9 +62,16 @@ const ROUTES = [
   ['#/mashal/bati-5727/1', 'adults', { 'niflaot:profession': '{"id":"dev"}', 'niflaot:mashal-voice': '1' }],
   ['#/mashal/bati-5727/1', 'adults', {}],
   ['#/games', 'adults', {}],
+  ['#/quiz', 'adults', {}],
+  ['#/quiz', 'kids', {}],
   ['#/groups', 'adults', {}],
   ['#/groups', 'kids', {}],
   ['#/account', 'adults', {}],
+  // «Кто быстрее»: выбор игры и половины экрана
+  ['#/race', 'adults', {}],
+  ['#/race/pics', 'adults', {}],
+  ['#/race/pics/local', 'adults', {}],
+  ['#/race/ladder/local', 'kids', {}],
   ['#/word-day', 'adults', { 'niflaot:word-day-coach': '1' }],
   ['#/word-day', 'kids', { 'niflaot:word-day-coach': '1', 'niflaot:hebrew': 'none' }],
   ['#/groups', 'adults', { 'niflaot:groups-coach': '1' }],
@@ -117,7 +130,7 @@ for (const [route, mode, extra] of routes) {
       const where = (el) => (el.getAttribute('aria-label') || el.textContent || el.getAttribute('class') || el.tagName).toString().replace(/\s+/g, ' ').trim().slice(0, 50);
       const doc = document.documentElement;
       if (doc.scrollWidth > innerWidth + 1) out.push(`горизонтальная прокрутка: ширина ${doc.scrollWidth} px`);
-      const main = document.querySelector('.wrap') || document.body;
+      const main = document.querySelector('.wrap') || document.querySelector('main') || document.body;
       // tap targets: buttons, summaries and links that look like buttons (not a link inside a sentence)
       for (const el of main.querySelectorAll('button, summary, a[class], [role=button]')) {
         if (!vis(el)) continue;

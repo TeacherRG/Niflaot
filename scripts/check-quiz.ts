@@ -5,7 +5,7 @@
  * the same questions and right answers in every language, the right answer not always in one place.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { QUESTION_MS, hostToday, opened, answer, cleanName, hostCommand, join, newRoom, pickQuestions, tick, validDeck, view, type QuizDeck } from '../src/core/quizGame';
+import { PART_MAX, QUESTION_MS, deckPart, hostToday, nextQuiz, partCount, partRange, validPart, opened, answer, cleanName, hostCommand, join, newRoom, pickQuestions, tick, validDeck, view, type QuizDeck } from '../src/core/quizGame';
 import { storyData } from './story-data';
 import { ALONE, buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import { LESSON_GROUPS } from '../src/lessons';
@@ -46,7 +46,7 @@ const v = view(r, t0, 'p1aaaaaaaa');
 if (v.reveal || JSON.stringify(v).includes('"a":1')) err('quiz: the right answer is on the screen before the reveal');
 if (!answer(r, 'p1aaaaaaaa', 0, 1, t0)) err('quiz: a right answer refused');
 if (answer(r, 'p1aaaaaaaa', 0, 2, t0 + 10)) err('quiz: a second answer accepted');
-if (r.players.p1aaaaaaaa.score !== 1000) err(`quiz: points for an instant answer ${r.players.p1aaaaaaaa.score}`);
+if (r.players.p1aaaaaaaa.score !== 200) err(`quiz: points for an instant answer ${r.players.p1aaaaaaaa.score}`);
 if (answer(r, 'nobody0000', 0, 1, t0)) err('quiz: an answer from an unknown player');
 if (!answer(r, 'p2aaaaaaaa', 0, 0, t0 + QUESTION_MS / 2) || r.phase !== 'reveal') err('quiz: everyone answered — the question must close');
 if (r.players.p2aaaaaaaa.score !== 0) err('quiz: points for a wrong answer');
@@ -55,12 +55,37 @@ if (rv.reveal?.a !== 1 || rv.reveal.counts.join() !== '1,1,0' || rv.me?.got !== 
 hostCommand(r, 'next', t0 + 20_000);
 if (r.phase !== 'question' || r.i !== 1) err('quiz: next question');
 answer(r, 'p1aaaaaaaa', 1, 0, t0 + 20_000 + QUESTION_MS / 2);
-if (r.players.p1aaaaaaaa.score !== 1750) err(`quiz: points at half time ${r.players.p1aaaaaaaa.score}`);
+if (r.players.p1aaaaaaaa.score !== 350) err(`quiz: points at half time ${r.players.p1aaaaaaaa.score}`);
 if (tick(r, t0 + 20_000 + QUESTION_MS - 1) || !tick(r, t0 + 20_000 + QUESTION_MS) || r.phase !== 'reveal') err('quiz: the time is up');
 if (answer(r, 'p2aaaaaaaa', 1, 0, t0 + 20_000 + QUESTION_MS + 1)) err('quiz: an answer after the time');
 hostCommand(r, 'next', t0 + 60_000);
 if (r.phase !== 'final' || view(r, t0).top[0].name !== 'Dov') err('quiz: final');
 if (join(r, 'p3aaaaaaaa', 'Late') !== 'started') err('quiz: joining a finished game');
+const last = view(r, t0, 'p1aaaaaaaa');
+if (last.log?.length !== 2 || last.log[0].pick !== 1 || last.log[1].a !== 0) err('quiz: the review of the answers at the end');
+// the room goes on: other questions, the same players, the points of the room are added up
+if (!nextQuiz(r, { ...deck, questions: deck.questions.slice(0, 1) }, 1) || r.phase !== 'lobby' || r.players.p1aaaaaaaa.score !== 0) err('quiz: the next game of the room');
+if (view(r, t0, 'p1aaaaaaaa').me?.room !== 350 || view(r, t0, 'p1aaaaaaaa').log) err('quiz: the points of the room');
+if (nextQuiz(r, deck, 1)) err('quiz: a new game before the end of this one');
+hostCommand(r, 'start', t0);
+if (view(r, t0, 'p1aaaaaaaa').reveal || r.players.p1aaaaaaaa.ans[0]) err('quiz: the answers of the last game are still there');
+
+// parts: never more than PART_MAX questions, every question once, nearly equal
+for (let n = 1; n <= 80; n++) {
+  let next = 0;
+  const sizes: number[] = [];
+  for (let p = 1; p <= partCount(n); p++) {
+    const [a, b] = partRange(n, p);
+    if (a !== next) err(`quiz: parts of ${n}: a gap before part ${p}`);
+    sizes.push(b - a);
+    next = b;
+  }
+  if (next !== n || Math.max(...sizes) > PART_MAX || Math.max(...sizes) - Math.min(...sizes) > 1) err(`quiz: parts of ${n}: ${sizes}`);
+}
+if (validPart(40, 3) || validPart(40, 0) || !validPart(41, 3)) err('quiz: a part that is not there');
+const p2 = deckPart({ ...deck, questions: Array.from({ length: 41 }, (_, k) => ({ q: `${k}`, o: ['a', 'b'], a: 0 })) }, 2);
+if (p2.questions[0].k !== partRange(41, 2)[0] || !p2.title.endsWith('2/3')) err('quiz: a part of a deck');
+
 if (pickQuestions(deck.questions, 6).length !== 2 || pickQuestions([...Array(30).keys()].map((k) => ({ q: `${k}`, o: ['a', 'b'], a: 0 })), 12).length !== 12)
   err('quiz: picking questions');
 
@@ -80,11 +105,20 @@ for (const info of index) {
   if (per.some((d) => !d || d.questions.length !== info.n)) err(`quiz deck ${info.id}: not the same questions in every language`);
   else if (per.some((d) => d.questions.some((q, k) => q.a !== per[0].questions[k].a || q.o.length !== per[0].questions[k].o.length)))
     err(`quiz deck ${info.id}: the right answers differ between languages`);
+  if (info.from && (info.open?.length !== partCount(info.n) || info.open.some((d, k) => d < (info.open![k - 1] ?? info.from!)))) err(`quiz deck ${info.id}: the days its parts open`);
   const at = new Set(per[0]?.questions.map((q) => q.a));
   if (info.n >= 6 && at.size < 2) err(`quiz deck ${info.id}: the right answer is always in one place`);
   if (/<|&\w+;/.test(JSON.stringify(per))) err(`quiz deck ${info.id}: HTML left in the text`);
 }
 if (!index.some((d) => d.kind === 'torah')) err('quiz: no Torah deck');
+// a portion of the Torah is asked by levels: stories, Baal HaTurim, the Rebbe's talk — each from its own lessons only
+for (const d of index.filter((x) => x.kind === 'torah')) if (!d.parsha || !d.level) err(`quiz deck ${d.id}: no portion or level`);
+for (const g of LESSON_GROUPS)
+  for (const [level, lessons] of [['turim', g.lessons], ['rebbe', g.rebbe]] as const) {
+    const d = decks.ru.find((x) => x.id === `torah-${g.id}-${level}`);
+    if (!lessons.length !== !d) err(`quiz: ${g.id} — level ${level}`);
+    for (const q of d?.questions ?? []) if (!q.at?.startsWith('facts/') && !lessons.some((l) => q.at!.startsWith(`${l.slug}/`))) err(`quiz deck ${d!.id}: «${q.q}» is from another lesson`);
+  }
 
 /* ───── a question of a game stands alone (src/quiz/alone.json) ───── */
 const lessonOf = new Map(LESSON_GROUPS.flatMap((g) => [...g.lessons, ...g.rebbe]).map((l) => [l.slug, l]));
@@ -115,9 +149,10 @@ for (const d of decks.ru)
     for (const q of d.questions)
       if (/(равн|это) \S*\s?числ|этому числу|то же число|т(а|ой|у) же гематри/i.test(q.q) && !/\d/.test(q.q)) err(`quiz deck ${d.id}: «${q.q}» — the number is not in the question: add «lead» to src/quiz/alone.json`);
 
-// «Простой смысл»: a game takes ten statements — a portion's deck has at least ten questions, the children's too
-for (const d of decks.ru) if (d.id.startsWith('pshat-') && d.questions.length < 10) err(`quiz deck ${d.id}: ${d.questions.length} questions — add to src/quiz/stories-extra.json`);
-for (const d of decks.uk) if (d.id.startsWith('pshat-')) for (const q of d.questions) for (const [re, w] of UK_NO) if ([q.q, ...q.o].some((x) => re.test(x))) err(`quiz deck ${d.id} uk: ${w} — «${q.q}»`);
+const storyPortion = (id: string) => index.find((d) => d.id === id)?.level === 'stories';
+// «Рассказы Торы»: a game takes ten statements — a portion's deck has at least ten questions, the children's too
+for (const d of decks.ru) if (storyPortion(d.id) && d.questions.length < 10) err(`quiz deck ${d.id}: ${d.questions.length} questions — add to src/quiz/stories-extra.json`);
+for (const d of decks.uk) if (storyPortion(d.id)) for (const q of d.questions) for (const [re, w] of UK_NO) if ([q.q, ...q.o].some((x) => re.test(x))) err(`quiz deck ${d.id} uk: ${w} — «${q.q}»`);
 
 if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
