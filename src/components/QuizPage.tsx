@@ -15,7 +15,8 @@ import { markStudied } from '../core/habit';
 import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, sfx, still } from '../core/fx';
-import { Clock, DECK_KINDS, deckLang, GameBalanceLine, initial, Invite, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, useNow, useRunning } from './DuelParts';
+import { TileGrid, TileSheet, type PickTile } from './TilePicker';
+import { Clock, DECK_KINDS, deckGroups, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, torahGroups, useNow, useRunning } from './DuelParts';
 import './duelPage.css';
 import './quizPage.css';
 
@@ -67,7 +68,7 @@ const partOf = (title: string) => {
 const WIN_SHARE = 0.8;
 const today = () => new Date().toLocaleDateString('sv');
 
-/* ───────── the contents: themes ▾ → decks ▾ → parts ───────── */
+/* ───────── the contents: the themes as tiles → a window: decks → parts (TilePicker.tsx) ───────── */
 
 function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
   const { t, ui } = useI18n();
@@ -75,6 +76,8 @@ function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
   const lang = deckLang(ui) as QuizLang;
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [failed, setFailed] = useState(false);
+  /** the theme whose window is open */
+  const [theme, setTheme] = useState<string | null>(null);
   useEffect(() => {
     loadDuelDecks(adults).then(setDecks, () => setFailed(true));
   }, [adults]);
@@ -82,73 +85,57 @@ function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
   const best = quizBest();
   if (failed) return <p className="duel-note">{t('lq.failed')}</p>;
   if (!decks) return <p className="duel-note">{t('lq.loading')}</p>;
-  const partBtn = (d: DeckInfo, p: number, name: string) => {
+  const part = (d: DeckInfo, p: number, title: string, icon?: string): PickTile => {
     const [from, to] = partRange(d.n, p);
     const opens = d.open?.[p - 1];
     const closed = !!opens && opens > today();
     const pct = best[`${d.id}:${p}`];
-    return (
-      <button type="button" className="qg-part" disabled={closed} onClick={() => onPick(d, p)}>
-        <b>{name}</b>
-        <small>{closed ? t('lq.opens', { d: `${opens.slice(8)}.${opens.slice(5, 7)}` }) : partCount(d.n) > 1 ? t('lq.partRange', { a: from + 1, b: to }) : t('lq.count', { n: d.n })}</small>
-        {pct !== undefined && <span className="qg-best num">✓ {pct}%</span>}
-      </button>
-    );
+    return {
+      id: `${d.id}|${p}`,
+      title,
+      icon,
+      off: closed,
+      sub: closed ? t('lq.opens', { d: `${opens.slice(8)}.${opens.slice(5, 7)}` }) : partCount(d.n) > 1 ? t('lq.partRange', { a: from + 1, b: to }) : t('lq.count', { n: d.n }),
+      badge: pct !== undefined ? `✓ ${pct}%` : undefined,
+    };
   };
+  const parts = (d: DeckInfo) => Array.from({ length: partCount(d.n) }, (_, k) => part(d, k + 1, t('lq.part', { n: k + 1 })));
+  const deckTile = (d: DeckInfo): PickTile => {
+    const name = shortTitle(d.title[lang] ?? d.title.ru);
+    const icon = d.kind === 'words' ? deckIcon(d) : undefined;
+    return partCount(d.n) === 1 ? part(d, 1, name, icon) : { id: d.id, title: name, icon, sub: t('lq.parts', { n: partCount(d.n) }), next: [{ id: d.id, tiles: parts(d) }] };
+  };
+  const themes = groups.map(({ k, decks: ds }): PickTile => ({
+    id: `th:${k}`,
+    title: t(`lq.group.${k}`),
+    sub: t(`duel.th.${k}`),
+    icon: THEME_ICON[k],
+    next:
+      k === 'torah'
+        ? torahGroups(torahChapters(ds, lang), t, (c) => ({
+            id: `parsha:${c.parsha}`,
+            title: c.name,
+            he: parshaHe(c.parsha),
+            next: c.decks.map((d) => ({ id: d.id, label: t(`lq.level.${d.level!}`), tiles: partCount(d.n) === 1 ? [part(d, 1, t(`lq.level.${d.level!}`))] : parts(d) })),
+          }))
+        : // the only deck of its theme: its parts at once
+          ds.length === 1 ? [{ id: k, tiles: parts(ds[0]) }] : deckGroups(ds, t, deckTile),
+  }));
   return (
-    <div className="qg-toc">
-      {groups.map((g) => (
-        <details key={g.k} className="qg-fold" name="quiz-theme">
-          <summary>
-            <span className="qg-i" aria-hidden="true">{THEME_ICON[g.k]}</span>
-            <span className="qg-t">
-              <b>{t(`lq.group.${g.k}`)}</b>
-              <small>{t(`duel.th.${g.k}`)}</small>
-            </span>
-            <span className="qg-arrow" aria-hidden="true">▾</span>
-          </summary>
-          <ul>
-            {g.k === 'torah' &&
-              torahChapters(g.decks, lang).map((c) => (
-                <li key={c.parsha}>
-                  <details className="qg-deck">
-                    <summary>
-                      <b>{c.name}</b>
-                      <span className="qg-arrow" aria-hidden="true">▾</span>
-                    </summary>
-                    <ul className="qg-parts">
-                      {c.decks.flatMap((d) =>
-                        Array.from({ length: partCount(d.n) }, (_, k) => (
-                          <li key={d.id + k}>{partBtn(d, k + 1, t(`lq.level.${d.level!}`) + (partCount(d.n) > 1 ? ` · ${k + 1}` : ''))}</li>
-                        )),
-                      )}
-                    </ul>
-                  </details>
-                </li>
-              ))}
-            {(g.k === 'torah' ? [] : g.decks).map((d) => {
-              const name = shortTitle(d.title[lang] ?? d.title.ru);
-              const parts = partCount(d.n);
-              const parted = Array.from({ length: parts }, (_, k) => <li key={k}>{partBtn(d, k + 1, t('lq.part', { n: k + 1 }))}</li>);
-              if (parts === 1) return <li key={d.id}>{partBtn(d, 1, name)}</li>;
-              // the only deck of its theme: its parts at once, without one more fold
-              if (g.decks.length === 1) return <li key={d.id}><ul className="qg-parts">{parted}</ul></li>;
-              return (
-                <li key={d.id}>
-                  <details className="qg-deck">
-                    <summary>
-                      <b>{name}</b>
-                      <small>{t('lq.parts', { n: parts })}</small>
-                      <span className="qg-arrow" aria-hidden="true">▾</span>
-                    </summary>
-                    <ul className="qg-parts">{parted}</ul>
-                  </details>
-                </li>
-              );
-            })}
-          </ul>
-        </details>
-      ))}
+    <div className="tp-page">
+      <TileGrid groups={[{ id: 'themes', tiles: themes }]} onTap={(x) => setTheme(x.id)} />
+      <TileSheet
+        open={!!theme}
+        start={theme ?? undefined}
+        onClose={() => setTheme(null)}
+        title={t('lq.contents')}
+        groups={[{ id: 'themes', tiles: themes }]}
+        onPick={(id) => {
+          const [deck, p] = id.split('|');
+          const d = decks.find((y) => y.id === deck);
+          if (d) onPick(d, Number(p));
+        }}
+      />
     </div>
   );
 }

@@ -5394,7 +5394,7 @@ button.wl-tile:hover{border-color:var(--tchelet,#2B4F95)}
 .ml-pr-preview{touch-action:pan-y}
 .ml-pr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .ml-pr-ref{font-weight:600;color:var(--muted)}
-.ml-pr-arrow{min-width:44px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
+.ml-pr-arrow{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer}
 .ml-pr-arrow:disabled{opacity:.35;cursor:default}
 .ml-pr-done{border-color:var(--ok,#2e7d32);color:var(--ok,#2e7d32)}
 .ml-pr-he{font-size:29px;line-height:1.75;direction:rtl;unicode-bidi:isolate;margin:0;align-self:stretch;text-align:right;color:var(--tchelet-deep,#1F3D7A)}

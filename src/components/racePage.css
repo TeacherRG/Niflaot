@@ -11,7 +11,6 @@
 .rc-game b { line-height: 1.25; }
 .rc-game small { grid-column: 1 / -1; color: var(--muted); font-size: .85rem; line-height: 1.35; }
 .rc-verse { display: grid; gap: 4px; color: var(--muted); font-size: .9rem; }
-.rc-verse select { min-height: 44px; min-width: 0; width: 100%; padding: 8px 12px; font: inherit; font-size: 1rem; border: 1.5px solid var(--card-line); border-radius: 10px; background: var(--card); color: var(--ink); }
 .rc-way { display: grid; gap: 10px; margin: 0 0 14px; padding: 16px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); }
 .rc-way h2 { margin: 0; font-size: 1.15rem; }
 .rc-way p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }

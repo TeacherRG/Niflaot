@@ -16,6 +16,7 @@ import { todayIso } from '../core/habit';
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { chainOnline, chainSet, createChainDuel, LOCAL_PIDS, saveChainSet, useChainRoom, useLocalChain, type ChainMsg } from '../core/liveChain';
 import { Bubble, Clock, contentLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { TilePicker, type PickGroup, type PickTile } from './TilePicker';
 import './duelPage.css';
 import './chainDuelPage.css';
 
@@ -94,7 +95,7 @@ function ChainHome() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [code, setCode] = useState('');
-  const pickList = (id: string) => {
+  const pickList = (id: string, p = 0) => {
     if (id === 'my:new') {
       location.hash = '#/chain/my/new';
       return;
@@ -108,12 +109,8 @@ function ChainHome() {
       return;
     }
     setList(id);
-    setPart(0);
-    saveChainSet({ list: id, part: 0 });
-  };
-  const pickPart = (p: number) => {
     setPart(p);
-    saveChainSet({ part: p });
+    saveChainSet({ list: id, part: p });
   };
   const size = family ? family.n.length : (l?.parts[part]?.items.length ?? 0);
   // the learning game of «Цепочка»: link by link, reviews (src/core/chain.ts)
@@ -167,43 +164,16 @@ function ChainHome() {
       )}
       <section className="duel-step">
         <h2>{t('cd.list')}</h2>
-        <label className="duel-pick">
-          <span className="duel-pick-i" aria-hidden="true">🔗</span>
-          <select value={family ? `my:${fam}` : list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
-            <optgroup label={t('ch.my.mine')}>
-              {fams.map((f, k) => (
-                <option key={famCodes[k]} value={`my:${famCodes[k]}`}>
-                  👪 {f.t || t('ch.my.title')}
-                </option>
-              ))}
-              {family && !famCodes.includes(fam!) && <option value={`my:${fam}`}>👪 {family.t || t('ch.my.title')}</option>}
-              <option value="my:new">＋ {t('ch.my.new')}</option>
-            </optgroup>
-            {CHAIN_GROUPS.map((g) => (
-              <optgroup key={g} label={t(`ch.g.${g}`)}>
-                {CHAIN_LISTS.filter((x) => x.g === g).map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.title[lang]}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-        </label>
-        {l && l.parts.length > 1 && (
-          <label className="duel-pick cd-part">
-            <span className="duel-pick-i" aria-hidden="true">#</span>
-            <select value={part} onChange={(e) => pickPart(Number(e.target.value))} aria-label={t('cd.partL')}>
-              {l.parts.map((p, k) => (
-                <option key={k} value={k}>
-                  {p.t?.[lang] ?? t('cd.part', { n: k + 1 })} · {t('cd.links', { n: p.items.length })}
-                </option>
-              ))}
-            </select>
-            <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-          </label>
-        )}
+        <ChainPick
+          lang={lang}
+          fams={fams}
+          list={list}
+          part={part}
+          fam={family ? fam : undefined}
+          store={store}
+          create
+          onPick={pickList}
+        />
         {family ? (
           <p className="duel-pick-note">
             <span dir="auto">{family.n.join(' → ')}</span> · {t('cd.links', { n: size })}
@@ -633,20 +603,84 @@ function Final({ v, act, local, sound }: { v: ChainDuelView; act: HalfProps['act
   );
 }
 
+const CHAIN_ICON: Record<string, string> = {
+  parshiot: '📜', books: '📚', history: '⏳', tribes: '⛺', 'kings-judah': '👑', 'kings-israel': '🏰', moshe: '🌊', rebbeim: '🕯️',
+  library: '📖', 'chabad-books': '📕', amidah: '🕍', months: '🌙', plagues: '🐸', sefirot: '✨',
+};
+
+/** The chain — a window with tiles (owner, 01.01.2027): the lists by groups, a long list → its parts; the learned ones are marked. */
+function ChainPick({ lang, fams, list, part, fam, store, create, onPick }: {
+  lang: ChainLang;
+  fams: ReturnType<typeof loadFamilies>;
+  list: string;
+  part: number;
+  /** the code of the family chain, if it is the one chosen */
+  fam?: string;
+  store?: ReturnType<typeof loadChain>;
+  /** «＋» — to make an own chain */
+  create?: boolean;
+  onPick: (id: string, part?: number) => void;
+}) {
+  const { t } = useI18n();
+  const codes = fams.map(encodeFamily);
+  const mine = fams.map((f, k): PickTile => ({ id: `my:${codes[k]}`, title: f.t || t('ch.my.title'), sub: t('cd.links', { n: f.n.length }), icon: '👪' }));
+  const given = fam && !codes.includes(fam) ? decodeFamily(fam) : null;
+  if (given) mine.push({ id: `my:${fam}`, title: given.t || t('ch.my.title'), sub: t('cd.links', { n: given.n.length }), icon: '👪' });
+  if (create) mine.push({ id: 'my:new', title: t('ch.my.new'), icon: '＋' });
+  const known = (id: string, p: number) => !!store && chainLearned(store.u[partId(id, p)]);
+  const partName = (l: NonNullable<ReturnType<typeof chainList>>, p: number) => l.parts[p].t?.[lang] ?? t('cd.part', { n: p + 1 });
+  const groups: PickGroup[] = CHAIN_GROUPS.map((g) => ({
+    id: g,
+    label: t(`ch.g.${g}`),
+    tiles: CHAIN_LISTS.filter((x) => x.g === g).map((x): PickTile => {
+      const many = x.parts.length > 1;
+      const got = x.parts.filter((_, p) => known(x.id, p)).length;
+      return {
+        id: many ? x.id : `${x.id}/0`,
+        title: x.title[lang],
+        icon: CHAIN_ICON[x.id] ?? '🔗',
+        sub: t('cd.links', { n: x.parts.reduce((a, p) => a + p.items.length, 0) }),
+        badge: got ? (many ? `✓ ${got}/${x.parts.length}` : '✓') : undefined,
+        next: many
+          ? [{ id: x.id, tiles: x.parts.map((p, k) => ({ id: `${x.id}/${k}`, title: partName(x, k), sub: t('cd.links', { n: p.items.length }), badge: known(x.id, k) ? '✓' : undefined })) }]
+          : undefined,
+      };
+    }),
+  }));
+  groups.push({ id: 'my', label: t('ch.my.mine'), tiles: mine });
+  const l = chainList(list);
+  const family = fam ? decodeFamily(fam) : null;
+  return (
+    <TilePicker
+      label={t(family ? 'ch.my.mine' : `ch.g.${l?.g ?? 'more'}`)}
+      heading={t('cd.list')}
+      title={family ? family.t || t('ch.my.title') : (l?.title[lang] ?? '…')}
+      sub={!family && l && l.parts.length > 1 ? partName(l, part) : undefined}
+      icon={family ? '👪' : (CHAIN_ICON[list] ?? '🔗')}
+      groups={groups}
+      value={family ? `my:${fam}` : `${list}/${part}`}
+      onPick={(id) => {
+        if (id.startsWith('my:')) return onPick(id);
+        const [name, p] = id.split('/');
+        onPick(name, Number(p));
+      }}
+    />
+  );
+}
+
 /** «Продолжить»: the host picks the next chain of the same room (the lists — as on the start page). */
 function NextChain({ v, onPick }: { v: ChainDuelView; onPick: (m: { list: string; part: number; fam?: string }) => void }) {
   const { t, locale } = useI18n();
   const lang = chainLang(locale);
   const fams = useMemo(loadFamilies, []);
-  const famCodes = fams.map(encodeFamily);
   const [list, setList] = useState(v.list);
   const [fam, setFam] = useState(v.fam);
   const [part, setPart] = useState(v.part);
   const family = list === FAMILY && fam ? decodeFamily(fam) : null;
   const l = chainList(list);
   const size = family ? family.n.length : (l?.parts[part]?.items.length ?? 0);
-  const pickList = (id: string) => {
-    setPart(0);
+  const pickList = (id: string, p = 0) => {
+    setPart(p);
     if (id.startsWith('my:')) {
       setList(FAMILY);
       setFam(id.slice(3));
@@ -658,44 +692,7 @@ function NextChain({ v, onPick }: { v: ChainDuelView; onPick: (m: { list: string
   return (
     <section className="duel-goon">
       <p>{t('duel.goOnHint')}</p>
-      <label className="duel-pick">
-        <span className="duel-pick-i" aria-hidden="true">🔗</span>
-        <select value={family ? `my:${fam}` : list} onChange={(e) => pickList(e.target.value)} aria-label={t('cd.list')}>
-          {(fams.length > 0 || family) && (
-            <optgroup label={t('ch.my.mine')}>
-              {fams.map((f, k) => (
-                <option key={famCodes[k]} value={`my:${famCodes[k]}`}>
-                  👪 {f.t || t('ch.my.title')}
-                </option>
-              ))}
-              {family && !famCodes.includes(fam!) && <option value={`my:${fam}`}>👪 {family.t || t('ch.my.title')}</option>}
-            </optgroup>
-          )}
-          {CHAIN_GROUPS.map((g) => (
-            <optgroup key={g} label={t(`ch.g.${g}`)}>
-              {CHAIN_LISTS.filter((x) => x.g === g).map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.title[lang]}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-      </label>
-      {!family && l && l.parts.length > 1 && (
-        <label className="duel-pick cd-part">
-          <span className="duel-pick-i" aria-hidden="true">#</span>
-          <select value={part} onChange={(e) => setPart(Number(e.target.value))} aria-label={t('cd.partL')}>
-            {l.parts.map((p, k) => (
-              <option key={k} value={k}>
-                {p.t?.[lang] ?? t('cd.part', { n: k + 1 })} · {t('cd.links', { n: p.items.length })}
-              </option>
-            ))}
-          </select>
-          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-        </label>
-      )}
+      <ChainPick lang={lang} fams={fams} list={list} part={part} fam={family ? fam : undefined} onPick={pickList} />
       <button type="button" className="btn" disabled={size < 3} onClick={() => onPick({ list, part: family ? 0 : part, ...(family ? { fam } : {}) })}>
         {t('duel.choose')} · {t('cd.links', { n: size })}
       </button>

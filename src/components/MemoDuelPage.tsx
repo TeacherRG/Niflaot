@@ -13,6 +13,7 @@ import { REACTIONS, SIZES, validCode, type MemoDuelView, type SeatView } from '.
 import { duelPlayer, rememberDuelName } from '../core/liveDuel';
 import { memoOnline, useLocalMemo, useMemoRoom, type MemoMsg } from '../core/liveMemo';
 import { Bubble, Clock, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, SoundToggle, useNow } from './DuelParts';
+import { groupTiles, TilePicker } from './TilePicker';
 import './duelPage.css';
 import './memoDuelPage.css';
 
@@ -244,17 +245,19 @@ function NextMemo({ v, onPick }: { v: MemoDuelView; onPick: (m: { slug: string; 
   return (
     <section className="duel-goon">
       <p>{t('duel.goOnHint')}</p>
-      <label className="duel-pick">
-        <span className="duel-pick-i" aria-hidden="true">🃏</span>
-        <select value={lesson.slug} onChange={(e) => setSlug(e.target.value)} aria-label={t('memo.title')}>
-          {MEMO_LESSONS.map((l) => (
-            <option key={l.slug} value={l.slug}>
-              {pick(l.texts).value.title}
-            </option>
-          ))}
-        </select>
-        <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-      </label>
+      <TilePicker
+        label={t('memo.title')}
+        title={pick(lesson.texts).value.title}
+        icon="🃏"
+        groups={groupTiles(
+          MEMO_LESSONS,
+          (l) => (l.slug.startsWith('baal-haturim') ? 'turim' : l.slug.startsWith('rebbe') ? 'rebbe' : 'other'),
+          (g) => (g === 'other' ? undefined : t(`lq.level.${g}` as 'lq.level.turim')),
+          (l) => ({ id: l.slug, title: pick(l.texts).value.title, img: memoImages(l)[0] }),
+        )}
+        value={lesson.slug}
+        onPick={setSlug}
+      />
       <SizeSeg sizes={sizes} value={n} onChange={setSize} />
       <button type="button" className="btn" onClick={() => onPick({ slug: lesson.slug, total, size: n })}>
         {t('duel.choose')}
