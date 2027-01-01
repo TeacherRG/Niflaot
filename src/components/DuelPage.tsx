@@ -10,12 +10,12 @@ import { localToday } from '../core/tanakh';
 import { celebrate, feedback, flash, sfx, still } from '../core/fx';
 import { REACTIONS, localView, validCode, type DuelView, type SeatView } from '../core/duel';
 import type { QuizDeck } from '../core/quizGame';
-import { LESSON_GROUPS } from '../lessons';
+import { LESSON_GROUPS, weekParsha } from '../lessons';
 import { lessonArt } from '../core/art';
 import { memoHasColor, memoImages } from '../core/memo';
 import type { DeckInfo } from '../core/quizDecks';
 import { createDuel, duelOnline, duelPlayer, duelSet, loadDeck, loadDuelDecks, LOCAL_PIDS, rememberDuelName, saveDuelSet, useDuelRoom, useLocalDuel } from '../core/liveDuel';
-import { DECK_KINDS as THEMES, initial, shortTitle as short, sortDecks, Source, Text, THEME_ICON, Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
+import { DeckPick, torahChapters, initial, Source, Text, Bubble, Clock, deckLang, GameBalanceLine, GoOnNote, Invite, Lobby, RoomScore, KEYS_LEFT, KEYS_RIGHT, type Keys, SoundToggle, useKeys, useNow, useRunning, watchSides } from './DuelParts';
 import './duelPage.css';
 
 /**
@@ -57,13 +57,20 @@ const WIN_SHARE = 0.8;
 /** The pictures of a Torah deck: the lessons' heroes and the colour Memo sets of the portion — a picture per statement
  *  (the redesign, owner 22.12.2026: «историческая иллюстрация»); other themes — none. */
 function deckArt(deck?: string): { src: string; framed?: boolean }[] {
-  const g = deck?.startsWith('torah-') ? LESSON_GROUPS.find((x) => x.id === deck.slice(6)) : undefined;
+  const m = /^torah-(.+?)(?:-(turim|rebbe))?$/.exec(deck ?? '');
+  const g = m && LESSON_GROUPS.find((x) => x.id === m[1]);
   if (!g) return [];
-  const ls = [...g.lessons, ...g.rebbe];
+  const ls = m[2] === 'turim' ? g.lessons : m[2] === 'rebbe' ? g.rebbe : [...g.lessons, ...g.rebbe];
   const pics: { src: string; framed?: boolean }[] = ls.flatMap((l) => lessonArt(l, 'hero') ?? []).map((src) => ({ src }));
   // Memo pictures carry a white frame with captions (portion, number, ©) — the card shows the picture inside it
   for (const l of ls) if (memoHasColor(l)) pics.push(...memoImages(l).map((src) => ({ src, framed: true })));
   return pics;
+}
+/** the last chosen deck, else the portion of this week — its first level */
+function firstDeck(decks: DeckInfo[], cur: string): string {
+  if (decks.some((d) => d.id === cur)) return cur;
+  const chapters = torahChapters(decks, 'ru');
+  return (chapters.find((c) => c.parsha === weekParsha()) ?? chapters[0])?.decks[0].id ?? decks[0]?.id ?? '';
 }
 type Mark = 'ok' | 'bad' | 'late';
 
@@ -83,14 +90,11 @@ function DuelHome() {
     loadDuelDecks(adults).then(
       (d) => {
         setDecks(d);
-        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d.find((x) => x.kind === 'torah') ?? d[0])?.id ?? ''));
+        setDeck((cur) => firstDeck(d, cur));
       },
       () => setNote(t('duel.failed')),
     );
   }, [adults, t]);
-  const groups = useMemo(() => {
-    return THEMES.map((k) => ({ k, decks: sortDecks(decks ?? [], k) })).filter((g) => g.decks.length);
-  }, [decks]);
   const lang = deckLang(ui);
   const theme = decks?.find((d) => d.id === deck)?.kind;
   const pick = (id: string) => {
@@ -125,24 +129,7 @@ function DuelHome() {
       <section className="duel-step">
         <h2>{t('duel.theme')}</h2>
         {!decks && !note && <p className="duel-note">…</p>}
-        {/* one dropdown: theme groups, and inside each — its decks (words — by level); owner, 16.12.2026 */}
-        {decks && (
-          <label className="duel-pick">
-            <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
-            <select value={deck} onChange={(e) => pick(e.target.value)} aria-label={t('duel.theme')}>
-              {groups.map((g) => (
-                <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
-                  {g.decks.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {short(d.title[lang as 'ru'] ?? d.title.en)}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-            <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-          </label>
-        )}
+        {decks && <DeckPick decks={decks} deck={deck} onPick={pick} />}
         {theme && (
           <p className="duel-pick-note">
             <b>{t(`lq.group.${theme}`)}</b> · {t(`duel.th.${theme}`)}
@@ -603,9 +590,8 @@ function Final({ v, act, local, sound, best }: { v: DuelView; act: HalfProps['ac
 
 /** «Продолжить»: the host picks the theme of the next game of the same room (the themes — as on the start page). */
 function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => void }) {
-  const { t, ui } = useI18n();
+  const { t } = useI18n();
   const adults = useMode() === 'adults';
-  const lang = deckLang(ui);
   const [decks, setDecks] = useState<DeckInfo[] | null>(null);
   const [deck, setDeck] = useState(now ?? '');
   const [failed, setFailed] = useState(false);
@@ -614,39 +600,23 @@ function NextDeck({ now, onPick }: { now?: string; onPick: (deck: string) => voi
     loadDuelDecks(adults).then(
       (d) => {
         setDecks(d);
-        setDeck((cur) => (d.some((x) => x.id === cur) ? cur : (d[0]?.id ?? '')));
+        setDeck((cur) => firstDeck(d, cur));
       },
       () => setFailed(true),
     );
   }, [adults]);
-  const groups = THEMES.map((k) => ({ k, decks: sortDecks(decks ?? [], k) })).filter((g) => g.decks.length);
-  const theme = decks?.find((d) => d.id === deck)?.kind;
   return (
     <section className="duel-goon">
       <p>{failed ? t('duel.failed') : t('duel.goOnHint')}</p>
       {decks && (
-        <label className="duel-pick">
-          <span className="duel-pick-i" aria-hidden="true">{theme ? THEME_ICON[theme] : ''}</span>
-          <select
-            value={deck}
-            onChange={(e) => {
-              setDeck(e.target.value);
-              setSent(false);
-            }}
-            aria-label={t('duel.theme')}
-          >
-            {groups.map((g) => (
-              <optgroup key={g.k} label={t(`lq.group.${g.k}`)}>
-                {g.decks.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {short(d.title[lang as 'ru'] ?? d.title.en)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <span className="duel-pick-arrow" aria-hidden="true">▾</span>
-        </label>
+        <DeckPick
+          decks={decks}
+          deck={deck}
+          onPick={(id) => {
+            setDeck(id);
+            setSent(false);
+          }}
+        />
       )}
       <button
         type="button"

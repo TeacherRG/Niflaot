@@ -15,7 +15,7 @@ import { markStudied } from '../core/habit';
 import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, sfx, still } from '../core/fx';
-import { Clock, DECK_KINDS, deckLang, GameBalanceLine, initial, Invite, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, useNow, useRunning } from './DuelParts';
+import { Clock, DECK_KINDS, deckLang, GameBalanceLine, initial, Invite, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, useNow, useRunning } from './DuelParts';
 import './duelPage.css';
 import './quizPage.css';
 
@@ -108,7 +108,25 @@ function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
             <span className="qg-arrow" aria-hidden="true">▾</span>
           </summary>
           <ul>
-            {g.decks.map((d) => {
+            {g.k === 'torah' &&
+              torahChapters(g.decks, lang).map((c) => (
+                <li key={c.parsha}>
+                  <details className="qg-deck">
+                    <summary>
+                      <b>{c.name}</b>
+                      <span className="qg-arrow" aria-hidden="true">▾</span>
+                    </summary>
+                    <ul className="qg-parts">
+                      {c.decks.flatMap((d) =>
+                        Array.from({ length: partCount(d.n) }, (_, k) => (
+                          <li key={d.id + k}>{partBtn(d, k + 1, t(`lq.level.${d.level!}`) + (partCount(d.n) > 1 ? ` · ${k + 1}` : ''))}</li>
+                        )),
+                      )}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            {(g.k === 'torah' ? [] : g.decks).map((d) => {
               const name = shortTitle(d.title[lang] ?? d.title.ru);
               const parts = partCount(d.n);
               const parted = Array.from({ length: parts }, (_, k) => <li key={k}>{partBtn(d, k + 1, t('lq.part', { n: k + 1 }))}</li>);

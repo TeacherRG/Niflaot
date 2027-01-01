@@ -111,6 +111,14 @@ for (const info of index) {
   if (/<|&\w+;/.test(JSON.stringify(per))) err(`quiz deck ${info.id}: HTML left in the text`);
 }
 if (!index.some((d) => d.kind === 'torah')) err('quiz: no Torah deck');
+// a portion of the Torah is asked by levels: stories, Baal HaTurim, the Rebbe's talk — each from its own lessons only
+for (const d of index.filter((x) => x.kind === 'torah')) if (!d.parsha || !d.level) err(`quiz deck ${d.id}: no portion or level`);
+for (const g of LESSON_GROUPS)
+  for (const [level, lessons] of [['turim', g.lessons], ['rebbe', g.rebbe]] as const) {
+    const d = decks.ru.find((x) => x.id === `torah-${g.id}-${level}`);
+    if (!lessons.length !== !d) err(`quiz: ${g.id} — level ${level}`);
+    for (const q of d?.questions ?? []) if (!q.at?.startsWith('facts/') && !lessons.some((l) => q.at!.startsWith(`${l.slug}/`))) err(`quiz deck ${d!.id}: «${q.q}» is from another lesson`);
+  }
 
 /* ───── a question of a game stands alone (src/quiz/alone.json) ───── */
 const lessonOf = new Map(LESSON_GROUPS.flatMap((g) => [...g.lessons, ...g.rebbe]).map((l) => [l.slug, l]));

@@ -17,7 +17,7 @@ import { ALEPH_BET, letterName } from './letterNames';
 import { gematria } from './gematria';
 import { headOf, type Word } from './words';
 import { PEOPLES } from './groups';
-import { collectFacts } from './facts';
+import { collectFacts, sidesOf } from './facts';
 import { displayNames } from './names';
 import { MAX_QUESTIONS, type QuizQuestion } from './quizGame';
 import { inLang, uk } from './deckUk';
@@ -122,6 +122,8 @@ export function gematriaQuestions(lessons: Lesson[], lang: Lang, ui: Record<stri
   for (const f of collectFacts(lessons)) {
     // a Name written otherwise on the screen (ה׳, אלקים) has another number — such equalities are not asked
     if (f.kind !== 'eq' || f.kolel || seen.has(f.q) || gematria(f.q) !== f.v || f.v < 20 || displayNames(f.q) !== f.q) continue;
+    // letters after atbash (טתדא) are not a word of the Torah — alone in a game they say nothing
+    if (sidesOf(f)[0]?.atbash) continue;
     seen.add(f.q);
     const wrong = mixed([f.v - 10, f.v + 10, f.v - 1, f.v + 1, f.v + 100, f.v - 100].filter((x) => x > 0), `g:${f.q}`).slice(0, 3);
     const title = (l: L3) => String((f.lesson.texts[l] ?? f.lesson.texts.ru!).title).replace(/<[^>]+>/g, '');

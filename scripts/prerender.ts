@@ -1431,7 +1431,7 @@ function quizPage(lang: 'ru' | 'en' | 'de', ui: Ui): Page {
   const lead = s(ui, 'lq.lead');
   const kinds = ['torah', 'stories', 'words', 'gematria', 'books', 'kings', 'tanakh', 'hs'] as const;
   const sets = kinds
-    .map((k) => ({ k, ds: quiz.index.filter((d) => d.kind === k && (!d.from || d.from <= today)) }))
+    .map((k) => ({ k, ds: quiz.index.filter((d) => d.kind === k && !d.id.endsWith('-plus') && (!d.from || d.from <= today)) }))
     .filter((g) => g.ds.length)
     .map((g) => `<h3>${esc(s(ui, `lq.group.${g.k}` as keyof Ui))}</h3><ul>${g.ds.map((d) => `<li>${esc(d.title[lang])} — ${esc(s(ui, 'lq.seoCount').replace('{n}', String(d.n)))}</li>`).join('')}</ul>`)
     .join('');
