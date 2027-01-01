@@ -128,7 +128,7 @@ for (const b of x.books.filter((q) => q.section === 'torah')) {
   }
 }
 for (const m of torah) for (const adults of [true, false]) if (!deckOfStory(x, m.n, adults)) errors.push(`story ${m.n}: in no deck (STORY_SETS)`);
-if (torahExact(x, '2027-01-03')?.n !== 502 || torahExact(x, '2027-01-08')?.n !== 507 || torahOn(x, '2027-01-09')?.n !== 507 || torahExact(x, '2027-01-10')?.n !== 508 || torahExact(x, '2027-01-15')?.n !== 513 || torahOn(x, '2026-12-29')?.n !== 501 || torahOn(x, '2026-12-20')) errors.push('the Torah story of the day');
+if (torahExact(x, '2027-01-03')?.n !== 502 || torahExact(x, '2027-01-08')?.n !== 507 || torahOn(x, '2027-01-09')?.n !== 507 || torahExact(x, '2027-01-10')?.n !== 508 || torahExact(x, '2027-01-15')?.n !== 513 || torahOn(x, '2026-12-29')?.n !== 501 || torahOn(x, '2026-12-20')?.n !== 525 || torahOn(x, '2026-10-02')) errors.push('the Torah story of the day');
 
 /** Переводы (public/stories/de, en, uk): то же число частей и абзацев, что в русском, стиль de.chabad.org и chabad.org; `check-stories.ts de 1-14` — только эти. */
 type Tr = 'de' | 'en' | 'uk';
@@ -146,7 +146,7 @@ const NO_TR: Record<Tr, [RegExp, string][]> = {
     ...COMMON,
     [/\bHerr(n|en)? (der Heerscharen|G-tt|dein G-tt)|der HERR/, 'the Name: der Ewige'],
     [/Jesaja|Jeremia\b|Hesekiel|Ezechiel|Josua|Samuel|Salomo|Elija\b|Elias?\b|Elisa\b|Nebukadnezar|Jerusalem|Könige [12I]|Sprüche|Prediger|Klagelieder|Hiskia|Joschija\b|Zedekia|Pascha|Satan|Prophetin Debora|Gideon|Simson|Jonatan |Goliath/, 'the Hebrew form of the name (docs/TRANSLATION-GUIDE.md)'],
-    [/Stiftshütte|Bundeslade|Sühneopfer|Jünger|Kirche|Heiland|Christ|Sohn G-ttes/, 'not the Jewish wording'],
+    [/Stiftshütte|Bundeslade|Sühneopfer|\bJünger(n|s)?\b|Kirche|Heiland|Christ|Sohn G-ttes/, 'not the Jewish wording'],
     [/[«»"]/, 'the quotes: „…“ and ‚…‘'],
   ],
   // the names — as in the passages of the day on the English site (JPS, chabad.org): Joshua, Samuel, Elijah; of the Torah — Moshe, Avraham

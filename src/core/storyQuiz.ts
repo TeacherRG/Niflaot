@@ -44,9 +44,21 @@ export const STORY_SETS: [string, number[], number?][] = [
   ['scrolls', [13, 14, 15]],
   ['exile', [16, 17, 18]],
   // «Рассказы Торы»: набор — одна глава (её уровень «Рассказы», src/core/quizDecks.ts)
-  ['shemot', [19]],
-  ['vaera', [20]],
-  ['bo', [21]],
+  ['bereshit', [19]],
+  ['noach', [20]],
+  ['lech-lecha', [21]],
+  ['vayera', [22]],
+  ['chayei-sarah', [23]],
+  ['toldot', [24]],
+  ['vayetze', [25]],
+  ['vayishlach', [26]],
+  ['vayeshev', [27]],
+  ['miketz', [28]],
+  ['vayigash', [29]],
+  ['vayechi', [30]],
+  ['shemot', [31]],
+  ['vaera', [32]],
+  ['bo', [33]],
 ];
 const THIRDS = 3;
 /** рассказы набора в порядке чтения */

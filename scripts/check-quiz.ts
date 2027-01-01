@@ -149,6 +149,11 @@ for (const d of decks.ru)
     for (const q of d.questions)
       if (/(равн|это) \S*\s?числ|этому числу|то же число|т(а|ой|у) же гематри/i.test(q.q) && !/\d/.test(q.q)) err(`quiz deck ${d.id}: «${q.q}» — the number is not in the question: add «lead» to src/quiz/alone.json`);
 
+const storyPortion = (id: string) => index.find((d) => d.id === id)?.level === 'stories';
+// «Рассказы Торы»: a game takes ten statements — a portion's deck has at least ten questions, the children's too
+for (const d of decks.ru) if (storyPortion(d.id) && d.questions.length < 10) err(`quiz deck ${d.id}: ${d.questions.length} questions — add to src/quiz/stories-extra.json`);
+for (const d of decks.uk) if (storyPortion(d.id)) for (const q of d.questions) for (const [re, w] of UK_NO) if ([q.q, ...q.o].some((x) => re.test(x))) err(`quiz deck ${d.id} uk: ${w} — «${q.q}»`);
+
 if (errors.length) {
   console.error(errors.map((e) => '✗ ' + e).join('\n'));
   process.exit(1);

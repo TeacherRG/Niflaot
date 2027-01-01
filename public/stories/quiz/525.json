@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "О чём Яаков попросил Йосефа в Египте?",
+   "en": "What did Yaakov ask of Yosef in Egypt?",
+   "de": "Worum bat Jaakow Josef in Ägypten?",
+   "uk": "Про що Яаков попросив Йосефа в Єгипті?"
+  },
+  "o": [
+   {
+    "ru": "Похоронить его в Хевроне",
+    "en": "To bury him in Hebron",
+    "de": "Ihn in Chewron zu begraben",
+    "uk": "Поховати його в Хевроні"
+   },
+   {
+    "ru": "Построить ему дворец",
+    "en": "To build him a palace",
+    "de": "Ihm einen Palast zu bauen",
+    "uk": "Побудувати йому палац"
+   },
+   {
+    "ru": "Позвать самых лучших врачей",
+    "en": "To call the best doctors",
+    "de": "Die allerbesten Ärzte zu rufen",
+    "uk": "Покликати найкращих лікарів"
+   },
+   {
+    "ru": "Простить фараона",
+    "en": "To forgive Pharaoh",
+    "de": "Dem Pharao zu verzeihen",
+    "uk": "Пробачити фараона"
+   }
+  ],
+  "e": {
+   "ru": "Он хотел лежать в пещере Махпела рядом с Авраґамом и Ицхаком.",
+   "en": "He wanted to rest in the Cave of Machpelah beside Avraham and Yitzchak.",
+   "de": "Er wollte in der Höhle Machpela bei Awraham und Jizchak ruhen.",
+   "uk": "Він хотів лежати в печері Махпела поруч з Аврагамом та Іцхаком."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Яаков скрестил руки, когда благословлял внуков Менаше и Эфраима?",
+   "en": "Why did Yaakov cross his hands when he blessed his grandsons Menashe and Ephraim?",
+   "de": "Warum kreuzte Jaakow die Hände, als er seine Enkel Menasche und Efrajim segnete?",
+   "uk": "Чому Яаков схрестив руки, коли благословляв онуків Менаше й Ефраїма?"
+  },
+  "o": [
+   {
+    "ru": "Правую он хотел положить на младшего",
+    "en": "He wanted his right hand on the younger",
+    "de": "Er wollte die rechte auf den jüngeren legen",
+    "uk": "Праву він хотів покласти на молодшого"
+   },
+   {
+    "ru": "Он плохо видел и перепутал их",
+    "en": "He couldn’t see well and mixed the boys up",
+    "de": "Er sah schlecht und verwechselte die beiden Jungen",
+    "uk": "Він погано бачив і переплутав обох хлопчиків"
+   },
+   {
+    "ru": "У него болела правая рука",
+    "en": "His right hand was hurting him",
+    "de": "Die rechte Hand tat ihm weh",
+    "uk": "У нього боліла права рука"
+   },
+   {
+    "ru": "Так просил Йосеф",
+    "en": "Yosef had asked him to do so",
+    "de": "Josef hatte ihn darum gebeten",
+    "uk": "Так просив Йосеф"
+   }
+  ],
+  "e": {
+   "ru": "«Знаю, сын мой, знаю»: из рода младшего, Эфраима, выйдет Йеґошуа.",
+   "en": "“I know, my son, I know.” From the family of Ephraim, the younger, would come Joshua.",
+   "de": "„Ich weiß, mein Sohn, ich weiß.“ Aus der Familie von Efrajim, dem jüngeren, kommt Jehoschua.",
+   "uk": "«Знаю, сину мій, знаю»: з роду молодшого, Ефраїма, вийде Єгошуа."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Что сыновья ответили Яакову, когда он спросил, верны ли они Всевышнему?",
+   "en": "What did Yaakov’s sons answer when he asked if they were faithful to G-d?",
+   "de": "Was antworteten die Söhne, als Jaakow fragte, ob sie G-tt treu sind?",
+   "uk": "Що сини відповіли Яакову, коли він спитав, чи вірні вони Всевишньому?"
+  },
+  "o": [
+   {
+    "ru": "«Слушай, Исраэль, Г-сподь один»",
+    "en": "“Hear, O Israel, the L-rd is one”",
+    "de": "„Höre, Israel, der Ewige ist einer“",
+    "uk": "«Слухай, Ісраелю, Г-сподь один»"
+   },
+   {
+    "ru": "«Мы не знаем»",
+    "en": "“We don’t know”",
+    "de": "„Wir wissen es nicht“",
+    "uk": "«Ми не знаємо»"
+   },
+   {
+    "ru": "«Спроси у Йосефа»",
+    "en": "“Ask Yosef”",
+    "de": "„Frag Josef“",
+    "uk": "«Спитай у Йосефа»"
+   },
+   {
+    "ru": "«Расскажем завтра»",
+    "en": "“We will tell you tomorrow”",
+    "de": "„Das sagen wir morgen“",
+    "uk": "«Розповімо завтра»"
+   }
+  ],
+  "e": {
+   "ru": "Яаков ответил шёпотом: «Благословенно имя…» Так мы и говорим эти слова до сих пор.",
+   "en": "Yaakov answered in a whisper, “Blessed be the name…” And that is how we say these words to this day.",
+   "de": "Jaakow antwortete flüsternd: „Gesegnet sei der Name…“ So sprechen wir diese Worte bis heute.",
+   "uk": "Яаков відповів пошепки: «Благословенне ім’я…» Так ми й кажемо ці слова досі."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Зачем Йосеф заглянул в яму, куда его когда-то бросили братья?",
+   "en": "Why did Yosef look into the pit where his brothers had once thrown him?",
+   "de": "Warum schaute Josef in die Grube, in die ihn seine Brüder einst geworfen hatten?",
+   "uk": "Навіщо Йосеф зазирнув у яму, куди його колись кинули брати?"
+  },
+  "o": [
+   {
+    "ru": "Поблагодарить Всевышнего за спасение",
+    "en": "To thank G-d for saving him",
+    "de": "Um G-tt für seine Rettung zu danken",
+    "uk": "Подякувати Всевишньому за порятунок"
+   },
+   {
+    "ru": "Найти свою рубашку",
+    "en": "To find his coat",
+    "de": "Um seinen Rock zu suchen",
+    "uk": "Знайти свою сорочку"
+   },
+   {
+    "ru": "Напугать братьев",
+    "en": "To frighten his brothers",
+    "de": "Um den Brüdern Angst zu machen",
+    "uk": "Налякати братів"
+   },
+   {
+    "ru": "Набрать воды",
+    "en": "To draw some water",
+    "de": "Um Wasser zu holen",
+    "uk": "Набрати води"
+   }
+  ],
+  "e": {
+   "ru": "Братья подумали, что он хочет мстить. А он вспоминал, как был спасён.",
+   "en": "His brothers thought he wanted revenge. But he was remembering how he had been saved.",
+   "de": "Die Brüder dachten, er wolle Rache. Aber er dachte daran, wie er gerettet wurde.",
+   "uk": "Брати подумали, що він хоче помститися. А він згадував, як був урятований."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Как Йосеф поступил с братьями после смерти отца?",
+   "en": "How did Yosef treat his brothers after their father’s death?",
+   "de": "Wie behandelte Josef seine Brüder nach dem Tod des Vaters?",
+   "uk": "Як Йосеф повівся з братами після смерті батька?"
+  },
+  "o": [
+   {
+    "ru": "Простил и обещал кормить",
+    "en": "He forgave them and fed them",
+    "de": "Er verzieh ihnen und versorgte sie",
+    "uk": "Пробачив і обіцяв годувати"
+   },
+   {
+    "ru": "Прогнал из Египта навсегда",
+    "en": "He drove them all out of Egypt",
+    "de": "Er jagte sie für immer aus Ägypten fort",
+    "uk": "Прогнав із Єгипту назавжди"
+   },
+   {
+    "ru": "Посадил в тюрьму",
+    "en": "He put them in prison",
+    "de": "Er warf sie ins Gefängnis",
+    "uk": "Посадив до в’язниці"
+   },
+   {
+    "ru": "Забрал у них овец",
+    "en": "He took away their sheep",
+    "de": "Er nahm ihnen die Schafe weg",
+    "uk": "Забрав у них овець"
+   }
+  ],
+  "e": {
+   "ru": "«Вы задумали плохое, а Всевышний обратил это в добро».",
+   "en": "“You meant to do me harm, but G-d turned it into good.”",
+   "de": "„Ihr wolltet Böses tun, aber G-tt hat Gutes daraus gemacht.“",
+   "uk": "«Ви задумали погане, а Всевишній обернув це на добро»."
+  }
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Почему Ноах строил ковчег так долго, сто двадцать лет?",
+   "en": "Why did Noach take so long to build the ark, a hundred and twenty years?",
+   "de": "Warum baute Noach so lange an der Arche, hundertzwanzig Jahre?",
+   "uk": "Чому Ноах будував ковчег так довго, сто двадцять років?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы люди спрашивали и успели исправиться",
+    "en": "So that people would ask and have time to change",
+    "de": "Damit die Leute fragen und sich noch bessern",
+    "uk": "Щоб люди питали й устигли виправитися"
+   },
+   {
+    "ru": "Потому что у него не было топора",
+    "en": "Because he had no axe",
+    "de": "Weil er keine Axt hatte",
+    "uk": "Бо в нього не було сокири"
+   },
+   {
+    "ru": "Потому что ковчег три раза сгорал",
+    "en": "Because the ark burned down three times",
+    "de": "Weil die Arche dreimal abbrannte",
+    "uk": "Бо ковчег тричі згоряв"
+   },
+   {
+    "ru": "Чтобы звери успели собраться",
+    "en": "So that the animals had time to gather",
+    "de": "Damit sich die Tiere versammeln konnten",
+    "uk": "Щоб звірі встигли зібратися"
+   }
+  ],
+  "e": {
+   "ru": "Раши: люди видели стройку, спрашивали и слышали о потопе — и могли измениться.",
+   "en": "Rashi: people saw the building work, asked about it and heard of the flood, so they could change.",
+   "de": "Raschi: Die Leute sahen den Bau, fragten und hörten von der Flut. So konnten sie sich noch ändern.",
+   "uk": "Раші: люди бачили будівництво, питали й чули про потоп — і могли змінитися."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Когда семья Ноаха кормила зверей в ковчеге?",
+   "en": "When did Noach’s family feed the animals in the ark?",
+   "de": "Wann fütterte Noachs Familie die Tiere in der Arche?",
+   "uk": "Коли родина Ноаха годувала звірів у ковчезі?"
+  },
+  "o": [
+   {
+    "ru": "И днём, и ночью",
+    "en": "Day and night",
+    "de": "Tag und Nacht",
+    "uk": "І вдень, і вночі"
+   },
+   {
+    "ru": "Только по утрам",
+    "en": "Only in the mornings",
+    "de": "Nur am Morgen",
+    "uk": "Лише вранці"
+   },
+   {
+    "ru": "Раз в неделю",
+    "en": "Once a week",
+    "de": "Einmal in der Woche",
+    "uk": "Раз на тиждень"
+   },
+   {
+    "ru": "Только когда не было дождя",
+    "en": "Only when it wasn’t raining",
+    "de": "Nur wenn es nicht regnete",
+    "uk": "Лише коли не було дощу"
+   }
+  ],
+  "e": {
+   "ru": "Кто привык есть днём, того кормили днём, а кто ночью — ночью.",
+   "en": "Those who eat by day were fed by day, and those who eat by night were fed by night.",
+   "de": "Wer am Tag frisst, wurde am Tag gefüttert, und wer nachts frisst, in der Nacht.",
+   "uk": "Хто звик їсти вдень, того годували вдень, а хто вночі — уночі."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Почему птица в ковчеге не попросила у Ноаха еды?",
+   "en": "Why didn’t the bird in the ark ask Noach for food?",
+   "de": "Warum bat der Vogel in der Arche Noach nicht um Futter?",
+   "uk": "Чому птах у ковчезі не попросив у Ноаха їжі?"
+  },
+  "o": [
+   {
+    "ru": "Видела, что он занят",
+    "en": "It saw that he was busy",
+    "de": "Er sah, wie viel Noach zu tun hatte",
+    "uk": "Бачив, що той зайнятий"
+   },
+   {
+    "ru": "Боялась льва",
+    "en": "It was afraid of the lion",
+    "de": "Er hatte Angst vor dem Löwen",
+    "uk": "Боявся лева"
+   },
+   {
+    "ru": "Проспала обед",
+    "en": "It slept through dinner",
+    "de": "Er hatte das Essen verschlafen",
+    "uk": "Проспав обід"
+   },
+   {
+    "ru": "Обиделась на него",
+    "en": "It was angry with him",
+    "de": "Er war böse auf ihn",
+    "uk": "Образився на нього"
+   }
+  ],
+  "e": {
+   "ru": "Мудрецы называют её аваршина. Ноах благословил её за то, что она его пожалела.",
+   "en": "Our Sages call this bird the avarshina. Noach blessed it because it cared about him.",
+   "de": "Unsere Weisen nennen ihn Awarschina. Noach segnete ihn, weil er Rücksicht genommen hatte.",
+   "uk": "Мудреці називають його аваршина. Ноах благословив його за те, що він його пожалів."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Голубка принесла Ноаху горький листок оливы. Что она этим говорит, по словам мудрецов?",
+   "en": "The dove brought Noach a bitter olive leaf. What was she saying, according to our Sages?",
+   "de": "Die Taube brachte Noach ein bitteres Olivenblatt. Was sagt sie damit nach den Worten unserer Weisen?",
+   "uk": "Голубка принесла Ноахові гіркий листочок оливи. Що вона цим каже, за словами мудреців?"
+  },
+  "o": [
+   {
+    "ru": "Лучше горькое от Всевышнего, чем сладкое от людей",
+    "en": "Better bitter from G-d than sweet from people",
+    "de": "Lieber Bitteres von G-tt als Süßes von Menschen",
+    "uk": "Краще гірке від Всевишнього, ніж солодке від людей"
+   },
+   {
+    "ru": "Больше никогда не посылай меня одну",
+    "en": "Never send me out alone again",
+    "de": "Schick mich nie wieder allein hinaus",
+    "uk": "Більше ніколи не посилай мене саму"
+   },
+   {
+    "ru": "В мире не осталось сладких плодов",
+    "en": "There is no sweet fruit left in the world",
+    "de": "Es gibt keine süßen Früchte mehr",
+    "uk": "У світі не лишилося солодких плодів"
+   },
+   {
+    "ru": "Я устала и хочу домой",
+    "en": "I am tired and want to go home",
+    "de": "Ich bin müde und will nach Hause",
+    "uk": "Я втомилася і хочу додому"
+   }
+  ],
+  "e": {
+   "ru": "Раши к 8:11: пусть моя еда будет горькой, но из рук Всевышнего.",
+   "en": "Rashi on 8:11: let my food be bitter, as long as it comes from the hand of G-d.",
+   "de": "Raschi zu 8,11: Mag mein Futter bitter sein, wenn es nur aus G-ttes Hand kommt.",
+   "uk": "Раші до 8:11: хай моя їжа буде гіркою, але з рук Всевишнього."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Какой знак Всевышний поставил в облаках после потопа?",
+   "en": "What sign did G-d place in the clouds after the flood?",
+   "de": "Welches Zeichen setzte G-tt nach der Flut in die Wolken?",
+   "uk": "Який знак Всевишній поставив у хмарах після потопу?"
+  },
+  "o": [
+   {
+    "ru": "Радугу",
+    "en": "A rainbow",
+    "de": "Den Regenbogen",
+    "uk": "Веселку"
+   },
+   {
+    "ru": "Молнию",
+    "en": "Lightning",
+    "de": "Einen Blitz",
+    "uk": "Блискавку"
+   },
+   {
+    "ru": "Новую звезду",
+    "en": "A new star",
+    "de": "Einen neuen Stern",
+    "uk": "Нову зірку"
+   },
+   {
+    "ru": "Полную луну",
+    "en": "A full moon",
+    "de": "Den Vollmond",
+    "uk": "Повний місяць"
+   }
+  ],
+  "e": {
+   "ru": "Радуга — знак обещания, что такого потопа больше не будет.",
+   "en": "The rainbow is the sign of a promise that there will never again be such a flood.",
+   "de": "Der Regenbogen ist das Zeichen für das Versprechen, dass es nie wieder so eine Flut gibt.",
+   "uk": "Веселка — знак обіцянки, що такого потопу більше не буде."
+  }
+ }
+]

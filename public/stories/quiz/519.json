@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "За что держался Яаков, когда родился?",
+   "en": "What was Yaakov holding on to when he was born?",
+   "de": "Woran hielt sich Jaakow fest, als er geboren wurde?",
+   "uk": "За що тримався Яаков, коли народився?"
+  },
+  "o": [
+   {
+    "ru": "За пятку брата Эсава",
+    "en": "His brother Esav’s heel",
+    "de": "An der Ferse seines Bruders",
+    "uk": "За п’яту брата Есава"
+   },
+   {
+    "ru": "За мамин палец",
+    "en": "His mother’s finger",
+    "de": "Am Finger seiner Mutter",
+    "uk": "За мамин палець"
+   },
+   {
+    "ru": "За посох отца",
+    "en": "His father’s staff",
+    "de": "Am Stab seines Vaters",
+    "uk": "За палицю батька"
+   },
+   {
+    "ru": "За край тёплого одеяла",
+    "en": "The edge of a blanket",
+    "de": "Am Rand einer warmen Wolldecke",
+    "uk": "За край теплої ковдри"
+   }
+  ],
+  "e": {
+   "ru": "Имя Яаков похоже на слово «акев» — пятка на святом языке.",
+   "en": "The name Yaakov is like the word akev, which means “heel” in the holy tongue.",
+   "de": "Der Name Jaakow klingt wie Akew. So heißt in der heiligen Sprache die Ferse.",
+   "uk": "Ім’я Яаков схоже на слово «акев» — п’ята святою мовою."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "За что Эсав отдал Яакову своё первородство?",
+   "en": "For what did Esav give Yaakov his birthright?",
+   "de": "Wofür gab Esaw Jaakow sein Erstgeburtsrecht?",
+   "uk": "За що Есав віддав Яакову своє первородство?"
+  },
+  "o": [
+   {
+    "ru": "За чечевичную похлёбку",
+    "en": "A stew of lentils",
+    "de": "Für ein Linsengericht",
+    "uk": "За сочевичну юшку"
+   },
+   {
+    "ru": "За лук и стрелы",
+    "en": "A bow and arrows",
+    "de": "Für Pfeil und Bogen",
+    "uk": "За лук і стріли"
+   },
+   {
+    "ru": "За красную одежду",
+    "en": "A red coat",
+    "de": "Für ein rotes Kleid",
+    "uk": "За червоний одяг"
+   },
+   {
+    "ru": "За мешок золота",
+    "en": "A bag of gold",
+    "de": "Für einen Sack Gold",
+    "uk": "За мішок золота"
+   }
+  ],
+  "e": {
+   "ru": "Он поел, попил, встал и ушёл: первородство ему было не нужно.",
+   "en": "He ate, drank, got up and left. The birthright meant nothing to him.",
+   "de": "Er aß, trank, stand auf und ging. Das Erstgeburtsrecht war ihm egal.",
+   "uk": "Він поїв, попив, устав і пішов: первородство йому було не потрібне."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Как поступал Ицхак, когда пастухи спорили с ним из-за колодцев?",
+   "en": "What did Yitzchak do when shepherds quarreled with him over the wells?",
+   "de": "Was tat Jizchak, wenn Hirten mit ihm um die Brunnen stritten?",
+   "uk": "Що робив Іцхак, коли пастухи сперечалися з ним через криниці?"
+  },
+  "o": [
+   {
+    "ru": "Уходил и копал новый",
+    "en": "He moved on and dug a new one",
+    "de": "Er zog weiter und grub einen neuen",
+    "uk": "Ішов далі й копав нову"
+   },
+   {
+    "ru": "Звал на помощь войско",
+    "en": "He called an army to help",
+    "de": "Er rief ein Heer zu Hilfe",
+    "uk": "Кликав на допомогу військо"
+   },
+   {
+    "ru": "Засыпал колодец землёй",
+    "en": "He filled the well with earth",
+    "de": "Er schüttete den Brunnen zu",
+    "uk": "Засипав криницю землею"
+   },
+   {
+    "ru": "Продавал им воду",
+    "en": "He sold them the water",
+    "de": "Er verkaufte ihnen das Wasser",
+    "uk": "Продавав їм воду"
+   }
+  ],
+  "e": {
+   "ru": "За третий колодец никто не спорил, и Ицхак назвал его Реховот — «простор».",
+   "en": "Nobody argued over the third well, and Yitzchak called it Rechovot, “wide open space.”",
+   "de": "Um den dritten Brunnen stritt niemand, und Jizchak nannte ihn Rechowot, „weiter Raum“.",
+   "uk": "За третю криницю ніхто не сперечався, і Іцхак назвав її Реховот — «простір»."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Что удивило слепого Ицхака, когда Яаков пришёл к нему в одежде брата?",
+   "en": "What surprised blind Yitzchak when Yaakov came to him in his brother’s clothes?",
+   "de": "Was wunderte den blinden Jizchak, als Jaakow in den Kleidern seines Bruders kam?",
+   "uk": "Що здивувало сліпого Іцхака, коли Яаков прийшов до нього в одязі брата?"
+  },
+  "o": [
+   {
+    "ru": "Сын говорил вежливо, не как Эсав",
+    "en": "He spoke politely, not like Esav",
+    "de": "Er redete höflicher als Esaw",
+    "uk": "Син говорив чемно, не як Есав"
+   },
+   {
+    "ru": "От сына пахло дымом",
+    "en": "He smelled of smoke",
+    "de": "Er roch nach Rauch",
+    "uk": "Від сина пахло димом"
+   },
+   {
+    "ru": "Сын молчал",
+    "en": "He was silent",
+    "de": "Er schwieg",
+    "uk": "Син мовчав"
+   },
+   {
+    "ru": "Сын пришёл слишком поздно",
+    "en": "He came much too late in the evening",
+    "de": "Er kam viel zu spät",
+    "uk": "Син прийшов надто пізно"
+   }
+  ],
+  "e": {
+   "ru": "«Голос — голос Яакова, а руки — руки Эсава». Яаков говорил: «Встань, пожалуйста».",
+   "en": "“The voice is the voice of Yaakov, but the hands are the hands of Esav.” Yaakov had said, “Please get up.”",
+   "de": "„Die Stimme ist Jaakows Stimme, aber die Hände sind Esaws Hände.“ Jaakow hatte gesagt: „Steh bitte auf.“",
+   "uk": "«Голос — голос Яакова, а руки — руки Есава». Яаков казав: «Устань, будь ласка»."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "К кому Ривка отправила Яакова, когда Эсав захотел его убить?",
+   "en": "To whom did Rivkah send Yaakov when Esav wanted to kill him?",
+   "de": "Zu wem schickte Riwka Jaakow, als Esaw ihn töten wollte?",
+   "uk": "До кого Рівка відправила Яакова, коли Есав захотів його вбити?"
+  },
+  "o": [
+   {
+    "ru": "К своему брату Лавану",
+    "en": "To her brother Lavan",
+    "de": "Zu ihrem Bruder Lawan",
+    "uk": "До свого брата Лавана"
+   },
+   {
+    "ru": "К царю Египта",
+    "en": "To the king of Egypt",
+    "de": "Zum König von Ägypten",
+    "uk": "До царя Єгипту"
+   },
+   {
+    "ru": "К Ишмаэлю",
+    "en": "To Yishmael",
+    "de": "Zu Jischmael",
+    "uk": "До Ішмаеля"
+   },
+   {
+    "ru": "К пастухам Герара",
+    "en": "To the shepherds of Gerar",
+    "de": "Zu den Hirten von Gerar",
+    "uk": "До пастухів Ґерара"
+   }
+  ],
+  "e": {
+   "ru": "Она сказала: беги, пока Эсав не остынет.",
+   "en": "She told him: run, until Esav cools down.",
+   "de": "Sie sagte: Lauf, bis Esaw sich beruhigt.",
+   "uk": "Вона сказала: біжи, доки Есав не охолоне."
+  }
+ }
+]

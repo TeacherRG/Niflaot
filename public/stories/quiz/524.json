@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "q": {
+   "ru": "Что предложил Йеґуда, чтобы спасти Биньямина от рабства?",
+   "en": "What did Yehudah offer in order to save Binyamin from slavery?",
+   "de": "Was bot Jehuda an, um Binjamin vor der Sklaverei zu retten?",
+   "uk": "Що запропонував Єгуда, щоб урятувати Біньяміна від рабства?"
+  },
+  "o": [
+   {
+    "ru": "Взять его самого вместо брата",
+    "en": "To take him instead of his brother",
+    "de": "Sich selbst an seiner Stelle",
+    "uk": "Узяти його самого замість брата"
+   },
+   {
+    "ru": "Заплатить мешком серебра",
+    "en": "To pay a sack of silver",
+    "de": "Einen ganzen Sack voll Silber",
+    "uk": "Заплатити мішком срібла"
+   },
+   {
+    "ru": "Отдать всё стадо отца",
+    "en": "To give up all his father’s flocks",
+    "de": "Die Herde des Vaters",
+    "uk": "Віддати всю батькову отару"
+   },
+   {
+    "ru": "Устроить побег ночью",
+    "en": "To run away together in the night",
+    "de": "Eine Flucht in der Nacht",
+    "uk": "Влаштувати втечу вночі"
+   }
+  ],
+  "e": {
+   "ru": "Когда-то он предложил продать Йосефа, а теперь сам был готов стать рабом ради брата.",
+   "en": "He had once suggested selling Yosef. Now he was ready to become a slave himself for his brother’s sake.",
+   "de": "Einst wollte er Josef verkaufen. Jetzt war er bereit, für seinen Bruder selbst Sklave zu werden.",
+   "uk": "Колись він запропонував продати Йосефа, а тепер сам був готовий стати рабом заради брата."
+  }
+ },
+ {
+  "p": 2,
+  "h": 1,
+  "q": {
+   "ru": "Почему Йосеф велел всем египтянам выйти, прежде чем открылся братьям?",
+   "en": "Why did Yosef send all the Egyptians out before he told his brothers who he was?",
+   "de": "Warum schickte Josef alle Ägypter hinaus, bevor er sich seinen Brüdern zeigte?",
+   "uk": "Чому Йосеф звелів усім єгиптянам вийти, перш ніж відкрився братам?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы не позорить братьев при чужих",
+    "en": "So as not to shame his brothers",
+    "de": "Um seine Brüder nicht zu beschämen",
+    "uk": "Щоб не соромити братів при чужих"
+   },
+   {
+    "ru": "Чтобы никто не видел его слёз",
+    "en": "So that nobody would see him cry",
+    "de": "Damit niemand seine Tränen sieht",
+    "uk": "Щоб ніхто не бачив його сліз"
+   },
+   {
+    "ru": "Чтобы поговорить о цене хлеба",
+    "en": "To talk about the price of bread",
+    "de": "Um über den Brotpreis zu reden",
+    "uk": "Щоб поговорити про ціну хліба"
+   },
+   {
+    "ru": "Чтобы спрятать серебряный кубок",
+    "en": "To hide the silver cup",
+    "de": "Um den silbernen Becher zu verstecken",
+    "uk": "Щоб сховати срібний кубок"
+   }
+  ],
+  "e": {
+   "ru": "Раши: он не мог допустить, чтобы египтяне услышали, как братьям стыдно.",
+   "en": "Rashi: he could not bear that Egyptians should hear his brothers put to shame.",
+   "de": "Raschi: Er wollte nicht, dass die Ägypter hören, wie sich seine Brüder schämen.",
+   "uk": "Раші: він не міг допустити, щоб єгиптяни почули, як братам соромно."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "О чём Йосеф попросил братьев, когда отправлял их за отцом?",
+   "en": "What did Yosef ask his brothers when he sent them to bring their father?",
+   "de": "Worum bat Josef seine Brüder, als er sie zum Vater schickte?",
+   "uk": "Про що Йосеф попросив братів, коли відправляв їх по батька?"
+  },
+  "o": [
+   {
+    "ru": "Не ссориться в дороге",
+    "en": "Not to quarrel on the way",
+    "de": "Unterwegs nicht zu streiten",
+    "uk": "Не сваритися в дорозі"
+   },
+   {
+    "ru": "Не есть чужого",
+    "en": "Not to eat strange food",
+    "de": "Nichts Fremdes zu essen",
+    "uk": "Не їсти чужого"
+   },
+   {
+    "ru": "Не пить вина",
+    "en": "Not to drink wine",
+    "de": "Keinen Wein zu trinken",
+    "uk": "Не пити вина"
+   },
+   {
+    "ru": "Не говорить с купцами",
+    "en": "Not to talk to merchants",
+    "de": "Nicht mit Händlern zu reden",
+    "uk": "Не говорити з купцями"
+   }
+  ],
+  "e": {
+   "ru": "Чтобы они не стали обвинять друг друга в том, что продали его.",
+   "en": "He didn’t want them to blame one another for having sold him.",
+   "de": "Sie sollten einander nicht beschuldigen, dass sie ihn verkauft hatten.",
+   "uk": "Щоб вони не почали звинувачувати один одного в тому, що продали його."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему Яаков поверил, что Йосеф жив, когда увидел повозки?",
+   "en": "Why did Yaakov believe that Yosef was alive when he saw the wagons?",
+   "de": "Warum glaubte Jaakow beim Anblick der Wagen, dass Josef lebt?",
+   "uk": "Чому Яаков повірив, що Йосеф живий, коли побачив візки?"
+  },
+  "o": [
+   {
+    "ru": "Они напомнили, что они вместе учили",
+    "en": "They reminded him what they had learned together",
+    "de": "Sie erinnerten ihn an ihr gemeinsames Lernen",
+    "uk": "Вони нагадали, що вони разом учили"
+   },
+   {
+    "ru": "На них было имя Йосефа",
+    "en": "Yosef’s name was on them",
+    "de": "Josefs Name stand darauf",
+    "uk": "На них було ім’я Йосефа"
+   },
+   {
+    "ru": "Они были из чистого золота",
+    "en": "They were made of pure gold",
+    "de": "Sie waren aus reinem Gold",
+    "uk": "Вони були з чистого золота"
+   },
+   {
+    "ru": "Их привёз сам фараон",
+    "en": "Pharaoh himself had brought them",
+    "de": "Der Pharao selbst brachte sie",
+    "uk": "Їх привіз сам фараон"
+   }
+  ],
+  "e": {
+   "ru": "«Агалот» — повозки, а «эгла» — телёнок из закона Торы, который они учили в последний день.",
+   "en": "Agalot are wagons, and eglah is the calf in the Torah law that they were learning on their last day.",
+   "de": "Agalot sind Wagen, und Egla ist das Kalb aus dem Gesetz der Tora, das sie am letzten Tag lernten.",
+   "uk": "«Агалот» — візки, а «егла» — теля із закону Тори, який вони вчили останнього дня."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Сколько человек было в семье Яакова, когда она отправилась в Египет?",
+   "en": "How many people were in Yaakov’s family when it set out for Egypt?",
+   "de": "Wie viele Menschen zählte Jaakows Familie, als sie nach Ägypten zog?",
+   "uk": "Скільки людей було в родині Яакова, коли вона вирушила до Єгипту?"
+  },
+  "o": [
+   {
+    "ru": "Семьдесят",
+    "en": "Seventy",
+    "de": "Siebzig",
+    "uk": "Сімдесят"
+   },
+   {
+    "ru": "Двенадцать",
+    "en": "Twelve",
+    "de": "Zwölf",
+    "uk": "Дванадцять"
+   },
+   {
+    "ru": "Триста",
+    "en": "Three hundred",
+    "de": "Dreihundert",
+    "uk": "Триста"
+   },
+   {
+    "ru": "Шестьсот тысяч",
+    "en": "Six hundred thousand",
+    "de": "Sechshunderttausend",
+    "uk": "Шістсот тисяч"
+   }
+  ],
+  "e": {
+   "ru": "А из Египта через много лет выйдет уже целый народ.",
+   "en": "And many years later a whole nation would come out of Egypt.",
+   "de": "Viele Jahre später zieht aus Ägypten schon ein ganzes Volk aus.",
+   "uk": "А з Єгипту через багато років вийде вже цілий народ."
+  }
+ }
+]

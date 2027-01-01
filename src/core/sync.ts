@@ -6,7 +6,7 @@
  */
 
 /** the synced localStorage keys: exact names, and `niflaot:lesson:<slug>` */
-export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:maamar-done', 'niflaot:mashal-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:stories-done', 'niflaot:stories-quiz', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:home', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
+export const SYNC_KEYS = ['niflaot:daily', 'niflaot:tanakh-quiz', 'niflaot:hemshech', 'niflaot:nigun', 'niflaot:hemshech-done', 'niflaot:tanakh-done', 'niflaot:turim-done', 'niflaot:rambam-done', 'niflaot:tanya-done', 'niflaot:maamar-done', 'niflaot:mashal-done', 'niflaot:sofer-done', 'niflaot:psukim-done', 'niflaot:stories-done', 'niflaot:stories-quiz', 'niflaot:words', 'niflaot:halacha-words', 'niflaot:notes', 'niflaot:torah-words', 'niflaot:torah-read', 'niflaot:lashon', 'niflaot:zip', 'niflaot:patches', 'niflaot:pics', 'niflaot:study-days', 'niflaot:coins', 'niflaot:library', 'niflaot:chochma', 'niflaot:chochma-games', 'niflaot:push-want', 'niflaot:home', 'niflaot:mode', 'niflaot:courses', 'niflaot:hebrew', 'niflaot:lang', 'niflaot:math-level'];
 export const LESSON_PREFIX = 'niflaot:lesson:';
 export const isSynced = (k: string) => SYNC_KEYS.includes(k) || k.startsWith(LESSON_PREFIX);
 
@@ -141,6 +141,15 @@ function mergeCourse(a: string, b: string): string {
   return JSON.stringify({ s: max(x.s, y.s), r: max(x.r, y.r), xp: max(x.xp, y.xp), w: max(x.w, y.w), k: max(x.k, y.k) });
 }
 
+/** «Слово — картинка»: right answers of a word — the greater of the two copies */
+export function mergePics(a: string, b: string): string {
+  const out: Record<string, number> = {};
+  for (const s of [parse(a), parse(b)])
+    for (const [id, n] of Object.entries((s ?? {}) as Record<string, unknown>))
+      if (/^\d{1,5}$/.test(id) && typeof n === 'number' && Number.isFinite(n)) out[id] = Math.max(out[id] ?? 0, Math.min(99, Math.max(0, Math.floor(n))));
+  return JSON.stringify(out);
+}
+
 /** «Zip — стих Торы» (src/core/zip.ts): every solved verse from both (the higher level), the higher level; the current verse — this device's */
 function mergeZip(a: string, b: string): string {
   const x = parse(a) ?? {};
@@ -255,6 +264,7 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
     else if (k === 'niflaot:lashon') out[k] = mergeCourse(a, b);
     else if (k === 'niflaot:zip') out[k] = mergeZip(a, b);
     else if (k === 'niflaot:patches') out[k] = mergePatches(a, b);
+    else if (k === 'niflaot:pics') out[k] = mergePics(a, b);
     else if (k === 'niflaot:coins') out[k] = mergeCoins(a, b);
     else if (k === 'niflaot:library') out[k] = JSON.stringify(mergeLibrary(normLibrary(parse(a)), normLibrary(parse(b))));
     else if (k === 'niflaot:chochma') out[k] = JSON.stringify(mergeChochma(normChochma(parse(a)), normChochma(parse(b))));

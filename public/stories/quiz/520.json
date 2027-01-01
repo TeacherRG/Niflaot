@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "О чём спорили камни, на которых ночевал Яаков, по словам мудрецов?",
+   "en": "What were the stones under Yaakov’s head arguing about, according to our Sages?",
+   "de": "Worüber stritten nach unseren Weisen die Steine, auf denen Jaakow schlief?",
+   "uk": "Про що сперечалися камені, на яких ночував Яаков, за словами мудреців?"
+  },
+  "o": [
+   {
+    "ru": "На кого праведник положит голову",
+    "en": "On whom he would lay his head",
+    "de": "Auf wen er seinen Kopf legt",
+    "uk": "На кого він покладе голову"
+   },
+   {
+    "ru": "Кто из них тяжелее",
+    "en": "Which of them was the heaviest",
+    "de": "Wer von ihnen am schwersten ist",
+    "uk": "Хто з них важчий"
+   },
+   {
+    "ru": "Кто старше",
+    "en": "Which was the oldest",
+    "de": "Wer der Älteste ist",
+    "uk": "Хто старший"
+   },
+   {
+    "ru": "Кого возьмут для дома",
+    "en": "Which would be used for a house",
+    "de": "Wer für ein Haus gebraucht wird",
+    "uk": "Кого візьмуть для дому"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний сделал из них один камень, и голова Яакова лежала сразу на каждом.",
+   "en": "G-d made them into one stone, and Yaakov’s head was resting on every one of them at once.",
+   "de": "G-tt machte aus ihnen einen einzigen Stein, und Jaakows Kopf lag auf allen zugleich.",
+   "uk": "Всевишній зробив із них один камінь, і голова Яакова лежала одразу на кожному."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Что приснилось Яакову по дороге в Харан?",
+   "en": "What did Yaakov dream of on the way to Charan?",
+   "de": "Was träumte Jaakow auf dem Weg nach Charan?",
+   "uk": "Що наснилося Яакову дорогою до Харана?"
+  },
+  "o": [
+   {
+    "ru": "Лестница до неба с ангелами",
+    "en": "A ladder to heaven with angels",
+    "de": "Von einer Leiter zum Himmel mit Engeln",
+    "uk": "Драбина до неба з ангелами"
+   },
+   {
+    "ru": "Семь толстых коров",
+    "en": "Seven fat cows",
+    "de": "Von sieben fetten Kühen",
+    "uk": "Сім товстих корів"
+   },
+   {
+    "ru": "Говорящий колодец",
+    "en": "A talking well",
+    "de": "Von einem sprechenden Brunnen",
+    "uk": "Криниця, що говорить"
+   },
+   {
+    "ru": "Корабль на волнах",
+    "en": "A ship on the waves",
+    "de": "Von einem Schiff auf den Wellen",
+    "uk": "Корабель на хвилях"
+   }
+  ],
+  "e": {
+   "ru": "Всевышний пообещал Яакову беречь его и вернуть домой.",
+   "en": "G-d promised Yaakov to guard him and bring him home.",
+   "de": "G-tt versprach Jaakow, ihn zu beschützen und nach Hause zu bringen.",
+   "uk": "Всевишній пообіцяв Яакову берегти його й повернути додому."
+  }
+ },
+ {
+  "p": 3,
+  "q": {
+   "ru": "Как Яаков открыл колодец, когда пришла Рахель?",
+   "en": "How did Yaakov open the well when Rachel came?",
+   "de": "Wie öffnete Jaakow den Brunnen, als Rachel kam?",
+   "uk": "Як Яаков відкрив криницю, коли прийшла Рахель?"
+  },
+  "o": [
+   {
+    "ru": "Один откатил огромный камень",
+    "en": "He rolled the huge stone away alone",
+    "de": "Er rollte den Riesenstein allein weg",
+    "uk": "Сам відкотив величезний камінь"
+   },
+   {
+    "ru": "Попросил помощи у пастухов",
+    "en": "He asked the shepherds for help",
+    "de": "Er bat die Hirten um Hilfe",
+    "uk": "Попросив допомоги в пастухів"
+   },
+   {
+    "ru": "Разбил этот камень тяжёлым молотком",
+    "en": "He broke the stone with a hammer",
+    "de": "Er zerschlug den Stein mit einem Hammer",
+    "uk": "Розбив цей камінь важким молотком"
+   },
+   {
+    "ru": "Нашёл ключ от замка",
+    "en": "He found the key to the lock",
+    "de": "Er fand den Schlüssel",
+    "uk": "Знайшов ключ від замка"
+   }
+  ],
+  "e": {
+   "ru": "Пастухи сдвигали этот камень только все вместе, а он откатил его, как пробку.",
+   "en": "The shepherds could move that stone only all together, but he rolled it off like a cork.",
+   "de": "Die Hirten schafften es nur alle zusammen, aber er rollte den Stein weg wie einen Korken.",
+   "uk": "Пастухи зрушували цей камінь лише всі разом, а він відкотив його, як корок."
+  }
+ },
+ {
+  "p": 4,
+  "h": 1,
+  "q": {
+   "ru": "Почему Рахель открыла сестре Лее тайные знаки?",
+   "en": "Why did Rachel tell her sister Leah the secret signs?",
+   "de": "Warum verriet Rachel ihrer Schwester Lea die geheimen Zeichen?",
+   "uk": "Чому Рахель відкрила сестрі Леї таємні знаки?"
+  },
+  "o": [
+   {
+    "ru": "Чтобы сестре не было стыдно",
+    "en": "So that her sister wouldn’t be shamed",
+    "de": "Damit sich ihre Schwester nicht schämen muss",
+    "uk": "Щоб сестрі не було соромно"
+   },
+   {
+    "ru": "Чтобы рассердить отца",
+    "en": "To make her father angry",
+    "de": "Um ihren Vater zu ärgern",
+    "uk": "Щоб розсердити батька"
+   },
+   {
+    "ru": "Потому что забыла о них",
+    "en": "Because she had forgotten them",
+    "de": "Weil sie sie vergessen hatte",
+    "uk": "Бо забула про них"
+   },
+   {
+    "ru": "Потому что ей заплатили",
+    "en": "Because she was paid for it",
+    "de": "Weil sie Geld dafür bekam",
+    "uk": "Бо їй заплатили"
+   }
+  ],
+  "e": {
+   "ru": "Она отдала своё счастье, только бы Лею не опозорили.",
+   "en": "She gave up her own happiness so that Leah would not be put to shame.",
+   "de": "Sie gab ihr eigenes Glück her, damit Lea nicht beschämt wird.",
+   "uk": "Вона віддала своє щастя, аби лише Лею не осоромили."
+  }
+ },
+ {
+  "p": 5,
+  "q": {
+   "ru": "Сколько лет Яаков прожил у Лавана?",
+   "en": "How many years did Yaakov live with Lavan?",
+   "de": "Wie viele Jahre lebte Jaakow bei Lawan?",
+   "uk": "Скільки років Яаков прожив у Лавана?"
+  },
+  "o": [
+   {
+    "ru": "Двадцать",
+    "en": "Twenty",
+    "de": "Zwanzig",
+    "uk": "Двадцять"
+   },
+   {
+    "ru": "Семь дней",
+    "en": "Seven days",
+    "de": "Sieben Tage",
+    "uk": "Сім днів"
+   },
+   {
+    "ru": "Три года",
+    "en": "Three years",
+    "de": "Drei Jahre",
+    "uk": "Три роки"
+   },
+   {
+    "ru": "Сто лет",
+    "en": "A hundred years",
+    "de": "Hundert Jahre",
+    "uk": "Сто років"
+   }
+  ],
+  "e": {
+   "ru": "Он берёг стадо в жару и в холод, хотя Лаван его обманывал.",
+   "en": "He looked after the flock in heat and cold, even though Lavan cheated him.",
+   "de": "Er hütete die Herde bei Hitze und Kälte, obwohl Lawan ihn betrog.",
+   "uk": "Він беріг отару в спеку і в холод, хоча Лаван його обманював."
+  }
+ }
+]

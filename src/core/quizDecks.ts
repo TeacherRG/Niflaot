@@ -2,8 +2,8 @@
  * «Викторина вместе»: колоды вопросов (src/core/quizGame.ts) — ничего нового не пишется, всё из данных сайта, уже
  * проверенных `npm run check`:
  * - **Тора** (оба режима) — глава делится на три уровня (TORAH_LEVELS; владелец, 01.01.2027): **рассказы** (`stories-<глава>`,
- *   взрослым `-plus` — «Рассказы Торы»), **Бааль ґа-Турим** (`torah-<глава>-turim` — шаги-выборы загадок и гематрии урока) и
- *   **сиха Ребе** (`torah-<глава>-rebbe` — шаги-выборы и карточки «к какому стиху это объяснение?», src/core/readCheck.ts).
+ *   взрослым `-plus` — «Рассказы Торы»), **Бааль ґа-Турим** (`torah-<глава>-turim` — шаги-выборы загадок, гематрии и вопрос на каждый комментарий урока) и
+ *   **сиха Ребе** (`torah-<глава>-rebbe` — шаги-выборы его беседы; карточек «к какому стиху это объяснение?» в колодах нет).
  *   Чего у главы нет — того уровня нет. Прежняя колода всей главы (`torah-<глава>`) — файл без места в списке: для старых ссылок;
  * - **Пророки и Писания** (`tanakh-<воскресенье недели>`, взрослые): «Вопросы к отрывку» всех дней недели;
  * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
@@ -18,7 +18,6 @@
 import { LESSON_GROUPS, type Lesson } from '../lessons';
 import { PARSHIOT } from '../lessons/parshiot';
 import { displayNames } from './names';
-import { readQuestions } from './readCheck';
 import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
@@ -29,7 +28,8 @@ import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
 import type { StoriesIndex } from './stories';
 import { inLang, uk } from './deckUk';
 import aloneJson from '../quiz/alone.json';
-import { gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
+import EXTRA from '../quiz/stories-extra.json';
+import { commentQuestions, gematriaQuestions, kingQuestions, letterQuestions, wordQuestions, WORD_LEVELS } from './themeDecks';
 
 export type QuizLang = 'ru' | 'en' | 'de' | 'uk';
 export const QUIZ_LANGS: QuizLang[] = ['ru', 'en', 'de', 'uk'];
@@ -103,20 +103,16 @@ export function alone(group: string, key: string, lang: QuizLang, q: () => strin
   return x?.lead ? `${x.lead[lang]} ${q()}` : q();
 }
 
+/** первые слова на иврите в тексте вопроса; нет — то, чего в вопросах не бывает */
+const he = (x: string) => /[\u05d0-\u05ea][\u05d0-\u05ea׳״"'\- ]*[\u05d0-\u05ea]/.exec(x)?.[0] ?? '\0';
+
 /** `from(lesson, riddle?)` — откуда вопрос, понятной фразой: «Из урока «…» — загадка «…»» */
-function lessonQuestions(l: Lesson, lang: QuizLang, cardQ: string, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
+function lessonQuestions(l: Lesson, lang: QuizLang, from: (lesson: string, riddle?: string) => string): QuizQuestion[] {
   const tx = (lang === 'uk' ? undefined : l.texts[lang]) ?? l.texts.ru!;
   /** текст урока: по-украински — перевод русского (deckUk.ts) */
   const T = (html: string) => (lang === 'uk' ? uk(plain(html)) : plain(html));
   const out: QuizQuestion[] = [];
-  for (const rq of readQuestions(l)) {
-    if (rq.card !== undefined) {
-      const items = tx.cards?.items ?? [];
-      const card = items[rq.card];
-      if (!card) continue;
-      out.push({ q: `${cardQ} «${T(card.card)}»`, o: rq.opts.map((k) => T(items[k].verse)), a: rq.c, ex: from(T(tx.title)), at: `${l.slug}/read/cards` });
-    }
-  }
+  // «к какому стиху это объяснение?» карточек Ребе в колоды не идёт: без урока перед глазами вопрос непонятен (владелец, 31.12.2026)
   // the choice steps of every riddle — also in a lesson with cards (its investigation)
   l.riddles.forEach((r, ri) =>
     r.steps.forEach((s, si) => {
@@ -167,13 +163,16 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
 
   const ofLessons = (lessons: Lesson[], lang: QuizLang) =>
     lessons.flatMap((l) =>
-      lessonQuestions(l, lang, s(lang, 'rc.cardQ'), (lesson, riddle) =>
+      lessonQuestions(l, lang, (lesson, riddle) =>
         (riddle ? s(lang, 'lq.exRiddle').replace('{riddle}', riddle) : s(lang, 'lq.exLesson')).replace('{lesson}', lesson),
       ),
     );
   const ofStories = (data: StoryData, entry: (typeof STORY_SETS)[number], plus: boolean, lang: QuizLang) =>
     storiesOfSet(data.index[lang], entry).flatMap((m) =>
-      data.quiz[m.n].flatMap((x, k) => (x.h && !plus ? [] : [shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `story:${m.n}:${k}`, x.e[lang], undefined, `stories/${m.n}/${x.p}`)])),
+      // рассказов в главе мало — ещё вопросы только для игр (src/quiz/stories-extra.json; без «почему» — на его месте название рассказа)
+      [...data.quiz[m.n], ...((EXTRA as Record<string, Omit<StoryQuestion, 'e'>[]>)[m.n] ?? [])].flatMap((x, k) =>
+        x.h && !plus ? [] : [shuffled(inLang(x.q, lang), x.o.map((o) => inLang(o, lang)), `story:${m.n}:${k}`, 'e' in x ? (x as StoryQuestion).e[lang] : m.t, undefined, `stories/${m.n}/${x.p}`)],
+      ),
     );
   /** глава набора «Рассказов Торы» (у рассказов Пророков и Писаний — нет) */
   const parshaOf = ([, [k]]: (typeof STORY_SETS)[number]) => stories?.index.ru.books[k].parsha;
@@ -190,7 +189,11 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
       for (const plus of [false, true]) add(`stories-${set[0]}${plus ? '-plus' : ''}`, 'torah', level('stories'), (lang) => ofStories(stories!, set, plus, lang), undefined, { parsha, level: 'stories' });
     if (!g) continue;
     add(`torah-${parsha}-turim`, 'torah', level('turim'), (lang) => {
-      const qs = [...ofLessons(g.lessons, lang), ...gematriaQuestions(g.lessons, lang, ui[lang])];
+      // одно равенство — один вопрос: загадка урока, иначе вопрос по комментарию, иначе «чему равна гематрия»
+      const riddles = ofLessons(g.lessons, lang);
+      const comments = g.lessons.flatMap((l) => commentQuestions(l, lang, ui[lang])).filter((c) => !riddles.some((r) => r.o[r.a].includes(he(c.o[c.a])) && r.q.includes(he(c.q))));
+      const numbers = gematriaQuestions(g.lessons, lang, ui[lang]).filter((n) => ![...riddles, ...comments].some((x) => x.q.includes(he(n.q))));
+      const qs = [...riddles, ...comments, ...numbers];
       return fixedOrder(qs.length, parsha).map((k) => qs[k]);
     }, undefined, { parsha, level: 'turim' });
     add(`torah-${parsha}-rebbe`, 'torah', level('rebbe'), (lang) => ofLessons(g.rebbe, lang), undefined, { parsha, level: 'rebbe' });

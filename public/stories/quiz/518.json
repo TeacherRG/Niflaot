@@ -1,0 +1,209 @@
+[
+ {
+  "p": 1,
+  "h": 1,
+  "q": {
+   "ru": "Что было особенного в свече, которую Сара зажигала перед Шабатом?",
+   "en": "What was special about the lamp that Sarah lit before Shabbat?",
+   "de": "Was war besonders an dem Licht, das Sara vor dem Schabbat anzündete?",
+   "uk": "Що було особливого у свічці, яку Сара запалювала перед Шабатом?"
+  },
+  "o": [
+   {
+    "ru": "Она горела всю неделю",
+    "en": "It burned all week",
+    "de": "Es brannte die ganze Woche",
+    "uk": "Вона горіла весь тиждень"
+   },
+   {
+    "ru": "Она была из золота",
+    "en": "It was made of gold",
+    "de": "Es war aus Gold",
+    "uk": "Вона була із золота"
+   },
+   {
+    "ru": "Она светила разными цветами",
+    "en": "It shone in many colors",
+    "de": "Es leuchtete in vielen Farben",
+    "uk": "Вона світила різними кольорами"
+   },
+   {
+    "ru": "Её видели только ангелы",
+    "en": "Only angels could see it",
+    "de": "Nur Engel konnten es sehen",
+    "uk": "Її бачили лише ангели"
+   }
+  ],
+  "e": {
+   "ru": "Когда Сары не стало, свеча погасла, а когда в шатёр вошла Ривка, загорелась снова.",
+   "en": "When Sarah passed away the lamp went out, and when Rivkah came into the tent it burned again.",
+   "de": "Als Sara starb, ging das Licht aus. Als Riwka ins Zelt kam, brannte es wieder.",
+   "uk": "Коли Сари не стало, свічка згасла, а коли в шатро увійшла Рівка, загорілася знову."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "Кого Авраґам послал искать жену для Ицхака?",
+   "en": "Whom did Avraham send to find a wife for Yitzchak?",
+   "de": "Wen schickte Awraham, um eine Frau für Jizchak zu finden?",
+   "uk": "Кого Аврагам послав шукати дружину для Іцхака?"
+  },
+  "o": [
+   {
+    "ru": "Слугу Элиэзера",
+    "en": "His servant Eliezer",
+    "de": "Seinen Diener Elieser",
+    "uk": "Слугу Еліезера"
+   },
+   {
+    "ru": "Племянника Лота",
+    "en": "His nephew Lot",
+    "de": "Seinen Neffen Lot",
+    "uk": "Племінника Лота"
+   },
+   {
+    "ru": "Сына Ишмаэля",
+    "en": "His son Yishmael",
+    "de": "Seinen Sohn Jischmael",
+    "uk": "Сина Ішмаеля"
+   },
+   {
+    "ru": "Брата Нахора",
+    "en": "His brother Nachor",
+    "de": "Seinen Bruder Nachor",
+    "uk": "Брата Нахора"
+   }
+  ],
+  "e": {
+   "ru": "Элиэзер отправился на родину Авраґама с десятью верблюдами и подарками.",
+   "en": "Eliezer set out for the land Avraham came from with ten camels and gifts.",
+   "de": "Elieser reiste mit zehn Kamelen und Geschenken in Awrahams Heimat.",
+   "uk": "Еліезер вирушив на батьківщину Аврагама з десятьма верблюдами й подарунками."
+  }
+ },
+ {
+  "p": 2,
+  "q": {
+   "ru": "По какому знаку слуга Авраґама должен был узнать невесту Ицхака?",
+   "en": "By what sign was Avraham’s servant to know the bride for Yitzchak?",
+   "de": "An welchem Zeichen sollte Awrahams Diener die Braut für Jizchak erkennen?",
+   "uk": "За яким знаком слуга Аврагама мав упізнати наречену Іцхака?"
+  },
+  "o": [
+   {
+    "ru": "Она напоит и его верблюдов",
+    "en": "She would water his camels too",
+    "de": "Sie gibt auch den Kamelen Wasser",
+    "uk": "Вона напоїть і його верблюдів"
+   },
+   {
+    "ru": "Она придёт первой",
+    "en": "She would come first",
+    "de": "Sie kommt als Erste",
+    "uk": "Вона прийде першою"
+   },
+   {
+    "ru": "На ней будет золотое кольцо",
+    "en": "She would wear a gold ring",
+    "de": "Sie trägt einen goldenen Ring",
+    "uk": "На ній буде золота каблучка"
+   },
+   {
+    "ru": "Она споёт у колодца",
+    "en": "She would sing by the well",
+    "de": "Sie singt am Brunnen",
+    "uk": "Вона заспіває біля криниці"
+   }
+  ],
+  "e": {
+   "ru": "Он искал добрую: ту, что сама заметит, что верблюды тоже хотят пить.",
+   "en": "He was looking for kindness: for a girl who would notice by herself that camels get thirsty too.",
+   "de": "Er suchte eine mit gutem Herzen: Sie sollte von selbst merken, dass auch Kamele Durst haben.",
+   "uk": "Він шукав добру: ту, що сама помітить, що верблюди теж хочуть пити."
+  }
+ },
+ {
+  "p": 3,
+  "h": 1,
+  "q": {
+   "ru": "Какое чудо увидел Элиэзер, когда Ривка подошла к источнику?",
+   "en": "What wonder did Eliezer see when Rivkah came to the spring?",
+   "de": "Welches Wunder sah Elieser, als Riwka zur Quelle kam?",
+   "uk": "Яке диво побачив Еліезер, коли Рівка підійшла до джерела?"
+  },
+  "o": [
+   {
+    "ru": "Вода поднялась ей навстречу",
+    "en": "The water rose to meet her",
+    "de": "Das Wasser stieg ihr entgegen",
+    "uk": "Вода піднялася їй назустріч"
+   },
+   {
+    "ru": "Кувшин стал золотым",
+    "en": "Her jug turned to gold",
+    "de": "Der Krug wurde zu Gold",
+    "uk": "Глек став золотим"
+   },
+   {
+    "ru": "Верблюды заговорили",
+    "en": "The camels began to talk",
+    "de": "Die Kamele begannen zu sprechen",
+    "uk": "Верблюди заговорили"
+   },
+   {
+    "ru": "Из воды вышло облако",
+    "en": "A cloud came out of the water",
+    "de": "Eine Wolke kam aus dem Wasser",
+    "uk": "З води вийшла хмара"
+   }
+  ],
+  "e": {
+   "ru": "Поэтому он и побежал к ней. А верблюдам она черпала уже сама.",
+   "en": "That is why he ran toward her. But for the camels she drew the water herself.",
+   "de": "Deshalb lief er zu ihr. Für die Kamele aber schöpfte sie selbst.",
+   "uk": "Тому він і побіг до неї. А верблюдам вона черпала вже сама."
+  }
+ },
+ {
+  "p": 4,
+  "q": {
+   "ru": "Что ответила Ривка, когда её спросили, пойдёт ли она к Ицхаку?",
+   "en": "What did Rivkah answer when they asked if she would go to Yitzchak?",
+   "de": "Was antwortete Riwka, als man sie fragte, ob sie zu Jizchak geht?",
+   "uk": "Що відповіла Рівка, коли її спитали, чи піде вона до Іцхака?"
+  },
+  "o": [
+   {
+    "ru": "«Пойду»",
+    "en": "“I will go”",
+    "de": "„Ich gehe“",
+    "uk": "«Піду»"
+   },
+   {
+    "ru": "«Подожду год»",
+    "en": "“I will wait a year”",
+    "de": "„Ich warte ein Jahr“",
+    "uk": "«Почекаю рік»"
+   },
+   {
+    "ru": "«Спросите брата»",
+    "en": "“Ask my brother”",
+    "de": "„Fragt meinen Bruder“",
+    "uk": "«Спитайте брата»"
+   },
+   {
+    "ru": "«Только с верблюдами»",
+    "en": "“Only with the camels”",
+    "de": "„Nur mit den Kamelen“",
+    "uk": "«Лише з верблюдами»"
+   }
+  ],
+  "e": {
+   "ru": "Она не раздумывала долго и уже утром отправилась в путь.",
+   "en": "She did not hesitate, and that same morning she set out.",
+   "de": "Sie überlegte nicht lange und reiste noch am selben Morgen ab.",
+   "uk": "Вона не вагалася довго і вже вранці вирушила в дорогу."
+  }
+ }
+]
