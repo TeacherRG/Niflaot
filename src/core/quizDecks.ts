@@ -7,19 +7,18 @@
  *   Чего у главы нет — того уровня нет. Прежняя колода всей главы (`torah-<глава>`) — файл без места в списке: для старых ссылок;
  * - **Пророки и Писания** (`tanakh-<книга>-<глава>`, взрослые): «Вопросы к отрывку» этой главы — без дат (владелец, 02.01.2027);
  *   главы, где вопросов мало, — вместе со следующими («Теґилим 1–2», chapterDecks);
- * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
+ * - **Хасидут** (`hs-<маамар>`, взрослые): вопросы отрывков маамара;
  * - **Еврейская библиотека** (`books-jewish`, `books-chabad` — взрослые, `books-kids` — дети): книги курса
  *   (src/library/jewish.ts) — «Кто написал?», «Какая это книга?» (по тому, о чём она), «Что написано раньше?».
  * - **Рассказы Танаха** (`stories-<набор>` — дети, три лёгких вопроса к рассказу; `-plus` — взрослые, все пять): «Проверь
  *   себя» к рассказам (public/stories/quiz, src/core/storyQuiz.ts).
- * Колоды недель показываются, когда неделя началась (`from`): вопросов к ещё не открытым отрывкам в игре нет.
+ * Маамар показывается, когда открыт его первый отрывок (`from`), часть — когда открыты все её отрывки (`open`).
  * Варианты — в постоянном перемешанном порядке (в данных верный — первый). Файлы `/quiz/<язык>/<id>.json` и список
  * `/quiz/index.json` пишет scripts/prerender.ts; сервер берёт колоду с сайта, не от ведущего.
  */
 import { LESSON_GROUPS, type Lesson } from '../lessons';
 import { PARSHIOT } from '../lessons/parshiot';
 import { displayNames } from './names';
-import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
 import { PART_MAX, partCount, partRange, validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
@@ -51,9 +50,9 @@ export interface DeckInfo {
   title: Record<QuizLang, string>;
   /** вопросов в колоде */
   n: number;
-  /** колода недели — с этого дня (раньше её не предлагают) */
+  /** маамар — с этого дня (раньше его не предлагают) */
   from?: string;
-  /** колода недели, разделённая на части: с какого дня открыта каждая (первый её вопрос) */
+  /** с какого дня открыта каждая часть маамара (последний её отрывок) */
   open?: string[];
 }
 
@@ -167,9 +166,6 @@ export function chapterDecks(tanakh: Record<string, DayQuiz>): { id: string; boo
   });
 }
 
-const dm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
-/** воскресенье недели даты */
-const weekOf = (iso: string) => addDays(iso, -weekday(iso));
 
 /** «Рассказы Танаха» для колод: список на каждом языке и вопросы по номеру рассказа (читает scripts/story-data.ts) */
 export interface StoryData {
@@ -190,7 +186,7 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     for (const { lang, deck } of per) decks[lang].push(deck);
     if (torah === 'hidden') return;
     const first = per[0].deck.questions;
-    const open = from ? Array.from({ length: partCount(first.length) }, (_, k) => first[partRange(first.length, k + 1)[0]].d ?? from) : undefined;
+    const open = from ? Array.from({ length: partCount(first.length) }, (_, k) => first[partRange(first.length, k + 1)[1] - 1].d ?? from) : undefined;
     index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...torah, ...(book ? { book } : {}), ...(from ? { from, open } : {}) });
   };
 
@@ -259,17 +255,14 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
     );
   }
 
-  const hsWeeks = new Map<string, { date: string; p: ReturnType<typeof allPassages>[number]['p'] }[]>();
-  allPassages().forEach(({ p }, k) => {
-    const date = passageDate(k);
-    hsWeeks.set(weekOf(date), [...(hsWeeks.get(weekOf(date)) ?? []), { date, p }]);
-  });
-  for (const [sun, ps] of hsWeeks) {
-    const last = ps[ps.length - 1].date;
+  // Хасидут — по маамарам, не по неделям (владелец, 02.01.2027); отрывки по-прежнему открываются в свой день
+  const passages = allPassages().map(({ m, p }, k) => ({ m, p, date: passageDate(k) }));
+  for (const m of new Set(passages.map((x) => x.m))) {
+    const ps = passages.filter((x) => x.m === m);
     add(
-      `hs-${sun}`,
+      `hs-${m.id}`,
       'hs',
-      (lang) => `${s(lang, 'lq.deckHs')} · ${ps.length > 1 ? `${dm(ps[0].date)}–` : ''}${dm(last)}.${last.slice(0, 4)}`,
+      (lang) => `${s(lang, 'lq.deckHs')} · ${inLang(m.title, lang)}`,
       (lang) => ps.flatMap(({ p, date }) => p.questions.map((x, k) => shuffled(alone('hs', `${p.id}.${k}`, lang, () => inLang(x.q, lang)), x.o.map((o) => inLang(o, lang)), `${p.id}:${k}`, inLang(p.title, lang), date, `hemshech/${p.id}`))),
       ps[0].date,
     );

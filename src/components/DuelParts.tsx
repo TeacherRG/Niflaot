@@ -36,8 +36,8 @@ export const shortTitle = (title: string) => {
 /** decks of a theme: the list comes newest first; the stories go in the order of the Tanakh, the words — by level */
 export function sortDecks(decks: DeckInfo[], k: DeckKind): DeckInfo[] {
   const of = decks.filter((d) => d.kind === k);
-  // the index comes reversed: the chapters of Tanakh — back in their order
-  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' || k === 'tanakh' ? of.reverse() : of;
+  // the index comes reversed: the chapters of Tanakh and the maamarim — back in their order
+  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' || k === 'tanakh' || k === 'hs' ? of.reverse() : of;
 }
 /** the Torah decks by portion, the newest first; in a portion — its levels: stories, Baal HaTurim, the Rebbe's talk */
 export function torahChapters(decks: DeckInfo[], lang: string): { parsha: string; name: string; decks: DeckInfo[] }[] {
