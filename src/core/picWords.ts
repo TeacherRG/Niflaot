@@ -1,7 +1,7 @@
 /**
  * «Слово — картинка» (`#/pics`): the most frequent words of the Prophets and Writings that can be drawn — four pictures and a word
  * in Hebrew, tap the right picture (or the other way: a picture and four words). The pictures — public/lashon/pics/<Strong>.webp
- * (flat linocut style, 512×512; the prompt and the list — docs/PIC-WORDS.md; 44 of them are drawn by code — scripts/pic-words-draw.mjs); a word is in the game only if its
+ * (flat linocut style, 512×512; the prompt and the list — docs/PIC-WORDS.md; 98 of them are drawn by code — scripts/pic-words-draw.mjs); a word is in the game only if its
  * picture is in PIC_WORDS. The answers go into «Святой язык — уроки» and «Мои слова», as in «Слова Торы».
  */
 import { root } from './tanakh';
@@ -22,6 +22,13 @@ export const PIC_WORDS = [
   '8083', '8081', '1817', '7892', '6529', '3754', '7198', '352', '269', '7782',
   '730', '6697', '1270', '7676', '4043', '3206', '6153', '2543', '7979', '4026',
   '8127', '3658', '5775', '1706',
+  // the third set, 02.01.2027 — the same script (5216 «lamp» is drawn too, but the dictionary has it as the rare נִיר, not נֵר)
+  '5982', '2256', '3293', '2595', '2671', '6051', '8328', '339', '212',
+  '4306', '2474', '3611', '4631', '2132', '3563', '1581', '2406', '2689', '5404',
+  '5521', '5850', '6833', '4039', '7416', '3532', '1300', '7950', '4417', '5275',
+  '5699', '676', '697', '7799', '3976', '4682', '8596', '1677', '3537', '7064',
+  '8574', '8558', '5601', '7776', '354', '6158', '2885', '3553', '827', '8598',
+  '5909', '6137', '4050', '1000',
 ];
 
 /**
@@ -70,6 +77,49 @@ export const PIC_GROUPS: string[][] = [
   ['784', '4196', '7676'],
   ['7676', '7979'],
   ['4294', '5288', '2205'],
+  // the third set: birds
+  ['6833', '5775', '3123', '5404', '6158', '3671', '1242', '7064'],
+  // eggs
+  ['1000', '7064'],
+  // animals
+  ['3532', '6629', '352', '1241'],
+  ['1581', '5483', '2543', '1241', '5795'],
+  ['354', '352', '1241', '1677', '7776', '3611', '738'],
+  // weather
+  ['6051', '4306', '1653', '1300', '8064', '7950', '7307'],
+  // weapons
+  ['2595', '2671', '827', '7198', '2719', '4294', '3553', '4043'],
+  // wheels
+  ['212', '5699', '7393'],
+  // round things
+  ['8596', '4043', '212', '4682', '3899'],
+  // bread and grain
+  ['4682', '3899', '7676', '8574'],
+  // fire and lamps
+  ['5216', '784', '7676', '8574', '4196', '8081'],
+  // vessels
+  ['3537', '3196', '8081', '5178', '3627', '1706', '3563', '4325', '875'],
+  // trees and plants
+  ['2132', '730', '6086', '8384', '8081', '8558', '8328', '3293', '6529'],
+  ['8558', '339', '3220'],
+  ['7799', '6780', '5929', '2406', '6975'],
+  // fruit
+  ['8598', '7416', '6529', '6025'],
+  // the pomegranates are the numbers
+  ['7416', '259', '8147', '7969', '702', '2568', '7651', '8337', '6235', '8083'],
+  // buildings
+  ['5521', '168', '4264', '1004', '5982', '4026', '2474', '1817', '2346', '4631', '8179'],
+  ['4631', '6697', '2022', '68', '875'],
+  // treasure
+  ['5850', '2885', '5601', '2091', '3701', '4428', '3678'],
+  // scrolls and books
+  ['4039', '5612'],
+  // horns
+  ['2689', '7782'],
+  // the hand and the foot
+  ['676', '3027', '7272', '5275'],
+  // coins on the scales
+  ['3976', '3701', '2091'],
 ];
 
 export const picSrc = (id: string) => `${root()}lashon/pics/${id}.webp`;
