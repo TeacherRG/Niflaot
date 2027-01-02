@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 9:4",
+   "q": {
+    "ru": "Откуда взяли серебро, на которое Авимелех нанял людей?",
+    "en": "Where did the silver come from with which Abimelech hired his men?",
+    "de": "Woher kam das Silber, mit dem Awimelech Männer anheuerte?"
+   },
+   "o": [
+    {
+     "ru": "Из дома идола Баал-Брита",
+     "en": "From the temple of Baal-berith",
+     "de": "Aus dem Haus des Götzen Baal-Brit"
+    },
+    {
+     "ru": "Из дома Гидона",
+     "en": "From Gideon’s house",
+     "de": "Aus Gidons Haus"
+    },
+    {
+     "ru": "Из добычи Мидьяна",
+     "en": "From the booty of Midian",
+     "de": "Aus der Beute von Midjan"
+    },
+    {
+     "ru": "От царя Египта",
+     "en": "From the king of Egypt",
+     "de": "Vom König Ägyptens"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:5",
+   "q": {
+    "ru": "Кто из сыновей Гидона спасся от Авимелеха?",
+    "en": "Which of Gideon’s sons survived Abimelech’s slaughter?",
+    "de": "Welcher von Gidons Söhnen entkam Awimelech?"
+   },
+   "o": [
+    {
+     "ru": "Йотам",
+     "en": "Jotham",
+     "de": "Jotam"
+    },
+    {
+     "ru": "Йетер",
+     "en": "Jether",
+     "de": "Jeter"
+    },
+    {
+     "ru": "Никто",
+     "en": "None",
+     "de": "Keiner"
+    },
+    {
+     "ru": "Зевуль",
+     "en": "Zebul",
+     "de": "Sewul"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:7",
+   "q": {
+    "ru": "С какой горы Йотам говорил жителям Шхема?",
+    "en": "From which mountain did Jotham speak to the citizens of Shechem?",
+    "de": "Von welchem Berg aus sprach Jotam zu den Bürgern von Schechem?"
+   },
+   "o": [
+    {
+     "ru": "Гризим",
+     "en": "Gerizim",
+     "de": "Grisim"
+    },
+    {
+     "ru": "Тавор",
+     "en": "Tabor",
+     "de": "Tawor"
+    },
+    {
+     "ru": "Синай",
+     "en": "Sinai",
+     "de": "Sinai"
+    },
+    {
+     "ru": "Хермон",
+     "en": "Hermon",
+     "de": "Chermon"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:8",
+   "q": {
+    "ru": "Какое дерево в притче Йотама позвали царствовать первым?",
+    "en": "Which tree was asked to reign first in Jotham’s parable?",
+    "de": "Welchen Baum baten die Bäume in Jotams Gleichnis zuerst, König zu sein?"
+   },
+   "o": [
+    {
+     "ru": "Оливу",
+     "en": "The olive tree",
+     "de": "Den Ölbaum"
+    },
+    {
+     "ru": "Кедр",
+     "en": "The cedar",
+     "de": "Die Zeder"
+    },
+    {
+     "ru": "Терновник",
+     "en": "The thornbush",
+     "de": "Den Dornstrauch"
+    },
+    {
+     "ru": "Пальму",
+     "en": "The palm",
+     "de": "Die Palme"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 51:2",
+   "q": {
+    "ru": "Какой пророк пришёл к Давиду после истории с Бат-Шевой?",
+    "en": "Which prophet came to David after the matter of Bathsheba?",
+    "de": "Welcher Prophet kam nach der Sache mit Bat-Schewa zu David?"
+   },
+   "o": [
+    {
+     "ru": "Натан",
+     "en": "Nathan",
+     "de": "Natan"
+    },
+    {
+     "ru": "Элияґу",
+     "en": "Elijah",
+     "de": "Elijahu"
+    },
+    {
+     "ru": "Шмуэль",
+     "en": "Samuel",
+     "de": "Schmuel"
+    },
+    {
+     "ru": "Йешаяґу",
+     "en": "Isaiah",
+     "de": "Jeschajahu"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 51:5",
+   "q": {
+    "ru": "Что, по словам Давида, всегда перед ним (Теґилим 51)?",
+    "en": "Of what is David ever conscious (Tehillim 51)?",
+    "de": "Was ist nach Davids Worten stets vor ihm (Tehillim 51)?"
+   },
+   "o": [
+    {
+     "ru": "Его грех",
+     "en": "His sin",
+     "de": "Seine Sünde"
+    },
+    {
+     "ru": "Его враги",
+     "en": "His enemies",
+     "de": "Seine Feinde"
+    },
+    {
+     "ru": "Его царство",
+     "en": "His kingdom",
+     "de": "Sein Königreich"
+    },
+    {
+     "ru": "Его стадо",
+     "en": "His flock",
+     "de": "Seine Herde"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 51:9",
+   "q": {
+    "ru": "Каким Давид просит сделать его, омыв от греха (Теґилим 51)?",
+    "en": "How does David ask to be washed (Tehillim 51)?",
+    "de": "Wie möchte David nach dem Waschen werden (Tehillim 51)?"
+   },
+   "o": [
+    {
+     "ru": "Белее снега",
+     "en": "Whiter than snow",
+     "de": "Weißer als Schnee"
+    },
+    {
+     "ru": "Твёрже камня",
+     "en": "Harder than stone",
+     "de": "Härter als Stein"
+    },
+    {
+     "ru": "Ярче солнца",
+     "en": "Brighter than the sun",
+     "de": "Heller als die Sonne"
+    },
+    {
+     "ru": "Легче ветра",
+     "en": "Lighter than the wind",
+     "de": "Leichter als der Wind"
+    }
+   ]
+  }
+ ]
+}

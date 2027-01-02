@@ -243,9 +243,7 @@ function Entry({ lesson, e, num, text, tr, chapter, same, gems }: { lesson: Less
           </p>
         )}
         {vTr && !same && (
-          <p className="tk-en" lang={tr!}>
-            {nb(vTr.join(' '))}
-          </p>
+          <p className="tk-en" lang={tr!} dangerouslySetInnerHTML={{ __html: nb(vTr.join(' ')) }} />
         )}
         <GemRow facts={rest} />
         {(cHe.length > 0 || cTr.length > 0) && <Comment he={he ? cHe : null} tr={tr && cTr.length ? cTr : null} trLang={tr} by={by} />}

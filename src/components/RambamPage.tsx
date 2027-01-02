@@ -1,3 +1,4 @@
+import { SlidesPdf } from './SlidesPdf';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useFocus, useSlideSync } from './slideSync';
 import { useI18n, uiLang } from '../i18n';
@@ -168,9 +169,7 @@ export function RambamPage({ date: asked }: { date?: string }) {
                     <button type="button" className="rm-en-btn" onClick={() => setEn(!en)} aria-pressed={en} title={t('rm.showEn')} lang="en">
                       EN
                     </button>
-                    <a className="rm-full rm-pdf" href={rambamPdf(day.id)} target="_blank" rel="noopener" aria-label={t('rm.pdf')} title={t('rm.pdf')}>
-                      <span>⬇&nbsp;PDF</span>
-                    </a>
+                    <SlidesPdf kind="rambam" date={date} day={rambamPdf(day.id)} label={t('rm.pdf')} />
                     <a className="rm-full" href={`#/rambam/${date}/slides`} aria-label={t('rm.print')} title={t('rm.print')}>
                       <Icon name="print" size={18} />
                     </a>

@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 8:2",
+   "q": {
+    "ru": "С чем Гидон сравнил победу Эфраима?",
+    "en": "To what did Gideon compare Ephraim’s victory?",
+    "de": "Womit verglich Gidon den Sieg Efrajims?"
+   },
+   "o": [
+    {
+     "ru": "Остатки винограда, которые лучше всего сбора",
+     "en": "Gleanings better than a whole vintage",
+     "de": "Mit einer Nachlese, die besser ist als die Weinlese"
+    },
+    {
+     "ru": "Полное гумно зерна",
+     "en": "A threshing floor full of grain",
+     "de": "Mit einer Tenne voll Korn"
+    },
+    {
+     "ru": "Кедр на высокой горе",
+     "en": "A cedar on a high mountain",
+     "de": "Mit einer Zeder auf einem hohen Berg"
+    },
+    {
+     "ru": "Меч, который сверкает",
+     "en": "A flashing sword",
+     "de": "Mit einem blitzenden Schwert"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:5",
+   "q": {
+    "ru": "О чём Гидон просил людей Сукота?",
+    "en": "What did Gideon ask of the people of Succoth?",
+    "de": "Worum bat Gidon die Männer von Sukkot?"
+   },
+   "o": [
+    {
+     "ru": "Дать хлеб его усталым людям",
+     "en": "To give bread to his famished men",
+     "de": "Um Brot für seine müden Männer"
+    },
+    {
+     "ru": "Дать ему верблюдов",
+     "en": "To give him camels",
+     "de": "Um Kamele"
+    },
+    {
+     "ru": "Открыть ворота башни",
+     "en": "To open the gates of the tower",
+     "de": "Die Tore des Turms zu öffnen"
+    },
+    {
+     "ru": "Пойти с ним на войну",
+     "en": "To go to war with him",
+     "de": "Mit ihm in den Krieg zu ziehen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:9",
+   "q": {
+    "ru": "Что Гидон обещал разрушить в Пнуэле?",
+    "en": "What did Gideon say he would tear down in Penuel?",
+    "de": "Was wollte Gidon in Pnuel niederreißen?"
+   },
+   "o": [
+    {
+     "ru": "Башню",
+     "en": "The tower",
+     "de": "Den Turm"
+    },
+    {
+     "ru": "Мост",
+     "en": "The bridge",
+     "de": "Die Brücke"
+    },
+    {
+     "ru": "Жертвенник",
+     "en": "The altar",
+     "de": "Den Altar"
+    },
+    {
+     "ru": "Колодец",
+     "en": "The well",
+     "de": "Den Brunnen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:12",
+   "q": {
+    "ru": "Кого Гидон схватил у Каркора?",
+    "en": "Whom did Gideon capture at Karkor?",
+    "de": "Wen fing Gidon bei Karkor?"
+   },
+   "o": [
+    {
+     "ru": "Зеваха и Цальмуну",
+     "en": "Zebah and Zalmunna",
+     "de": "Sewach und Zalmuna"
+    },
+    {
+     "ru": "Орева и Зеэва",
+     "en": "Oreb and Zeeb",
+     "de": "Orew und Seew"
+    },
+    {
+     "ru": "Сисру и Явина",
+     "en": "Sisera and Jabin",
+     "de": "Sisra und Jawin"
+    },
+    {
+     "ru": "Эглона, царя Моава",
+     "en": "Eglon, king of Moab",
+     "de": "Eglon, den König von Moaw"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 50:1",
+   "q": {
+    "ru": "Кому принадлежит песнь, которой начинается глава 50 Теґилим?",
+    "en": "Whose song opens chapter 50 of Tehillim?",
+    "de": "Von wem ist das Lied in Tehillim 50?"
+   },
+   "o": [
+    {
+     "ru": "Асафу",
+     "en": "Asaph’s",
+     "de": "Von Assaf"
+    },
+    {
+     "ru": "Шломо",
+     "en": "Solomon’s",
+     "de": "Von Schlomo"
+    },
+    {
+     "ru": "Моше",
+     "en": "Moshe’s",
+     "de": "Von Mosche"
+    },
+    {
+     "ru": "Сыновьям Кораха",
+     "en": "The sons of Korach",
+     "de": "Von den Söhnen Korachs"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:2",
+   "q": {
+    "ru": "Откуда воссиял Б-г в главе 50 Теґилим?",
+    "en": "From where does G-d appear in chapter 50 of Tehillim?",
+    "de": "Woraus ist G-tt in Tehillim 50 erstrahlt?"
+   },
+   "o": [
+    {
+     "ru": "Из Циона",
+     "en": "From Zion",
+     "de": "Aus Zion"
+    },
+    {
+     "ru": "С горы Тавор",
+     "en": "From Mount Tabor",
+     "de": "Vom Berg Tawor"
+    },
+    {
+     "ru": "Из Египта",
+     "en": "From Egypt",
+     "de": "Aus Ägypten"
+    },
+    {
+     "ru": "С берега моря",
+     "en": "From the seashore",
+     "de": "Vom Ufer des Meeres"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:5",
+   "q": {
+    "ru": "Над чем преданные заключили союз с Б-гом (Теґилим 50)?",
+    "en": "Over what did the devotees make a covenant with G-d (Tehillim 50)?",
+    "de": "Worüber schlossen die Frommen den Bund mit G-tt (Tehillim 50)?"
+   },
+   "o": [
+    {
+     "ru": "Над жертвой",
+     "en": "Over sacrifice",
+     "de": "Über dem Opfer"
+    },
+    {
+     "ru": "Над колодцем",
+     "en": "Over a well",
+     "de": "Über einem Brunnen"
+    },
+    {
+     "ru": "Над могилой отцов",
+     "en": "Over their fathers’ graves",
+     "de": "Über dem Grab der Väter"
+    },
+    {
+     "ru": "Над мечом",
+     "en": "Over a sword",
+     "de": "Über einem Schwert"
+    }
+   ]
+  }
+ ]
+}

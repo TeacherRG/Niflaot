@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 8:23",
+   "q": {
+    "ru": "Кто, по словам Гидона, будет править Израилем?",
+    "en": "Who, according to Gideon, shall rule over Israel?",
+    "de": "Wer wird nach Gidons Worten über Israel herrschen?"
+   },
+   "o": [
+    {
+     "ru": "Г-сподь",
+     "en": "The L-rd",
+     "de": "Der Ewige"
+    },
+    {
+     "ru": "Его старший сын",
+     "en": "His oldest son",
+     "de": "Sein ältester Sohn"
+    },
+    {
+     "ru": "Старейшины Эфраима",
+     "en": "The elders of Ephraim",
+     "de": "Die Ältesten Efrajims"
+    },
+    {
+     "ru": "Он сам",
+     "en": "He himself",
+     "de": "Er selbst"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:27",
+   "q": {
+    "ru": "Что Гидон сделал из золотых колец добычи?",
+    "en": "What did Gideon make from the golden earrings of the booty?",
+    "de": "Was machte Gidon aus den goldenen Ringen der Beute?"
+   },
+   "o": [
+    {
+     "ru": "Эфод",
+     "en": "An ephod",
+     "de": "Einen Efod"
+    },
+    {
+     "ru": "Корону",
+     "en": "A crown",
+     "de": "Eine Krone"
+    },
+    {
+     "ru": "Менору",
+     "en": "A menorah",
+     "de": "Eine Menora"
+    },
+    {
+     "ru": "Щит",
+     "en": "A shield",
+     "de": "Einen Schild"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:28",
+   "q": {
+    "ru": "Сколько лет земля была спокойна в дни Гидона?",
+    "en": "For how many years was the land tranquil in Gideon’s time?",
+    "de": "Wie viele Jahre hatte das Land in den Tagen Gidons Ruhe?"
+   },
+   "o": [
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Семь",
+     "en": "Seven",
+     "de": "Sieben"
+    },
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig"
+    },
+    {
+     "ru": "Восемьдесят",
+     "en": "Eighty",
+     "de": "Achtzig"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:31",
+   "q": {
+    "ru": "Как звали сына Гидона от наложницы из Шхема?",
+    "en": "What was the name of Gideon’s son by his concubine in Shechem?",
+    "de": "Wie hieß Gidons Sohn von der Nebenfrau aus Schechem?"
+   },
+   "o": [
+    {
+     "ru": "Авимелех",
+     "en": "Abimelech",
+     "de": "Awimelech"
+    },
+    {
+     "ru": "Йотам",
+     "en": "Jotham",
+     "de": "Jotam"
+    },
+    {
+     "ru": "Йетер",
+     "en": "Jether",
+     "de": "Jeter"
+    },
+    {
+     "ru": "Йоаш",
+     "en": "Joash",
+     "de": "Joasch"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 50:17",
+   "q": {
+    "ru": "Что злодей делает со словами Б-га (Теґилим 50)?",
+    "en": "What does the wicked man do with G-d’s words (Tehillim 50)?",
+    "de": "Was macht der Böse mit den Worten G-ttes (Tehillim 50)?"
+   },
+   "o": [
+    {
+     "ru": "Бросает позади себя",
+     "en": "Brushes them aside",
+     "de": "Er wirft sie hinter sich"
+    },
+    {
+     "ru": "Записывает на камне",
+     "en": "Writes them on stone",
+     "de": "Er schreibt sie auf Stein"
+    },
+    {
+     "ru": "Поёт их каждый день",
+     "en": "Sings them every day",
+     "de": "Er singt sie jeden Tag"
+    },
+    {
+     "ru": "Прячет в сердце",
+     "en": "Hides them in his heart",
+     "de": "Er bewahrt sie im Herzen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:20",
+   "q": {
+    "ru": "Против кого злодей говорит, сидя среди людей (Теґилим 50)?",
+    "en": "Whom does the wicked man speak against (Tehillim 50)?",
+    "de": "Gegen wen redet der Böse, wenn er unter Menschen sitzt (Tehillim 50)?"
+   },
+   "o": [
+    {
+     "ru": "Против своего брата",
+     "en": "His brother",
+     "de": "Gegen seinen Bruder"
+    },
+    {
+     "ru": "Против царя",
+     "en": "The king",
+     "de": "Gegen den König"
+    },
+    {
+     "ru": "Против врагов Израиля",
+     "en": "The enemies of Israel",
+     "de": "Gegen die Feinde Israels"
+    },
+    {
+     "ru": "Против судей",
+     "en": "The judges",
+     "de": "Gegen die Richter"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:23",
+   "q": {
+    "ru": "Что Б-г покажет тому, кто направляет свой путь (Теґилим 50)?",
+    "en": "What will G-d show to him who improves his way (Tehillim 50)?",
+    "de": "Was lässt G-tt den sehen, der seinen Weg ausrichtet (Tehillim 50)?"
+   },
+   "o": [
+    {
+     "ru": "Своё спасение",
+     "en": "His salvation",
+     "de": "Seine Rettung"
+    },
+    {
+     "ru": "Царские сокровища",
+     "en": "Royal treasures",
+     "de": "Die Schätze der Könige"
+    },
+    {
+     "ru": "Дорогу в пустыне",
+     "en": "A road in the wilderness",
+     "de": "Einen Weg in der Wüste"
+    },
+    {
+     "ru": "Конец времён",
+     "en": "The end of days",
+     "de": "Das Ende der Zeiten"
+    }
+   ]
+  }
+ ]
+}

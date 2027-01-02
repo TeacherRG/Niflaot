@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 8:14",
+   "q": {
+    "ru": "Сколько князей и старейшин Сукота записал юноша для Гидона?",
+    "en": "How many officials and elders of Succoth did the boy list for Gideon?",
+    "de": "Wie viele Fürsten und Älteste von Sukkot schrieb der Junge für Gidon auf?"
+   },
+   "o": [
+    {
+     "ru": "Семьдесят семь",
+     "en": "Seventy-seven",
+     "de": "Siebenundsiebzig"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Триста",
+     "en": "Three hundred",
+     "de": "Dreihundert"
+    },
+    {
+     "ru": "Двенадцать",
+     "en": "Twelve",
+     "de": "Zwölf"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:19",
+   "q": {
+    "ru": "Кем были для Гидона люди, которых Зевах и Цальмуна убили на Таворе?",
+    "en": "Who were the men Zebah and Zalmunna killed at Tabor to Gideon?",
+    "de": "Wer waren für Gidon die Männer, die Sewach und Zalmuna am Tawor töteten?"
+   },
+   "o": [
+    {
+     "ru": "Его братьями",
+     "en": "His brothers",
+     "de": "Seine Brüder"
+    },
+    {
+     "ru": "Его слугами",
+     "en": "His servants",
+     "de": "Seine Diener"
+    },
+    {
+     "ru": "Его сыновьями",
+     "en": "His sons",
+     "de": "Seine Söhne"
+    },
+    {
+     "ru": "Чужими купцами",
+     "en": "Foreign merchants",
+     "de": "Fremde Händler"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:20",
+   "q": {
+    "ru": "Почему Йетер, первенец Гидона, не обнажил меч?",
+    "en": "Why did Jether, Gideon’s oldest son, not draw his sword?",
+    "de": "Warum zog Jeter, Gidons Erstgeborener, sein Schwert nicht?"
+   },
+   "o": [
+    {
+     "ru": "Он был ещё юн и боялся",
+     "en": "He was still a boy and was afraid",
+     "de": "Er war noch jung und fürchtete sich"
+    },
+    {
+     "ru": "Он потерял меч",
+     "en": "He had lost his sword",
+     "de": "Er hatte sein Schwert verloren"
+    },
+    {
+     "ru": "Он дружил с этими царями",
+     "en": "He was a friend of those kings",
+     "de": "Er war mit diesen Königen befreundet"
+    },
+    {
+     "ru": "Он дал обет не воевать",
+     "en": "He had vowed not to fight",
+     "de": "Er hatte gelobt, nicht zu kämpfen"
+    }
+   ]
+  },
+  {
+   "ref": "judges 8:22",
+   "q": {
+    "ru": "О чём люди Израиля просили Гидона после победы над Мидьяном?",
+    "en": "What did the men of Israel ask of Gideon after the victory over Midian?",
+    "de": "Worum baten die Männer Israels Gidon nach dem Sieg über Midjan?"
+   },
+   "o": [
+    {
+     "ru": "Править ими",
+     "en": "To rule over them",
+     "de": "Über sie zu herrschen"
+    },
+    {
+     "ru": "Построить Храм",
+     "en": "To build the Temple",
+     "de": "Den Tempel zu bauen"
+    },
+    {
+     "ru": "Разделить землю",
+     "en": "To divide the land",
+     "de": "Das Land zu teilen"
+    },
+    {
+     "ru": "Вернуться в Египет",
+     "en": "To return to Egypt",
+     "de": "Nach Ägypten zurückzukehren"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 50:10",
+   "q": {
+    "ru": "Чьи все лесные звери, по словам Теґилим 50?",
+    "en": "Whose is every animal of the forest, according to Tehillim 50?",
+    "de": "Wem gehört nach Tehillim 50 alles Getier des Waldes?"
+   },
+   "o": [
+    {
+     "ru": "Б-га",
+     "en": "G-d’s",
+     "de": "G-tt"
+    },
+    {
+     "ru": "Царя",
+     "en": "The king’s",
+     "de": "Dem König"
+    },
+    {
+     "ru": "Охотников",
+     "en": "The hunters’",
+     "de": "Den Jägern"
+    },
+    {
+     "ru": "Ничьи",
+     "en": "No one’s",
+     "de": "Niemandem"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:12",
+   "q": {
+    "ru": "Почему Б-г не сказал бы человеку, если бы был голоден (Теґилим 50)?",
+    "en": "Why would G-d not tell man if He were hungry (Tehillim 50)?",
+    "de": "Warum würde G-tt es dem Menschen nicht sagen, wenn Er hungrig wäre (Tehillim 50)?"
+   },
+   "o": [
+    {
+     "ru": "Весь мир и так Его",
+     "en": "The whole world is His already",
+     "de": "Die ganze Welt gehört Ihm ohnehin"
+    },
+    {
+     "ru": "Человек беден",
+     "en": "Man is poor",
+     "de": "Der Mensch ist arm"
+    },
+    {
+     "ru": "Жертв уже слишком много",
+     "en": "There are already too many sacrifices",
+     "de": "Es gibt schon zu viele Opfer"
+    },
+    {
+     "ru": "Человек забудет",
+     "en": "Man would forget",
+     "de": "Der Mensch würde es vergessen"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 50:15",
+   "q": {
+    "ru": "Когда Б-г велит призвать Его в главе 50 Теґилим?",
+    "en": "When does G-d say to call upon Him in chapter 50 of Tehillim?",
+    "de": "Wann soll man G-tt nach Tehillim 50 anrufen?"
+   },
+   "o": [
+    {
+     "ru": "В день беды",
+     "en": "In time of trouble",
+     "de": "Am Tag der Not"
+    },
+    {
+     "ru": "Только в праздник",
+     "en": "Only on a festival",
+     "de": "Nur am Feiertag"
+    },
+    {
+     "ru": "После урожая",
+     "en": "After the harvest",
+     "de": "Nach der Ernte"
+    },
+    {
+     "ru": "В полночь",
+     "en": "At midnight",
+     "de": "Um Mitternacht"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 9:21",
+   "q": {
+    "ru": "Куда убежал Йотам от своего брата Авимелеха?",
+    "en": "Where did Jotham flee from his brother Abimelech?",
+    "de": "Wohin floh Jotam vor seinem Bruder Awimelech?"
+   },
+   "o": [
+    {
+     "ru": "В Беэр",
+     "en": "To Beer",
+     "de": "Nach Beer"
+    },
+    {
+     "ru": "В Египет",
+     "en": "To Egypt",
+     "de": "Nach Ägypten"
+    },
+    {
+     "ru": "В Офру",
+     "en": "To Ophrah",
+     "de": "Nach Ofra"
+    },
+    {
+     "ru": "В Сукот",
+     "en": "To Succoth",
+     "de": "Nach Sukkot"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:22",
+   "q": {
+    "ru": "Сколько лет Авимелех властвовал над Израилем?",
+    "en": "For how many years did Abimelech hold sway over Israel?",
+    "de": "Wie viele Jahre war Awimelech Gebieter über Israel?"
+   },
+   "o": [
+    {
+     "ru": "Три",
+     "en": "Three",
+     "de": "Drei"
+    },
+    {
+     "ru": "Сорок",
+     "en": "Forty",
+     "de": "Vierzig"
+    },
+    {
+     "ru": "Двадцать",
+     "en": "Twenty",
+     "de": "Zwanzig"
+    },
+    {
+     "ru": "Семьдесят",
+     "en": "Seventy",
+     "de": "Siebzig"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:25",
+   "q": {
+    "ru": "Где жители Шхема поставили засады против Авимелеха?",
+    "en": "Where did the citizens of Shechem set ambushes against Abimelech?",
+    "de": "Wohin legten die Bürger von Schechem Hinterhalte gegen Awimelech?"
+   },
+   "o": [
+    {
+     "ru": "На вершинах гор",
+     "en": "On the hilltops",
+     "de": "Auf die Gipfel der Berge"
+    },
+    {
+     "ru": "У моря",
+     "en": "By the sea",
+     "de": "Ans Meer"
+    },
+    {
+     "ru": "В доме Гидона",
+     "en": "In Gideon’s house",
+     "de": "In Gidons Haus"
+    },
+    {
+     "ru": "У переправ Ярдена",
+     "en": "At the crossings of the Jordan",
+     "de": "An die Übergänge des Jarden"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:28",
+   "q": {
+    "ru": "Кто на празднике в Шхеме звал не служить Авимелеху?",
+    "en": "Who at the festival in Shechem urged the people not to serve Abimelech?",
+    "de": "Wer rief beim Fest in Schechem dazu auf, Awimelech nicht zu dienen?"
+   },
+   "o": [
+    {
+     "ru": "Гааль, сын Эведа",
+     "en": "Gaal son of Ebed",
+     "de": "Gaal, der Sohn von Ewed"
+    },
+    {
+     "ru": "Йотам, сын Гидона",
+     "en": "Jotham son of Gideon",
+     "de": "Jotam, der Sohn Gidons"
+    },
+    {
+     "ru": "Зевуль, управитель города",
+     "en": "Zebul, the officer of the town",
+     "de": "Sewul, der Aufseher der Stadt"
+    },
+    {
+     "ru": "Отниэль, сын Кназа",
+     "en": "Othniel son of Kenaz",
+     "de": "Otniel, der Sohn von Knas"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 52:2",
+   "q": {
+    "ru": "Кто донёс Шаулю, что Давид был в доме Ахимелеха?",
+    "en": "Who told Saul that David had come to Ahimelech’s house?",
+    "de": "Wer berichtete Schaul, dass David im Haus Achimelechs war?"
+   },
+   "o": [
+    {
+     "ru": "Доэг-эдомеянин",
+     "en": "Doeg the Edomite",
+     "de": "Doeg, der Edomiter"
+    },
+    {
+     "ru": "Пророк Натан",
+     "en": "The prophet Nathan",
+     "de": "Der Prophet Natan"
+    },
+    {
+     "ru": "Авшалом",
+     "en": "Absalom",
+     "de": "Awschalom"
+    },
+    {
+     "ru": "Асаф",
+     "en": "Asaph",
+     "de": "Assaf"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 52:4",
+   "q": {
+    "ru": "С чем сравнивается злой язык в главе 52 Теґилим?",
+    "en": "To what is the evil tongue compared in chapter 52 of Tehillim?",
+    "de": "Womit wird die böse Zunge in Tehillim 52 verglichen?"
+   },
+   "o": [
+    {
+     "ru": "С отточенной бритвой",
+     "en": "A sharpened razor",
+     "de": "Mit einem geschliffenen Rasiermesser"
+    },
+    {
+     "ru": "С тихим ветром",
+     "en": "A quiet wind",
+     "de": "Mit einem leisen Wind"
+    },
+    {
+     "ru": "С тяжёлым камнем",
+     "en": "A heavy stone",
+     "de": "Mit einem schweren Stein"
+    },
+    {
+     "ru": "С горькой водой",
+     "en": "Bitter water",
+     "de": "Mit bitterem Wasser"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 52:5",
+   "q": {
+    "ru": "Что тот, о ком говорит Теґилим 52, любит больше доброго?",
+    "en": "What does the man in Tehillim 52 prefer to good?",
+    "de": "Was liebt der Mann in Tehillim 52 mehr als das Gute?"
+   },
+   "o": [
+    {
+     "ru": "Злое",
+     "en": "Evil",
+     "de": "Das Böse"
+    },
+    {
+     "ru": "Серебро",
+     "en": "Silver",
+     "de": "Silber"
+    },
+    {
+     "ru": "Сон",
+     "en": "Sleep",
+     "de": "Den Schlaf"
+    },
+    {
+     "ru": "Славу",
+     "en": "Fame",
+     "de": "Den Ruhm"
+    }
+   ]
+  }
+ ]
+}
