@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { PART_MAX, QUESTION_MS, deckPart, hostToday, nextQuiz, partCount, partRange, validPart, opened, answer, cleanName, hostCommand, join, newRoom, pickQuestions, tick, validDeck, view, type QuizDeck } from '../src/core/quizGame';
 import { storyData } from './story-data';
-import { ALONE, buildDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
+import { ALONE, buildDecks, chapterDecks, deckProblems, QUIZ_LANGS, type DayQuiz } from '../src/core/quizDecks';
 import { LESSON_GROUPS } from '../src/lessons';
 import { allPassages } from '../src/core/hemshech';
 import { gematria } from '../src/core/gematria';
@@ -110,6 +110,15 @@ for (const info of index) {
   if (info.n >= 6 && at.size < 2) err(`quiz deck ${info.id}: the right answer is always in one place`);
   if (/<|&\w+;/.test(JSON.stringify(per))) err(`quiz deck ${info.id}: HTML left in the text`);
 }
+// the Prophets and the Writings go by chapters: every question of the days once, a deck is one game, no dates
+const chapters = chapterDecks(tanakh);
+const asked = chapters.flatMap((c) => c.items.map((i) => `${i.d}:${i.sec}:${i.k}`));
+if (new Set(asked).size !== asked.length || asked.length !== Object.values(tanakh).reduce((n, d) => n + d.neviim.length + d.ketuvim.length, 0)) err('quiz: the questions of the passages by chapters');
+for (const c of chapters) {
+  const info = index.find((d) => d.id === c.id);
+  if (!info || info.from || info.n > PART_MAX || info.book?.slug !== c.book.slug) err(`quiz deck ${c.id}: a chapter of Tanakh`);
+}
+if (index.some((d) => d.kind === 'tanakh' && !chapters.some((c) => c.id === d.id))) err('quiz: a deck of Tanakh that is not a chapter');
 if (!index.some((d) => d.kind === 'torah')) err('quiz: no Torah deck');
 // a portion of the Torah is asked by levels: stories, Baal HaTurim, the Rebbe's talk — each from its own lessons only
 for (const d of index.filter((x) => x.kind === 'torah')) if (!d.parsha || !d.level) err(`quiz deck ${d.id}: no portion or level`);

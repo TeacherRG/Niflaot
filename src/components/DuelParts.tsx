@@ -36,7 +36,8 @@ export const shortTitle = (title: string) => {
 /** decks of a theme: the list comes newest first; the stories go in the order of the Tanakh, the words — by level */
 export function sortDecks(decks: DeckInfo[], k: DeckKind): DeckInfo[] {
   const of = decks.filter((d) => d.kind === k);
-  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' ? of.reverse() : of;
+  // the index comes reversed: the chapters of Tanakh — back in their order
+  return k === 'words' ? of.sort((x, y) => x.id.localeCompare(y.id)) : k === 'stories' || k === 'tanakh' ? of.reverse() : of;
 }
 /** the Torah decks by portion, the newest first; in a portion — its levels: stories, Baal HaTurim, the Rebbe's talk */
 export function torahChapters(decks: DeckInfo[], lang: string): { parsha: string; name: string; decks: DeckInfo[] }[] {
@@ -63,6 +64,22 @@ const KETUVIM = /^stories-(tehillim|wisdom|scrolls|exile)/;
 /** «Рассказы Танаха» — the Prophets and the Writings; the other themes have one group */
 export const deckGroups = (decks: DeckInfo[], t: T, tile: (d: DeckInfo) => PickTile) =>
   groupTiles(decks, (d) => (d.kind !== 'stories' ? 'all' : KETUVIM.test(d.id) ? 'ketuvim' : 'neviim'), (g) => (g === 'all' ? undefined : t(`rep.col.${g}` as MessageKey)), tile);
+/** «Пророки и Писания»: the books under the two sections → the chapters as small tiles (owner, 02.01.2027: «не по датам, а по главам») */
+export const bookGroups = (decks: DeckInfo[], lang: string, t: T, tile: (d: DeckInfo, chapter: string) => PickTile) => {
+  const by = new Map<string, DeckInfo[]>();
+  for (const d of decks) if (d.book) by.set(d.book.slug, [...(by.get(d.book.slug) ?? []), d]);
+  return groupTiles(
+    [...by.values()],
+    ([d]) => d.book!.section,
+    (g) => t(`rep.col.${g}` as MessageKey),
+    (ds) => ({
+      id: `book:${ds[0].book!.slug}`,
+      title: ds[0].book!.name[lang as 'ru'],
+      he: ds[0].book!.he,
+      next: [{ id: ds[0].book!.slug, label: t('search.navChapter'), dense: true, tiles: ds.map((d) => tile(d, d.title.ru.split(' ').pop()!)) }],
+    }),
+  );
+};
 /** «Правда или ложь»: the theme — a window with tiles (owner, 01.01.2027): theme → portion or deck; under a portion of the Torah — its levels */
 export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: string; onPick: (id: string) => void }) {
   const { t, ui } = useI18n();
@@ -82,6 +99,7 @@ export function DeckPick({ decks, deck, onPick }: { decks: DeckInfo[]; deck: str
     const head = { title: t(`lq.group.${k}`), sub: t(`duel.th.${k}`), icon: THEME_ICON[k] };
     if (k === 'torah' && chapters.length)
       return [{ id: 'th:torah', ...head, next: torahGroups(chapters, t, (c) => ({ id: `parsha:${c.parsha}`, title: c.name, he: parshaHe(c.parsha) })) }];
+    if (k === 'tanakh') return [{ id: 'th:tanakh', ...head, next: bookGroups(of, lang, t, (d, title) => ({ id: d.id, title })) }];
     return of.length === 1 ? [{ id: of[0].id, ...head }] : [{ id: `th:${k}`, ...head, next: deckGroups(of, t, (d) => ({ id: d.id, title: name(d), icon: k === 'words' ? deckIcon(d) : undefined })) }];
   });
   return (

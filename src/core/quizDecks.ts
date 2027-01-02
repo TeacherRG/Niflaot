@@ -5,7 +5,8 @@
  *   взрослым `-plus` — «Рассказы Торы»), **Бааль ґа-Турим** (`torah-<глава>-turim` — шаги-выборы загадок, гематрии и вопрос на каждый комментарий урока) и
  *   **сиха Ребе** (`torah-<глава>-rebbe` — шаги-выборы его беседы; карточек «к какому стиху это объяснение?» в колодах нет).
  *   Чего у главы нет — того уровня нет. Прежняя колода всей главы (`torah-<глава>`) — файл без места в списке: для старых ссылок;
- * - **Пророки и Писания** (`tanakh-<воскресенье недели>`, взрослые): «Вопросы к отрывку» всех дней недели;
+ * - **Пророки и Писания** (`tanakh-<книга>-<глава>`, взрослые): «Вопросы к отрывку» этой главы — без дат (владелец, 02.01.2027);
+ *   главы, где вопросов мало, — вместе со следующими («Теґилим 1–2», chapterDecks);
  * - **Хасидут** (`hs-<воскресенье недели>`, взрослые): вопросы отрывков дня этой недели;
  * - **Еврейская библиотека** (`books-jewish`, `books-chabad` — взрослые, `books-kids` — дети): книги курса
  *   (src/library/jewish.ts) — «Кто написал?», «Какая это книга?» (по тому, о чём она), «Что написано раньше?».
@@ -21,7 +22,7 @@ import { displayNames } from './names';
 import { addDays, weekday } from './restDays';
 import { BOOKS } from './tanakhCycle';
 import { allPassages, passageDate } from './hemshech';
-import { partCount, partRange, validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
+import { PART_MAX, partCount, partRange, validDeck, type QuizDeck, type QuizQuestion } from './quizGame';
 import { JEWISH } from '../library/jewish';
 import { comparable, namesAuthor, programme, type LibBook } from './library';
 import { STORY_SETS, storiesOfSet, type StoryQuestion } from './storyQuiz';
@@ -44,6 +45,8 @@ export interface DeckInfo {
   /** колода Торы: глава и уровень */
   parsha?: string;
   level?: TorahLevel;
+  /** колода Пророков и Писаний: книга */
+  book?: { slug: string; section: 'neviim' | 'ketuvim'; he: string; name: Record<QuizLang, string> };
   kind: DeckKind;
   title: Record<QuizLang, string>;
   /** вопросов в колоде */
@@ -134,6 +137,36 @@ const bookName = (ref: string, lang: QuizLang) => {
   return b ? `${b.name[lang]} ${cv}` : ref;
 };
 
+/** в колоде главы — не меньше стольких вопросов: меньше — она вместе со следующей */
+const CHAPTER_MIN = 6;
+type DayItem = { d: string; sec: 'neviim' | 'ketuvim'; k: number; x: DayQuiz['neviim'][number] };
+/**
+ * «Вопросы к отрывку» по главам: книги по порядку Танаха, главы подряд; короткая глава — вместе со следующей (не больше
+ * PART_MAX вопросов). Имя колоды — от её первой главы: новые главы прежних имён не меняют.
+ */
+export function chapterDecks(tanakh: Record<string, DayQuiz>): { id: string; book: (typeof BOOKS)[number]; label: string; items: DayItem[] }[] {
+  const by = new Map<string, DayItem[]>();
+  for (const d of Object.keys(tanakh).sort())
+    for (const sec of ['neviim', 'ketuvim'] as const)
+      (tanakh[d][sec] ?? []).forEach((x, k) => {
+        const chapter = x.ref.split(':')[0];
+        by.set(chapter, [...(by.get(chapter) ?? []), { d, sec, k, x }]);
+      });
+  return BOOKS.flatMap((book) => {
+    const out: { from: number; to: number; items: DayItem[] }[] = [];
+    book.verses.forEach((_, c) => {
+      const items = by.get(`${book.slug} ${c + 1}`);
+      if (!items) return;
+      const last = out[out.length - 1];
+      if (last?.to === c && last.items.length < CHAPTER_MIN && last.items.length + items.length <= PART_MAX) {
+        last.to = c + 1;
+        last.items.push(...items);
+      } else out.push({ from: c + 1, to: c + 1, items });
+    });
+    return out.map(({ from, to, items }) => ({ id: `tanakh-${book.slug}-${from}`, book, label: from === to ? `${from}` : `${from}–${to}`, items }));
+  });
+}
+
 const dm = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 /** воскресенье недели даты */
 const weekOf = (iso: string) => addDays(iso, -weekday(iso));
@@ -151,14 +184,14 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
   const decks: Record<QuizLang, QuizDeck[]> = { ru: [], en: [], de: [], uk: [] };
   const index: DeckInfo[] = [];
   const s = (lang: QuizLang, k: string) => String(ui[lang][k]);
-  const add = (id: string, kind: DeckKind, title: (lang: QuizLang) => string, qs: (lang: QuizLang) => QuizQuestion[], from?: string, torah?: { parsha: string; level: TorahLevel } | 'hidden') => {
+  const add = (id: string, kind: DeckKind, title: (lang: QuizLang) => string, qs: (lang: QuizLang) => QuizQuestion[], from?: string, torah?: { parsha: string; level: TorahLevel } | 'hidden', book?: DeckInfo['book']) => {
     const per = QUIZ_LANGS.map((lang) => ({ lang, deck: { id, title: title(lang), questions: qs(lang) } }));
     if (!per[0].deck.questions.length) return;
     for (const { lang, deck } of per) decks[lang].push(deck);
     if (torah === 'hidden') return;
     const first = per[0].deck.questions;
     const open = from ? Array.from({ length: partCount(first.length) }, (_, k) => first[partRange(first.length, k + 1)[0]].d ?? from) : undefined;
-    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...torah, ...(from ? { from, open } : {}) });
+    index.push({ id, kind, title: Object.fromEntries(per.map((p) => [p.lang, p.deck.title])) as DeckInfo['title'], n: per[0].deck.questions.length, ...torah, ...(book ? { book } : {}), ...(from ? { from, open } : {}) });
   };
 
   const ofLessons = (lessons: Lesson[], lang: QuizLang) =>
@@ -209,24 +242,20 @@ export function buildDecks(tanakh: Record<string, DayQuiz>, ui: Record<QuizLang,
         add(`stories-${set}${plus ? '-plus' : ''}`, 'stories', (lang) => `${s(lang, 'stories.title')} · ${name(lang)}`, (lang) => ofStories(stories, entry, plus, lang));
       }
 
-  const weeks = new Map<string, string[]>();
-  for (const date of Object.keys(tanakh).sort()) weeks.set(weekOf(date), [...(weeks.get(weekOf(date)) ?? []), date]);
-  for (const [sun, dates] of weeks) {
-    const last = dates[dates.length - 1];
+  for (const c of chapterDecks(tanakh)) {
+    const b = c.book;
     add(
-      `tanakh-${sun}`,
+      c.id,
       'tanakh',
-      (lang) => `${s(lang, 'lq.deckTanakh')} · ${dates.length > 1 ? `${dm(dates[0])}–` : ''}${dm(last)}.${last.slice(0, 4)}`,
+      (lang) => `${s(lang, 'lq.deckTanakh')} · ${b.name[lang]} ${c.label}`,
       (lang) =>
-        dates.flatMap((d) =>
-          (['neviim', 'ketuvim'] as const).flatMap((sec) =>
-            (tanakh[d][sec] ?? []).map((x, k) =>
-              // место — перед вопросом: в игре не видно, о каком стихе и главе речь
-              shuffled(`${bookName(x.ref, lang)}. ${alone(d, `${sec[0]}${k}`, lang, () => inLang(x.q, lang))}`, x.o.map((o) => inLang(o, lang)), `${d}:${sec}:${k}`, bookName(x.ref, lang), d, `verse/${x.ref.replace(/[ :]/g, '-')}`),
-            ),
-          ),
+        c.items.map(({ d, sec, k, x }) =>
+          // место — перед вопросом: в игре не видно, о каком стихе и главе речь
+          shuffled(`${bookName(x.ref, lang)}. ${alone(d, `${sec[0]}${k}`, lang, () => inLang(x.q, lang))}`, x.o.map((o) => inLang(o, lang)), `${d}:${sec}:${k}`, bookName(x.ref, lang), undefined, `verse/${x.ref.replace(/[ :]/g, '-')}`),
         ),
-      dates[0],
+      undefined,
+      undefined,
+      { slug: b.slug, section: b.section, he: b.he, name: b.name },
     );
   }
 
