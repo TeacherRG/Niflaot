@@ -7,6 +7,7 @@ import { civilDate, jewishDate } from '../core/hebrewDate';
 import { localToday } from '../core/tanakh';
 import { setOtherPage } from '../core/assistant';
 import { addDays, heNum, slideSrc, type Slide } from '../core/rambam';
+import { SlidesPdf } from './SlidesPdf';
 import { loadTanyaSlides, loadTanyaText, loadTanyaWords, portionsOn, tanyaPdf, tanyaWord, tanyaLang, tanyaWords, useTanyaDone, type TanyaText, type TanyaWords } from '../core/tanya';
 import { RambamWord } from './RambamWord';
 import { useFocus, useSlideSync } from './slideSync';
@@ -235,9 +236,7 @@ export function TanyaPage({ date: asked }: { date?: string }) {
                         </>
                       )}
                     </span>
-                    <a className="rm-full rm-pdf" href={tanyaPdf(id)} target="_blank" rel="noopener" aria-label={t('tanya.pdf')} title={t('tanya.pdf')}>
-                      <span>⬇&nbsp;PDF</span>
-                    </a>
+                    <SlidesPdf kind="tanya" date={date} day={tanyaPdf(id)} label={t('tanya.pdf')} />
                     <a className="rm-full" href={imgOf(slides[active]?.img ?? '')} target="_blank" rel="noopener" aria-label={t('rm.full')} title={t('rm.full')}>
                       ⤢
                     </a>

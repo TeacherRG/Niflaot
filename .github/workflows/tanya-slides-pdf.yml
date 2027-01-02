@@ -1,6 +1,6 @@
 # «Тания — урок в день» и «Мишне Тора — глава в день»: слайды каждого дня одним PDF (scripts/slides-pdf.py) → Cloudflare R2,
 # <папка слайдов>/slides.pdf — кнопка «PDF» под слайдами (#/tanya, #/rambam). При пуше в main — уроки, чьи слайды изменились; изменился сам скрипт или этот файл —
-# все уроки; вручную — все. Те же secrets, что у rambam-slides.yml.
+# все уроки; вручную — все. И слайды за неделю одним файлом (<tanya|rambam>-week-<воскресенье>/slides.pdf) — недели, где есть эти уроки. Те же secrets, что у rambam-slides.yml.
 name: Tanya and Rambam slides PDF → R2
 
 on:
@@ -11,6 +11,8 @@ on:
       - 'public/tanya/slides/**'
       - 'public/rambam/slides/**'
       - 'scripts/slides-pdf.py'
+      - 'scripts/slides-weeks.ts'
+      - 'src/core/slidesWeek.ts'
       - '.github/workflows/tanya-slides-pdf.yml'
   workflow_dispatch:
 
@@ -36,15 +38,18 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
         run: |
-          pip install --quiet --break-system-packages pillow
+          pip install --quiet --break-system-packages pillow pypdf
+          npm ci --no-audit --no-fund >/dev/null
           names=""
           if [ "$EVENT" = push ] && git cat-file -e "$BEFORE" 2>/dev/null \
-            && git diff --quiet "$BEFORE" HEAD -- scripts/slides-pdf.py .github/workflows/tanya-slides-pdf.yml; then
+            && git diff --quiet "$BEFORE" HEAD -- scripts/slides-pdf.py scripts/slides-weeks.ts src/core/slidesWeek.ts .github/workflows/tanya-slides-pdf.yml; then
             names=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- rambam-slides public/tanya/slides public/rambam/slides \
               | sed -E 's#^rambam-slides/([^/]+)/.*#\1#; s#^public/tanya/slides/([^/]+)/.*#tanya-\1#; s#^public/rambam/slides/([^/]+)/.*#\1#' | sort -u)
             [ -n "$names" ] || { echo "nothing to build"; exit 0; }
           fi
           python3 scripts/slides-pdf.py pdf $names
+          npx tsx scripts/slides-weeks.ts weeks.json $names
+          python3 scripts/slides-pdf.py --weeks weeks.json pdf
       - name: Upload to R2
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.R2_API_TOKEN }}
