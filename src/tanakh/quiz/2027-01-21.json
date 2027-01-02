@@ -1,0 +1,216 @@
+{
+ "neviim": [
+  {
+   "ref": "judges 9:11",
+   "q": {
+    "ru": "Какое дерево в притче Йотама не захотело оставить свою сладость?",
+    "en": "Which tree in Jotham’s parable would not give up its sweetness?",
+    "de": "Welcher Baum in Jotams Gleichnis wollte seine Süße nicht aufgeben?"
+   },
+   "o": [
+    {
+     "ru": "Смоковница",
+     "en": "The fig tree",
+     "de": "Der Feigenbaum"
+    },
+    {
+     "ru": "Олива",
+     "en": "The olive tree",
+     "de": "Der Ölbaum"
+    },
+    {
+     "ru": "Терновник",
+     "en": "The thornbush",
+     "de": "Der Dornstrauch"
+    },
+    {
+     "ru": "Кедр",
+     "en": "The cedar",
+     "de": "Die Zeder"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:15",
+   "q": {
+    "ru": "Кто в притче Йотама согласился стать царём деревьев?",
+    "en": "Who agreed to be king of the trees in Jotham’s parable?",
+    "de": "Wer willigte in Jotams Gleichnis ein, König der Bäume zu werden?"
+   },
+   "o": [
+    {
+     "ru": "Терновник",
+     "en": "The thornbush",
+     "de": "Der Dornstrauch"
+    },
+    {
+     "ru": "Виноградная лоза",
+     "en": "The vine",
+     "de": "Der Weinstock"
+    },
+    {
+     "ru": "Олива",
+     "en": "The olive tree",
+     "de": "Der Ölbaum"
+    },
+    {
+     "ru": "Дуб",
+     "en": "The oak",
+     "de": "Die Eiche"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:15",
+   "q": {
+    "ru": "Что, по словам терновника, сожжёт огонь, который выйдет из него?",
+    "en": "What would the fire from the thornbush consume?",
+    "de": "Was wird das Feuer aus dem Dornstrauch verzehren?"
+   },
+   "o": [
+    {
+     "ru": "Кедры Леванона",
+     "en": "The cedars of Lebanon",
+     "de": "Die Zedern des Libanon"
+    },
+    {
+     "ru": "Виноградники Шхема",
+     "en": "The vineyards of Shechem",
+     "de": "Die Weinberge von Schechem"
+    },
+    {
+     "ru": "Башню Пнуэля",
+     "en": "The tower of Penuel",
+     "de": "Den Turm von Pnuel"
+    },
+    {
+     "ru": "Поля Мидьяна",
+     "en": "The fields of Midian",
+     "de": "Die Felder Midjans"
+    }
+   ]
+  },
+  {
+   "ref": "judges 9:18",
+   "q": {
+    "ru": "Почему, по словам Йотама, жители Шхема поставили царём Авимелеха?",
+    "en": "Why, according to Jotham, did Shechem make Abimelech king?",
+    "de": "Warum machten die Bürger von Schechem nach Jotams Worten Awimelech zum König?"
+   },
+   "o": [
+    {
+     "ru": "Он был им родня",
+     "en": "He was their kinsman",
+     "de": "Er war mit ihnen verwandt"
+    },
+    {
+     "ru": "Он победил Мидьян",
+     "en": "He had defeated Midian",
+     "de": "Er hatte Midjan besiegt"
+    },
+    {
+     "ru": "Его назвал пророк",
+     "en": "A prophet had named him",
+     "de": "Ein Prophet hatte ihn genannt"
+    },
+    {
+     "ru": "Он был старшим сыном",
+     "en": "He was the oldest son",
+     "de": "Er war der älteste Sohn"
+    }
+   ]
+  }
+ ],
+ "ketuvim": [
+  {
+   "ref": "psalms 51:12",
+   "q": {
+    "ru": "Что Давид просит сотворить ему (Теґилим 51)?",
+    "en": "What does David ask G-d to fashion for him (Tehillim 51)?",
+    "de": "Was soll G-tt für David erschaffen (Tehillim 51)?"
+   },
+   "o": [
+    {
+     "ru": "Чистое сердце",
+     "en": "A pure heart",
+     "de": "Ein reines Herz"
+    },
+    {
+     "ru": "Крепкий щит",
+     "en": "A strong shield",
+     "de": "Einen starken Schild"
+    },
+    {
+     "ru": "Новый дом",
+     "en": "A new house",
+     "de": "Ein neues Haus"
+    },
+    {
+     "ru": "Большое войско",
+     "en": "A great army",
+     "de": "Ein großes Heer"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 51:15",
+   "q": {
+    "ru": "Кого Давид обещает научить путям Б-га (Теґилим 51)?",
+    "en": "Whom does David promise to teach G-d’s ways (Tehillim 51)?",
+    "de": "Wen will David die Wege G-ttes lehren (Tehillim 51)?"
+   },
+   "o": [
+    {
+     "ru": "Преступников",
+     "en": "Transgressors",
+     "de": "Die, die sich vergehen"
+    },
+    {
+     "ru": "Царей народов",
+     "en": "Kings of the nations",
+     "de": "Die Könige der Völker"
+    },
+    {
+     "ru": "Своих воинов",
+     "en": "His soldiers",
+     "de": "Seine Krieger"
+    },
+    {
+     "ru": "Пастухов",
+     "en": "Shepherds",
+     "de": "Die Hirten"
+    }
+   ]
+  },
+  {
+   "ref": "psalms 51:19",
+   "q": {
+    "ru": "Какая жертва угодна Б-гу в главе 51 Теґилим?",
+    "en": "What is the true sacrifice to G-d in chapter 51 of Tehillim?",
+    "de": "Welches Opfer gefällt G-tt nach Tehillim 51?"
+   },
+   "o": [
+    {
+     "ru": "Сокрушённый дух",
+     "en": "A contrite spirit",
+     "de": "Ein gebrochener Geist"
+    },
+    {
+     "ru": "Сто быков",
+     "en": "A hundred bulls",
+     "de": "Hundert Stiere"
+    },
+    {
+     "ru": "Золото и серебро",
+     "en": "Gold and silver",
+     "de": "Gold und Silber"
+    },
+    {
+     "ru": "Долгий пост",
+     "en": "A long fast",
+     "de": "Ein langes Fasten"
+    }
+   ]
+  }
+ ]
+}

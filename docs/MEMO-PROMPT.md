@@ -110,3 +110,23 @@ The 12 pictures:
 11. A royal throne; in front of it exactly three empty wooden council chairs. No people.
 12. A mountain under a dark thundercloud with lightning; a clear strip of light on the horizon.
 ```
+
+## Бо (`30-baal-haturim-bo`)
+
+В общей части для этого листа — «ancient Egypt in biblical times». Число предметов и вид луны — смысл пары: проверить на готовом листе № 1
+(три ступени), № 3 (два посоха), № 7 (молодой серп — освещена правая сторона), № 8 (одна маслина), № 11 (луна полная: ночь пятнадцатого).
+
+```
+1. A tall closed palace door of ancient Egypt; exactly three wide stone steps leading up to it. No people.
+2. A pair of big leather sandals and next to it a pair of small child's sandals on sand.
+3. A huge cluster of grapes hanging from a wooden pole; exactly two plain wooden staffs beside it. No people.
+4. One large five-pointed star in the night sky over an Egyptian palace with columns.
+5. A locust resting quietly on an ear of grain.
+6. Closed city gates at night; a round full moon above them.
+7. A thin crescent of the new moon, lit on its right side; below it a royal crown.
+8. An olive twig with leaves and exactly one olive; an empty round plate below it.
+9. A wooden house door with a lintel and two doorposts; a bunch of hyssop tied with a cord leaning beside it. No blood.
+10. One round handmade matzah on a plate.
+11. The sky divided in two: on the left a night with a full moon and stars, on the right a sunrise over hills.
+12. Black leather tefillin for the head — one cube box on its base with straps. No letters.
+```

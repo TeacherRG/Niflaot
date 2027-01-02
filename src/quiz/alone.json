@@ -1536,5 +1536,55 @@
     "uk": "Як пробуджується зв’язок душі з Г-сподом — зв’язок сина й батька?"
    }
   }
+ },
+ "baal-haturim-bo": {
+  "0.2": {
+   "lead": {
+    "ru": "Слуги просят фараона: «Отпусти этих людей!» האנשים («люди») = 406.",
+    "en": "The servants ask Pharaoh: “Let the people go!” האנשים (“the people”) = 406.",
+    "de": "Die Diener bitten Pharao: „Lass die Leute ziehen!“ האנשים („die Leute“) = 406.",
+    "uk": "Слуги просять фараона: «Відпусти цих людей!» האנשים («люди») = 406."
+   }
+  },
+  "0.4": {
+   "lead": {
+    "ru": "Фараон спросил Моше «кто же пойдёт?»: מי ומי ההלכים = 216.",
+    "en": "Pharaoh asked Moshe “who exactly is going?”: מי ומי ההלכים = 216.",
+    "de": "Pharao fragte Mosche „Wer alles geht denn?“: מי ומי ההלכים = 216.",
+    "uk": "Фараон спитав Моше «хто ж піде?»: מי ומי ההלכים = 216."
+   }
+  },
+  "1.3": {
+   "lead": {
+    "ru": "Фараон крикнул Моше: «Уйди от меня!» מעלי («от меня») = 150.",
+    "en": "Pharaoh shouted at Moshe: “Go away from me!” מעלי (“from me”) = 150.",
+    "de": "Pharao schrie Mosche an: „Geh weg von mir!“ מעלי („weg von mir“) = 150.",
+    "uk": "Фараон крикнув Моше: «Йди від мене!» מעלי («від мене») = 150."
+   }
+  },
+  "2.4": {
+   "lead": {
+    "ru": "Гематрия: אך («только») = 21.",
+    "en": "Gematria: אך (“only”) = 21.",
+    "de": "Gematria: אך („nur“) = 21.",
+    "uk": "Гематрія: אך («тільки») = 21."
+   }
+  },
+  "3.1": {
+   "lead": {
+    "ru": "В ночь выхода из Египта кровь на дверях была знаком «для вас»: לכם = 90.",
+    "en": "On the night of leaving Egypt the blood on the doors was a sign “for you”: לכם = 90.",
+    "de": "In der Nacht des Auszugs war das Blut an den Türen ein Zeichen „für euch“: לכם = 90.",
+    "uk": "У ніч виходу з Єгипту кров на дверях була знаком «для вас»: לכם = 90."
+   }
+  },
+  "3.3": {
+   "lead": {
+    "ru": "О ночи Песаха, Шмот 12:42.",
+    "en": "The night of Pesach, Shemot 12:42.",
+    "de": "Die Pessachnacht, Schemot 12,42.",
+    "uk": "Про ніч Песаху, Шмот 12:42."
+   }
+  }
  }
 }
