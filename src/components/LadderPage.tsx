@@ -54,7 +54,7 @@ export function LadderPage() {
   const n = dayNumber(today);
   const nodes = useMemo(() => (dict && forms ? ladderWords(dict.words, dict.tr, forms) : null), [dict, forms]);
   const ladder = useMemo(() => (nodes && dict && forms ? makeLadder(nodes, dict.words, n, forms) : null), [nodes, dict, forms, n]);
-  const cur = ladder && store.cur?.d === today ? store.cur : ladder ? { d: today, p: [ladder.from], h: [] as number[] } : null;
+  const cur = ladder && store.cur?.d === today && store.cur.p[0] === ladder.from ? store.cur : ladder ? { d: today, p: [ladder.from], h: [] as number[] } : null;
   const path = cur?.p ?? [];
   const last = path[path.length - 1];
   const won = !!ladder && last === ladder.to;
