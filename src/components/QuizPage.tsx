@@ -16,7 +16,7 @@ import { earn, useGame } from '../core/coins';
 import { localToday } from '../core/tanakh';
 import { celebrate, feedback, sfx, still } from '../core/fx';
 import { TileGrid, TileSheet, type PickTile } from './TilePicker';
-import { Clock, DECK_KINDS, deckGroups, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, torahGroups, useNow, useRunning } from './DuelParts';
+import { Clock, bookGroups, DECK_KINDS, deckGroups, deckIcon, deckLang, GameBalanceLine, initial, Invite, parshaHe, RoomScore, shortTitle, sortDecks, SoundToggle, Source, Text, THEME_ICON, torahChapters, torahGroups, useNow, useRunning } from './DuelParts';
 import './duelPage.css';
 import './quizPage.css';
 
@@ -118,6 +118,8 @@ function Contents({ onPick }: { onPick: (d: DeckInfo, part: number) => void }) {
             he: parshaHe(c.parsha),
             next: c.decks.map((d) => ({ id: d.id, label: t(`lq.level.${d.level!}`), tiles: partCount(d.n) === 1 ? [part(d, 1, t(`lq.level.${d.level!}`))] : parts(d) })),
           }))
+        : k === 'tanakh'
+          ? bookGroups(ds, lang, t, (d, chapter) => ({ ...part(d, 1, chapter), sub: undefined, badge: best[`${d.id}:1`] !== undefined ? '✓' : undefined }))
         : // the only deck of its theme: its parts at once
           ds.length === 1 ? [{ id: k, tiles: parts(ds[0]) }] : deckGroups(ds, t, deckTile),
   }));
