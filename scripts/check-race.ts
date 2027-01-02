@@ -5,7 +5,7 @@
  * - the cursor of a player at a computer goes to the nearest button of that side;
  * - the room for friends (src/core/raceRoom.ts): the seats, the start, who won, the next game, the snakes for two;
  * - the snakes: a part is a point for the one who ate it, a wrong part and a crash — minus one (never below zero), the two sides are
- *   equal (a head-on crash hits both), a game of random turns never breaks and every word gets collected;
+ *   equal (a head-on crash hits both), three words at once: a snake collects its own, every missing part always lies on the board;
  * - the texts on all languages.
  */
 import { readFileSync } from 'node:fs';
@@ -147,24 +147,39 @@ ok(nearest(at[0], at, [1, 0]) === 1 && nearest(at[1], at, [1, 0]) === 2 && neare
 // ——— the snakes ———
 type Seg = { x: number; y: number };
 type Snake = { body: Seg[]; dir: Seg; next: Seg; score: number; wait: number; eaten: unknown[] };
-type Board = { cols: number; rows: number; snakes: Snake[]; pieces: { text: string; type: string; by?: number }[]; food: { x: number; y: number; idx: number; text: string }[] };
-const S = runInNewContext(`${readFileSync('public/shoresh/js/snake2.js', 'utf8').replace(/^window\.addEventListener/m, '(() => {})')};({ snake2New, snake2Spawn, snake2Step, snake2Turn })`) as {
+type Part = { text: string; type: string; got?: boolean };
+type Task = { by?: number; done?: number; old?: boolean; pieces: Part[] };
+type Board = { cols: number; rows: number; snakes: Snake[]; words: Task[]; food: (Part & { x: number; y: number })[] };
+const S = runInNewContext(`${readFileSync('public/shoresh/js/snake2.js', 'utf8').replace(/^window\.addEventListener/m, '(() => {})')};({ snake2New, snake2Fill, snake2Step, snake2Turn, WORDS_2, SLOTS_2, MAX_2 })`) as {
   snake2New(c: number, r: number): Board;
-  snake2Spawn(g: Board, p: object[], d: object[], rnd: () => number): void;
-  snake2Step(g: Board): { k: number; t: string }[];
+  snake2Fill(g: Board, d: object[], rnd: () => number): void;
+  snake2Step(g: Board): { k: number; t: string; slot?: number }[];
   snake2Turn(g: Board, k: number, x: number, y: number): void;
+  WORDS_2: number;
+  SLOTS_2: number;
+  MAX_2: number;
 };
-const pieces = () => [{ text: 'מ', type: 'prefix' }, { text: 'כתב', type: 'root' }, { text: 'ים', type: 'suffix' }];
-const decoys = [{ text: 'ה', type: 'suffix' }, { text: 'ו', type: 'infix' }];
+ok(S.SLOTS_2 === 3 && S.MAX_2 === SNAKE_MAX, 'snake: three words at once; the most points the room takes');
+// the words share parts on purpose: ה and מ stand in two of them
+const TASKS: [string, string][][] = [
+  [['מ', 'prefix'], ['כתב', 'root'], ['ים', 'suffix']], [['ו', 'infix'], ['למד', 'root']], [['י', 'infix'], ['שמר', 'root'], ['ה', 'suffix']],
+  [['מ', 'prefix'], ['שפט', 'root'], ['ה', 'suffix']], [['ו', 'infix'], ['ו', 'infix'], ['פתח', 'root']],
+];
+const task = (n: number): Task => ({ pieces: TASKS[n % TASKS.length].map(([text, type]) => ({ text, type })) });
+const decoys = [{ text: 'ה', type: 'suffix' }, { text: 'ו', type: 'infix' }, { text: 'ות', type: 'suffix' }, { text: 'ת', type: 'prefix' }];
 {
-  // a part, a wrong part
+  // the first part makes a free word the snake's own; then a part of another word is a wrong one
   const g = S.snake2New(12, 12);
-  g.pieces = pieces();
+  g.words = [task(0), task(1), task(2)];
   const [a, b] = g.snakes;
-  g.food = [{ x: a.body[0].x - 1, y: a.body[0].y, idx: 0, text: 'מ' }, { x: b.body[0].x + 1, y: b.body[0].y, idx: -1, text: 'ה' }];
+  g.food = [{ x: a.body[0].x - 1, y: a.body[0].y, text: 'מ', type: 'prefix' }, { x: b.body[0].x + 1, y: b.body[0].y, text: 'ה', type: 'prefix' }, { x: a.body[0].x - 2, y: a.body[0].y, text: 'למד', type: 'root' }];
   S.snake2Step(g);
-  ok(a.score === 1 && g.pieces[0].by === 0 && a.body.length === 3, 'snake: a part is a point and a longer body');
-  ok(b.score === 0 && g.food.length === 0, 'snake: a wrong part — not below zero, gone from the board');
+  ok(a.score === 1 && g.words[0].by === 0 && g.words[0].pieces[0].got && a.body.length === 3, 'snake: a part is a point, a longer body and an own word');
+  ok(b.score === 0 && g.food.length === 1 && g.words.every((w) => w.by !== 1), 'snake: a wrong part — not below zero, gone from the board');
+  S.snake2Step(g);
+  ok((a.score as number) === 0 && g.words[1].by === undefined && !g.words[1].pieces[1].got, 'snake: a part of another word is not its own');
+  S.snake2Fill(g, decoys, r);
+  ok(g.food.some((f) => f.text === 'למד'), 'snake: a lost part is not back on the board');
   // no turning on the spot
   S.snake2Turn(g, 0, 1, 0);
   ok(a.next.x === -1, 'snake: turned back on the spot');
@@ -180,20 +195,35 @@ const decoys = [{ text: 'ה', type: 'suffix' }, { text: 'ו', type: 'infix' }];
 const total = [0, 0];
 for (let game = 0; game < 60; game++) {
   const g = S.snake2New(11, 11 + (game % 5));
-  S.snake2Spawn(g, pieces(), decoys, r);
-  const cells = new Set([...g.food, ...g.snakes.flatMap((s) => s.body)].map((c) => `${c.x},${c.y}`));
-  ok(cells.size === g.food.length + 4, 'snake: two things in one cell');
-  ok(g.food.every((f) => g.snakes.every((s) => Math.abs(f.x - s.body[0].x) + Math.abs(f.y - s.body[0].y) >= 3)), 'snake: food beside a head');
+  let given = 0;
+  let collected = 0;
+  g.words = Array.from({ length: S.SLOTS_2 }, () => task(given++));
+  S.snake2Fill(g, decoys, r);
   let steps = 0;
-  while (g.pieces.some((p) => p.by === undefined) && steps++ < 20000) {
+  while (collected < S.WORDS_2 && steps++ < 40000) {
+    const at = new Set(g.food.map((f) => `${f.x},${f.y}`));
+    ok(at.size === g.food.length, 'snake: two things in one cell');
+    const left = [...g.food];
+    for (const p of g.words.flatMap((w) => w.pieces.filter((x) => !x.got))) {
+      const i = left.findIndex((f) => f.text === p.text && f.type === p.type);
+      ok(i >= 0, 'snake: a part nobody can find');
+      left.splice(i, 1);
+    }
     for (const k of [0, 1]) if (r() < 0.3) S.snake2Turn(g, k, ...([[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(r() * 4)] as [number, number]));
-    S.snake2Step(g);
+    const ev = S.snake2Step(g);
+    for (const e of ev) {
+      if (e.t === 'eat') total[e.k]++;
+      if (e.t === 'word') collected++;
+      if (e.t === 'new') g.words[e.slot!] = task(given++);
+    }
+    for (const k of [0, 1]) ok(g.words.filter((w) => w.by === k && !w.done).length <= 1, 'snake: two words of one snake');
+    ok(g.words.some((w) => w.by === undefined) || g.words.filter((w) => w.by !== undefined && !w.done).length === 2 || g.words.some((w) => w.done), 'snake: a player with nothing to collect');
+    if (ev.length) S.snake2Fill(g, decoys, r);
     for (const s of g.snakes) {
       ok(s.score >= 0 && s.body.length >= 2 && s.body.every((c) => c.x >= 0 && c.y >= 0 && c.x < g.cols && c.y < g.rows), 'snake: broken');
     }
   }
-  ok(g.pieces.every((p) => p.by !== undefined), 'snake: the word is not collected');
-  g.pieces.forEach((p) => total[p.by!]++);
+  ok(collected >= S.WORDS_2, 'snake: the words are not collected');
 }
 ok(Math.min(...total) > 0.35 * (total[0] + total[1]), `snake: one side is better off — ${total}`);
 

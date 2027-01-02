@@ -383,10 +383,6 @@
   "de": "· gebaut",
   "en": "· built"
  },
- "· ✦ новая морфема": {
-  "en": "· ✦ new morpheme",
-  "de": "· ✦ neues Morphem"
- },
  "» в вст.1": {
   "de": "» in Einf.1",
   "en": "» in ins.1"
@@ -2535,6 +2531,10 @@
   "de": "Sich waschen, Baden",
   "en": "Washing, bathing"
  },
+ "На поле — три слова. Съели часть свободного слова — оно ваше, соберите его до конца: каждая часть — очко. Чужая часть и столкновение — минус очко.": {
+  "en": "Three words are on the board. Eat a part of a free word and it is yours: collect all of it, each part is a point. A part of another word or a crash costs a point.",
+  "de": "Auf dem Feld sind drei Wörter. Friss einen Teil eines freien Wortes, dann gehört es dir: Sammle es ganz, jeder Teil ist ein Punkt. Ein fremder Teil oder ein Zusammenstoß kostet einen Punkt."
+ },
  "На современном письме корневая א часто опускается после ל.": {
   "de": "In moderner Schreibweise fällt das Wurzel-א nach ל oft weg.",
   "en": "In modern writing the root letter א is often dropped after ל."
@@ -3439,10 +3439,6 @@
   "de": "Tipp für schwache Wurzeln (חפ״ן / ע״ו / ל״ה): Klick auf den Wurzelbuchstaben im Rahmen, wenn er wegfällt",
   "en": "Hint for weak roots (חפ״ן / ע״ו / ל״ה): click a root letter in the frame if it drops out"
  },
- "Подсказка звука": {
-  "de": "Hörhinweis",
-  "en": "Sound hint"
- },
  "Подсказка значения: «": {
   "de": "Hinweis zur Bedeutung: „",
   "en": "Meaning hint: “"
@@ -3598,6 +3594,10 @@
  "Послушать слово": {
   "de": "Wort anhören",
   "en": "Listen to the word"
+ },
+ "Послушать слово:": {
+  "en": "Listen to the word:",
+  "de": "Wort anhören:"
  },
  "Посмотри на ядро корня справа: в нём теперь **4 согласные буквы**: **ת-ר-ג-ם** («перевод»)! Четырёхбуквенные корни (Мерубаим) всегда спрягаются в биньяне Пиэль без внутренних вставок.": {
   "de": "Schau auf den Wurzelkern rechts: Er hat jetzt **4 Konsonanten**: **ת-ר-ג-ם** („Übersetzung“)! Vier-Buchstaben-Wurzeln (Meruba’im) werden immer im Binjan Pi’el konjugiert, ohne innere Einschübe.",
@@ -4727,17 +4727,9 @@
   "de": "Sinken, niedrig, Höhe (gering)",
   "en": "Descending, low, height (low)"
  },
- "Собери слово · собрано слов:": {
-  "en": "Build the word · words built:",
-  "de": "Bau das Wort · Wörter gebaut:"
- },
  "Собери:": {
   "de": "Baue:",
   "en": "Build:"
- },
- "Соберите больше частей слова, чем соперник. Чужая часть и столкновение — минус очко.": {
-  "en": "Collect more parts of the word than your rival. A wrong part or a crash costs a point.",
-  "de": "Sammelt mehr Wortteile als der andere. Ein falscher Teil oder ein Zusammenstoß kostet einen Punkt."
  },
  "Соберите слово со значением:": {
   "de": "Bau ein Wort mit der Bedeutung:",
@@ -4762,10 +4754,6 @@
  "Собранная словоформа:": {
   "de": "Gebaute Wortform:",
   "en": "Assembled word form:"
- },
- "Собранные слова": {
-  "de": "Gebaute Wörter",
-  "en": "Words built"
  },
  "Собранные слова:": {
   "de": "Gebaute Wörter:",

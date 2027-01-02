@@ -2,17 +2,28 @@
  * ============================================================================
  * ИГРА 4 ВДВОЁМ: ДВЕ ЗМЕЙКИ НА ОДНОМ ПОЛЕ
  * ============================================================================
- * Владелец, 31.12.2026: «морфемная змейка вдвоём на одном экране, две змейки бегают». Слово-задание общее: каждая его часть — очко
- * тому, кто съел её первым; чужая часть — минус очко. Врезался в себя или в соперника — минус очко, змейка снова короткая и
- * появляется на своём месте через несколько шагов. WORDS_2 слов — у кого больше очков, тот победил. Поле без стен, как в игре одному.
+ * Владелец, 31.12.2026: «морфемная змейка вдвоём на одном экране, две змейки бегают». На поле — части трёх слов сразу (владелец,
+ * 01.01.2027: «хотя бы 2 или 3 слова на поле, потому что каждый должен успеть собрать слова»): первая съеденная часть свободного
+ * слова делает его словом этой змейки, дальше она собирает только его; часть — очко. Часть не своего слова и лишняя — минус очко,
+ * а нужная часть сразу появляется в другом месте, поэтому собрать можно каждое слово. Слово собрано — через несколько шагов на
+ * его месте новое, игра не останавливается. Врезался в себя или в соперника — минус очко, змейка снова короткая и появляется на
+ * своём месте через несколько шагов (слово остаётся её). WORDS_2 слов на двоих — у кого больше очков, тот победил. Поле без стен.
  * Стрелки — внизу слева и справа (телефон боком и компьютер — по бокам поля), клавиши — W A S D и стрелки. Всё стоит прямо для
  * обоих: играют, сидя рядом, поэтому буквы на поле никому не вверх ногами.
  * Каждый на своём экране (`?net=0|1`, владелец, 31.12.2026: «каждый на своём экране тоже»): поле считает экран первого игрока (net=0)
  * и шлёт его странице сайта, та — через комнату (src/core/raceRoom.ts) — второму; второй шлёт назад повороты. Змейкой управляют и
  * стрелки, и W A S D, на экране — одна крестовина, своя.
- * Слова и рисунок поля — общие с игрой одному (pickSnakeWord, paintSnakeBoard в js/games.js); шаг игры snake2Step — без страницы.
+ * Слова и рисунок поля — общие с игрой одному (pickSnakeWord, paintSnakeBoard в js/games.js); шаг игры snake2Step и части на поле snake2Fill — без страницы.
  */
-const WORDS_2 = 5;
+const WORDS_2 = 6;
+/** слов на поле сразу */
+const SLOTS_2 = 3;
+/** шагов собранное слово видно в списке, потом новое */
+const SHOW_2 = 8;
+/** лишних частей на поле */
+const EXTRA_2 = 2;
+/** больше очков комната сайта не принимает (SNAKE_MAX в src/core/raceRoom.ts) */
+const MAX_2 = 25;
 // шагов до возвращения после столкновения
 const WAIT_2 = 5;
 const SLOW_2 = 440, FAST_2 = 260, STEP_2 = 40;
@@ -35,33 +46,59 @@ function snake2Home(k, cols, rows) {
 }
 
 function snake2New(cols, rows) {
-    return { cols, rows, snakes: [0, 1].map(k => ({ ...snake2Home(k, cols, rows), skin: k, score: 0, wait: 0 })), pieces: [], food: [] };
+    return { cols, rows, snakes: [0, 1].map(k => ({ ...snake2Home(k, cols, rows), skin: k, score: 0, wait: 0 })), words: [], food: [] };
 }
 
-/** части слова и 3–4 чужие — на свободные клетки, не ближе 3 клеток к головам */
-function snake2Spawn(G, pieces, decoys, rnd = Math.random) {
-    G.pieces = pieces;
-    const taken = new Set(G.snakes.flatMap(s => s.body.map(b => b.x + ',' + b.y)));
+/**
+ * Части на поле: у каждой ещё не собранной части всех слов — своя фишка, и несколько лишних; не ближе 3 клеток к головам.
+ * Зовётся после каждой съеденной фишки и каждого нового слова.
+ */
+function snake2Fill(G, decoys, rnd = Math.random) {
+    const taken = new Set([...G.food, ...G.snakes.flatMap(s => s.body)].map(b => b.x + ',' + b.y));
     const near = (x, y) => G.snakes.some(s => {
         const dx = Math.abs(x - s.body[0].x), dy = Math.abs(y - s.body[0].y);
         return Math.min(dx, G.cols - dx) + Math.min(dy, G.rows - dy) < 3;
     });
     const free = [];
     for (let x = 0; x < G.cols; x++) for (let y = 0; y < G.rows; y++) if (!taken.has(x + ',' + y)) free.push({ x, y, near: near(x, y) });
-    const cell = () => {
+    const put = ({ text, type }) => {
         const far = free.filter(p => !p.near);
-        const p = (far.length ? far : free)[Math.floor(rnd() * (far.length || free.length))];
+        const from = far.length ? far : free;
+        if (!from.length) return;
+        const p = from[Math.floor(rnd() * from.length)];
         free.splice(free.indexOf(p), 1);
-        return p;
+        G.food.push({ text, type, x: p.x, y: p.y });
     };
-    G.food = [...pieces.map((p, i) => ({ text: p.text, type: p.type, idx: i })), ...decoys.map(d => ({ text: d.text, type: d.type, idx: -1 }))]
-        .map(f => { const p = cell(); return { ...f, x: p.x, y: p.y }; });
+    const same = (a, b) => a.text === b.text && a.type === b.type;
+    const spare = [...G.food];
+    const needed = G.words.flatMap(w => w.pieces.filter(p => !p.got));
+    needed.forEach(p => {
+        const i = spare.findIndex(f => same(f, p));
+        if (i >= 0) spare.splice(i, 1);
+        else put(p);
+    });
+    const other = decoys.filter(d => !needed.some(p => same(p, d)) && !spare.some(f => same(f, d)));
+    for (let n = spare.length; n < EXTRA_2 && other.length; n++) put(other.splice(Math.floor(rnd() * other.length), 1)[0]);
 }
 
-/** Один шаг обеих змеек. Возвращает события: [{ k, t: 'eat' | 'wrong' | 'crash' | 'back', text }] */
+/** часть слова, которую съедает змейка k: своего начатого, а если его нет — свободного (оно становится её словом) */
+function snake2Match(G, k, f) {
+    const fits = p => !p.got && p.text === f.text && p.type === f.type;
+    const own = G.words.find(w => w.by === k && !w.done && !w.old);
+    const word = own || G.words.find(w => w.by === undefined && w.pieces.some(fits));
+    const piece = word && word.pieces.find(fits);
+    return piece ? { word, piece } : null;
+}
+
+/** Один шаг обеих змеек. Возвращает события: [{ k, t: 'eat' | 'word' | 'wrong' | 'crash' | 'back' }, { t: 'new', slot }] */
 function snake2Step(G) {
     const out = [];
     const lose = (s) => { s.score = Math.max(0, s.score - 1); };
+    // собранное слово постояло в списке — пора новому
+    G.words.forEach((w, slot) => {
+        if (w.done > 1) w.done--;
+        else if (w.done === 1) { w.done = 0; w.old = true; out.push({ t: 'new', slot }); }
+    });
     // время после столкновения вышло — змейка на своём месте снова ползёт
     G.snakes.forEach((s, k) => {
         if (s.wait > 0 && --s.wait === 0) out.push({ k, t: 'back' });
@@ -87,16 +124,23 @@ function snake2Step(G) {
         const i = G.food.findIndex(f => f.x === p.x && f.y === p.y);
         if (i >= 0) {
             const f = G.food.splice(i, 1)[0];
-            if (f.idx >= 0) {
-                G.pieces[f.idx].by = k;
+            const found = snake2Match(G, k, f);
+            if (found) {
+                const { word, piece } = found;
+                piece.got = true;
+                word.by = k;
                 s.score++;
                 s.eaten.unshift({ label: f.text, type: f.type });
                 s.eaten.length = Math.min(s.eaten.length, 12);
-                out.push({ k, t: 'eat', text: f.text });
+                out.push({ k, t: 'eat' });
+                if (word.pieces.every(x => x.got)) {
+                    word.done = SHOW_2;
+                    out.push({ k, t: 'word', slot: G.words.indexOf(word) });
+                }
             } else {
                 lose(s);
                 s.eaten.shift();
-                out.push({ k, t: 'wrong', text: f.text });
+                out.push({ k, t: 'wrong' });
             }
         }
         const body = [{ x: p.x, y: p.y, label: 'שׁ', type: 'head' }];
@@ -135,11 +179,12 @@ function startSnake2() {
     if (NET2 === 1) {
         // второй экран ждёт поле первого: «я здесь» — пока оно не пришло
         snake2Show();
-        const hello = () => { if (S2 && !S2.pick) { snake2Post({ hello: 1 }); S2.timer = setTimeout(hello, 700); } };
+        const hello = () => { if (S2 && !S2.G.words.length) { const b = snake2El('board'); snake2Post({ hello: [b.clientWidth, b.clientHeight] }); S2.timer = setTimeout(hello, 700); } };
         hello();
         return;
     }
-    snake2Task();
+    for (let i = 0; i < SLOTS_2; i++) S2.G.words.push(snake2Word(snake2Pick()));
+    snake2List();
     snake2Lay();
     if (NET2 === 0) snake2Show();
     else snake2Count(3);
@@ -153,49 +198,58 @@ function snake2Post(m) {
 
 /** поле и состояние игры — второму экрану */
 function snake2Send() {
-    if (NET2 !== 0 || !S2 || !S2.pick) return;
-    const { cols, rows, food, snakes } = S2.G;
+    if (NET2 !== 0 || !S2) return;
+    const { cols, rows, food, snakes, words } = S2.G;
     snake2Post({ b: {
-        cols, rows, food, n: S2.n, phase: S2.phase, c: S2.c || 0, w: [S2.pick.root.id, S2.pick.word.id], by: S2.pieces.map(p => p.by === undefined ? -1 : p.by),
+        cols, rows, food, n: S2.n, phase: S2.phase, c: S2.c || 0,
+        words: words.map(w => ({ id: [w.root.id, w.word.id], by: w.by === undefined ? -1 : w.by, done: w.done || 0, got: w.pieces.map(p => p.got ? 1 : 0) })),
         snakes: snakes.map(({ body, dir, score, wait, skin }) => ({ body, dir, score, wait, skin }))
     } });
 }
 
 function snake2Receive(b) {
-    if (!S2) return;
-    const w = S2.pick && [S2.pick.root.id, S2.pick.word.id];
-    const fresh = !w || w[0] !== b.w[0] || w[1] !== b.w[1];
-    const was = [S2.phase, S2.c, S2.G.cols, S2.G.rows].join();
+    if (!S2 || !Array.isArray(b.words)) return;
+    const old = S2.G;
+    // слова — на языке этого экрана; то же место и то же слово — та же запись
+    const words = b.words.map((x, i) => {
+        const was = old.words[i];
+        let w = was && was.root.id === x.id[0] && was.word.id === x.id[1] ? was : null;
+        if (!w) {
+            const root = DETAILED_ROOTS.find(r => r.id === x.id[0]);
+            const word = root && root.words.find(y => y.id === x.id[1]);
+            if (!word) return null;
+            w = snake2Word({ root, word });
+        }
+        if (x.done && !w.done) speakHebrew(w.word.plain);
+        if (x.by >= 0) w.by = x.by;
+        w.done = x.done;
+        w.pieces.forEach((p, j) => { p.got = Boolean(x.got[j]); });
+        return w;
+    });
+    if (words.some(w => !w)) return;
+    const first = !old.words.length;
+    const was = [S2.phase, S2.c, old.cols, old.rows].join();
     S2.n = b.n;
-    if (fresh) {
-        const root = DETAILED_ROOTS.find(x => x.id === b.w[0]);
-        const word = root && root.words.find(x => x.id === b.w[1]);
-        if (!word) return;
-        // слово — на языке этого экрана; после последнего номер слова уже за концом
-        snake2Task({ root, word });
-    }
-    const cell = S2.G.cell;
-    const before = S2.G.snakes.map(s => s.score);
-    S2.G = { cols: b.cols, rows: b.rows, food: b.food, snakes: b.snakes, pieces: S2.pieces, cell };
-    S2.pieces.forEach((p, i) => { if (b.by[i] >= 0) p.by = b.by[i]; else delete p.by; });
-    snake2List();
-    b.snakes.forEach((s, k) => { if (s.score !== before[k]) snake2Bump(k, s.score > before[k]); });
-    const card = b.phase === 'card' && S2.phase !== 'card';
     S2.phase = b.phase;
     S2.c = b.c;
-    if (fresh || was !== [S2.phase, S2.c, b.cols, b.rows].join()) { snake2Show(); snake2Fit(); }
+    S2.G = { cols: b.cols, rows: b.rows, food: b.food, snakes: b.snakes, words, cell: old.cell };
+    snake2List();
+    b.snakes.forEach((s, k) => { if (s.score !== old.snakes[k].score) snake2Bump(k, s.score > old.snakes[k].score); });
+    if (first || was !== [S2.phase, S2.c, b.cols, b.rows].join()) { snake2Show(); snake2Fit(); }
     else snake2Draw();
-    if (card) { gameState.snakeHistory.push(S2.pick); speakHebrew(S2.pick.word.plain); }
 }
 
 window.addEventListener('message', (e) => {
     if (NET2 === null || e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.shoresh !== 's2' || !S2) return;
     const m = e.data.m || {};
     if (NET2 === 1) { if (m.b) snake2Receive(m.b); return; }
-    if (m.hello) { if (S2.phase === 'wait') snake2Count(3); else snake2Send(); }
+    if (m.hello) {
+        // поле — по обоим экранам сразу
+        if (S2.phase === 'wait' && Array.isArray(m.hello)) { S2.peer = m.hello.map(Number); snake2Lay(); }
+        if (S2.phase === 'wait') snake2Count(3); else snake2Send();
+    }
     else if (Array.isArray(m.turn)) { const [x, y] = m.turn; if (Math.abs(x) + Math.abs(y) === 1) snake2Turn(S2.G, 1, x, y); }
     else if (m.pause) snake2Pause(m.pause === 2);
-    else if (m.next) snake2Next();
 });
 
 /** стрелка игрока k; на двух экранах — всегда своя змейка */
@@ -214,18 +268,27 @@ function snake2Exit() {
 function snake2Lay() {
     const board = snake2El('board');
     const w = board.clientWidth, h = board.clientHeight;
-    // два экрана разного размера — поле одно: по экрану первого, но не больше 13 × 13
-    const max = NET2 === null ? 30 : 13;
-    const cell = Math.max(26, Math.min(52, Math.floor(Math.min(w, h) / 11)));
-    S2.G = snake2New(Math.max(9, Math.min(max, Math.floor(w / cell))), Math.max(9, Math.min(max, 26, Math.floor(h / cell))));
-    snake2Put();
+    const cell = Math.max(26, Math.min(64, Math.floor(Math.min(w, h) / 11)));
+    // два экрана разного размера — поле одно: клетка и на втором экране не мельче 26 px (его размер ещё не известен — не больше 13 × 13)
+    const [pw, ph] = NET2 === null ? [Infinity, Infinity] : S2.peer || [13 * 26, 13 * 26];
+    const fit = (own, peer) => Math.max(9, Math.min(40, Math.floor(own / cell), Math.floor((peer || 0) / 26)));
+    const words = S2.G.words;
+    S2.G = snake2New(fit(w, pw), fit(h, ph));
+    S2.base = { cols: S2.G.cols, rows: S2.G.rows };
+    S2.G.words = words;
+    snake2Fill(S2.G, SNAKE2_DECOYS);
     snake2Fit();
 }
 
 // страница сайта разворачивает приложение на весь экран не сразу — до первого шага поле раскладывается заново
 function snake2Resize() {
     if (S2 && NET2 !== 1 && S2.n === 0 && !S2.begun) snake2Lay();
-    else snake2Fit();
+    else {
+        // полный экран открылся уже в игре — к полю добавляются клетки там, где есть место (на двух экранах поле общее — не меняется)
+        const board = snake2El('board');
+        if (S2 && NET2 === null && board) Object.assign(S2.G, snakeGrow(board, S2.G.cols, S2.G.rows, S2.base));
+        snake2Fit();
+    }
 }
 
 function stopSnake2() {
@@ -242,38 +305,32 @@ function stopSnake2() {
 }
 
 function openSnake2Screen() {
+    const score = (k) => `<span class="s2-score p${k}" aria-label="${k ? 'Фиолетовая змейка' : 'Зелёная змейка'}"><i></i><b id="s2-score${k}">0</b></span>`;
+    const pause = (c) => `<button id="s2-pause" onclick="snake2Pause()" class="${c}" title="Пауза" aria-label="Пауза">❚❚</button>`;
+    // счёт — в пустых углах стрелок: на экране только поле, слова и управление (владелец, 01.01.2027)
     const pad = (k) => `
         <div class="snk-pad s2-pad p${k}" role="group" aria-label="${k ? 'Правый игрок' : 'Левый игрок'}">
             <button data-k="${k}" data-d="-1,0" class="snk-key l" aria-label="Влево">◀</button>
             <button data-k="${k}" data-d="0,-1" class="snk-key u" aria-label="Вверх">▲</button>
             <button data-k="${k}" data-d="0,1" class="snk-key d" aria-label="Вниз">▼</button>
             <button data-k="${k}" data-d="1,0" class="snk-key r" aria-label="Вправо">▶</button>
+            ${NET2 === null ? score(k) : `<span class="s2-scores">${score(0)}${score(1)}</span>${pause('snk-key p')}`}
         </div>`;
     const el = document.createElement('div');
     el.id = 'snake2-screen';
     el.className = 'snk s2' + (NET2 === null ? '' : ' net');
     el.innerHTML = `
-        <div class="snk-top">
-            <button onclick="snake2Exit()" class="snk-exit">← Выйти</button>
-            <span class="s2-score p0" aria-label="Зелёная змейка"><i></i><b id="s2-score0">0</b></span>
-            <span class="s2-colon">:</span>
-            <span class="s2-score p1" aria-label="Фиолетовая змейка"><b id="s2-score1">0</b><i></i></span>
-            <button id="s2-pause" onclick="snake2Pause()" class="s2-pause" title="Пауза" aria-label="Пауза">❚❚</button>
+        <div id="s2-list" class="s2-list"></div>
+        <div id="s2-board" class="snk-board">
+            <canvas id="s2-canvas"></canvas>
+            <div id="s2-over" class="s2-over" role="status" aria-live="polite" hidden></div>
         </div>
-        <div id="s2-task" class="snk-task"></div>
-        <div id="s2-list" class="snk-list" dir="rtl"></div>
-        <div class="snk-shell">
-            <div id="s2-board" class="snk-board">
-                <canvas id="s2-canvas"></canvas>
-                <div id="s2-over" class="s2-over" role="status" aria-live="polite" hidden></div>
-            </div>
-        </div>
-        <div class="s2-pads">${NET2 === null ? pad(0) + pad(1) : pad(NET2)}</div>`;
+        <div class="s2-pads">${NET2 === null ? pad(0) + pause('s2-pause') + pad(1) : pad(NET2)}</div>`;
     document.body.appendChild(el);
     document.documentElement.classList.add('snk-on');
     snakeFull(true);
     // pointerdown: два пальца сразу — второму касанию телефон не даёт click
-    el.querySelectorAll('.s2-pad button').forEach(b => {
+    el.querySelectorAll('.s2-pad [data-d]').forEach(b => {
         const turn = () => {
             const [x, y] = b.dataset.d.split(',').map(Number);
             snake2Press(Number(b.dataset.k), x, y);
@@ -323,34 +380,37 @@ function snake2Draw() {
     paintSnakeBoard(canvas, { ...S2.G, snakes: S2.G.snakes.map(s => ({ ...s, faded: s.wait > 0 })) });
 }
 
-/** следующее слово: задание над полем */
-function snake2Task(given) {
-    const pick = given || pickSnakeWord();
-    S2.pick = pick;
-    const w = pick.word;
-    const p = (text, type, role) => text ? [{ text, type, role }] : [];
-    S2.pieces = [...p(w.prefix, 'prefix', 'Приставка'), ...p(pick.root.letters.join(''), 'root', 'Корень'), ...p(w.infix1, 'infix', 'Вставка 1'),
-        ...p(w.infix2, 'infix', 'Вставка 2'), ...p(w.suffix, 'suffix', 'Окончание')];
-    snake2El('task').innerHTML = `
-        <div class="snk-goal"><small>Слово ${Math.min(S2.n + (S2.phase === 'card' ? 0 : 1), WORDS_2)} / ${WORDS_2}</small><b>${w.meaning}</b></div>
-        <button onclick="speakHebrew('${w.plain}')" class="snk-say" title="Подсказка звука" aria-label="Послушать слово">${iconHtml('volume', 'w-6 h-6')}</button>`;
-    snake2List();
+/** слово на поле: его части и что из них собрано */
+function snake2Word({ root, word }) {
+    const p = (text, type) => text ? [{ text, type }] : [];
+    return { root, word, pieces: [...p(word.prefix, 'prefix'), ...p(root.letters.join(''), 'root'), ...p(word.infix1, 'infix'), ...p(word.infix2, 'infix'), ...p(word.suffix, 'suffix')] };
 }
 
-function snake2Put() {
-    const used = new Set(S2.pieces.map(x => x.text));
-    const decoys = SNAKE2_DECOYS.filter(d => !used.has(d.text)).sort(() => Math.random() - 0.5).slice(0, 4);
-    snake2Spawn(S2.G, S2.pieces, decoys);
+/** ещё одно слово: другого корня и, если можно, без частей, общих со словами на поле, — чтобы было видно, чья часть */
+function snake2Pick() {
+    const now = S2.G.words.filter(w => !w.old);
+    const pool = snakePool(DETAILED_ROOTS.filter(r => r.id !== 'shmsh' && r.level <= state.level));
+    let best = null, cost = Infinity;
+    for (let i = 0; i < 40 && cost > 0; i++) {
+        const pick = i < 20 ? pickSnakeWord() : pool[Math.floor(Math.random() * pool.length)];
+        if (!pick || !pick.root) continue;
+        const mine = snake2Word(pick).pieces;
+        const c = now.reduce((n, w) => n + (w.root.id === pick.root.id ? 10 : 0) + mine.filter(a => w.pieces.some(b => a.text === b.text && a.type === b.type)).length, 0);
+        if (c < cost) { best = pick; cost = c; }
+    }
+    return best;
 }
 
+/** слова над полем: нажатие — послушать; слово, которое собирает змейка, — её цвета */
 function snake2List() {
-    const box = snake2El('list');
-    box.style.setProperty('--n', S2.pieces.length);
-    box.innerHTML = S2.pieces.map(p => `
-        <span class="snk-piece ${p.type}${p.by === undefined ? '' : ' got' + p.by}">
-            <small>${p.role}</small><span class="snk-piece-he">${p.text}</span>
-        </span>`).join('');
-    if (S2.G) S2.G.snakes.forEach((s, k) => { snake2El('score' + k).textContent = s.score; });
+    const { words, snakes } = S2.G;
+    snake2El('list').innerHTML = words.map(w => `
+        <button onclick="speakHebrew('${w.word.plain}')" class="s2-word${w.by === undefined ? '' : ' p' + w.by}${w.done ? ' done' : ''}" title="${w.word.meaning}">
+            <span class="s2-mean">${w.by === undefined ? '' : '<i></i>'}${w.word.meaning}</span>
+            ${w.done ? `<span class="snw-he s2-ready" dir="rtl" lang="he">✓ ${snakeWordHtml(w.word)}</span>`
+                : `<span class="s2-parts" dir="rtl" lang="he">${w.pieces.map(p => `<span class="s2-part ${p.type}${p.got ? ' got' : ''}">${p.text}</span>`).join('')}</span>`}
+        </button>`).join('');
+    snakes.forEach((s, k) => { snake2El('score' + k).textContent = s.score; });
 }
 
 function snake2Over(html) {
@@ -366,26 +426,23 @@ function snake2Count(n) {
     S2.c = n;
     snake2Show();
     snake2Send();
-    if (n > 0) { S2.count = setTimeout(() => snake2Count(n - 1), S2.n === 0 && !S2.begun ? 1300 : 700); return; }
+    if (n > 0) { S2.count = setTimeout(() => snake2Count(n - 1), !S2.begun ? 1700 : 700); return; }
     S2.begun = true;
     snake2Loop();
 }
 
 /** окно над полем — по состоянию игры (одинаково на обоих экранах) */
 function snake2Show() {
-    const last = gameState.snakeHistory[gameState.snakeHistory.length - 1] || S2.pick;
-    if (S2.phase === 'wait') return snake2Over('<b class="s2-t">Ждём второго игрока…</b>');
+    if (S2.phase === 'wait') return snake2Over('<b class="s2-t">Ждём второго игрока…</b><button onclick="snake2Exit()" class="snk-exit">← Выйти</button>');
     if (S2.phase === 'count') {
         const who = NET2 === null
             ? `<p class="s2-who"><span class="p0"><i></i> Зелёная — стрелки слева или W A S D</span><span class="p1"><i></i> Фиолетовая — стрелки справа или ← ↑ ↓ →</span></p>`
             : `<p class="s2-who"><span class="p${NET2}"><i></i> ${NET2 ? 'Вы — фиолетовая змейка' : 'Вы — зелёная змейка'}</span></p>`;
-        return snake2Over(`<b class="s2-n">${S2.c}</b>${S2.n === 0 ? `${who}
-        <p>Соберите больше частей слова, чем соперник. Чужая часть и столкновение — минус очко.</p>` : ''}`);
+        return snake2Over(`<b class="s2-n">${S2.c}</b>${S2.n === 0 && !S2.G.snakes.some(s => s.score) ? `${who}
+        <p>На поле — три слова. Съели часть свободного слова — оно ваше, соберите его до конца: каждая часть — очко. Чужая часть и столкновение — минус очко.</p>` : ''}`);
     }
-    if (S2.phase === 'card')
-        return snake2Over(`<p class="snw-label">✓ Собрано слово</p>${snakeWordCard(NET2 === 1 ? S2.pick : last, true)}<button onclick="snake2Next()" class="snw-go">Следующее слово →</button>`);
     if (S2.phase === 'pause')
-        return snake2Over(`<b class="s2-t">Пауза</b><button onclick="snake2Pause()" class="snw-go">▶ Продолжить</button>`);
+        return snake2Over(`<b class="s2-t">Пауза</b><p>Собрано слов: ${S2.n} из ${WORDS_2}</p><button onclick="snake2Pause()" class="snw-go">▶ Продолжить</button><button onclick="snake2Exit()" class="snk-exit">← Выйти</button>`);
     snake2Over('');
 }
 
@@ -401,33 +458,25 @@ function snake2Loop() {
     S2.timer = setTimeout(() => {
         if (!S2 || S2.phase !== 'play') return;
         const ev = snake2Step(S2.G);
-        if (ev.length) snake2List();
-        ev.forEach(e => { if (e.t !== 'back') snake2Bump(e.k, e.t === 'eat'); });
+        ev.forEach(e => {
+            if (e.t === 'eat' || e.t === 'wrong' || e.t === 'crash') snake2Bump(e.k, e.t === 'eat');
+            if (e.t === 'word') {
+                const { root, word } = S2.G.words[e.slot];
+                gameState.snakeHistory.push({ root, word, by: e.k });
+                S2.n++;
+                speakHebrew(word.plain);
+            }
+            if (e.t === 'new') S2.G.words[e.slot] = snake2Word(snake2Pick());
+        });
+        if (ev.length) {
+            snake2Fill(S2.G, SNAKE2_DECOYS);
+            snake2List();
+        }
         snake2Draw();
-        if (S2.pieces.every(p => p.by !== undefined)) snake2WordDone();
-        else { snake2Send(); snake2Loop(); }
+        if (S2.n >= WORDS_2) return snake2Final();
+        snake2Send();
+        snake2Loop();
     }, Math.max(FAST_2, SLOW_2 - S2.n * STEP_2));
-}
-
-function snake2WordDone() {
-    const h = { root: S2.pick.root, word: S2.pick.word };
-    gameState.snakeHistory.push(h);
-    speakHebrew(h.word.plain);
-    S2.n++;
-    if (S2.n >= WORDS_2) return snake2Final();
-    S2.phase = 'card';
-    snake2Show();
-    snake2Send();
-}
-
-function snake2Next() {
-    if (!S2 || S2.phase !== 'card') return;
-    if (NET2 === 1) { snake2Post({ next: 1 }); return; }
-    S2.phase = 'next';
-    snake2Task();
-    snake2Put();
-    snake2Fit();
-    snake2Count(3);
 }
 
 function snake2Pause(force) {
@@ -444,7 +493,7 @@ function snake2Pause(force) {
 
 function snake2Final() {
     S2.phase = 'final';
-    const [a, b] = S2.G.snakes.map(s => s.score);
+    const [a, b] = S2.G.snakes.map(s => Math.min(MAX_2, s.score));
     // на двух экранах итог показывает страница сайта — счёт комнаты, «ещё раз» и другие игры
     if (NET2 === 0) { snake2Over(''); snake2Post({ over: [a, b] }); return; }
     shoreshEarn(`sh:g:snake2:${todayKey()}`);
@@ -453,5 +502,6 @@ function snake2Final() {
         <b class="s2-t ${a === b ? '' : a > b ? 'p0' : 'p1'}">${title}</b>
         <b class="s2-sum">${a} : ${b}</b>
         <button onclick="startMiniGame('snake2')" class="snw-go">Ещё раз</button>
-        <div class="s2-words">${gameState.snakeHistory.map(h => snakeWordCard(h, false)).join('')}</div>`);
+        <button onclick="snake2Exit()" class="snk-exit">← Выйти</button>
+        <div class="s2-words">${gameState.snakeHistory.map(h => `<div class="s2-by p${h.by}">${snakeWordCard(h, false)}</div>`).join('')}</div>`);
 }
